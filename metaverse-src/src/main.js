@@ -325,6 +325,44 @@ function emote(name) {
 }
 input.onEmote = (n) => emote(EMOTE_KEYS[n - 1]);
 
+/* ---------- Full screen ---------- */
+// Hides the browser's address and tab bars. Android and iPad support this directly; iPhone Safari
+// does not let pages go full screen, so there the button explains "Add to Home Screen"
+// (opened from the home screen, the hub runs without any browser bars: see manifest.webmanifest).
+const fsBtn = $('fs-btn');
+const docEl = document.documentElement;
+const canFullscreen = !!(docEl.requestFullscreen || docEl.webkitRequestFullscreen);
+const isStandalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
+const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+const isIOS = /iP(hone|od|ad)/.test(navigator.platform) || (navigator.userAgent.includes('Mac') && navigator.maxTouchPoints > 1);
+fsBtn.hidden = isStandalone || !(canFullscreen || isIOS);
+const syncFs = () => {
+  const on = !!fsElement();
+  fsBtn.setAttribute('aria-pressed', String(on));
+  fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  fsBtn.title = on ? 'Exit full screen' : 'Full screen';
+};
+document.addEventListener('fullscreenchange', syncFs);
+document.addEventListener('webkitfullscreenchange', syncFs);
+fsBtn.addEventListener('click', async () => {
+  if (fsElement()) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    return;
+  }
+  if (canFullscreen) {
+    try {
+      await (docEl.requestFullscreen ? docEl.requestFullscreen({ navigationUI: 'hide' }) : docEl.webkitRequestFullscreen());
+      screen.orientation?.lock?.('landscape').catch(() => {}); // phones: stay sideways while in full screen
+      return;
+    } catch { /* not allowed here: show the hint instead */ }
+  }
+  ui.toast(
+    '<strong>Full screen on iPhone</strong><br>Tap <b>Share</b> then <b>Add to Home Screen</b>. ' +
+      'Open <b>TC 3D</b> from your home screen and the hub fills the whole screen, with no address or tab bar.',
+    10000
+  );
+});
+
 /* ---------- Sound toggle ---------- */
 function setSound(on) {
   settings.sound = on;

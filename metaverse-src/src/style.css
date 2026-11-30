@@ -154,6 +154,10 @@ kbd {
 }
 
 /* HUD */
+#fs-btn .fs-off { display: none; }
+#fs-btn[aria-pressed="true"] .fs-on { display: none; }
+#fs-btn[aria-pressed="true"] .fs-off { display: inline; }
+
 #hud {
   position: fixed; top: 0; left: 0; right: 0; z-index: 10;
   display: flex; align-items: center; gap: 16px; padding: 14px 18px;

@@ -4,6 +4,9 @@
 # model) are revalidated on every visit, so a new deploy shows up straight away; when nothing has
 # changed the server answers with a tiny "304 Not Modified". Files in assets/ get a new name on
 # every build, so they keep the site-wide one-year "immutable" cache from the root .htaccess.
+# Opened from the home screen, the hub runs full screen (no browser bars)
+AddType application/manifest+json .webmanifest
+
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, must-revalidate"

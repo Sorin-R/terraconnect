@@ -1,0 +1,15 @@
+{
+  "name": "Terra Connect 3D",
+  "short_name": "TC 3D",
+  "description": "Walk through Terra Connect's digital hub in 3D.",
+  "start_url": "/metaverse/",
+  "scope": "/metaverse/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#010913",
+  "theme_color": "#010913",
+  "icons": [
+    { "src": "/icon/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
