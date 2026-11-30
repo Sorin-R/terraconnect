@@ -542,6 +542,9 @@ const fwd = new THREE.Vector3();
 const right = new THREE.Vector3();
 const want = new THREE.Vector3();
 let camHNow = state.camDist * Math.cos(state.camPitch);
+let camDistNow = state.camDist;
+let wallNow = Infinity; // wall limit: drops at once, eases back out
+let camLift = 0; // extra height only while a room wall holds the camera in // eased towards state.camDist so zooming glides both ways
 // Must match roomwall.js: the wall stands just inside the platform edge, 0.4 m thick, over 290°
 // The camera may come closer to the wall (0.25 m) than the avatar can stand (0.35 m, world.js), so
 // the avatar is always inside the camera's safe area
@@ -646,13 +649,20 @@ function step() {
   // In a room, keep the camera inside the curved wall: otherwise, standing near the wall, the camera
   // ends up outside it and the solid wall hides the avatar and cuts through the name tag. When it has
   // to come in, it also rises, looking down over the avatar's shoulder (there may be no room behind).
-  const hWant = state.camDist * cp;                       // horizontal distance behind the avatar
-  const hClear = Math.min(hWant, wallClearDist());
-  camHNow += (hClear - camHNow) * (hClear < camHNow ? 1 : 1 - Math.exp(-6 * dt)); // pull in at once, ease back out
-  const lift = Math.min(6, (hWant - camHNow) * 0.6);
+  camDistNow += (state.camDist - camDistNow) * (1 - Math.exp(-8 * dt));
+  const hWant = camDistNow * cp;                       // horizontal distance behind the avatar
+  const wall = wallClearDist();
+  // Pull in at once when the wall comes closer; once it frees up, glide back out to the zoom distance
+  if (wall < wallNow || wallNow >= hWant) wallNow = wall;
+  else wallNow += (Math.min(wall, hWant + 1) - wallNow) * (1 - Math.exp(-6 * dt));
+  const hClear = Math.min(hWant, wallNow);
+  camHNow = hClear; // the zoom is already eased, so the camera follows it exactly (no change of angle)
+  // Rise only for the part the wall takes away (not while a zoom is still catching up)
+  const liftWant = Math.min(6, Math.max(0, hWant - hClear) * 0.6);
+  camLift += (liftWant - camLift) * (1 - Math.exp(-8 * dt));
   camera.position.set(
     camTarget.x + Math.sin(state.camYaw) * camHNow,
-    Math.max(0.4, camTarget.y + Math.sin(state.camPitch) * state.camDist + lift),
+    Math.max(0.4, camTarget.y + Math.sin(state.camPitch) * camDistNow + camLift),
     camTarget.z + Math.cos(state.camYaw) * camHNow
   );
   camera.lookAt(camTarget);

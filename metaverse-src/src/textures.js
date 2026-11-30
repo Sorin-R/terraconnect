@@ -177,59 +177,60 @@ export function skyTexture({ size = 4096 } = {}) {
     return rand() < Math.sqrt(Math.cos(lat) ** 2 + dLat * dLat) / Math.sqrt(1 + Math.tan(tilt) ** 2);
   };
 
+  // 1) Diffuse galactic glow + 3) dark dust rift, computed per pixel in floating point and dithered.
+  // (Thousands of faint canvas layers get rounded to whole 8-bit steps, which showed as blocky patches.)
+  const n = [Math.sin(tilt) * Math.sin(lambda0), -Math.sin(tilt) * Math.cos(lambda0), Math.cos(tilt)]; // galactic pole
+  const noiseA = valueNoise(48, 24, rand), noiseB = valueNoise(128, 64, rand), noiseC = valueNoise(320, 160, rand);
+  const fbm = (x, y) => noiseA(x, y) * 0.55 + noiseB(x, y) * 0.3 + noiseC(x, y) * 0.15;
+  const rift = (x, y, b, wA) => {
+    const t = (b + 0.12 * wA) / (0.2 * wA);
+    const clump = Math.min(1, Math.max(0, (fbm(x + 0.31, y) - 0.32) * 2.6));
+    return 1 - 0.62 * Math.exp(-0.5 * t * t) * clump;
+  };
+  const galLat = (x, y) => {
+    const u = (x / W) * Math.PI * 2, phi = (0.5 - y / H) * Math.PI;
+    return Math.asin(Math.cos(phi) * (n[0] * Math.cos(u) + n[1] * Math.sin(u)) + n[2] * Math.sin(phi));
+  };
+  const img = ctx.getImageData(0, 0, W, H);
+  const px = img.data;
+  const yMax = Math.round(H * 0.53);
+  for (let y = 0; y < H; y++) {
+    const fadeH = y < yMax ? Math.min(1, (yMax - y) / (H * 0.03)) : 0; // fade into the horizon
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      let r = px[i], g2 = px[i + 1], bl = px[i + 2];
+      if (fadeH > 0) {
+        const wA = (widthAt(x) / H) * Math.PI;  // band half-width as an angle
+        const b = galLat(x, y);
+        const s = b / (0.8 * wA);
+        if (s * s < 16) {
+          const f = fbm(x / W, y / H);
+          const glow = fadeH * Math.exp(-0.5 * s * s) * (0.45 + 0.9 * f) * 26;
+          const warmth = Math.max(0, noiseB(x / W + 0.5, y / H) - 0.6) * 2; // a few warmer patches
+          r += glow * (0.6 + 0.4 * warmth); g2 += glow * 0.74; bl += glow;
+          const k = rift(x / W, y / H, b, wA);
+          r *= k; g2 *= k; bl *= k;
+        }
+      }
+      const d = rand() - 0.5; // dither: hides the 8-bit steps
+      px[i] = r + d; px[i + 1] = g2 + d; px[i + 2] = bl + d;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
   ctx.globalCompositeOperation = 'lighter';
 
-  // 1) Diffuse galactic glow
-  for (let i = 0; i < 4200; i++) {
-    const x = rand() * W;
-    if (!keep(x)) continue;
-    const yc = yOf(latAt(x));
-    if (yc > H * 0.53) continue; // below the horizon
-    const w = widthAt(x);
-    const y = yc + gauss(rand) * w * 0.45;
-    const r = w * (0.5 + rand() * 0.9);
-    const hue = rand();
-    const col = hue < 0.6 ? '150, 185, 255' : hue < 0.85 ? '210, 220, 255' : '255, 210, 190';
-    const a = 0.006 + rand() * 0.011; // subtle: the galaxy is a backdrop, not a feature
-    const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, `rgba(${col}, ${a})`);
-    gr.addColorStop(1, `rgba(${col}, 0)`);
-    ctx.fillStyle = gr;
-    ctx.beginPath();
-    ctx.ellipse(x, y, r * stretch(y), r, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // 2) Dense star clouds in the band
+  // 2) Dense star clouds in the band (dimmed where the dust lane is)
   for (let i = 0; i < Math.round(W * 16); i++) {
     const x = rand() * W;
     if (!keep(x)) continue;
     const yc = yOf(latAt(x));
     const y = yc + gauss(rand) * widthAt(x) * 0.55;
-    if (y > H * 0.52) continue;
+    if (y > H * 0.52 || y < 0) continue;
     const b = rand();
-    ctx.fillStyle = `rgba(${b > 0.9 ? '255,240,220' : '215,228,255'}, ${0.08 + b * 0.32})`;
+    const k = rift(x / W, y / H, galLat(x, y), (widthAt(x) / H) * Math.PI);
+    ctx.fillStyle = `rgba(${b > 0.9 ? '255,240,220' : '215,228,255'}, ${(0.08 + b * 0.32) * k})`;
     const s = b > 0.985 ? 2 : 1;
     ctx.fillRect(x, y, s * Math.min(3, stretch(y)), s);
-  }
-
-  // 3) Dark dust rift running along the band, slightly off-centre
-  ctx.globalCompositeOperation = 'source-over';
-  for (let i = 0; i < 1400; i++) {
-    const x = rand() * W;
-    if (!keep(x)) continue;
-    const yc = yOf(latAt(x));
-    if (yc > H * 0.52) continue;
-    const w = widthAt(x);
-    const y = yc + w * 0.12 + gauss(rand) * w * 0.12;
-    const r = w * (0.12 + rand() * 0.22);
-    const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, 'rgba(3, 6, 22, 0.22)');
-    gr.addColorStop(1, 'rgba(3, 6, 22, 0)');
-    ctx.fillStyle = gr;
-    ctx.beginPath();
-    ctx.ellipse(x, y, r * stretch(y) * 1.6, r, 0, 0, Math.PI * 2);
-    ctx.fill();
   }
 
   // 4) Field stars over the whole sky above the horizon
@@ -266,6 +267,21 @@ export function skyTexture({ size = 4096 } = {}) {
 }
 
 const THREE_DEG = (d) => (d * Math.PI) / 180;
+
+/** Smooth value noise on a gw×gh grid (wraps left–right), sampled with x, y in 0..1. */
+function valueNoise(gw, gh, rand) {
+  const g = new Float32Array(gw * gh);
+  for (let i = 0; i < g.length; i++) g[i] = rand();
+  const sm = (t) => t * t * (3 - 2 * t);
+  return (x, y) => {
+    const fx = (((x % 1) + 1) % 1) * gw, fy = Math.min(gh - 1.001, Math.max(0, y * (gh - 1)));
+    const x0 = Math.floor(fx), y0 = Math.floor(fy), tx = sm(fx - x0), ty = sm(fy - y0);
+    const x1 = (x0 + 1) % gw, r0 = y0 * gw, r1 = (y0 + 1) * gw;
+    const a = g[r0 + x0] + (g[r0 + x1] - g[r0 + x0]) * tx;
+    const c = g[r1 + x0] + (g[r1 + x1] - g[r1 + x0]) * tx;
+    return a + (c - a) * ty;
+  };
+}
 
 /** Standard normal sample (Box–Muller). */
 function gauss(rand) {
