@@ -540,6 +540,29 @@ let lastNearest = null;
 const fwd = new THREE.Vector3();
 const right = new THREE.Vector3();
 const want = new THREE.Vector3();
+let camHNow = state.camDist * Math.cos(state.camPitch);
+// Must match roomwall.js: the wall stands just inside the platform edge, 0.4 m thick, over 290°
+const WALL_INNER = 0.42, WALL_HALF_SPAN = THREE.MathUtils.degToRad(290 / 2), CAM_MARGIN = 0.5;
+/**
+ * Furthest the camera may sit (horizontally) behind the avatar, along the current view direction,
+ * before crossing the room's wall. Infinity in the hub, on walkways, or where that line leaves
+ * through the open entrance side.
+ */
+function wallClearDist() {
+  const a = world.areas[world.zone];
+  if (!a || world.zone === 'hub' || !a.dir) return Infinity;
+  const R = a.r - WALL_INNER - CAM_MARGIN;
+  const px = camTarget.x - a.x, pz = camTarget.z - a.z;
+  const dx = Math.sin(state.camYaw), dz = Math.cos(state.camYaw);
+  const B = 2 * (px * dx + pz * dz), C = px * px + pz * pz - R * R;
+  if (C >= 0) return Infinity;                // avatar itself is outside that line (e.g. on the walkway)
+  const s = (-B + Math.sqrt(B * B - 4 * C)) / 2;
+  // Where would it cross? Only the walled part counts (not the open entrance)
+  const far = Math.atan2(a.dir.x, a.dir.z);
+  let ang = Math.atan2(px + dx * s, pz + dz * s) - far;
+  ang = Math.atan2(Math.sin(ang), Math.cos(ang));
+  return Math.abs(ang) <= WALL_HALF_SPAN ? Math.max(0.05, s) : Infinity;
+}
 const billboardQ = new THREE.Quaternion();
 // Matched to the rigged model's Walk / Run (jog) clips so the feet don't slide too much
 const WALK = 4.5, RUN = 14.0, GRAVITY = 15; // walk back at the original default; Shift sprints
@@ -609,10 +632,17 @@ function step() {
   // Follow camera
   camTarget.lerp(state.pos.clone().add(CAM_OFFSET).setY(CAM_OFFSET.y + state.y * 0.5), 1 - Math.exp(-10 * dt));
   const cp = Math.cos(state.camPitch);
+  // In a room, keep the camera inside the curved wall: otherwise, standing near the wall, the camera
+  // ends up outside it and the solid wall hides the avatar and cuts through the name tag. When it has
+  // to come in, it also rises, looking down over the avatar's shoulder (there may be no room behind).
+  const hWant = state.camDist * cp;                       // horizontal distance behind the avatar
+  const hClear = Math.min(hWant, wallClearDist());
+  camHNow += (hClear - camHNow) * (hClear < camHNow ? 1 : 1 - Math.exp(-6 * dt)); // pull in at once, ease back out
+  const lift = Math.min(6, (hWant - camHNow) * 0.6);
   camera.position.set(
-    camTarget.x + Math.sin(state.camYaw) * cp * state.camDist,
-    Math.max(0.4, camTarget.y + Math.sin(state.camPitch) * state.camDist),
-    camTarget.z + Math.cos(state.camYaw) * cp * state.camDist
+    camTarget.x + Math.sin(state.camYaw) * camHNow,
+    Math.max(0.4, camTarget.y + Math.sin(state.camPitch) * state.camDist + lift),
+    camTarget.z + Math.cos(state.camYaw) * camHNow
   );
   camera.lookAt(camTarget);
 

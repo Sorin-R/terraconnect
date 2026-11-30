@@ -379,7 +379,13 @@ export function buildPortfolio(ctx, room) {
     g.add(beam);
 
     ctx.scene.add(g);
-    ctx.block(p.x, p.z, 0.8);
+    // Solid across the screen's whole width (3.5 m), not just at the projector, so the avatar can't
+    // walk into the sides of the screen
+    g.updateMatrixWorld(true);
+    for (const along of [-1.2, 0, 1.2]) {
+      const b = new THREE.Vector3(along, 0, 0).applyMatrix4(g.matrixWorld);
+      ctx.block(b.x, b.z, 0.8);
+    }
     const phase = i * 0.9;
     if (!ctx.reducedMotion) {
       ctx.updaters.push((t) => {
