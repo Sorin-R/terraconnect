@@ -79,7 +79,7 @@ export class Bubble {
 class RemotePlayer {
   constructor(scene, info, scale) {
     this.id = info.id;
-    this.avatar = new HumanAvatar(info.color);
+    this.avatar = new HumanAvatar(info.color, undefined, info.figure, info.skin);
     this.avatar.root.scale.setScalar(scale);
     this.avatar.root.visible = false;
     scene.add(this.avatar.root);
@@ -90,9 +90,11 @@ class RemotePlayer {
     if (info.st) this.push(info.st, performance.now());
   }
 
-  setProfile({ name, color }) {
+  setProfile({ name, color, figure, skin }) {
     this.name = name || 'Visitor';
     if (color && color !== this.avatar.color) this.avatar.setColor(color);
+    if (figure) this.avatar.setFigure(figure);
+    if (Number.isInteger(skin)) this.avatar.setSkin(skin);
     if (this.tag) { this.avatar.root.remove(this.tag); this.tag.dispose(); }
     this.tag = textPlane(this.name, { height: 0.26, weight: 700, spacing: 0.03, glow: color || '#4657ed' });
     this.tag.position.y = NAME_Y;

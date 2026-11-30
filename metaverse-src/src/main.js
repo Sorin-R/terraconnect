@@ -6,7 +6,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { buildWorld } from './world.js';
 import { EMOTES } from './avatar.js';
-import { HumanAvatar } from './humanAvatar.js';
+import { HumanAvatar, SKIN_TONES } from './humanAvatar.js';
 import { Input } from './input.js';
 import { UI } from './ui.js';
 import { AREAS } from './content.js';
@@ -91,7 +91,7 @@ const reflection = new FloorReflection(renderer, scene, camera, { hide: [world.f
 // The avatar needs the scene's lights in its reflection; nothing else is drawn there
 scene.traverse((o) => { if (o.isLight) o.layers.enable(REFLECT_LAYER); });
 // Rigged human from the supplied bundle (Idle/Walk/Run); the loader waits for it before 'Enter' is enabled
-const avatar = new HumanAvatar(settings.color, manager);
+const avatar = new HumanAvatar(settings.color, manager, settings.figure, settings.skin);
 // Player is scaled up to about half a portal's height (portals are ~6.1 m; avatar ~1.83 m × 1.7 ≈ 3.1 m)
 const AVATAR_SCALE = 1.7;
 avatar.root.scale.setScalar(AVATAR_SCALE);
@@ -357,6 +357,40 @@ nameInput.addEventListener('input', () => {
 });
 nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { nameInput.blur(); closeSettings(); } });
 
+// Man / woman figure
+const figurePick = $('set-figure');
+const markFigure = () => figurePick.querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.figure === settings.figure)));
+figurePick.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  settings.figure = b.dataset.figure;
+  saveSettings(settings);
+  avatar.setFigure(settings.figure);
+  markFigure();
+  mp.profile();
+  sound.near();
+}));
+markFigure();
+
+// Skin tone swatches
+const skinBox = $('set-skin');
+SKIN_TONES.forEach((tone, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('role', 'radio');
+  b.setAttribute('aria-label', `Skin tone ${i + 1} of ${SKIN_TONES.length}`);
+  // Swatch shows the tone as it looks on the fair base skin
+  b.style.setProperty('--c', new THREE.Color('#f3d9c6').multiply(new THREE.Color(tone)).getStyle());
+  b.addEventListener('click', () => {
+    settings.skin = i;
+    saveSettings(settings);
+    avatar.setSkin(i);
+    skinBox.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-checked', String(j === i)));
+    mp.profile();
+    sound.near();
+  });
+  b.setAttribute('aria-checked', String(i === settings.skin));
+  skinBox.appendChild(b);
+});
+
 const swatches = $('set-colors');
 for (const c of COLORS) {
   const b = document.createElement('button');
@@ -415,7 +449,7 @@ $('minimap').hidden = true;
 const mp = new Multiplayer({
   scene,
   scale: AVATAR_SCALE,
-  getProfile: () => ({ name: settings.name.trim(), color: settings.color }),
+  getProfile: () => ({ name: settings.name.trim(), color: settings.color, figure: settings.figure, skin: settings.skin }),
   getState: () => ({ x: state.pos.x, z: state.pos.z, y: state.y, h: state.heading, s: state.speed, zone: world.zone }),
   onCount: (n, connected) => {
     const el = $('online');
@@ -508,7 +542,7 @@ const right = new THREE.Vector3();
 const want = new THREE.Vector3();
 const billboardQ = new THREE.Quaternion();
 // Matched to the rigged model's Walk / Run (jog) clips so the feet don't slide too much
-const WALK = 7.0, RUN = 14.0, GRAVITY = 15;
+const WALK = 4.5, RUN = 14.0, GRAVITY = 15; // walk back at the original default; Shift sprints
 
 function step() {
   const now = performance.now();

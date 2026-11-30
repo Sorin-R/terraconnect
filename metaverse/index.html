@@ -9,8 +9,8 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://terraconnect.co.uk/" />
   <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
-  <script type="module" crossorigin src="/metaverse/assets/index-Dn_rD3W4.js"></script>
-  <link rel="stylesheet" crossorigin href="/metaverse/assets/index-N6VQ49Gg.css">
+  <script type="module" crossorigin src="/metaverse/assets/index-g9aqvpLh.js"></script>
+  <link rel="stylesheet" crossorigin href="/metaverse/assets/index-5luYdA7A.css">
 </head>
 <body>
   <div id="app" aria-hidden="true"></div>
@@ -89,7 +89,18 @@
       <input id="set-name" type="text" maxlength="20" placeholder="Visitor" autocomplete="nickname" />
     </label>
     <div class="field">
-      <span id="colors-label">Avatar colour</span>
+      <span id="figure-label">Avatar</span>
+      <div class="figure-pick" id="set-figure" role="radiogroup" aria-labelledby="figure-label">
+        <button type="button" role="radio" data-figure="m">Man</button>
+        <button type="button" role="radio" data-figure="f">Woman</button>
+      </div>
+    </div>
+    <div class="field">
+      <span id="skin-label">Skin tone</span>
+      <div class="swatches" id="set-skin" role="radiogroup" aria-labelledby="skin-label"></div>
+    </div>
+    <div class="field">
+      <span id="colors-label">T-shirt colour</span>
       <div class="swatches" id="set-colors" role="radiogroup" aria-labelledby="colors-label"></div>
     </div>
     <div class="field">

@@ -5,53 +5,72 @@ import { Avatar } from './avatar.js';
 import { REFLECT_LAYER } from './reflection.js';
 
 /*
- * Rigged human avatar: the Quaternius CC0 mannequin from the supplied bundle
- * (public/models/humanoid.glb: 65-joint skin, in-place clips Idle / Walk / Run, ~1.83 m, faces +Z).
- * Adapted from the bundle's avatar.js for this project's Three.js version and controller:
+ * Rigged, dressed human avatars: a man and a woman from Quaternius's CC0 Universal Base Characters,
+ * with locomotion from the CC0 Universal Animation Library (public/models/avatar-male.glb and
+ * avatar-female.glb, textures shrunk by scripts/optimize-avatars.mjs). Both share the same 65-joint
+ * rig, face +Z, and carry in-place clips Idle / Walk / Run (the woman has her own idle and walk).
  *  - the controller owns position and heading; the clips only animate the body,
  *  - Idle / Walk / Run follow the player's speed with cross-fades,
  *  - emotes and the jump tuck are layered on top of the clips by turning bones,
- *  - neon rim look in the player's chosen colour (setColor),
- *  - same interface as the procedural Avatar, which is shown until the model has loaded
- *    and kept as a fallback if it can't load.
+ *  - outfits keep their own textures; the player's colour dyes only the T-shirt (exact hue),
+ *    and the skin tone tints only the skin,
+ *  - same interface as the procedural Avatar, which is shown until a model has loaded and kept as a
+ *    fallback if it can't load. Only the models actually needed are downloaded.
  */
 
-const MODEL_URL = '/metaverse/models/humanoid.glb';
+const MODEL_URLS = { m: '/metaverse/models/avatar-male.glb', f: '/metaverse/models/avatar-female.glb' };
 const CLIPS = { idle: 'Idle', walk: 'Walk', run: 'Run' };
 // Ground speed each clip is authored for (m/s), used to scale playback so feet roughly match movement
-const CLIP_SPEED = { walk: 1.5, run: 3.6 };
+const CLIP_SPEED = { walk: 1.4, run: 3.4 };
 const FADE = 0.2;
+// The woman's idle (4.6 s) raises her right hand to her hair from about 2.4 s: keep only the calm
+// first part (seconds). Measured from her hand height across the clip.
+const CALM_IDLE = { f: 2.3 };
+// Skin tones: multipliers on the models' fair skin texture, from fair (as authored) to dark
+export const SKIN_TONES = ['#ffffff', '#f2d3bd', '#d9a882', '#b47f58', '#86583a', '#5a3824'];
 
-let gltfPromise = null;
-function loadModel(manager) {
-  if (!gltfPromise) gltfPromise = new GLTFLoader(manager).loadAsync(MODEL_URL);
-  return gltfPromise;
+const gltfPromises = {};
+function loadModel(figure, manager) {
+  gltfPromises[figure] ??= new GLTFLoader(manager).loadAsync(MODEL_URLS[figure]);
+  return gltfPromises[figure];
 }
 
-/** Neon version of a GLB material: tinted body, emissive glow and a Fresnel rim in `color`. */
-function neonMaterial(original, color) {
+/**
+ * Copy of a model material. Textures stay as authored; only the T-shirt takes the player's colour
+ * (skin and other clothes are never tinted by it).
+ */
+function avatarMaterial(original) {
   const m = original.clone();
-  const joints = original.name === 'M_Joints';
-  m.userData.joints = joints;
-  m.userData.uRim = { value: new THREE.Color(color) };
-  m.metalness = 0.24;
-  m.roughness = 0.38;
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.uRim = m.userData.uRim;
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 uRim;')
-      .replace('#include <opaque_fragment>', `
-        float rim = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);
-        outgoingLight += rim * uRim * 1.6;
+  m.userData.shirt = /^Outfit_TShirt/.test(original.name);
+  m.userData.skin = /^MI_Superhero_/.test(original.name); // body skin (fair texture, tinted per skin tone)
+  m.userData.baseColor = original.color.clone();
+  // The world is lit for glowing figures and is very dark: let each texture light itself a little
+  // so faces, clothes and hair read clearly at night
+  if (m.map) {
+    m.emissiveMap = m.map;
+    m.emissive.copy(m.color); // follows the material's own colour (hair is a pale texture tinted dark)
+    m.emissiveIntensity = 0.45;
+  }
+  if (m.userData.shirt) {
+    // Exact shirt colour: keep the lighting's brightness (folds and shading) but not its hue, so the
+    // world's blue night lights can't turn green into teal or yellow into grey
+    m.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        float litLum = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+        float baseLum = max(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.02);
+        outgoingLight = diffuseColor.rgb * (litLum / baseLum);
         #include <opaque_fragment>
       `);
-  };
+    };
+  }
   return m;
 }
 
 export class HumanAvatar {
-  constructor(color = '#2f6bff', manager = undefined) {
+  constructor(color = '#2f6bff', manager = undefined, figure = 'm', skin = 0) {
     this.root = new THREE.Group();
+    this.figure = MODEL_URLS[figure] ? figure : 'm';
+    this.skin = SKIN_TONES[skin] ? skin : 0;
     this.color = color;
     this.phase = 0;
     this.speed = 0;
@@ -60,8 +79,14 @@ export class HumanAvatar {
     // Procedural body until the model arrives (and as a fallback)
     this.fallback = new Avatar(color);
     this.root.add(this.fallback.root);
+    this.load(manager);
+  }
 
-    loadModel(manager).then((gltf) => this.attach(gltf)).catch((err) => {
+  load(manager) {
+    const figure = this.figure;
+    loadModel(figure, manager).then((gltf) => {
+      if (figure === this.figure) this.attach(gltf); // ignore a model that was swapped away meanwhile
+    }).catch((err) => {
       console.warn('Avatar model could not load; using the built-in avatar.', err);
     });
   }
@@ -69,90 +94,74 @@ export class HumanAvatar {
   attach(gltf) {
     // Independent copy: own skeleton, own materials, own mixer
     const model = SkeletonUtils.clone(gltf.scene);
-    this.materials = [];
+    const materials = [];
     model.traverse((o) => {
       if (!o.isMesh) return;
       o.frustumCulled = false; // skinned bounds don't follow the animation
       o.material = Array.isArray(o.material)
-        ? o.material.map((m) => this.track(neonMaterial(m, this.color)))
-        : this.track(neonMaterial(o.material, this.color));
+        ? o.material.map((m) => { const c = avatarMaterial(m); materials.push(c); return c; })
+        : (() => { const c = avatarMaterial(o.material); materials.push(c); return c; })();
     });
-    this.bones = {};
-    model.traverse((o) => { if (o.isBone) this.bones[o.name] = o; });
+    const bones = {};
+    model.traverse((o) => { if (o.isBone) bones[o.name] = o; });
+    const mixer = new THREE.AnimationMixer(model);
+    const actions = {};
+    for (const [state, name] of Object.entries(CLIPS)) {
+      let clip = gltf.animations.find((a) => a.name === name);
+      if (!clip) continue;
+      const calm = state === 'idle' ? CALM_IDLE[this.figure] : null;
+      if (calm) {
+        // Keep only the calm part of the idle (the rest is a hand-to-hair gesture); played forwards
+        // then backwards so the loop has no jump
+        clip = clip.clone();
+        clip.duration = calm;
+        clip.trim();
+      }
+      actions[state] = mixer.clipAction(clip);
+      if (calm) actions[state].setLoop(THREE.LoopPingPong, Infinity);
+    }
+    if (!actions.idle) return; // unusable file: keep what's shown
 
     // body = pivot for whole-body moves (spin, backflip); the model hangs off it
-    this.body = new THREE.Group();
-    this.body.add(model);
-    this.model = model;
-    this.mixer = new THREE.AnimationMixer(model);
-    this.actions = {};
-    for (const [state, name] of Object.entries(CLIPS)) {
-      const clip = gltf.animations.find((a) => a.name === name);
-      if (clip) this.actions[state] = this.mixer.clipAction(clip);
-    }
-    if (!this.actions.idle) return; // unusable file: keep the fallback
-    this.state = 'idle';
-    this.actions.idle.play();
-    this.mixer.update(0);
-    this.addEyes(model);
+    const body = new THREE.Group();
+    body.add(model);
+    body.traverse((o) => o.layers.enable(REFLECT_LAYER)); // every avatar shows in the glass floor
 
-    // Swap the procedural body (and its glow pool on the floor) for the model
-    this.root.remove(this.fallback.root);
-    this.root.add(this.body);
-    // Every avatar (yours and other visitors') shows in the glass floor
-    this.body.traverse((o) => o.layers.enable(REFLECT_LAYER));
+    // Swap out whatever was shown (the procedural body, or the other figure's model)
+    if (this.body) {
+      this.root.remove(this.body);
+      this.mixer?.stopAllAction();
+      for (const m of this.materials ?? []) m.dispose();
+    } else {
+      this.root.remove(this.fallback.root);
+    }
+    Object.assign(this, { model, body, bones, mixer, actions, materials, state: 'idle' });
+    actions.idle.play();
+    mixer.update(0);
+    this.root.add(body);
     this.setColor(this.color);
+    this.setSkin(this.skin);
     this.ready = true;
   }
 
-  track(m) { this.materials.push(m); return m; }
-
-  /**
-   * Glowing eyes on the mannequin's face. Placed from the actual skinned face surface (front of the
-   * head at eye height), then parented to the Head bone so they follow every head movement.
-   */
-  addEyes(model) {
-    const head = this.bones.Head;
-    let mesh = null;
-    model.traverse((o) => { if (o.isSkinnedMesh && !mesh) mesh = o; });
-    if (!head || !mesh) return;
-    // Work in the model's own frame (feet at 0, facing +Z), whatever the avatar's position/heading
-    const parent = model.parent;
-    const holder = new THREE.Group();
-    holder.add(model);
-    holder.updateMatrixWorld(true);
-    const v = new THREE.Vector3();
-    const pts = [];
-    for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
-      mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
-      if (v.y > 1.63 && v.y < 1.72) pts.push(v.clone());
+  /** Skin tone: index into SKIN_TONES (0 = fair, as authored … 5 = dark). */
+  setSkin(index) {
+    if (!SKIN_TONES[index]) return;
+    this.skin = index;
+    if (!this.materials) return;
+    const tone = new THREE.Color(SKIN_TONES[index]);
+    for (const m of this.materials) {
+      if (!m.userData.skin) continue;
+      m.color.copy(m.userData.baseColor).multiply(tone);
+      if (m.emissiveMap) m.emissive.copy(m.color); // its self-light follows the tone
     }
-    holder.remove(model);
-    if (parent) parent.add(model); // put it back where it was
-    if (!pts.length) return;
-    const frontZ = Math.max(...pts.map((p) => p.z));
-    const front = pts.filter((p) => p.z > frontZ - 0.02);
-    const cx = front.reduce((s, p) => s + p.x, 0) / front.length;
-    const eyeY = 1.678;
+  }
 
-    const geo = new THREE.SphereGeometry(0.0115, 14, 10);
-    geo.scale(1.65, 0.8, 0.45); // almond-shaped, flat against the face
-    const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, 1.4, 1.55), toneMapped: false });
-    // Measured points are in the frame of the model's parent: convert via the real world transforms
-    const frame = parent ?? new THREE.Group();
-    frame.updateMatrixWorld(true);
-    const frameQ = frame.getWorldQuaternion(new THREE.Quaternion());
-    const headQ = head.getWorldQuaternion(new THREE.Quaternion());
-    const headS = head.getWorldScale(new THREE.Vector3());
-    for (const side of [-1, 1]) {
-      const eye = new THREE.Mesh(geo, mat);
-      const world = frame.localToWorld(new THREE.Vector3(cx + side * 0.033, eyeY, frontZ - 0.004));
-      head.worldToLocal(eye.position.copy(world));
-      eye.quaternion.copy(headQ).invert().multiply(frameQ); // face the avatar's forward (+Z)
-      eye.scale.set(1 / headS.x, 1 / headS.y, 1 / headS.z); // undo any armature scale
-      eye.rotateZ(-side * 0.1);                      // slight almond tilt
-      head.add(eye);
-    }
+  /** 'm' or 'f': switch between the man and the woman (loads that model the first time). */
+  setFigure(figure) {
+    if (!MODEL_URLS[figure] || figure === this.figure) return;
+    this.figure = figure;
+    this.load();
   }
 
   setColor(hex) {
@@ -161,10 +170,12 @@ export class HumanAvatar {
     if (!this.materials) return;
     const c = new THREE.Color(hex);
     for (const m of this.materials) {
-      m.color.copy(c).multiplyScalar(m.userData.joints ? 0.25 : 0.55);
+      // Only the T-shirt takes the player's colour. It has no texture, so it also gets a self-light in
+      // that colour (the night is dark); its shader keeps the hue exact (see avatarMaterial)
+      if (!m.userData.shirt) continue;
+      m.color.copy(c);
       m.emissive.copy(c);
-      m.emissiveIntensity = m.userData.joints ? 0.12 : 0.42;
-      m.userData.uRim.value.copy(c).lerp(new THREE.Color('#ffffff'), 0.15);
+      m.emissiveIntensity = 0.4;
     }
   }
 
@@ -194,9 +205,8 @@ export class HumanAvatar {
     }
     this.speed = THREE.MathUtils.lerp(this.speed, speed, 1 - Math.exp(-10 * dt));
     const s = this.speed;
-    // Normal speed is 7 m/s and Shift runs at 14 m/s: both use the jog clip (sped up for the sprint);
-    // the walk clip is for slow movement (a light push on the joystick)
-    const state = s < 0.4 ? 'idle' : s < 5 ? 'walk' : 'run';
+    // Walking (4.5 m/s) uses the walk clip; Shift (14 m/s) uses the run clip, sped up
+    const state = s < 0.4 ? 'idle' : s < 7 ? 'walk' : 'run';
     this.setState(state);
     if (state !== 'idle') {
       // Scale the clip to the ground speed so feet roughly keep contact
@@ -300,13 +310,30 @@ const EMOTES = {
       }
     },
   },
+  // A natural dance turn: a small wind-up the other way, then one full turn that eases in and out,
+  // stepping round (feet lift alternately instead of gliding), arms slightly out for balance and a
+  // slight lift through the turn
   spin: {
-    dur: 1.6,
+    dur: 1.5,
     pose(a, t, u, w) {
-      const e = u * u * (3 - 2 * u);
-      a.body.rotation.y = e * Math.PI * 4;
-      a.turn('upperarm_l', Z, 1.4 * w);
-      a.turn('upperarm_r', Z, -1.4 * w);
+      const WIND = 0.18;                                   // share of the time spent winding up
+      const k = Math.max(0, (u - WIND) / (1 - WIND));      // progress through the turn 0..1
+      const turn = k * k * (3 - 2 * k);
+      a.body.rotation.y = u < WIND
+        ? -0.35 * Math.sin((u / WIND) * Math.PI / 2)
+        : -0.35 + (Math.PI * 2 + 0.35) * turn;
+      a.body.position.y = Math.sin(Math.PI * k) * 0.04;
+      a.root.updateMatrixWorld(true);
+      // Arms lift a little away from the body for balance (elbows keep the clip's natural bend)
+      for (const [sd, sg] of [['l', 1], ['r', -1]]) a.turn(`upperarm_${sd}`, Z, sg * 0.3 * w);
+      // Three small steps round the turn: left, right, left
+      if (k > 0 && k < 1) {
+        const ph = k * 3, step = Math.floor(ph);
+        const lift = Math.sin((ph - step) * Math.PI) * w;
+        const sd = step % 2 === 0 ? 'l' : 'r';
+        a.turn(`thigh_${sd}`, X, -0.45 * lift);
+        a.turn(`calf_${sd}`, X, 0.8 * lift);
+      }
     },
   },
   backflip: {

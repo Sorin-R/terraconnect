@@ -27,6 +27,8 @@ const MAX_MSGS_PER_SEC = 30;    // anything above this is dropped (and repeated 
 const ZONES = new Set(['hub', 'services', 'solutions', 'portfolio', 'process', 'about', 'contact', 'legal']);
 const COLORS = new Set(['#2f6bff', '#06b6d4', '#22c55e', '#facc15', '#f97316', '#ef4444', '#ec4899', '#a855f7', '#ffffff']);
 const EMOTES = new Set(['wave', 'dance', 'salute', 'clap', 'spin', 'backflip']);
+const FIGURES = new Set(['m', 'f']); // man, woman
+const cleanSkin = (v, prev = 0) => (Number.isInteger(v) && v >= 0 && v <= 5 ? v : prev); // skin tone index
 
 const cleanName = (s) => String(s ?? '').replace(/[^\p{L}\p{N} .'_-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 // Chat: printable text only, no control characters; rendered as plain text by the client
@@ -53,7 +55,7 @@ function broadcast(inst, msg, exceptId = null) {
   const data = JSON.stringify(msg);
   for (const p of inst.players.values()) if (p.id !== exceptId) send(p.ws, data);
 }
-const profile = (p) => ({ id: p.id, name: p.name, color: p.color });
+const profile = (p) => ({ id: p.id, name: p.name, color: p.color, figure: p.figure, skin: p.skin });
 const stateOf = (p) => [p.id, p.x, p.z, p.y, p.h, p.s, p.zone];
 
 const server = http.createServer((req, res) => {
@@ -73,7 +75,7 @@ wss.on('connection', (ws) => {
   const inst = pickInstance();
   const p = {
     id: nextId++, ws, inst, joined: false,
-    name: '', color: '#2f6bff',
+    name: '', color: '#2f6bff', figure: 'm', skin: 0,
     x: 0, z: 24, y: 0, h: Math.PI, s: 0, zone: 'hub',
     lastChat: 0, rate: 0, strikes: 0, alive: true,
   };
@@ -96,6 +98,8 @@ wss.on('connection', (ws) => {
         p.joined = true;
         p.name = cleanName(m.name);
         if (COLORS.has(m.color)) p.color = m.color;
+        if (FIGURES.has(m.figure)) p.figure = m.figure;
+        p.skin = cleanSkin(m.skin, p.skin);
         applyState(p, m);
         inst.players.set(p.id, p);
         send(ws, {
@@ -125,6 +129,8 @@ wss.on('connection', (ws) => {
         if (!p.joined) return;
         p.name = cleanName(m.name);
         if (COLORS.has(m.color)) p.color = m.color;
+        if (FIGURES.has(m.figure)) p.figure = m.figure;
+        p.skin = cleanSkin(m.skin, p.skin);
         broadcast(inst, { t: 'profile', ...profile(p) }, p.id);
         break;
       }

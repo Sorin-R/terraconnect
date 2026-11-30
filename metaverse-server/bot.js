@@ -1,6 +1,6 @@
 /*
  * Test visitor for the multiplayer server: walks a circle in the hub, waves and says hello.
- * Usage: node bot.js [ws://localhost:8787] [name] [seconds]
+ * Usage: node bot.js [ws://localhost:8787] [name] [seconds] [m|f]
  */
 import WebSocket from 'ws';
 
@@ -16,7 +16,7 @@ const pos = () => {
 };
 
 ws.on('open', () => {
-  ws.send(JSON.stringify({ t: 'hello', name, color: '#22c55e', ...pos() }));
+  ws.send(JSON.stringify({ t: 'hello', name, color: '#22c55e', figure: process.argv[5] === 'f' ? 'f' : 'm', ...pos() }));
   const iv = setInterval(() => { t += 0.1; ws.send(JSON.stringify({ t: 's', ...pos() })); }, 100);
   setTimeout(() => ws.send(JSON.stringify({ t: 'chat', text: `Hi! I'm ${name}, walking around the hub.` })), 1500);
   setInterval(() => ws.send(JSON.stringify({ t: 'emote', e: 'wave' })), 9000);

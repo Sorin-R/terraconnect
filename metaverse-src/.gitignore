@@ -1,1 +1,5 @@
 node_modules/
+
+# Full-size avatar models (15 MB) from the supplied metaverse-avatar-jeans.zip; the web copies in
+# public/models are made from them by scripts/optimize-avatars.mjs
+models-source/
