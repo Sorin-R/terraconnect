@@ -17,6 +17,8 @@
             <li><a href="/process/initial-consultation/">Our Process</a></li>
             <li><a href="/about-us/">About</a></li>
             <li><a href="/contacts/">Contact</a></li>
+            <?php $tc3dPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'; ?>
+            <li><a class="nav-3d" href="/metaverse/#<?= htmlspecialchars($tc3dPath, ENT_QUOTES, 'UTF-8') ?>">Explore in 3D</a></li>
         </ul>
     </nav>
 </header>

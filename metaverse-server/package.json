@@ -1,0 +1,14 @@
+{
+  "name": "terraconnect-metaverse-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Real-time presence server for the Terra Connect 3D hub (other visitors, emotes, chat).",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

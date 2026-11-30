@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terra Connect 3D — Explore Our Digital Hub</title>
+  <meta name="description" content="Walk through Terra Connect in 3D: explore our services, portfolio and contact hub with your own avatar." />
+  <!-- Prototype: kept out of search results so it does not compete with the 2D pages. -->
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://terraconnect.co.uk/" />
+  <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
+  <script type="module" crossorigin src="/metaverse/assets/index-CzEfL1kY.js"></script>
+  <link rel="stylesheet" crossorigin href="/metaverse/assets/index-N6VQ49Gg.css">
+</head>
+<body>
+  <div id="app" aria-hidden="true"></div>
+
+  <!-- Loading / entry screen -->
+  <section id="loader" role="dialog" aria-labelledby="loader-title">
+    <div class="loader-inner">
+      <img src="/images/img-svg/logo.svg" alt="Terra Connect" class="loader-logo" width="240" height="60" />
+      <h1 id="loader-title">Immersive Digital Hub</h1>
+      <p class="loader-sub">Walk through our services, projects and contact hub.</p>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      <p class="progress-label" id="progress-label">Loading world… 0%</p>
+      <button id="enter-btn" class="btn-primary" disabled>Enter</button>
+      <ul class="controls-help">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows to walk, <kbd>Shift</kbd> to run</li>
+        <li>Drag to look around, scroll to zoom</li>
+        <li><kbd>E</kbd> or click to open what's in front of you</li>
+        <li><kbd>Space</kbd> jump, <kbd>1</kbd>–<kbd>6</kbd> emotes, <kbd>M</kbd> sound</li>
+        <li class="touch-only">Use the joystick to walk, drag to look</li>
+      </ul>
+      <a class="link-2d" href="/">Prefer the normal website? View as page</a>
+    </div>
+  </section>
+
+  <!-- No WebGL fallback -->
+  <section id="nogl" hidden>
+    <div class="loader-inner">
+      <h1>3D isn't available on this device</h1>
+      <p>Your browser can't run the 3D hub. Everything is on the normal website.</p>
+      <a class="btn-primary" href="/">Go to terraconnect.co.uk</a>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header id="hud" hidden>
+    <a href="/" class="hud-logo" aria-label="Terra Connect home (2D)"><img src="/images/img-svg/logo.svg" alt="" width="140" height="35" /></a>
+    <nav class="hud-nav" aria-label="Quick travel">
+      <button data-goto="hub">Hub</button>
+      <button data-goto="services">Services</button>
+      <button data-goto="solutions">Solutions</button>
+      <button data-goto="portfolio">Portfolio</button>
+      <button data-goto="process">Process</button>
+      <button data-goto="about">About</button>
+      <button data-goto="contact">Contact</button>
+      <button data-goto="legal">Legal</button>
+    </nav>
+    <div class="hud-tools">
+      <span class="online" id="online" hidden></span>
+      <button class="hud-icon" id="chat-btn" hidden aria-controls="chat-form" aria-label="Chat" title="Chat (Enter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg>
+      </button>
+      <button class="hud-icon" id="sound-btn" aria-pressed="true" aria-label="Sound on" title="Sound (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="mute" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="hud-icon" id="map-btn" aria-expanded="false" aria-controls="minimap" aria-label="Map and rooms" title="Map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg>
+      </button>
+      <button class="hud-icon" id="settings-btn" aria-expanded="false" aria-controls="settings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.8 1.7 1l.4 2.5h4l.4-2.5c.6-.2 1.2-.6 1.7-1l2.4 1 2-3.4-2.2-1.6zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+      <a class="hud-2d" id="hud-2d" href="/" aria-label="View as page" title="View as page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/></svg>
+        <span>View as page</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Settings panel -->
+  <aside id="settings" hidden aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="overlay-close" id="settings-close" aria-label="Close settings">&times;</button>
+    </div>
+    <label class="field">
+      <span>Your name</span>
+      <input id="set-name" type="text" maxlength="20" placeholder="Visitor" autocomplete="nickname" />
+    </label>
+    <div class="field">
+      <span id="colors-label">Avatar colour</span>
+      <div class="swatches" id="set-colors" role="radiogroup" aria-labelledby="colors-label"></div>
+    </div>
+    <div class="field">
+      <span>Emotes <small>(keys 1–6)</small></span>
+      <div class="emotes" id="set-emotes"></div>
+    </div>
+    <label class="field">
+      <span>Graphics quality</span>
+      <select id="set-quality">
+        <option value="auto">Auto</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low (battery saver)</option>
+      </select>
+      <small id="quality-note"></small>
+    </label>
+    <p class="settings-foot">Saved on this device only. While you're here, other visitors see your avatar, name, colour and chat messages. Nothing is recorded.</p>
+  </aside>
+
+  <canvas id="minimap" width="180" height="180" aria-label="Map: click a room to travel there" role="img"></canvas>
+
+  <div id="area-label" aria-live="polite"></div>
+  <div id="toast" role="status"></div>
+  <div id="chat">
+    <ol id="chat-log" aria-live="polite" aria-label="Chat messages"></ol>
+    <form id="chat-form" hidden autocomplete="off">
+      <input id="chat-input" type="text" maxlength="140" enterkeyhint="send" placeholder="Say something… (Enter to send, Esc to cancel)" aria-label="Chat message" />
+    </form>
+  </div>
+  <button id="prompt" hidden></button>
+  <div id="joystick" hidden><div id="joystick-knob"></div></div>
+  <button id="jump-btn" hidden aria-label="Jump">Jump</button>
+
+  <!-- Content overlay (real HTML, readable and accessible) -->
+  <div id="overlay" hidden>
+    <div class="overlay-backdrop" data-close></div>
+    <article class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <button class="overlay-close" data-close aria-label="Close">&times;</button>
+      <div id="overlay-body"></div>
+    </article>
+  </div>
+
+</body>
+</html>

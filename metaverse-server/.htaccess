@@ -1,0 +1,2 @@
+# Server source for the 3D hub's multiplayer: runs on its own host, never served by the website.
+Require all denied
