@@ -376,7 +376,7 @@ body.has-joystick #map-btn { display: grid; }
 body.has-joystick #hud {
   flex-wrap: nowrap; gap: 8px;
   /* below the status bar / clear of the notch (added on top of the inset, not instead of it) */
-  padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));
+  padding: calc(8px + var(--top-extra, 0px) + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));
 }
 body.has-joystick .hud-nav { display: none; }            /* rooms are in the map pop-up instead */
 body.has-joystick .hud-logo img { width: 96px; }
@@ -387,13 +387,13 @@ body.has-joystick .hud-2d { font-size: .72rem; padding: .4em .8em; }
 /* Map: hidden until opened, then a pop-up card under the top bar */
 body.has-joystick #minimap { display: none; }
 body.has-joystick.map-open #minimap {
-  display: block; top: calc(52px + env(safe-area-inset-top)); bottom: auto; right: calc(10px + env(safe-area-inset-right)); left: auto;
+  display: block; top: calc(52px + var(--top-extra, 0px) + env(safe-area-inset-top)); bottom: auto; right: calc(10px + env(safe-area-inset-right)); left: auto;
   width: min(340px, calc(100vw - 20px)); height: 175px; border-radius: 12px;
 }
 
 /* Welcome message: compact strip under the top bar, tap to close */
 body.has-joystick #toast {
-  top: calc(52px + env(safe-area-inset-top)); bottom: auto; left: calc(10px + env(safe-area-inset-left)); right: auto; max-width: min(320px, calc(100vw - 20px));
+  top: calc(52px + var(--top-extra, 0px) + env(safe-area-inset-top)); bottom: auto; left: calc(10px + env(safe-area-inset-left)); right: auto; max-width: min(320px, calc(100vw - 20px));
   padding: 8px 12px; font-size: .78rem; pointer-events: auto;
 }
 body.has-joystick.map-open #toast { display: none; }
@@ -503,3 +503,9 @@ body.has-joystick .hud-2d {
 }
 body.has-joystick .hud-2d span { display: none; }
 body.has-joystick .hud-2d svg { display: block; }
+
+/* Home-screen app held upright: iOS softly blurs the top strip of the app under the clock and
+   battery, which covered the top buttons. Everything at the top moves down below it. */
+@media (display-mode: standalone) and (orientation: portrait), (display-mode: fullscreen) and (orientation: portrait) {
+  :root { --top-extra: 30px; }
+}
