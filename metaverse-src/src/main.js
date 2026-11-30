@@ -71,14 +71,15 @@ let loaded = false;
 const ready = () => {
   if (loaded) return;
   loaded = true;
-  bar.style.width = '100%';
-  plabel.textContent = 'Ready';
+  bar.style.strokeDashoffset = '0';
+  plabel.textContent = 'Ready — step inside';
+  enterBtn.parentElement.classList.add('ready');
   enterBtn.disabled = false;
   enterBtn.focus();
 };
 manager.onProgress = (_url, done, total) => {
   const pct = Math.round((done / total) * 100);
-  bar.style.width = `${pct}%`;
+  bar.style.strokeDashoffset = String(100 - pct);
   plabel.textContent = `Loading world… ${pct}%`;
 };
 manager.onLoad = ready;
@@ -516,6 +517,7 @@ addEventListener('keydown', (e) => {
 /* ---------- Enter ---------- */
 enterBtn.addEventListener('click', () => {
   entered = true;
+  introReturn = 1.6;
   sound.start();
   $('loader').classList.add('hide');
   setTimeout(() => { $('loader').hidden = true; }, 700);
@@ -537,6 +539,8 @@ enterBtn.addEventListener('click', () => {
 let last = performance.now();
 let elapsed = 0;
 let lastStepIndex = 0;
+let introYaw = null;
+let introReturn = 0;
 let lastNearest = null;
 const fwd = new THREE.Vector3();
 const right = new THREE.Vector3();
@@ -591,6 +595,15 @@ function step() {
   // Camera look / zoom from input
   const look = input.consumeLook();
   state.camYaw -= look.dx * 0.005;
+  // Behind the intro screen the camera sways slowly around the hub, then stops where it is on Enter
+  if (!entered && !reducedMotion) {
+    introYaw ??= state.camYaw;
+    state.camYaw = introYaw + 0.45 * Math.sin(elapsed * 0.16);
+  } else if (introReturn > 0 && introYaw !== null) {
+    // After Enter, glide back to the opening view (all portals in sight)
+    introReturn -= dt;
+    state.camYaw += (introYaw - state.camYaw) * (1 - Math.exp(-3.5 * dt));
+  }
   state.camPitch = THREE.MathUtils.clamp(state.camPitch + look.dy * 0.004, -0.05, 1.2);
   // Phones can pull back further (up to 45 m) to see the whole hub on a narrow screen
   state.camDist = THREE.MathUtils.clamp(state.camDist + input.consumeZoom() * 0.8, 3.5, isTouch ? 45 : 26);

@@ -9,29 +9,52 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://terraconnect.co.uk/" />
   <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
-  <script type="module" crossorigin src="/metaverse/assets/index-BN--naTo.js"></script>
-  <link rel="stylesheet" crossorigin href="/metaverse/assets/index-5luYdA7A.css">
+  <script type="module" crossorigin src="/metaverse/assets/index-DuF_p9bN.js"></script>
+  <link rel="stylesheet" crossorigin href="/metaverse/assets/index-Cq0Df3x-.css">
 </head>
 <body>
   <div id="app" aria-hidden="true"></div>
 
   <!-- Loading / entry screen -->
   <section id="loader" role="dialog" aria-labelledby="loader-title">
-    <div class="loader-inner">
-      <img src="/images/img-svg/logo.svg" alt="Terra Connect" class="loader-logo" width="240" height="60" />
-      <h1 id="loader-title">Immersive Digital Hub</h1>
-      <p class="loader-sub">Walk through our services, projects and contact hub.</p>
-      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
-      <p class="progress-label" id="progress-label">Loading world… 0%</p>
-      <button id="enter-btn" class="btn-primary" disabled>Enter</button>
-      <ul class="controls-help">
-        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows to walk, <kbd>Shift</kbd> to run</li>
-        <li>Drag to look around, scroll to zoom</li>
-        <li><kbd>E</kbd> or click to open what's in front of you</li>
-        <li><kbd>Space</kbd> jump, <kbd>1</kbd>–<kbd>6</kbd> emotes, <kbd>M</kbd> sound</li>
-        <li class="touch-only">Use the joystick to walk, drag to look</li>
+    <div class="intro">
+      <header class="intro-top">
+        <img src="/images/img-svg/logo.svg" alt="Terra Connect" class="loader-logo" width="180" height="45" />
+        <span class="intro-status"><i class="dot"></i><span>Real-time 3D</span></span>
+      </header>
+
+      <div class="intro-main">
+        <p class="eyebrow">Immersive digital hub</p>
+        <h1 id="loader-title">Step inside<br /><span class="grad">Terra Connect</span></h1>
+        <p class="loader-sub">Walk through our services, projects and contact hub with your own avatar.</p>
+
+        <div class="launch">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="54" />
+            <circle class="ring-fill" id="progress-bar" cx="60" cy="60" r="54" pathLength="100" />
+          </svg>
+          <button id="enter-btn" class="enter" disabled>
+            <span class="enter-label">Enter</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="progress-label" id="progress-label" aria-live="polite">Loading world… 0%</p>
+      </div>
+
+      <ul class="controls-help" aria-label="Controls">
+        <li class="desk-only"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><b>Move</b><small><kbd>Shift</kbd> to run</small></li>
+        <li class="desk-only"><span class="keys"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Look &amp; zoom</b><small>drag · scroll</small></li>
+        <li class="desk-only"><span class="keys"><kbd>E</kbd></span><b>Open</b><small>or click anything glowing</small></li>
+        <li class="desk-only"><span class="keys"><kbd>Space</kbd></span><b>Jump &amp; emote</b><small>keys <kbd>1</kbd>–<kbd>6</kbd></small></li>
+        <li class="touch-only"><span class="keys"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></span><b>Move</b><small>joystick</small></li>
+        <li class="touch-only"><span class="keys"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15.5a1.5 1.5 0 0 1 2.4-1.8L9 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Look</b><small>drag · pinch</small></li>
+        <li class="touch-only"><span class="keys"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/></svg></span><b>Open</b><small>tap anything glowing</small></li>
       </ul>
-      <a class="link-2d" href="/">Prefer the normal website? View as page</a>
+
+      <a class="link-2d" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/></svg>
+        Prefer the normal website? <u>View as page</u>
+      </a>
     </div>
   </section>
 
