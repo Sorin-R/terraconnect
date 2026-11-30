@@ -13,4 +13,9 @@
   <FilesMatch "\.(webp|glb)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # Security policy for the 3D hub: the site-wide policy from the root .htaccess plus "blob:" in
+  # connect-src and img-src. The avatar models keep their textures inside the file and the 3D library
+  # unpacks them through temporary blob: URLs, which the site-wide policy blocks (avatars then load
+  # without skin, clothes or hair). Keep the rest in step with the root .htaccess.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://maps.googleapis.com https://kit.fontawesome.com https://cdn.jsdelivr.net https://app.chatwoot.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src * data: blob:; media-src * data:; connect-src 'self' blob: https://www.google-analytics.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com https://api.emailjs.com https://app.chatwoot.com wss://app.chatwoot.com; frame-src https://www.google.com https://app.chatwoot.com;"
 </IfModule>
