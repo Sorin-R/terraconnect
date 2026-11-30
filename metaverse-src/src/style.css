@@ -503,17 +503,3 @@ body.has-joystick .hud-2d {
 }
 body.has-joystick .hud-2d span { display: none; }
 body.has-joystick .hud-2d svg { display: block; }
-
-/* Opened from the home screen (no browser bars). iOS can report a viewport shorter than the screen
-   there, which left a black strip at the bottom: the 3D view and the bottom controls go by the
-   full screen height (100vh) instead. Not used in the browser, where 100vh would hide them behind
-   the toolbar. */
-@media (display-mode: standalone), (display-mode: fullscreen) {
-  #app, #app canvas { bottom: auto; height: 100vh; }
-  body.has-joystick #joystick { bottom: auto; top: calc(100vh - 120px - env(safe-area-inset-bottom)); }
-  body.has-joystick #jump-btn { bottom: auto; top: calc(100vh - 99px - env(safe-area-inset-bottom)); }
-}
-@media (display-mode: standalone) and (pointer: coarse) and (max-height: 500px), (display-mode: fullscreen) and (pointer: coarse) and (max-height: 500px) {
-  body.has-joystick #joystick { top: calc(100vh - 98px - env(safe-area-inset-bottom)); }
-  body.has-joystick #jump-btn { top: calc(100vh - 81px - env(safe-area-inset-bottom)); }
-}

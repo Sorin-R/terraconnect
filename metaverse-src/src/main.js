@@ -762,13 +762,26 @@ function step() {
 }
 renderer.setAnimationLoop(step);
 
-addEventListener('resize', () => {
-  camera.aspect = viewW() / viewH();
+// Fit the 3D view to its box. iPhone fires 'resize' while turning, before the new size is laid
+// out, which left the picture stretched; so it is also re-fitted whenever the box itself changes
+// size, and a few times after a turn.
+let fitW = 0, fitH = 0;
+function fitView() {
+  const w = viewW(), h = viewH();
+  if (w === fitW && h === fitH) return;
+  fitW = w; fitH = h;
+  camera.aspect = w / h;
   fitFov();
-  renderer.setSize(viewW(), viewH(), false);
-  composer.setSize(viewW(), viewH());
-  setLineResolution(viewW(), viewH());
-  reflection.setSize(viewW(), viewH(), renderer.getPixelRatio());
+  renderer.setSize(w, h, false);
+  composer.setSize(w, h);
+  setLineResolution(w, h);
+  reflection.setSize(w, h, renderer.getPixelRatio());
+}
+addEventListener('resize', fitView);
+if ('ResizeObserver' in window) new ResizeObserver(fitView).observe(appEl);
+addEventListener('orientationchange', () => {
+  // Home-screen app on iPhone: nudging the scroll position makes iOS finish the new layout
+  for (const ms of [100, 300, 700]) setTimeout(() => { scrollTo(0, 0); fitView(); }, ms);
 });
 
 // Pause rendering (and sound) when the tab is hidden to save battery.
