@@ -162,6 +162,8 @@ kbd {
   position: fixed; top: 0; left: 0; right: 0; z-index: 10;
   display: flex; align-items: center; gap: 16px; padding: 14px 18px;
   padding-top: max(14px, env(safe-area-inset-top));
+  /* phones held sideways: keep the logo and buttons clear of the notch */
+  padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right));
   pointer-events: none;
 }
 #hud > * { pointer-events: auto; }
@@ -421,7 +423,23 @@ body.has-joystick #settings {
   body.has-joystick #jump-btn { width: 54px; height: 54px; bottom: 16px; }
   body.has-joystick #prompt { bottom: 14px; }
   body.has-joystick.map-open #minimap { height: 150px; width: 300px; }
-  body.has-joystick .overlay-card, body.has-joystick #settings { max-height: 85vh; }
+  /* Sideways the cards float as a panel with space all round (clear of the notch and the screen
+     edges), below the top bar, instead of a sheet stuck to the bottom and sides */
+  body.has-joystick #overlay {
+    place-items: center;
+    padding: max(12px, env(safe-area-inset-top)) max(20px, calc(env(safe-area-inset-right) + 12px))
+      max(12px, env(safe-area-inset-bottom)) max(20px, calc(env(safe-area-inset-left) + 12px));
+    padding-top: calc(max(12px, env(safe-area-inset-top)) + 52px);
+  }
+  body.has-joystick .overlay-card {
+    width: min(760px, 100%); max-height: 100%; border-radius: 18px;
+    padding: 18px 22px;
+  }
+  body.has-joystick #settings {
+    left: auto; right: max(20px, calc(env(safe-area-inset-right) + 12px));
+    top: calc(max(12px, env(safe-area-inset-top)) + 52px); bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(380px, calc(100% - 40px)); max-height: none; border-radius: 18px; padding-bottom: 16px;
+  }
 }body.has-joystick .overlay-backdrop { background: rgba(1, 4, 15, .25); backdrop-filter: none; } /* keep the world visible above the sheet */
 
 /* ---------- Multiplayer: online count + chat ---------- */
