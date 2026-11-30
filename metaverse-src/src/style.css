@@ -373,7 +373,11 @@ kbd {
 /* ------------------------------------------------------------------ */
 #map-btn { display: none; }
 body.has-joystick #map-btn { display: grid; }
-body.has-joystick #hud { flex-wrap: nowrap; gap: 8px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); }
+body.has-joystick #hud {
+  flex-wrap: nowrap; gap: 8px;
+  /* below the status bar / clear of the notch (added on top of the inset, not instead of it) */
+  padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));
+}
 body.has-joystick .hud-nav { display: none; }            /* rooms are in the map pop-up instead */
 body.has-joystick .hud-logo img { width: 96px; }
 body.has-joystick .hud-tools { margin-left: auto; gap: 6px; }
@@ -383,13 +387,13 @@ body.has-joystick .hud-2d { font-size: .72rem; padding: .4em .8em; }
 /* Map: hidden until opened, then a pop-up card under the top bar */
 body.has-joystick #minimap { display: none; }
 body.has-joystick.map-open #minimap {
-  display: block; top: 52px; bottom: auto; right: 10px; left: auto;
+  display: block; top: calc(52px + env(safe-area-inset-top)); bottom: auto; right: calc(10px + env(safe-area-inset-right)); left: auto;
   width: min(340px, calc(100vw - 20px)); height: 175px; border-radius: 12px;
 }
 
 /* Welcome message: compact strip under the top bar, tap to close */
 body.has-joystick #toast {
-  top: 52px; bottom: auto; left: 10px; right: auto; max-width: min(320px, calc(100vw - 20px));
+  top: calc(52px + env(safe-area-inset-top)); bottom: auto; left: calc(10px + env(safe-area-inset-left)); right: auto; max-width: min(320px, calc(100vw - 20px));
   padding: 8px 12px; font-size: .78rem; pointer-events: auto;
 }
 body.has-joystick.map-open #toast { display: none; }
@@ -398,9 +402,10 @@ body.has-joystick.map-open #toast { display: none; }
 body.has-joystick #area-label { top: 12%; font-size: 1.2rem; letter-spacing: .18em; }
 
 /* Controls: smaller, tucked into the bottom corners; the prompt sits between them */
-body.has-joystick #joystick { width: 104px; height: 104px; left: 16px; bottom: 16px; margin-bottom: env(safe-area-inset-bottom); }
+body.has-joystick #joystick { width: 104px; height: 104px; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); margin-bottom: 0; }
 body.has-joystick #joystick-knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
-body.has-joystick #jump-btn { width: 62px; height: 62px; right: 18px; bottom: 26px; font-size: .8rem; }
+/* Jump lines up with the middle of the joystick: 16 + 104/2 − 62/2 = 37 */
+body.has-joystick #jump-btn { width: 62px; height: 62px; right: calc(18px + env(safe-area-inset-right)); bottom: calc(37px + env(safe-area-inset-bottom)); font-size: .8rem; }
 body.has-joystick #prompt {
   bottom: 28px; max-width: calc(100vw - 230px); padding: .55em 1em; font-size: .8rem;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -419,8 +424,8 @@ body.has-joystick #settings {
 
 /* Phones held sideways: very little height, so shrink further */
 @media (pointer: coarse) and (max-height: 500px) {
-  body.has-joystick #joystick { width: 88px; height: 88px; left: 12px; bottom: 10px; }
-  body.has-joystick #jump-btn { width: 54px; height: 54px; bottom: 16px; }
+  body.has-joystick #joystick { width: 88px; height: 88px; left: calc(12px + env(safe-area-inset-left)); bottom: calc(10px + env(safe-area-inset-bottom)); }
+  body.has-joystick #jump-btn { width: 54px; height: 54px; bottom: calc(27px + env(safe-area-inset-bottom)); } /* level with the joystick centre */
   body.has-joystick #prompt { bottom: 14px; }
   body.has-joystick.map-open #minimap { height: 150px; width: 300px; }
   /* Sideways the cards float as a panel with space all round (clear of the notch and the screen
@@ -498,3 +503,17 @@ body.has-joystick .hud-2d {
 }
 body.has-joystick .hud-2d span { display: none; }
 body.has-joystick .hud-2d svg { display: block; }
+
+/* Opened from the home screen (no browser bars). iOS can report a viewport shorter than the screen
+   there, which left a black strip at the bottom: the 3D view and the bottom controls go by the
+   full screen height (100vh) instead. Not used in the browser, where 100vh would hide them behind
+   the toolbar. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  #app, #app canvas { bottom: auto; height: 100vh; }
+  body.has-joystick #joystick { bottom: auto; top: calc(100vh - 120px - env(safe-area-inset-bottom)); }
+  body.has-joystick #jump-btn { bottom: auto; top: calc(100vh - 99px - env(safe-area-inset-bottom)); }
+}
+@media (display-mode: standalone) and (pointer: coarse) and (max-height: 500px), (display-mode: fullscreen) and (pointer: coarse) and (max-height: 500px) {
+  body.has-joystick #joystick { top: calc(100vh - 98px - env(safe-area-inset-bottom)); }
+  body.has-joystick #jump-btn { top: calc(100vh - 81px - env(safe-area-inset-bottom)); }
+}

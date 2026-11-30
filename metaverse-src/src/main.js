@@ -19,6 +19,11 @@ import { FloorReflection, REFLECT_LAYER } from './reflection.js';
 import { Multiplayer, Bubble } from './multiplayer.js';
 
 const $ = (id) => document.getElementById(id);
+// Size of the 3D view, taken from the full-screen #app box rather than the window: opened from an
+// iPhone home screen the window reports a shorter height, which left a black strip at the bottom
+const appEl = document.getElementById('app');
+const viewW = () => appEl.clientWidth || window.innerWidth;
+const viewH = () => appEl.clientHeight || window.innerHeight;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(pointer: coarse)').matches;
 const settings = loadSettings();
@@ -33,20 +38,20 @@ try {
   $('nogl').hidden = false;
   throw new Error('WebGL unavailable');
 }
-renderer.setSize(innerWidth, innerHeight);
+renderer.setSize(viewW(), viewH(), false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 $('app').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 600);
+const camera = new THREE.PerspectiveCamera(60, viewW() / viewH(), 0.1, 600);
 // Portrait phones: widen the vertical FOV so the side portals stay in view.
 const fitFov = () => { camera.fov = camera.aspect < 1 ? 84 : 60; camera.updateProjectionMatrix(); };
 fitFov();
 
 // The glow pipeline renders into its own buffer, which skips the canvas's anti-aliasing:
 // give that buffer multisampling so edges and thin lines stay smooth instead of breaking up.
-const composerTarget = new THREE.WebGLRenderTarget(innerWidth, innerHeight, {
+const composerTarget = new THREE.WebGLRenderTarget(viewW(), viewH(), {
   type: THREE.HalfFloatType,
   samples: 4, // adjusted per quality level in applyQuality()
 });
@@ -54,7 +59,7 @@ const composer = new EffectComposer(renderer, composerTarget);
 composer.addPass(new RenderPass(scene, camera));
 // Glow kept soft: strength 0.45 and only the brightest parts (threshold 0.95) bloom
 const BLOOM = 0.45;
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), BLOOM, 0.4, 0.95);
+const bloom = new UnrealBloomPass(new THREE.Vector2(viewW(), viewH()), BLOOM, 0.4, 0.95);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 // Final smoothing pass over the finished image: cleans up what multisampling can't reach
@@ -138,7 +143,7 @@ function applyQuality(level) {
   const p = PRESETS[level];
   renderer.setPixelRatio(p.pr);
   composer.setPixelRatio(p.pr);
-  composer.setSize(innerWidth, innerHeight);
+  composer.setSize(viewW(), viewH());
   bloom.enabled = p.bloom;
   smaa.enabled = p.smaa;
   // Edge smoothing (multisampling) costs the most on weak GPUs: 4× on High, 2× on Medium, off on Low
@@ -149,7 +154,7 @@ function applyQuality(level) {
   world.setQuality(level);
   // Reflection resolution / strength per level (off on Low)
   const glass = { high: [0.5, 0.42], medium: [0.4, 0.38], balanced: [0.3, 0.34], low: [0, 0] }[level];
-  reflection.setQuality(glass[0], glass[1], innerWidth, innerHeight, p.pr);
+  reflection.setQuality(glass[0], glass[1], viewW(), viewH(), p.pr);
   const label = { high: 'High', medium: 'Medium', balanced: 'Medium (lighter)', low: 'Low' }[level];
   $('quality-note').textContent = settings.quality === 'auto' ? `Currently: ${label}` : '';
 }
@@ -274,7 +279,7 @@ $('overlay').addEventListener('click', (e) => {
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 input.onTap = (x, y) => {
-  ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ndc.set((x / viewW()) * 2 - 1, -(y / viewH()) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   // Only what's visible in the current zone can be clicked (hidden rooms still exist in the scene).
   const zone = world.zone;
@@ -758,12 +763,12 @@ function step() {
 renderer.setAnimationLoop(step);
 
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
+  camera.aspect = viewW() / viewH();
   fitFov();
-  renderer.setSize(innerWidth, innerHeight);
-  composer.setSize(innerWidth, innerHeight);
-  setLineResolution(innerWidth, innerHeight);
-  reflection.setSize(innerWidth, innerHeight, renderer.getPixelRatio());
+  renderer.setSize(viewW(), viewH(), false);
+  composer.setSize(viewW(), viewH());
+  setLineResolution(viewW(), viewH());
+  reflection.setSize(viewW(), viewH(), renderer.getPixelRatio());
 });
 
 // Pause rendering (and sound) when the tab is hidden to save battery.
