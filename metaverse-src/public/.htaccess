@@ -1,0 +1,16 @@
+# Caching for the 3D hub (/metaverse/). Copied into the build by Vite (from metaverse-src/public).
+#
+# The page and the files that keep the same name between versions (portfolio textures, avatar
+# model) are revalidated on every visit, so a new deploy shows up straight away; when nothing has
+# changed the server answers with a tiny "304 Not Modified". Files in assets/ get a new name on
+# every build, so they keep the site-wide one-year "immutable" cache from the root .htaccess.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    # The page is a prototype kept out of search results (it also has a noindex meta tag)
+    Header set X-Robots-Tag "noindex, follow"
+  </FilesMatch>
+  <FilesMatch "\.(webp|glb)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
