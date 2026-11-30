@@ -165,6 +165,7 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
   // centred on the far side): the avatar can't walk into it
   const roomWalls = [];
   const ROOM_WALL_INSET = 0.42, ROOM_WALL_HALF = THREE.MathUtils.degToRad(290 / 2);
+  const WALL_BODY_CLEARANCE = 0.55; // added to the usual 0.35 m: the avatar keeps 0.9 m from walls
   const interactables = []; // things the avatar can open with E / click
   const portals = [];       // rings that teleport on click
   const areas = {};
@@ -592,7 +593,9 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
     for (const wl of roomWalls) {
       if (wl.zone !== zone) continue;
       const dx = x - wl.x, dz = z - wl.z;
-      if (Math.hypot(dx, dz) <= wl.r - margin) continue;
+      // Extra clearance for the avatar's body: it is scaled up 1.7×, so arms and shoulders reach
+      // ~0.8 m from its centre and would otherwise go into the wall
+      if (Math.hypot(dx, dz) <= wl.r - margin - WALL_BODY_CLEARANCE) continue;
       let ang = Math.atan2(dx, dz) - wl.far;
       ang = Math.atan2(Math.sin(ang), Math.cos(ang));
       if (Math.abs(ang) <= ROOM_WALL_HALF) return false; // inside the wall's thickness (or beyond it)

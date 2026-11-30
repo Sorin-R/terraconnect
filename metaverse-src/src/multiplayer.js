@@ -49,6 +49,7 @@ export class Bubble {
     t.outlineOpacity = 0.9;
     t.material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
     t.renderOrder = 11;
+    t.material.depthTest = false; // chat bubbles too: always readable, never cut by a wall
     t.position.y = NAME_Y + 0.22;
     t.visible = false;
     parent.add(t);
@@ -98,7 +99,8 @@ class RemotePlayer {
     if (this.tag) { this.avatar.root.remove(this.tag); this.tag.dispose(); }
     this.tag = textPlane(this.name, { height: 0.26, weight: 700, spacing: 0.03, glow: color || '#4657ed' });
     this.tag.position.y = NAME_Y;
-    this.tag.renderOrder = 10; // draw after see-through surfaces (portal discs) so they never cover it
+    this.tag.renderOrder = 10; // drawn last and on top of everything: walls and portals never cut it
+    this.tag.material.depthTest = false;
     this.avatar.root.add(this.tag);
   }
 

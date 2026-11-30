@@ -179,7 +179,8 @@ function setNameTag(name) {
   if (!name) return;
   nameTag = textPlane(name, { height: 0.26, weight: 700, spacing: 0.03 });
   nameTag.position.y = 2.2;
-  nameTag.renderOrder = 10; // draw after see-through surfaces (portal discs) so they never cover it
+  nameTag.renderOrder = 10; // drawn last and on top of everything: walls and portals never cut it
+  nameTag.material.depthTest = false;
   avatar.root.add(nameTag);
 }
 setNameTag(settings.name);
