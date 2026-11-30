@@ -290,11 +290,12 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
       uniforms: { uTime: shared.uTime, uOpen: { value: 0 }, uRadius: { value: RD } },
       side: THREE.DoubleSide,
       transparent: true,
-      // The landing ends exactly in the disc's plane: a tiny depth nudge lets the disc win against the
-      // landing's end face (no flickering dark line) while staying well behind the title 6 cm in front
+      // The landing ends exactly in the disc's plane: a tiny fixed depth nudge (units only, so it doesn't
+      // grow when the portal is seen at an angle) lets the disc win against the landing's end face
+      // (no flickering dark line) while staying well behind the titles 25 cm in front
       polygonOffset: true,
-      polygonOffsetFactor: -1,
-      polygonOffsetUnits: -2,
+      polygonOffsetFactor: 0,
+      polygonOffsetUnits: -4,
       // Radius is measured from the local position (the disc is a circle segment, so its UVs aren't 0..1)
       vertexShader: 'varying vec2 vPos; void main(){ vPos = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: /* glsl */ `
@@ -324,11 +325,11 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
     disc.position.y = CY;
     g.add(disc);
     const front = textPlane(title.toUpperCase(), { height: 1.3, spacing: 0.04, glow: '#2f6bff', fit: 2 * R - 0.8, side: THREE.FrontSide });
-    front.position.set(0, TEXT_Y, 0.06);
+    front.position.set(0, TEXT_Y, 0.25);
     front.renderOrder = 2;
     g.add(front);
     const back = textPlane('BACK TO HUB', { height: 0.5, spacing: 0.1, side: THREE.FrontSide });
-    back.position.set(0, TEXT_Y, -0.06);
+    back.position.set(0, TEXT_Y, -0.25);
     back.rotation.y = Math.PI;
     back.renderOrder = 2;
     g.add(back);
