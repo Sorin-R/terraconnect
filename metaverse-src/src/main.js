@@ -542,7 +542,9 @@ const right = new THREE.Vector3();
 const want = new THREE.Vector3();
 let camHNow = state.camDist * Math.cos(state.camPitch);
 // Must match roomwall.js: the wall stands just inside the platform edge, 0.4 m thick, over 290°
-const WALL_INNER = 0.42, WALL_HALF_SPAN = THREE.MathUtils.degToRad(290 / 2), CAM_MARGIN = 0.5;
+// The camera may come closer to the wall (0.25 m) than the avatar can stand (0.35 m, world.js), so
+// the avatar is always inside the camera's safe area
+const WALL_INNER = 0.42, WALL_HALF_SPAN = THREE.MathUtils.degToRad(290 / 2), CAM_MARGIN = 0.25;
 /**
  * Furthest the camera may sit (horizontally) behind the avatar, along the current view direction,
  * before crossing the room's wall. Infinity in the hub, on walkways, or where that line leaves
@@ -555,10 +557,18 @@ function wallClearDist() {
   const px = camTarget.x - a.x, pz = camTarget.z - a.z;
   const dx = Math.sin(state.camYaw), dz = Math.cos(state.camYaw);
   const B = 2 * (px * dx + pz * dz), C = px * px + pz * pz - R * R;
-  if (C >= 0) return Infinity;                // avatar itself is outside that line (e.g. on the walkway)
+  const far = Math.atan2(a.dir.x, a.dir.z);
+  const inWallSector = (x, z) => {
+    let g = Math.atan2(x, z) - far;
+    g = Math.atan2(Math.sin(g), Math.cos(g));
+    return Math.abs(g) <= WALL_HALF_SPAN;
+  };
+  if (C >= 0) {
+    // Avatar is already at/over the line: on the walkway that's fine; against the wall, stay close
+    return inWallSector(px, pz) ? 0.05 : Infinity;
+  }
   const s = (-B + Math.sqrt(B * B - 4 * C)) / 2;
   // Where would it cross? Only the walled part counts (not the open entrance)
-  const far = Math.atan2(a.dir.x, a.dir.z);
   let ang = Math.atan2(px + dx * s, pz + dz * s) - far;
   ang = Math.atan2(Math.sin(ang), Math.cos(ang));
   return Math.abs(ang) <= WALL_HALF_SPAN ? Math.max(0.05, s) : Infinity;

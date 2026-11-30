@@ -161,6 +161,10 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
   const updaters = [];
   const billboards = [];
   const walkable = [];      // circles + segments the avatar can stand on
+  // Curved back wall of each room (roomwall.js: inner face 0.42 m inside the platform edge, 290° wide,
+  // centred on the far side): the avatar can't walk into it
+  const roomWalls = [];
+  const ROOM_WALL_INSET = 0.42, ROOM_WALL_HALF = THREE.MathUtils.degToRad(290 / 2);
   const interactables = []; // things the avatar can open with E / click
   const portals = [];       // rings that teleport on click
   const areas = {};
@@ -441,6 +445,8 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
     const clean = (t) => String(t).replace(/^(View|Read|Meet|Step \d+:)\s+/i, '');
     const items = interactables.filter((it) => it.area === key).map((it) => clean(it.data?.label ?? it.data?.name ?? it.prompt));
     buildRoomWall(roomCtx, roomGroup, room, { label: def.label, page: PAGES[def.page] ?? { title: def.label, description: '', sections: [], path: def.page }, items });
+    // The wall is solid: nobody walks into it (it stands on the platform's outer 0.42 m, see roomwall.js)
+    roomWalls.push({ zone: key, x: room.x, z: room.z, r: room.r - ROOM_WALL_INSET, far: Math.atan2(dirIn.x, dirIn.z) });
   });
 
   /** Distance from (x, z) to a segment, and how far along it (0..1, unclamped). */
@@ -582,6 +588,14 @@ export function buildWorld(scene, manager, { reducedMotion = false } = {}) {
   function isWalkable(x, z, margin = 0.35) {
     for (const s of walkable) {
       if (s.type === 'block' && counts(s) && Math.hypot(x - s.x, z - s.z) < s.r + margin) return false;
+    }
+    for (const wl of roomWalls) {
+      if (wl.zone !== zone) continue;
+      const dx = x - wl.x, dz = z - wl.z;
+      if (Math.hypot(dx, dz) <= wl.r - margin) continue;
+      let ang = Math.atan2(dx, dz) - wl.far;
+      ang = Math.atan2(Math.sin(ang), Math.cos(ang));
+      if (Math.abs(ang) <= ROOM_WALL_HALF) return false; // inside the wall's thickness (or beyond it)
     }
     for (const s of walkable) {
       if (!counts(s)) continue;
