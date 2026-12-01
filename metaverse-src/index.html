@@ -123,19 +123,20 @@
       <span>Your name</span>
       <input id="set-name" type="text" maxlength="20" placeholder="Visitor" autocomplete="nickname" />
     </label>
-    <div class="field">
+    <!-- Man / woman and skin tone: not used by the mannequin avatar (kept for a future dressed figure) -->
+    <div class="field" hidden>
       <span id="figure-label">Avatar</span>
       <div class="figure-pick" id="set-figure" role="radiogroup" aria-labelledby="figure-label">
         <button type="button" role="radio" data-figure="m">Man</button>
         <button type="button" role="radio" data-figure="f">Woman</button>
       </div>
     </div>
-    <div class="field">
+    <div class="field" hidden>
       <span id="skin-label">Skin tone</span>
       <div class="swatches" id="set-skin" role="radiogroup" aria-labelledby="skin-label"></div>
     </div>
     <div class="field">
-      <span id="colors-label">T-shirt colour</span>
+      <span id="colors-label">Avatar colour</span>
       <div class="swatches" id="set-colors" role="radiogroup" aria-labelledby="colors-label"></div>
     </div>
     <div class="field">

@@ -5,34 +5,38 @@ import { Avatar } from './avatar.js';
 import { REFLECT_LAYER } from './reflection.js';
 
 /*
- * Rigged, dressed human avatars: a man and a woman from Quaternius's CC0 Universal Base Characters,
- * with locomotion from the CC0 Universal Animation Library (public/models/avatar-male.glb and
- * avatar-female.glb, textures shrunk by scripts/optimize-avatars.mjs). Both share the same 65-joint
- * rig, face +Z, and carry in-place clips Idle / Walk / Run (the woman has her own idle and walk).
+ * Rigged human avatar: the mannequin from Quaternius's CC0 Universal Animation Library
+ * (public/models/avatar-mannequin.glb, 1.83 m, faces +Z, 65-joint rig with in-place clips
+ * Idle / Walk / Run). It glows in the player's colour with a rim light, so players are told apart.
  *  - the controller owns position and heading; the clips only animate the body,
  *  - Idle / Walk / Run follow the player's speed with cross-fades,
  *  - emotes and the jump tuck are layered on top of the clips by turning bones,
- *  - outfits keep their own textures; the player's colour dyes only the T-shirt (exact hue),
- *    and the skin tone tints only the skin,
+ *  - the dressed man / woman (avatar-male.glb, avatar-female.glb, same rig) are still supported by
+ *    this code: their T-shirt takes the player's colour and the skin tone tints their skin. Point
+ *    MODEL_URLS back at them to bring them back,
  *  - same interface as the procedural Avatar, which is shown until a model has loaded and kept as a
  *    fallback if it can't load. Only the models actually needed are downloaded.
  */
 
-const MODEL_URLS = { m: '/metaverse/models/avatar-male.glb', f: '/metaverse/models/avatar-female.glb' };
+// Every figure uses the mannequin for now (the man / woman setting is hidden in index.html)
+const MANNEQUIN = '/metaverse/models/avatar-mannequin.glb';
+const MODEL_URLS = { m: MANNEQUIN, f: MANNEQUIN };
 const CLIPS = { idle: 'Idle', walk: 'Walk', run: 'Run' };
 // Ground speed each clip is authored for (m/s), used to scale playback so feet roughly match movement
 const CLIP_SPEED = { walk: 1.4, run: 3.4 };
 const FADE = 0.2;
 // The woman's idle (4.6 s) raises her right hand to her hair from about 2.4 s: keep only the calm
 // first part (seconds). Measured from her hand height across the clip.
-const CALM_IDLE = { f: 2.3 };
+// (Only for the dressed woman's own model; the mannequin's idle is calm throughout.)
+const CALM_IDLE = { '/metaverse/models/avatar-female.glb': 2.3 };
 // Skin tones: multipliers on the models' fair skin texture, from fair (as authored) to dark
 export const SKIN_TONES = ['#ffffff', '#f2d3bd', '#d9a882', '#b47f58', '#86583a', '#5a3824'];
 
 const gltfPromises = {};
 function loadModel(figure, manager) {
-  gltfPromises[figure] ??= new GLTFLoader(manager).loadAsync(MODEL_URLS[figure]);
-  return gltfPromises[figure];
+  const url = MODEL_URLS[figure];
+  gltfPromises[url] ??= new GLTFLoader(manager).loadAsync(url);
+  return gltfPromises[url];
 }
 
 /**
@@ -44,6 +48,22 @@ function avatarMaterial(original) {
   m.userData.shirt = /^Outfit_TShirt/.test(original.name);
   m.userData.skin = /^MI_Superhero_/.test(original.name); // body skin (fair texture, tinted per skin tone)
   m.userData.baseColor = original.color.clone();
+  // Mannequin: glowing body and darker joints in the player's colour, with a rim light (see setColor)
+  m.userData.neon = original.name === 'M_Main' ? 'main' : original.name === 'M_Joints' ? 'joints' : null;
+  if (m.userData.neon) {
+    m.metalness = 0.24;
+    m.roughness = 0.38;
+    const rim = m.userData.rim = { value: new THREE.Color() };
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.rimColor = rim;
+      shader.fragmentShader = 'uniform vec3 rimColor;\n' +shader.fragmentShader.replace('#include <opaque_fragment>', `
+        float rim = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 4.0);
+        outgoingLight += rim * rimColor;
+        #include <opaque_fragment>
+      `);
+    };
+    m.customProgramCacheKey = () => 'tc-mannequin-rim';
+  }
   // The world is lit for glowing figures and is very dark: let each texture light itself a little
   // so faces, clothes and hair read clearly at night
   if (m.map) {
@@ -109,7 +129,7 @@ export class HumanAvatar {
     for (const [state, name] of Object.entries(CLIPS)) {
       let clip = gltf.animations.find((a) => a.name === name);
       if (!clip) continue;
-      const calm = state === 'idle' ? CALM_IDLE[this.figure] : null;
+      const calm = state === 'idle' ? CALM_IDLE[MODEL_URLS[this.figure]] : null;
       if (calm) {
         // Keep only the calm part of the idle (the rest is a hand-to-hair gesture); played forwards
         // then backwards so the loop has no jump
@@ -160,7 +180,9 @@ export class HumanAvatar {
   /** 'm' or 'f': switch between the man and the woman (loads that model the first time). */
   setFigure(figure) {
     if (!MODEL_URLS[figure] || figure === this.figure) return;
+    const same = MODEL_URLS[figure] === MODEL_URLS[this.figure];
     this.figure = figure;
+    if (same) return; // same model either way: nothing to swap
     this.load();
   }
 
@@ -170,6 +192,16 @@ export class HumanAvatar {
     if (!this.materials) return;
     const c = new THREE.Color(hex);
     for (const m of this.materials) {
+      if (m.userData.neon) {
+        // Mannequin, after the supplied look (blue: body #0874dc, joints #07346f, glow #0089e5,
+        // rim #14abff), with the player's colour in place of the blue
+        const joints = m.userData.neon === 'joints';
+        m.color.copy(c).multiplyScalar(joints ? 0.3 : 0.85);
+        m.emissive.copy(c);
+        m.emissiveIntensity = joints ? 0.14 : 0.46;
+        m.userData.rim.value.copy(c).lerp(_white, 0.35).multiplyScalar(1.3);
+        continue;
+      }
       // Only the T-shirt takes the player's colour. It has no texture, so it also gets a self-light in
       // that colour (the night is dark); its shader keeps the hue exact (see avatarMaterial)
       if (!m.userData.shirt) continue;
@@ -262,6 +294,7 @@ const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _q4 = new THREE.Quaternion();
 const _v = new THREE.Vector3();
+const _white = new THREE.Color(1, 1, 1);
 
 /*
  * Emotes for the rigged body, layered on the playing clip with weight w (fades in/out over 0.2 s).
