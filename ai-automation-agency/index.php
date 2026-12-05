@@ -46,7 +46,7 @@
         strategies to boost business efficiency by 85% and reduce costs by 60%." />
 
     <!-- App / Theme -->
-    <meta name="theme-color" content="#3D348B" />
+    <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
@@ -54,7 +54,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-hero-stars-2" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-1" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -66,10 +66,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.css?v=20261205-original-blue-1" />
 
     <!-- Structured Data for Article -->
     <script type="application/ld+json">

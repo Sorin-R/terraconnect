@@ -548,7 +548,7 @@ body.home3d-camera-page { overflow-x: clip !important; }
     scroll-snap-type: none;
     border-top: 1px solid rgba(149, 141, 208, 0.157);
     border-bottom: 1px solid rgba(149, 141, 208, 0.157);
-    box-shadow: none;
+    box-shadow: 0 0 200px var(--tc-blue);
     background-image: radial-gradient(ellipse at 15% 0, rgba(var(--tc-lavender-rgb), 0.071), transparent 60%),
         radial-gradient(ellipse at 85% 100%, rgba(var(--tc-accent-rgb), 0.031), transparent 60%);
 }
@@ -1166,23 +1166,23 @@ html.home3d-paused .home3d-rating-star { animation-play-state: paused !important
     .home3d-hero .hero-p { line-height: 1.25; }
 }
 
-/* Five-colour materials retain depth without neutralising the brand palette. */
+/* Layered navy surfaces keep brand accents on illustrations and actions. */
 .has-home3d-ui .home3d-tile {
-    background: linear-gradient(145deg, var(--tc-purple), var(--tc-surface));
+    background: linear-gradient(145deg, var(--tc-surface-raised), var(--tc-surface));
     border-color: var(--step-accent);
     box-shadow: 5px 5px 0 #302767, 9px 9px 0 #211a4e, 20px 24px 30px #15112f66;
 }
-.has-home3d-ui .home3d-tile::before { background: var(--tc-purple); }
+.has-home3d-ui .home3d-tile::before { background: var(--tc-surface-raised); }
 .has-home3d-ui .home3d-tile::after { border: 0; box-shadow: inset 0 1px 0 #fbfaff14; }
 #catalog.home3d-catalog #carouselWrap .caroucel-item {
-    background: linear-gradient(135deg, var(--tc-purple), #211a4e 80%);
+    background: linear-gradient(135deg, var(--tc-surface-raised), var(--tc-surface) 80%);
     border-color: var(--tc-lavender);
 }
 #catalog.home3d-catalog .caroucel-item-cta { background: var(--tc-yellow); color: var(--tc-bg); border-color: var(--tc-yellow); }
 .tech-emblem-face { border-color: var(--tc-lavender); }
 .home3d-services .service-block,
 .home3d-services .service-block:hover {
-    background: linear-gradient(145deg, var(--tc-purple), var(--tc-surface) 80%);
+    background: linear-gradient(145deg, var(--tc-surface-raised), var(--tc-surface) 80%);
     border-color: rgba(var(--tc-lavender-rgb), .7);
     border-top: 3px solid var(--card-accent, var(--tc-yellow));
 }
@@ -1202,6 +1202,9 @@ html.home3d-paused .home3d-rating-star { animation-play-state: paused !important
 .art-bars i:nth-child(2) { background: var(--tc-orange); }
 .art-bars i:nth-child(3) { background: var(--tc-tangerine); }
 .art-bars i:nth-child(4) { background: var(--tc-yellow); }
-.home3d-quotes .testimonial-card { background: linear-gradient(145deg, var(--tc-purple), var(--tc-surface) 80%); border-color: var(--tc-lavender); border-top: 3px solid var(--review-accent); }
+.home3d-quotes .testimonial-card { background: linear-gradient(145deg, var(--tc-surface-raised), var(--tc-surface) 80%); border-color: var(--tc-lavender); border-top: 3px solid var(--review-accent); }
 .home3d-quote-controls button:hover,
 .home3d-quote-controls button:focus-visible { background: var(--tc-yellow); color: var(--tc-bg); }
+@media (max-width: 1024px) {
+    .web-section.home3d-tech { box-shadow: 0 0 110px var(--tc-blue); }
+}

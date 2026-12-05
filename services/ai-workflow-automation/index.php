@@ -32,21 +32,21 @@
     <meta name="twitter:title" content="AI Automation Services — Terra Connect" />
     <meta name="twitter:description" content="AI automation services for teams that want to cut manual work, connect business tools, and run faster processes. We design, build, and launch your automation." />
 
-    <meta name="theme-color" content="#3D348B" />
+    <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.css?v=20261205-hero-stars-2" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-1" as="style" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/services-ai-workflow-automation.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/pages/services-ai-workflow-automation.css?v=20261205-original-blue-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';

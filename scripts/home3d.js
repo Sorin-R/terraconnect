@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-hero-stars-2';
+    sheet.href = '/styles/home3d.css?v=20261205-original-blue-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -1687,7 +1687,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-hero-stars-2';
+        replacement.src = '/scripts/home3d.js?v=20261205-original-blue-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }

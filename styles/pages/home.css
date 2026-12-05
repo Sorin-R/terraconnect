@@ -85,7 +85,7 @@
         /* ============ Layout Backgrounds ============ */
         main {
             min-height: 100vh;
-            background: rgba(var(--tc-surface-rgb), 0.8);
+            background: rgba(5, 5, 23, 0.8);
             text-align: left;
             padding-top: 96px;
         }

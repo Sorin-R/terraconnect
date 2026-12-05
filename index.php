@@ -44,7 +44,7 @@
         content="London AI Agency: web & app development. We build fast, accessible AI chatbots, websites, apps, and backend systems for UK businesses." />
 
     <!-- App / Theme -->
-    <meta name="theme-color" content="#3D348B" />
+    <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
@@ -52,7 +52,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-hero-stars-2" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-1" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -64,10 +64,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-original-blue-1" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -891,7 +891,7 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-hero-stars-2';
+                    home3d.src = '/scripts/home3d.js?v=20261205-original-blue-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

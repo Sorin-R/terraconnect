@@ -1,9 +1,11 @@
-/* TerraConnect: the five-colour palette shared by every public page. */
+/* Original navy surfaces with shared brand accent colours. */
 :root {
     color-scheme: dark;
-    --tc-bg: #0d111a;
-    --tc-surface: #171d28;
-    --tc-surface-raised: #222b3b;
+    --tc-bg: #050517;
+    --tc-surface: #020a22;
+    --tc-surface-raised: #101b4a;
+    --tc-blue: #4657ed;
+    --tc-blue-rgb: 70, 87, 237;
     --tc-border: #7678ED;
     --tc-text: #fbfaff;
     --tc-muted: #cbd2df;
@@ -15,7 +17,7 @@
     --tc-accent: var(--tc-yellow);
     --tc-accent-hover: var(--tc-orange);
     --tc-accent-rgb: 247, 184, 1;
-    --tc-surface-rgb: 23, 29, 40;
+    --tc-surface-rgb: 2, 10, 34;
     --tc-text-rgb: 251, 250, 255;
     --tc-purple-rgb: 61, 52, 139;
     --tc-lavender-rgb: 118, 120, 237;
@@ -2264,11 +2266,16 @@ h2.visible {
 #navMenu ul li a.nav-3d { background: transparent; border-color: var(--tc-border); box-shadow: none; }
 #navMenu ul li a.nav-3d:hover { border-color: var(--tc-accent); color: var(--tc-accent); box-shadow: none; }
 header.scrolled { background: var(--tc-bg); box-shadow: 0 8px 30px #0003; }
-.web-section { box-shadow: none; border-block: 1px solid var(--tc-border); }
-#catalog { box-shadow: none; border-block: 1px solid var(--tc-border); }
-.footer-background > footer { background: var(--tc-bg); border-top: 1px solid var(--tc-border); box-shadow: none; }
-.footer-background > footer::before { background: none; }
-.footer-column { border-color: var(--tc-border); background: transparent; }
+.web-section { box-shadow: 0 0 200px var(--tc-blue); border: 0; }
+#catalog { box-shadow: 0 0 100px var(--tc-blue); border: 0; }
+.footer-background > footer {
+    background: radial-gradient(circle at 12% -20%, rgba(var(--tc-blue-rgb), .28), transparent 45%),
+        linear-gradient(180deg, rgba(2, 10, 34, .98), rgba(1, 8, 28, .98));
+    border-top: 1px solid rgba(var(--tc-blue-rgb), .35);
+    box-shadow: 0 0 100px var(--tc-blue);
+}
+.footer-background > footer::before { background: repeating-linear-gradient(135deg, rgba(var(--tc-blue-rgb), .06) 0 2px, transparent 2px 18px); }
+.footer-column { border-color: rgba(var(--tc-blue-rgb), .2); background: rgba(255, 255, 255, .02); }
 .service-block { box-shadow: 0 12px 32px #0004; border: 1px solid var(--tc-border); }
 .chatwoot-custom-launcher { color: var(--tc-bg); background: var(--tc-text); border-color: var(--tc-accent); box-shadow: 0 5px 24px #0005; }
 .chatwoot-custom-launcher:hover { background: var(--tc-accent); color: var(--tc-bg); box-shadow: 0 8px 24px #0005; }
@@ -2284,11 +2291,11 @@ header.scrolled { background: var(--tc-bg); box-shadow: 0 8px 30px #0003; }
 }
 
 /* Saturated surfaces and a deliberate yellow/orange accent rhythm. */
-.web-section, .footer-background > footer { background-color: var(--tc-purple); }
+.web-section { background-color: var(--tc-surface); }
 #navMenu ul li a.active-page::before,
 #navMenu ul li a.active-page::after { background-color: var(--tc-yellow); }
 #navMenu ul li a.nav-3d { background: rgba(var(--tc-lavender-rgb), .16); border-color: var(--tc-lavender); }
-.footer-column { border-color: rgba(var(--tc-lavender-rgb), .65); }
+.footer-column { border-color: rgba(var(--tc-blue-rgb), .2); }
 .footer-contact-info i, .footer-contact-info a { color: var(--tc-yellow); }
 .social-link:hover { color: var(--tc-bg) !important; }
 .content-section, .contact-container, .service-section, .service-intro { border-color: rgba(var(--tc-lavender-rgb), .55); }
@@ -2302,7 +2309,7 @@ header.scrolled { background: var(--tc-bg); box-shadow: 0 8px 30px #0003; }
 .feature-list li:nth-child(3n), .deliver-list li:nth-child(3n) { border-left-color: var(--tc-tangerine); }
 .progress-section :is(.top-block-row,.lower-block-row,.left-block-row,.midle-block-row,.right-block-row) {
     --step-accent: rgba(var(--tc-accent-rgb), .65);
-    background-color: var(--tc-purple);
+    background-color: var(--tc-surface);
     border: 1px solid var(--step-accent);
     box-shadow: 0 14px 26px #15112f66;
 }
@@ -2314,3 +2321,6 @@ header.scrolled { background: var(--tc-bg); box-shadow: 0 8px 30px #0003; }
 .testimonial-card { --review-accent: var(--tc-tangerine); border-top: 3px solid var(--review-accent); }
 .testimonial-card:nth-child(2) { --review-accent: var(--tc-yellow); }
 .testimonial-card:nth-child(3) { --review-accent: var(--tc-orange); }
+@media (max-width: 1024px) {
+    .web-section { background-color: var(--tc-surface) !important; box-shadow: 0 0 110px var(--tc-blue); }
+}
