@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-mobile-smooth-1';
+    sheet.href = '/styles/home3d.css?v=20261205-mobile-cta-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -344,7 +344,7 @@
                     float readingArea=mix(1.,.12,copyZone);
                     vec3 light=(vec3(.463,.471,.929)*(cloud*1.9+wisps*.95)
                         *readingArea
-                        +vec3(.945,.529,.004)*halo*.35+vec3(.969,.722,.004)*rim*1.1*ringRim)*edge
+                        +(vec3(.945,.529,.004)*halo*.35+vec3(.969,.722,.004)*rim*1.1)*ringRim)*edge
                         +mix(vec3(.463,.471,.929),vec3(.945,.529,.004),clamp(wake*.3,0.,.3))*pointerFog*3.*max(.3,readingArea);
                     float alpha=clamp(max(max(light.r,light.g),light.b),0.,.88);
                     color=vec4(light,alpha);
@@ -410,7 +410,7 @@
         let frame = 0, visible = false, previous = 0, age = 0, drawn = 0;
         let wantedWidth = 1, wantedHeight = 1, cssWidth = 0, ringSize = 980, scale = 1;
         let layoutDirty = true, lastPointer = null, lastWake = -100, lastViewportHeight = 0;
-        let headerInset = 0, ringCenter = 400, radius = .397, lastTitleSize = -1, titleFactor = .064, bodySize = 18;
+        let headerInset = 0, ringCenter = 400, sceneHeight = 800, radius = .397, lastTitleSize = -1, titleFactor = .064, bodySize = 18;
         let geometryTime = 0;
         const updateGeometry = (now = performance.now(), immediate = false) => {
             if (ctx.closed) return;
@@ -429,6 +429,13 @@
             const titleSize = diameter * titleFactor;
             if (Math.abs(titleSize - lastTitleSize) <= .01) return;
             const ratio = radius / .397;
+            if (phone.matches) {
+                const buttonHeight = (14 * 1.25 + (cssWidth <= 360 ? 6 : 7) * 2) * ratio + 4;
+                ringCenter = (sceneHeight - 24 - buttonHeight) / 2;
+                hero.style.setProperty('--hero-ring-center', ringCenter.toFixed(3) + 'px');
+                ringCircle.setAttribute('cy', ringCenter.toFixed(3));
+                layoutDirty = true;
+            }
             if (ringCircle) ringCircle.setAttribute('r', (diameter / 2).toFixed(3));
             hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
             hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
@@ -450,7 +457,7 @@
             // Cover the whole hero. Height is stable during headline shrink,
             // and the ring uses one pixel scale for both axes of this plane.
             headerInset = Math.max(0, hero.getBoundingClientRect().top + scrollY);
-            const sceneHeight = Math.max(1, Math.min(980, viewportHeight - headerInset));
+            sceneHeight = Math.max(1, Math.min(980, viewportHeight - headerInset));
             ringCenter = sceneHeight / 2;
             hero.style.setProperty('--hero-scene-height', sceneHeight + 'px');
             const cssHeight = Math.max(980, hero.clientHeight + headerInset);
@@ -1749,7 +1756,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-mobile-smooth-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-mobile-cta-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }

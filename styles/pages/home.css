@@ -23,6 +23,7 @@
         }
 
         /* ============ Hero ============ */
+        .hero-explore-3d { display: none; }
         /* Match the enhanced geometry on the first paint; decoration still
            starts after load. Flat, reduced-motion and no-JS keep normal flow. */
         .home3d-boot .hero {
@@ -68,13 +69,22 @@
             margin: 0; white-space: nowrap;
         }
         @media (max-width: 1024px) {
+            .hero .hero-know-more { display: none; }
+            .hero .hero-explore-3d {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: max(128px, var(--hero-button-width, 108px)) !important;
+            }
             .home3d-boot .hero {
                 --hero-base-diameter: min(calc(min(980px, 124vw) * .6352), calc(100vw - 48px), calc(var(--hero-scene-height) - 128px));
                 --hero-title-size: calc(var(--hero-base-diameter) * .06);
                 --hero-body-size: min(16px, calc((var(--hero-scene-height) - 32px) * .04)); --hero-group-gap: 12px;
                 --hero-button-size: 14px; --hero-button-width: 108px;
                 --hero-button-pad-y: 7px; --hero-button-pad-x: 6px; --hero-button-gap: 12px;
+                --hero-ring-center: calc((var(--hero-scene-height) - 28px - var(--hero-button-size) * 1.25 - var(--hero-button-pad-y) * 2) / 2);
             }
+            .home3d-boot .hero .hero-cta .btn { line-height: 1.25; }
             .home3d-boot .hero .hero-p { line-height: 1.5; }
             .hero .hero-p-background { display: none !important; }
             .home3d-boot .hero .hero-cta {

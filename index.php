@@ -73,7 +73,7 @@ media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-smooth-1" />
     <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-smooth-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-mobile-smooth-1" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-mobile-cta-1" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -270,7 +270,8 @@ media="print" onload="this.media='all'" />
 
                 <div class="hero-cta">
                     <a class="btn focus-ring" href="/get-a-quote/">GET A QUOTE</a>
-                    <a class="btn secondary focus-ring" href="/about-us/">KNOW MORE</a>
+                    <a class="btn secondary focus-ring hero-know-more" href="/about-us/">KNOW MORE</a>
+                    <a class="btn secondary focus-ring hero-explore-3d" href="/metaverse/#/">Explore in 3D</a>
                 </div>
                 </div>
             </section>
@@ -899,7 +900,7 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-mobile-smooth-1';
+                    home3d.src = '/scripts/home3d.js?v=20261205-mobile-cta-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }
