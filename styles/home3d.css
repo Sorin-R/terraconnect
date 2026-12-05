@@ -311,7 +311,7 @@ body.home3d-camera-page { overflow-x: clip !important; }
     border: 1px solid rgb(125, 117, 188);
     border-radius: 28px;
     box-shadow: inset 0 1px 0 rgba(25, 15, 65, 0.113), 0 40px 65px #0008;
-    transform: translateZ(7px);
+    transform: translateZ(calc(7px * var(--home3d-unit, 1)));
     backface-visibility: hidden;
     transition: none;
     touch-action: pan-y pinch-zoom;
@@ -327,6 +327,27 @@ body.home3d-camera-page { overflow-x: clip !important; }
     text-wrap: balance;
     opacity: var(--home3d-card-focus, 1);
 }
+/* Release the current copy from compositor scaling once the camera settles. */
+#catalog.home3d-catalog .home3d-reading #carouselWrap {
+    transform: none !important;
+    translate: none;
+    left: var(--home3d-reading-left);
+    top: var(--home3d-reading-top);
+    margin-left: 0 !important;
+}
+#catalog.home3d-catalog .home3d-reading #carouselWrap > .is-current {
+    transform: none !important;
+    transform-style: flat;
+    z-index: 2;
+}
+#catalog.home3d-catalog .home3d-reading #carouselWrap > .is-current .caroucel-item {
+    transform: none;
+    filter: none !important;
+    opacity: 1 !important;
+    backface-visibility: visible;
+}
+#catalog.home3d-catalog .home3d-reading .is-current .home3d-card-edge,
+#catalog.home3d-catalog .home3d-reading #carouselWrap > .is-current::before { display: none; }
 #catalog.home3d-catalog .caroucel-item.no-image p {
     grid-column: 2;
     grid-row: 2;

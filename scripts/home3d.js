@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-hero-fire-pulse-2';
+    sheet.href = '/styles/home3d.css?v=20261205-card-text-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -974,6 +974,7 @@
         ctx.store(catalog);
         ctx.store(wrap);
         ctx.store(container);
+        ctx.cleanups.push(() => container.classList.remove('home3d-reading'));
         ctx.store(prev, ['disabled', 'aria-disabled']);
         ctx.store(next, ['disabled', 'aria-disabled']);
         cards.forEach(card => ctx.store(card, ['style', 'class', 'tabindex', 'aria-current']));
@@ -1019,12 +1020,12 @@
         function target() {
             if (!pinned || dragging) {
                 return { index: manual, yaw: dragging ? clamp((manual - Math.round(manual)) * 28, -12, 12) : 0,
-                    pitch: dragging ? -3 : 0, z: 10, spread: 1.02, depth: 270, lift: 16, turn: 32 };
+                    pitch: dragging ? -3 : 0, z: 0, spread: 1.02, depth: 270, lift: 16, turn: 32 };
             }
             if (progress < 0.12) {
                 const approach = smooth(progress / 0.12);
                 return { index: 0, yaw: lerp(-14, 0, approach), pitch: lerp(4, 0, approach),
-                    z: lerp(-120, 10, approach), spread: 1.02, depth: 270, lift: 16, turn: 32 };
+                    z: lerp(-120, 0, approach), spread: 1.02, depth: 270, lift: 16, turn: 32 };
             }
             if (progress <= 0.88) {
                 const position = (progress - 0.12) / 0.76 * (count - 1);
@@ -1032,15 +1033,18 @@
                 const segment = smooth((position - index - 0.28) / 0.44);
                 const passing = Math.sin(segment * Math.PI);
                 return { index: index + segment, yaw: passing * (phone.matches ? 8 : 15),
-                    pitch: -passing * 3, z: 10 - passing * 140, spread: 1.02,
+                    pitch: -passing * 3, z: -passing * 140, spread: 1.02,
                     depth: 270, lift: 16, turn: 32 };
             }
             const retreat = smooth((progress - 0.88) / 0.12);
             return { index: count - 1, yaw: -12 * retreat, pitch: 3 * retreat,
-                z: lerp(10, -140, retreat), spread: 1.02, depth: 270, lift: 16, turn: 32 };
+                z: lerp(0, -140, retreat), spread: 1.02, depth: 270, lift: 16, turn: 32 };
         }
         function paint() {
             const unit = phone.matches ? 0.72 : Math.min(1, container.clientWidth / 1200);
+            const reading = !dragging && Math.abs(state.index - Math.round(state.index)) < .0005 &&
+                Math.abs(state.yaw) < .01 && Math.abs(state.pitch) < .01 && Math.abs(state.z) < .01;
+            if (reading) alignReadingPosition();
             wrap.style.transform = 'translateZ(' + (state.z * unit).toFixed(2) + 'px) rotateX(' +
                 state.pitch.toFixed(2) + 'deg) rotateY(' + state.yaw.toFixed(2) + 'deg)';
             cards.forEach((card, i) => {
@@ -1050,7 +1054,7 @@
                 const focus = 1 - smooth((distance - 0.06) / 0.38);
                 card.style.transform = 'translate3d(' + (d * width * state.spread).toFixed(2) +
                     'px,' + (d * d * state.lift * unit).toFixed(2) + 'px,' +
-                    ((30 - distance * state.depth) * unit).toFixed(2) + 'px) rotateY(' +
+                    ((-7 - distance * state.depth) * unit).toFixed(2) + 'px) rotateY(' +
                     (-clamp(d, -3, 3) * state.turn).toFixed(2) + 'deg) scale(' +
                     (1 - Math.min(distance, 1) * 0.13).toFixed(3) + ')';
                 // Opacity/filter on this preserving-3D parent would flatten its
@@ -1058,7 +1062,8 @@
                 card.style.visibility = fade < 0.01 ? 'hidden' : 'visible';
                 card.style.pointerEvents = distance > 1.4 ? 'none' : '';
                 items[i].style.opacity = String(fade);
-                items[i].style.filter = 'brightness(' + (1 - Math.min(distance, 2) * 0.12).toFixed(3) + ')';
+                items[i].style.filter = distance < .001 ? 'none' :
+                    'brightness(' + (1 - Math.min(distance, 2) * 0.12).toFixed(3) + ')';
                 items[i].style.setProperty('--home3d-card-focus', focus.toFixed(3));
                 items[i].style.setProperty('--home3d-preview-art-shift', (d < 0 ? 280 : 0) + 'px');
             });
@@ -1078,6 +1083,7 @@
             }
             prev.disabled = next.disabled = false;
             prev.setAttribute('aria-disabled', 'false'); next.setAttribute('aria-disabled', 'false');
+            container.classList.toggle('home3d-reading', reading);
         }
         function tick(now) {
             frame = 0;
@@ -1093,6 +1099,7 @@
                 difference = Math.max(difference, Math.abs(delta));
                 state[key] += delta * amount;
             }
+            if (!dragging && difference <= .002) state = { ...goal };
             paint();
             if (difference > 0.002 || settleFrames-- > 0) frame = requestAnimationFrame(tick);
             else last = 0;
@@ -1110,10 +1117,17 @@
             wake();
             if (focus) cards[index].focus({ preventScroll: true });
         }
+        function alignReadingPosition() {
+            const ratio = devicePixelRatio || 1, rect = container.getBoundingClientRect();
+            const x = (container.clientWidth - width) / 2;
+            const y = container.clientHeight * (phone.matches ? .5 : .45) - cardHeight / 2;
+            container.style.setProperty('--home3d-reading-left', (Math.round((rect.left + x) * ratio) / ratio - rect.left) + 'px');
+            container.style.setProperty('--home3d-reading-top', (Math.round((rect.top + y) * ratio) / ratio - rect.top) + 'px');
+        }
         function measure() {
             if (ctx.closed) return;
             width = Math.min(phone.matches ? 350 : 820, container.clientWidth * (phone.matches ? 0.88 : 0.62));
-            width = Math.max(260, width);
+            width = Math.max(260, Math.round(width / 2) * 2);
             wrap.style.width = width + 'px';
             wrap.style.marginLeft = (-width / 2) + 'px';
             cards.forEach(card => {
@@ -1138,6 +1152,8 @@
             catalog.style.setProperty('--home3d-stage-height', stageHeight + 'px');
             catalog.style.setProperty('--home3d-stage-top', inset + 'px');
             catalog.style.height = (stageHeight + (pinned ? travel : 0)) + 'px';
+            container.style.setProperty('--home3d-unit', String(phone.matches ? .72 : Math.min(1, container.clientWidth / 1200)));
+            alignReadingPosition();
             top = catalog.getBoundingClientRect().top + scrollY - inset;
             progress = clamp((scrollY - top) / travel);
             hint.textContent = phone.matches ? 'Swipe to explore' : pinned ? 'Scroll to explore' : 'Drag to explore';
@@ -1805,7 +1821,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-hero-fire-pulse-2';
+        replacement.src = '/scripts/home3d.js?v=20261205-card-text-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }
