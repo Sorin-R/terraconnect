@@ -39,8 +39,8 @@
         integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usznumpJZHc8y+WMpmWMvKbmksZLIylc9KIosN7aDMa2sTr7QvoQoP37FeO+KA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-3" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-menu-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-menu-1" />
     <link rel="stylesheet" href="/styles/pages/mobile-applications.css?v=20261205-original-blue-3" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
@@ -580,7 +580,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.js?v=20260430-1" defer></script>
+    <script src="/scripts/scripts.js?v=20261205-mobile-menu-1" defer></script>
 
 </body>
 

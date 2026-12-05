@@ -60,7 +60,7 @@
             font-size: var(--hero-body-size) !important;
             transform: none; opacity: 1; transition: none;
         }
-        .home3d-boot .hero .hero-cta { margin: 0; flex-direction: row; gap: var(--hero-button-gap); }
+        .home3d-boot .hero .hero-cta { margin: 0 !important; flex-direction: row; gap: var(--hero-button-gap); }
         .home3d-boot .hero .hero-cta .btn {
             min-width: 0 !important; width: var(--hero-button-width);
             font-size: var(--hero-button-size) !important;
@@ -69,13 +69,19 @@
         }
         @media (max-width: 1024px) {
             .home3d-boot .hero {
-                --hero-base-diameter: min(calc(min(980px, 124vw) * .74636), calc(100vw - 32px), calc(var(--hero-scene-height) - 32px));
+                --hero-base-diameter: min(calc(min(980px, 124vw) * .6352), calc(100vw - 48px), calc(var(--hero-scene-height) - 128px));
                 --hero-title-size: calc(var(--hero-base-diameter) * .06);
                 --hero-body-size: min(16px, calc((var(--hero-scene-height) - 32px) * .04)); --hero-group-gap: 12px;
                 --hero-button-size: 14px; --hero-button-width: 108px;
                 --hero-button-pad-y: 7px; --hero-button-pad-x: 6px; --hero-button-gap: 12px;
             }
             .home3d-boot .hero .hero-p { line-height: 1.5; }
+            .hero .hero-p-background { display: none !important; }
+            .home3d-boot .hero .hero-cta {
+                position: absolute;
+                top: calc(50% + var(--hero-title-width) * .625 + 24px);
+                left: 50%; transform: translateX(-50%);
+            }
         }
         @media (max-width: 360px) {
             .home3d-boot .hero {

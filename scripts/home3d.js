@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-mobile-fixes-1';
+    sheet.href = '/styles/home3d.css?v=20261205-mobile-menu-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -436,8 +436,8 @@
             wantedWidth = Math.max(1, Math.round(cssWidth * scale));
             wantedHeight = Math.max(1, Math.round(cssHeight * scale));
             const initialDiameter = Math.max(1, Math.min(
-                Math.min(980, cssWidth * (phone.matches ? 1.24 : 1.15)) * .794 * .94,
-                cssWidth - 32, sceneHeight - 32));
+                Math.min(980, cssWidth * (phone.matches ? 1.24 : 1.15)) * .794 * (phone.matches ? .80 : .94),
+                cssWidth - (phone.matches ? 48 : 32), sceneHeight - (phone.matches ? 128 : 32)));
             ringSize = initialDiameter / .794;
             bodySize = phone.matches ? Math.min(16, Math.max(1, sceneHeight - 32) * .04) :
                 Math.min(18, Math.max(1, sceneHeight - 32) * 18 / 778.12);
@@ -1717,7 +1717,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-mobile-fixes-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-mobile-menu-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }

@@ -477,30 +477,49 @@
 
     function setMenuToggleIcon(isOpen) {
         if (!menuToggle) return;
-        if (isOpen) {
-            menuToggle.innerHTML =
-                '<img src="/images/img-svg/close.svg" alt="Close menu" width="28" height="28" aria-hidden="true" />';
-            return;
-        }
-
-        menuToggle.innerHTML =
-            '<img src="/images/img-svg/burger.svg" alt="Open menu" width="28" height="28" aria-hidden="true" />';
+        menuToggle.classList.toggle('is-open', isOpen);
     }
 
+    const mobileMenu = window.matchMedia('(max-width: 1024px)');
+    const menuBackground = [...document.querySelectorAll('main, .footer-background')];
+    const previousInert = new Map();
+    let menuScrollY = 0;
+    const previousBodyStyle = new Map();
+
     function openMenu() {
+        if (!mobileMenu.matches) return;
+        navMenu.inert = false;
+        navMenu.removeAttribute('aria-hidden');
         navMenu.classList.add('active');
-        body.classList.add('no-scroll');
+        menuScrollY = window.scrollY;
+        for (const name of ['position', 'top', 'width']) previousBodyStyle.set(name, body.style[name]);
+        body.style.position = 'fixed';
+        body.style.top = -menuScrollY + 'px';
+        body.style.width = '100%';
+        body.classList.add('no-scroll', 'nav-open');
+        menuBackground.forEach(el => { previousInert.set(el, el.inert); el.inert = true; });
         menuToggle.setAttribute('aria-expanded', 'true');
         menuToggle.setAttribute('aria-label', 'Close menu');
         setMenuToggleIcon(true);
+        navMenu.querySelector('a')?.focus({ preventScroll: true });
     }
 
-    function closeMenu() {
+    function closeMenu(restoreFocus = true) {
+        const wasOpen = navMenu.classList.contains('active');
         navMenu.classList.remove('active');
-        body.classList.remove('no-scroll');
+        body.classList.remove('no-scroll', 'nav-open');
+        for (const [name, value] of previousBodyStyle) body.style[name] = value;
+        previousBodyStyle.clear();
+        if (wasOpen) window.scrollTo({ top: menuScrollY, behavior: 'instant' });
+        menuBackground.forEach(el => { if (previousInert.has(el)) el.inert = previousInert.get(el); });
+        previousInert.clear();
+        navMenu.inert = mobileMenu.matches;
+        if (mobileMenu.matches) navMenu.setAttribute('aria-hidden', 'true');
+        else navMenu.removeAttribute('aria-hidden');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Open menu');
         setMenuToggleIcon(false);
+        if (restoreFocus && mobileMenu.matches) menuToggle.focus({ preventScroll: true });
     }
 
     function toggleMenu() {
@@ -511,6 +530,15 @@
 
     if (menuToggle && navMenu) {
         setMenuToggleIcon(false);
+        navMenu.inert = mobileMenu.matches;
+        if (mobileMenu.matches) navMenu.setAttribute('aria-hidden', 'true');
+        [...navMenu.querySelectorAll('li')].forEach((el, i) => el.style.setProperty('--menu-order', i));
+        mobileMenu.addEventListener('change', () => closeMenu(false));
+
+        navMenu.addEventListener('click', e => {
+            if (e.target.closest('a')) closeMenu(false);
+            else if (e.target === navMenu) closeMenu();
+        });
 
         menuToggle.addEventListener('click', e => {
             e.stopPropagation();
@@ -529,6 +557,12 @@
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape' && navMenu.classList.contains('active')) {
                 closeMenu();
+            }
+            if (e.key === 'Tab' && mobileMenu.matches && navMenu.classList.contains('active')) {
+                const targets = [menuToggle, ...navMenu.querySelectorAll('a[href]')];
+                const first = targets[0], last = targets[targets.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
             }
         });
     }

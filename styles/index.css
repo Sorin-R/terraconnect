@@ -168,6 +168,7 @@ header.scrolled {
     border: 0;
     color: var(--tc-text);
 }
+.menu-link-icon { display: none; }
 
 .menu-icon img {
     width: 28px;
