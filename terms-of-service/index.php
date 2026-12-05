@@ -47,10 +47,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/terms-of-service.css?v=20261205-original-blue-1" />
+    <link rel="stylesheet" href="/styles/pages/terms-of-service.css?v=20261205-original-blue-2" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="

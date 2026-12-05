@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-original-blue-1';
+    sheet.href = '/styles/home3d.css?v=20261205-original-blue-2';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -397,6 +397,27 @@
         let wantedWidth = 1, wantedHeight = 1, cssWidth = 0, ringSize = 980, scale = 1;
         let layoutDirty = true, lastPointer = null, lastWake = -100;
         let headerInset = 0, ringCenter = 400, radius = .397, lastTitleSize = -1, titleFactor = .064;
+        const updateGeometry = () => {
+            if (ctx.closed) return;
+            // One scroll position drives both the HTML and shader geometry.
+            // Keep type responsive even while the smoke renders at a lower rate.
+            const travel = Math.max(0, scrollY) / 420;
+            radius = .16 + .237 * Math.exp(-travel * travel);
+            const diameter = ringSize * radius * 2;
+            const titleSize = diameter * titleFactor;
+            if (Math.abs(titleSize - lastTitleSize) <= .01) return;
+            const ratio = radius / .397;
+            hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
+            hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-body-size', ((phone.matches ? 16 : 18) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-group-gap', ((phone.matches ? (cssWidth <= 360 ? 6 : 12) : 24) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-button-size', ((phone.matches ? 14 : 18) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-button-width', ((phone.matches ? (cssWidth <= 360 ? 100 : 108) : 180) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-button-pad-y', ((phone.matches ? (cssWidth <= 360 ? 6 : 7) : 12) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-button-pad-x', ((phone.matches ? 6 : 20) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-button-gap', ((phone.matches ? (cssWidth <= 360 ? 10 : 12) : 18) * ratio).toFixed(2) + 'px');
+            lastTitleSize = titleSize;
+        };
         const measure = () => {
             if (ctx.closed) return;
             if (hero.clientWidth === cssWidth) return;
@@ -422,6 +443,7 @@
             hero.style.setProperty('--hero-title-width', (ringSize * radius * 1.6).toFixed(2) + 'px');
             hero.style.setProperty('--hero-base-diameter', initialDiameter + 'px');
             lastTitleSize = -1;
+            updateGeometry();
             layoutDirty = true;
         };
         const draw = now => {
@@ -449,25 +471,8 @@
             gl.uniform1f(timeUniform, age);
             // Change the radius inside the shader, never the canvas scale.
             // A smooth curve has no thresholds or size jumps during scrolling.
-            const travel = Math.max(0, scrollY) / 420;
-            const targetRadius = .16 + .237 * Math.exp(-travel * travel);
-            radius += (targetRadius - radius) * (1 - Math.exp(-6 * dt));
+            updateGeometry();
             gl.uniform1f(radiusUniform, radius);
-            const diameter = ringSize * radius * 2;
-            const titleSize = diameter * titleFactor;
-            if (Math.abs(titleSize - lastTitleSize) > .05) {
-                const ratio = radius / .397;
-                hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
-                hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-body-size', ((phone.matches ? 16 : 18) * ratio).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-group-gap', ((phone.matches ? (cssWidth <= 360 ? 6 : 12) : 24) * ratio).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-button-size', ((phone.matches ? 14 : 18) * ratio).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-button-width', ((phone.matches ? (cssWidth <= 360 ? 100 : 108) : 180) * ratio).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-button-pad-y', ((phone.matches ? (cssWidth <= 360 ? 6 : 7) : 12) * ratio).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-button-pad-x', ((phone.matches ? 6 : 20) * ratio).toFixed(2) + 'px');
-                hero.style.setProperty('--hero-button-gap', ((phone.matches ? (cssWidth <= 360 ? 10 : 12) : 18) * ratio).toFixed(2) + 'px');
-                lastTitleSize = titleSize;
-            }
             gl.uniform4fv(wakesUniform, wakeData);
             gl.drawArrays(gl.TRIANGLES, 0, 6);
         };
@@ -478,6 +483,7 @@
         const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; wake(); });
         observer.observe(hero);
         const size = new ResizeObserver(measure); size.observe(hero);
+        ctx.on(window, 'scroll', updateGeometry, { passive: true });
         ctx.on(document, 'visibilitychange', wake);
         ctx.on(window, 'pagehide', () => { visible = false; wake(); });
         ctx.on(window, 'pageshow', () => { visible = hero.getBoundingClientRect().bottom > 0; wake(); });
@@ -1687,7 +1693,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-original-blue-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-original-blue-2';
         replacement.async = true;
         document.body.appendChild(replacement);
     }

@@ -947,12 +947,15 @@ html.home3d-paused .home3d-service-orbit { animation-play-state: paused; }
     padding: 0;
     min-height: var(--hero-scene-height, 816px);
 }
-html.home3d-atmosphere #site-header,
-html.home3d-atmosphere #site-header.scrolled {
+html.home3d-atmosphere #site-header:not(.scrolled) {
     background: transparent !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
     border-color: transparent !important;
+}
+html.home3d-atmosphere #site-header.scrolled {
+    background: var(--tc-surface) !important;
+    backdrop-filter: none !important;
 }
 html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 0.3); }
 .home3d-hero-smog {

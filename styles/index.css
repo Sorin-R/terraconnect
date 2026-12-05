@@ -2265,7 +2265,7 @@ h2.visible {
 }
 #navMenu ul li a.nav-3d { background: transparent; border-color: var(--tc-border); box-shadow: none; }
 #navMenu ul li a.nav-3d:hover { border-color: var(--tc-accent); color: var(--tc-accent); box-shadow: none; }
-header.scrolled { background: var(--tc-bg); box-shadow: 0 8px 30px #0003; }
+header.scrolled { background: var(--tc-surface); box-shadow: 0 0 5px 2px rgba(var(--tc-blue-rgb), .45); }
 .web-section { box-shadow: 0 0 200px var(--tc-blue); border: 0; }
 #catalog { box-shadow: 0 0 100px var(--tc-blue); border: 0; }
 .footer-background > footer {

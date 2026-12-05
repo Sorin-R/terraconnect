@@ -27,9 +27,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-1" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/complaints-policy.css?v=20261205-original-blue-1" />
+<link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/complaints-policy.css?v=20261205-original-blue-2" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.chatwoot.com https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src https://app.chatwoot.com;" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
