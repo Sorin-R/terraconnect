@@ -1007,11 +1007,19 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     pointer-events: none;
     z-index: -1;
     fill: none;
-    stroke: #fff;
+    stroke: var(--tc-yellow);
     stroke-width: 2.5;
-    filter: drop-shadow(0 0 3px #ffffffb3) drop-shadow(0 0 8px #7678ed99);
+    filter: drop-shadow(0 0 3px rgba(var(--tc-orange-rgb), .7));
     opacity: 0;
     animation: home3d-ring-reveal 1.2s ease-out forwards;
+}
+.home3d-hero-ring circle { animation: home3d-ring-weight 2.8s ease-in-out infinite alternate; }
+@keyframes home3d-ring-weight {
+    from { stroke-width: 2.5; }
+    to { stroke-width: 4; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home3d-hero-ring circle { animation: none; }
 }
 @keyframes home3d-ring-reveal { to { opacity: 1; } }
 .home3d-hero .hero-text { position: static; padding: 0; margin: 0; gap: var(--hero-group-gap, 24px); width: 100%; }
