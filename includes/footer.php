@@ -86,7 +86,28 @@
     <span class="sr-only">Talk to Human</span>
 </button>
 
+<!-- Initial consent markup is available before the deferred site script.
+     Keep the copy aligned with buildCookieBanner's standalone-page fallback. -->
+<div id="cookieConsent" class="cookie-consent" role="dialog" aria-label="Cookie consent" style="display: none">
+    <div class="cookie-consent-content">
+        <p>We use essential cookies to run this website and optional analytics cookies to improve performance. Click &ldquo;Accept&rdquo; to allow analytics cookies, or &ldquo;Decline&rdquo; to continue with essential cookies only. See our <a href="/cookie-policy/">Cookie Policy</a> for details.</p>
+        <div class="cookie-consent-buttons">
+            <button id="cookieAccept" class="btn cookie-btn-accept" type="button">Accept</button>
+            <button id="cookieDecline" class="btn cookie-btn-decline" type="button">Decline</button>
+        </div>
+    </div>
+</div>
 <script>
+(function () {
+    var stored = /(?:^|;\s*)tc_cookie_consent=(accepted|declined)(?:;|$)/.test(document.cookie);
+    if (!stored) {
+        try {
+            var legacy = localStorage.getItem('tc_cookie_consent');
+            stored = legacy === 'accepted' || legacy === 'declined';
+        } catch (_) {}
+    }
+    if (!stored) document.getElementById('cookieConsent').style.display = 'flex';
+})();
 window.chatwootSettings = {
     position: 'right',
     launcherTitle: 'Talk to Human',
