@@ -1,7 +1,15 @@
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/inter-latin.woff2') format('woff2');
+}
 /* Original navy surfaces with shared brand accent colours. */
 :root {
     color-scheme: dark;
     --tc-bg: #050517;
+    --tc-photo: url('/images/img-webp/jeremiah-desktop.webp');
     --tc-surface: #020a22;
     --tc-surface-raised: #101b4a;
     --tc-blue: #4657ed;
@@ -28,7 +36,11 @@
 ::selection { color: var(--tc-bg); background: var(--tc-yellow); }
 :focus-visible { outline: 2px solid var(--tc-yellow); outline-offset: 4px; }
 html { overflow-x: clip; }
-html body { overflow-x: clip !important; background-color: var(--tc-bg); }
+html body { overflow-x: clip !important; background-color: var(--tc-bg); background-image: var(--tc-photo) !important; }
+@media (max-width: 1024px) { :root { --tc-photo: url('/images/img-webp/jeremiah-mobile.webp'); } }
+@media (min-width: 2560px) { :root { --tc-photo: url('/images/img-webp/jeremiah.webp'); } }
+.footer-icon { width: 1em; height: 1em; display: inline-block; vertical-align: -.125em; fill: currentColor; }
+.chatwoot-custom-launcher .footer-icon { width: 22px; height: 22px; }
 
 /* ============ Shared Header/Nav/Accessibility (moved from inline CSS) ============ */
 .visually-hidden {
@@ -530,7 +542,7 @@ h2.visible {
     /* margin: 0 -20px; */
     overflow: hidden;
     position: relative;
-    background-image: url('/images/img-webp/jeremiah.webp');
+    background-image: var(--tc-photo);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -645,7 +657,7 @@ h2.visible {
     position: absolute;
     left: 0;
     z-index: 2;
-    background-image: url('/images/img-webp/jeremiah.webp');
+    background-image: var(--tc-photo);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -677,7 +689,7 @@ h2.visible {
     right: 0;
     width: 50px;
     height: 100%;
-    background-image: url('/images/img-webp/jeremiah.webp');
+    background-image: var(--tc-photo);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -788,23 +800,23 @@ h2.visible {
 }
 
 .carousel-dot {
-    width: 12px;
-    height: 12px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: rgba(var(--tc-text-rgb), 0.3);
-    border: 1px solid rgba(var(--tc-lavender-rgb), 0.5);
+    background: radial-gradient(circle, rgba(var(--tc-text-rgb), .3) 5px, transparent 6px);
+    border: 0;
     cursor: pointer;
     transition: background 0.3s ease, transform 0.3s ease;
     padding: 0;
 }
 
 .carousel-dot:hover {
-    background: rgba(var(--tc-lavender-rgb), 0.6);
+    background: radial-gradient(circle, rgba(var(--tc-lavender-rgb), .6) 5px, transparent 6px);
     transform: scale(1.2);
 }
 
 .carousel-dot.active {
-    background: var(--tc-lavender);
+    background: radial-gradient(circle, var(--tc-lavender) 5px, transparent 6px);
     transform: scale(1.2);
 }
 
@@ -1279,7 +1291,7 @@ h2.visible {
     transform: translateY(-2px);
 }
 
-.footer-column h4 {
+.footer-column :is(h3, h4) {
     width: 100%;
     color: var(--tc-text);
     font-size: 0.95rem;
@@ -2089,8 +2101,7 @@ h2.visible {
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(var(--tc-surface-rgb), 0.97);
-    backdrop-filter: blur(10px);
+    background: var(--tc-surface);
     border-top: 1px solid rgba(var(--tc-lavender-rgb), 0.4);
     padding: 20px 40px;
     z-index: 5000;
@@ -2184,7 +2195,7 @@ h2.visible {
     font-size: 20px;
     font-weight: 600;
     line-height: 1;
-    animation: chatwoot-launcher-pulse 1.8s ease-in-out infinite;
+    animation: none;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
 }
 

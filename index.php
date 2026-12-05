@@ -8,12 +8,6 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- Preconnect / DNS Prefetch -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
     <title>AI Agency — Web & App Development in London | Terra Connect</title>
@@ -52,15 +46,13 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-mobile-smooth-1" as="style" />
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-        as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-performance-1" as="style" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
+    <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
+    <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
 
     <!-- Fonts / Icons -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-        media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
@@ -70,10 +62,10 @@ media="print" onload="this.media='all'" />
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-smooth-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-smooth-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-performance-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-performance-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-hero-fullheight-1" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-performance-1" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -238,8 +230,6 @@ media="print" onload="this.media='all'" />
         connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com https://app.chatwoot.com;
         ">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 
 </head>
@@ -279,11 +269,11 @@ media="print" onload="this.media='all'" />
             <!-- Tech stack icons -->
             <section class="web-section" aria-labelledby="web-services-heading">
                 <h2 id="web-services-heading" class="visually-hidden">Technologies we use</h2>
-                <!-- <article class="web-icon"></article> -->
+                
                 <article class="web-icon" data-tech="html">
                     <div title="HTML5 web development">
                         <h3>{ HTML 5 }</h3>
-                        <img class="first-image" src="/images/img-png/web-section-img/html.png"
+                        <img class="first-image" src="/images/img-webp/tech-html.webp"
                             alt="HTML5 web development technology" width="100" height="100" loading="lazy" />
                     </div>
                 </article>
@@ -291,7 +281,7 @@ media="print" onload="this.media='all'" />
                 <article class="web-icon" data-tech="css">
                     <div title="CSS3 styling and design">
                         <h3>{ CSS 3 }</h3>
-                        <img src="/images/img-png/web-section-img/css.png" alt="CSS3 styling and responsive design"
+                        <img src="/images/img-webp/tech-css.webp" alt="CSS3 styling and responsive design"
                             width="100" height="100" loading="lazy" />
                     </div>
                 </article>
@@ -299,7 +289,7 @@ media="print" onload="this.media='all'" />
                 <article class="web-icon" data-tech="javascript">
                     <div title="JavaScript programming">
                         <h3>{ JS }</h3>
-                        <img src="/images/img-png/web-section-img/js.png" alt="JavaScript programming language"
+                        <img src="/images/img-webp/tech-js.webp" alt="JavaScript programming language"
                             width="100" height="100" loading="lazy" />
                     </div>
                 </article>
@@ -307,7 +297,7 @@ media="print" onload="this.media='all'" />
                 <article class="web-icon" data-tech="bootstrap">
                     <div title="Bootstrap framework">
                         <h3>{ B }</h3>
-                        <img src="/images/img-png/web-section-img/bootstrap.png" alt="Bootstrap CSS framework"
+                        <img src="/images/img-webp/tech-bootstrap.webp" alt="Bootstrap CSS framework"
                             width="100" height="100" loading="lazy" />
                     </div>
                 </article>
@@ -315,7 +305,7 @@ media="print" onload="this.media='all'" />
                 <article class="web-icon" data-tech="react">
                     <div title="React framework">
                         <h3>{ React }</h3>
-                        <img src="/images/img-png/web-section-img/react.png" alt="React JavaScript framework"
+                        <img src="/images/img-webp/tech-react.webp" alt="React JavaScript framework"
                             width="100" height="100" loading="lazy" />
                     </div>
                 </article>
@@ -323,7 +313,7 @@ media="print" onload="this.media='all'" />
                 <article class="web-icon" data-tech="nodejs">
                     <div title="Node.js runtime">
                         <h3>{ Node }</h3>
-                        <img src="/images/img-png/web-section-img/node.png" alt="Node.js backend runtime environment"
+                        <img src="/images/img-webp/tech-node.webp" alt="Node.js backend runtime environment"
                             width="100" height="100" loading="lazy" />
                     </div>
                 </article>
@@ -487,7 +477,7 @@ media="print" onload="this.media='all'" />
                     <h2>Unlock the Power of AI</h2>
                     <div class="hero-cta">
                         <a class="btn focus-ring" href="/contacts/">CONTACT US</a>
-                        <!-- <a class="btn secondary focus-ring" href="/contacts/">LEARN MORE</a> -->
+                        
                     </div>
                 </div>
                 <div class="back-holl" aria-hidden="true"></div>
@@ -498,10 +488,9 @@ media="print" onload="this.media='all'" />
                     <button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button>
                     <div class="caroucel-wrap" id="carouselWrap" tabindex="0">
 
-                        <a href="/mobile-applications/" class="caroucel-link"
-                            aria-label="React Native development services">
+                        <a href="/mobile-applications/" class="caroucel-link">
                             <div class="caroucel-item no-image">
-                                <h3>React Native</h3>
+                                <h3 id="catalog-react-native-title">React Native</h3>
                                 <p>Need to create a React Native app that performs across devices? Our team delivers
                                     react native development services for startups and growing businesses. We plan
                                     architecture, build reusable components, and integrate APIs for stable releases.
@@ -511,8 +500,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/mobile-applications/" class="caroucel-link"
-                            aria-label="Mobile app development services">
+                        <a href="/mobile-applications/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>Mobile App</h3>
                                 <p>Our mobile app development process covers product strategy, UI design, coding, and
@@ -524,8 +512,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/ai-workflow-automation/" class="caroucel-link"
-                            aria-label="AI workflow automation services">
+                        <a href="/ai-workflow-automation/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>AI Workflow</h3>
                                 <p>Scale operations with ai workflow automation built for real business processes.
@@ -537,8 +524,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/marketing-automation-services/" class="caroucel-link"
-                            aria-label="Marketing automation consulting services">
+                        <a href="/marketing-automation-services/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>Marketing Automation</h3>
                                 <p>As your marketing automation consultant, we implement journeys that turn leads
@@ -551,7 +537,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/backend-development/" class="caroucel-link" aria-label="Backend development services">
+                        <a href="/backend-development/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>Backend Development</h3>
                                 <p>Our backend development services are designed for performance, security, and
@@ -563,8 +549,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/frontend-development/" class="caroucel-link"
-                            aria-label="Front end React development services">
+                        <a href="/frontend-development/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>Front End Development</h3>
                                 <p>We provide front end React development focused on speed, usability, and clean UI
@@ -576,7 +561,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/our-services/" class="caroucel-link" aria-label="Explore all services">
+                        <a href="/our-services/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>Custom Software</h3>
                                 <p>Looking for custom software development that fits your workflows and growth plans?
@@ -588,8 +573,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <a href="/our-services/" class="caroucel-link"
-                            aria-label="Web application development services">
+                        <a href="/our-services/" class="caroucel-link">
                             <div class="caroucel-item no-image">
                                 <h3>Web Application</h3>
                                 <p>We build web application development projects for teams that need speed, clarity,
@@ -601,43 +585,7 @@ media="print" onload="this.media='all'" />
                             </div>
                         </a>
 
-                        <!--
-                        <a href="/frontend-development/" class="caroucel-link"
-                            aria-label="Explore frontend development projects">
-                            <div class="caroucel-item item-nine"></div>
-                        </a>
-
-                        <a href="/ai-automation-agency/" class="caroucel-link"
-                            aria-label="Explore AI automation agency projects">
-                            <div class="caroucel-item item-ten"></div>
-                        </a>
-
-                        <a href="/our-services/" class="caroucel-link"
-                            aria-label="View all Terra Connect services">
-                            <div class="caroucel-item item-eleven"></div>
-                        </a>
-
-                        <a href="/portfolio/" class="caroucel-link" aria-label="View full portfolio">
-                            <div class="caroucel-item item-twelve"></div>
-                        </a>
-
-                        <a href="/process/initial-consultation/" class="caroucel-link"
-                            aria-label="View our process">
-                            <div class="caroucel-item item-terteen"></div>
-                        </a>
-
-                        <a href="/contacts/" class="caroucel-link" aria-label="Contact Terra Connect">
-                            <div class="caroucel-item item-forteen"></div>
-                        </a>
-
-                        <a href="/about-us/" class="caroucel-link" aria-label="Learn more about Terra Connect">
-                            <div class="caroucel-item item-fifteen"></div>
-                        </a>
-
-                        <a href="https://www.shopify.com/uk" class="caroucel-link" aria-label="Shop with Shopify UK">
-                            <div class="caroucel-item item-sixteen"></div>
-                        </a>
-                        -->
+                        
 
                     </div>
                     <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators">
@@ -655,11 +603,12 @@ media="print" onload="this.media='all'" />
                     <article class="service-block">
                         <h3>Front-End Development</h3>
                         <hr>
-                        <p>
+                        <p class="home3d-service-intro">
                             Looking for a web development company in London that can help your business grow?
                             We build websites that are easy to use, fast, and designed to get results.
 
-                            <br><br>As a trusted website development company in the UK, we work with startups, small
+                            </p>
+<details class="home3d-service-details"><summary>Full description</summary><p>As a trusted website development company in the UK, we work with startups, small
                             businesses,
                             and larger brands. Our goal is simple:
                             to create websites that fit your needs and connect with your customers.
@@ -669,18 +618,19 @@ media="print" onload="this.media='all'" />
                             to
                             last. Whether you want an online shop, a business portfolio,
                             or a custom platform, our professional website developers can bring your ideas to life.
-                        </p>
+                        </p></details>
                         <br>
                         <a class="btn focus-ring" href="/frontend-development/">Read More...</a>
                     </article>
                     <article class="service-block">
                         <h3>Back-End Development</h3>
                         <hr>
-                        <p>
+                        <p class="home3d-service-intro">
                             Looking for a London development team that handles the nitty-gritty work your website or app
                             needs? We build back-end systems that actually work.
 
-                            <br><br>We're a UK software development company that's worked with startups, small
+                            </p>
+<details class="home3d-service-details"><summary>Full description</summary><p>We're a UK software development company that's worked with startups, small
                             businesses,
                             and larger companies. We sort out your data mess, speed things up, and secure everything
                             properly. No fancy promises – just backend work that won't fall over.
@@ -688,7 +638,7 @@ media="print" onload="this.media='all'" />
                             <br><br>Our backend developers are experts in databases and servers. Secure logins? Payment
                             processing? Complete back-end from scratch? We've got you covered.
 
-                        </p>
+                        </p></details>
                         <br>
 
                         <a class="btn focus-ring" href="/backend-development/">Read More...</a>
@@ -696,11 +646,12 @@ media="print" onload="this.media='all'" />
                     <article class="service-block">
                         <h3>AI Agency & Automation</h3>
                         <hr>
-                        <p>
+                        <p class="home3d-service-intro">
                             Artificial intelligence (AI) has moved far beyond being just a trendy term—it’s now a core
                             part of how businesses work, grow, and connect with their customers. From automating
                             everyday tasks to running personalised marketing campaigns.
-                            <br><br>
+                            </p>
+<details class="home3d-service-details"><summary>Full description</summary><p>
                             Two of the standout technologies driving this change are the AI chatbot
                             and the AI agent. They may sound similar, but each plays a distinct role, and together they
                             can completely transform how your business runs.
@@ -708,52 +659,55 @@ media="print" onload="this.media='all'" />
                             The good news? You don’t need to be a developer or data expert to take advantage of them,
                             and we can help you to integrate them into your business
                             operations quickly and affordably.
-                        </p>
+                        </p></details>
 
                         <a class="btn focus-ring" href="/ai-automation-agency/">Read More...</a>
                     </article>
                     <article class="service-block">
                         <h3>AI Workflow Automation</h3>
                         <hr>
-                        <p>
+                        <p class="home3d-service-intro">
                             Manual tasks slow down growth and create bottlenecks across sales, operations, and support.
                             We design AI-powered workflows that connect your tools, automate repetitive work, and keep
                             data moving in real time.
-                            <br><br>
+                            </p>
+<details class="home3d-service-details"><summary>Full description</summary><p>
                             From lead routing and CRM updates to proposal generation, onboarding, and internal
                             approvals,
                             our workflow automations reduce errors and free your team for higher-value work.
                             <br><br>
                             We build on trusted platforms like Make, n8n, and API-based integrations to deliver reliable
                             automations that scale with your business.
-                        </p>
+                        </p></details>
                         <a class="btn focus-ring" href="/ai-workflow-automation/">Read More...</a>
                     </article>
                     <article class="service-block">
                         <h3>Marketing Automation Services</h3>
                         <hr>
-                        <p>
+                        <p class="home3d-service-intro">
                             We help you automate the full marketing funnel with smarter campaigns, better segmentation,
                             and personalized messaging powered by AI.
-                            <br><br>
+                            </p>
+<details class="home3d-service-details"><summary>Full description</summary><p>
                             Our team sets up lead nurturing sequences, email automation, audience scoring, campaign
                             triggers,
                             and reporting dashboards so your marketing runs consistently without manual follow-up.
                             <br><br>
                             The result is faster pipeline growth, improved conversion rates, and clear visibility on
                             what drives ROI.
-                        </p>
+                        </p></details>
                         <a class="btn focus-ring" href="/marketing-automation-services/">Read More...</a>
                     </article>
                     <article class="service-block">
                         <h3>Mobile Application Development</h3>
                         <hr>
-                        <p>
+                        <p class="home3d-service-intro">
                             In today’s mobile-first world, having a dedicated mobile application is essential for
                             business success.
                             We develop custom iOS and Android apps that engage users, drive revenue, and build lasting
                             customer relationships.
-                            <br><br>
+                            </p>
+<details class="home3d-service-details"><summary>Full description</summary><p>
                             Whether you need a native iOS app, a powerful Android application, or a cross-platform
                             solution that reaches both markets,
                             our experienced mobile development team delivers high-quality apps that exceed user
@@ -763,73 +717,11 @@ media="print" onload="this.media='all'" />
                             every step of the mobile app development process.
                             Our apps achieve 3x higher conversion rates, generate significantly higher revenue, and
                             improve customer retention by 42%.
-                        </p>
+                        </p></details>
                         <br>
                         <a class="btn focus-ring" href="/mobile-applications/">Read More...</a>
                     </article>
-                    <!-- <article class="service-block">
-                        <h3>Front-End Web Development</h3>
-                        <hr>
-                        <p>
-                            Looking for a web development company in London that can help your business grow?
-                            We build websites that are easy to use, fast, and designed to get results.
-
-                            <br>As a trusted website development company in the UK, we work with startups, small
-                            businesses,
-                            and larger brands. Our goal is simple:
-                            to create websites that fit your needs and connect with your customers.
-
-                            <br>Our skilled web developers focus on making sites that are secure, responsive, and
-                            built
-                            to
-                            last. Whether you want an online shop, a business portfolio,
-                            or a custom platform, our professional website developers can bring your ideas to life.
-                        </p>
-
-                        <a class="btn focus-ring" href="devops.html">More...</a>
-                    </article>
-                    <article class="service-block">
-                        <h3>Front-End Web Development</h3>
-                        <hr>
-                        <p>
-                            Looking for a web development company in London that can help your business grow?
-                            We build websites that are easy to use, fast, and designed to get results.
-
-                            <br>As a trusted website development company in the UK, we work with startups, small
-                            businesses,
-                            and larger brands. Our goal is simple:
-                            to create websites that fit your needs and connect with your customers.
-
-                            <br>Our skilled web developers focus on making sites that are secure, responsive, and
-                            built
-                            to
-                            last. Whether you want an online shop, a business portfolio,
-                            or a custom platform, our professional website developers can bring your ideas to life.
-                        </p>
-
-                        <a class="btn focus-ring" href="devops.html">More...</a>
-                    </article>
-                    <article class="service-block">
-                        <h3>Front-End Web Development</h3>
-                        <hr>
-                        <p>
-                            Looking for a web development company in London that can help your business grow?
-                            We build websites that are easy to use, fast, and designed to get results.
-
-                            <br>As a trusted website development company in the UK, we work with startups, small
-                            businesses,
-                            and larger brands. Our goal is simple:
-                            to create websites that fit your needs and connect with your customers.
-
-                            <br>Our skilled web developers focus on making sites that are secure, responsive, and
-                            built
-                            to
-                            last. Whether you want an online shop, a business portfolio,
-                            or a custom platform, our professional website developers can bring your ideas to life.
-                        </p>
-
-                        <a class="btn focus-ring" href="devops.html">More...</a>
-                    </article> -->
+                    
                 </section>
                 <!-- <div class="hero-cta services-cta">
                     <a class="btn focus-ring" href="/contacts/">GET A QUOTE</a>
@@ -889,7 +781,7 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.js?v=20261205-mobile-smooth-1" defer></script>
+    <script src="/scripts/scripts.js?v=20261205-performance-1" defer></script>
     <script>
         window.addEventListener('load', function () {
             window.setTimeout(function () {
@@ -900,7 +792,7 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-card-text-1';
+                    home3d.src = '/scripts/home3d.js?v=20261205-performance-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

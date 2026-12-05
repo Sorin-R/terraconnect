@@ -1030,7 +1030,7 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     z-index: -1;
     fill: none;
     stroke: none;
-    filter: drop-shadow(0 0 4px #f18701b3) drop-shadow(0 0 10px #f35b0459);
+    filter: drop-shadow(0 0 4px #f18701b3);
     opacity: 0;
     animation: home3d-ring-reveal 1.2s ease-out forwards;
 }

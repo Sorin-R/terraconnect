@@ -370,7 +370,8 @@
             icon.setAttribute('role', 'button');
             icon.setAttribute('tabindex', '0');
             icon.setAttribute('aria-haspopup', 'dialog');
-            icon.setAttribute('aria-label', `Learn more about ${info.title}`);
+            const visibleLabel = icon.querySelector('h3')?.textContent.trim() || info.title;
+            icon.setAttribute('aria-label', `${visibleLabel} — learn more`);
 
             icon.addEventListener('click', () => openModal(techKey, icon));
             icon.addEventListener('keydown', event => {
@@ -577,7 +578,7 @@
         else header.classList.remove('scrolled');
     }
     window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
+    requestAnimationFrame(() => requestAnimationFrame(updateHeader));
 
     /* =======================
      Hero entrance animations
@@ -604,6 +605,7 @@
     // window.addEventListener('resize', runHeroAnimations);
 
     document.addEventListener('DOMContentLoaded', () => {
+        if (document.documentElement.classList.contains('home3d-boot')) return;
         const heroH1 = document.querySelector('.hero-h1');
         const heroP = document.querySelector('.hero-p');
 
@@ -706,6 +708,7 @@
     // })();
 
     (function () {
+        if (document.documentElement.classList.contains('home3d-boot')) return;
         const breakpoint = 1024; // desktop only
 
         // If we're on mobile, exit immediately (no scroll handler at all)
@@ -997,10 +1000,20 @@
     // Progressive enhancement can take over without leaving the flat carousel's
     // handlers or resize observer running. Flat/reduced-motion loads use it as-is.
     if (carouselWrap && prevBtn && nextBtn) {
-        let flat = initFlatCarousel();
+        let flat = null, enhanced = false;
+        const ensureFlat = () => {
+            if (!flat && !enhanced) flat = initFlatCarousel();
+        };
+        const catalog = carouselWrap.closest('#catalog');
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); ensureFlat(); }
+        }, { rootMargin: '600px 0px' });
+        observer.observe(catalog);
+        catalog.addEventListener('focusin', ensureFlat);
+        catalog.addEventListener('pointerdown', ensureFlat, { passive: true });
         window.tcHomeFlatCarousel = {
-            pause() { const index = flat.index; flat.stop(); return index; },
-            resume(index = 0) { flat.stop(); flat = initFlatCarousel(index); },
+            pause() { enhanced = true; observer.disconnect(); const index = flat ? flat.index : 0; if (flat) flat.stop(); return index; },
+            resume(index = 0) { enhanced = false; if (flat) flat.stop(); flat = initFlatCarousel(index); },
         };
     }
 

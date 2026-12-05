@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-card-text-1';
+    sheet.href = '/styles/home3d.css?v=20261205-performance-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -132,7 +132,8 @@
             height = background.clientHeight;
             scrollRange = Math.max(1, root.scrollHeight - innerHeight);
             const position = getComputedStyle(document.body).backgroundPosition;
-            for (const photo of photos) photo.style.backgroundPosition = position;
+            const source = getComputedStyle(document.body).backgroundImage;
+            for (const photo of photos) { photo.style.backgroundPosition = position; photo.style.backgroundImage = source; }
             if (!lowPower) dpr = Math.min(devicePixelRatio || 1, 2);
         }
         function stop() {
@@ -265,31 +266,102 @@
 
     // Only the decorative smoke is drawn here. The photograph and every word
     // remain separate HTML layers; this shader never samples the bridge.
+    function createMainHeroSmoke(canvas, vertexSource, fragmentSource) {
+        let gl, program, buffer; const shaders = [];
+        try {
+            gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false,
+                stencil: false, premultipliedAlpha: false, powerPreference: 'low-power' });
+            if (!gl) return null;
+            const compile = (type, source) => {
+                const shader = gl.createShader(type); shaders.push(shader);
+                gl.shaderSource(shader, source); gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error('Smoke shader unavailable');
+                return shader;
+            };
+            program = gl.createProgram();
+            gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+            gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+            gl.linkProgram(program);
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Smoke program unavailable');
+            gl.useProgram(program); buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+            const position = gl.getAttribLocation(program, 'position');
+            gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+            const uniforms = Object.fromEntries(['resolution','ring','time','ringRadius','wakes[0]']
+                .map(name => [name, gl.getUniformLocation(program, name)]));
+            gl.uniform1f(gl.getUniformLocation(program, 'ringRim'), 0);
+            canvas.dataset.smokeRenderer = 'main';
+            return {
+                resize(width, height, scale, center) {
+                    if (canvas.width !== width || canvas.height !== height) {
+                        canvas.width = width; canvas.height = height; gl.viewport(0, 0, width, height);
+                    }
+                    gl.uniform2f(uniforms.resolution, width, height); gl.uniform2f(uniforms.ring, scale, center);
+                },
+                draw(time, radius, wakes) {
+                    gl.uniform1f(uniforms.time, time); gl.uniform1f(uniforms.ringRadius, radius);
+                    gl.uniform4fv(uniforms['wakes[0]'], wakes); gl.drawArrays(gl.TRIANGLES, 0, 6);
+                },
+                destroy() { shaders.forEach(s => gl.deleteShader(s)); gl.deleteBuffer(buffer); gl.deleteProgram(program); }
+            };
+        } catch (_) {
+            if (gl) { shaders.forEach(s => gl.deleteShader(s)); if (buffer) gl.deleteBuffer(buffer); if (program) gl.deleteProgram(program); }
+            return null;
+        }
+    }
+
+    function createHeroSmokeRenderer(canvas, vertex, fragment, replaceCanvas, lost) {
+        if (!canvas.transferControlToOffscreen || typeof Worker === 'undefined')
+            return createMainHeroSmoke(canvas, vertex, fragment);
+        let worker = null, fallback = null, size = null, lastFrame = null, closed = false, transferred = false;
+        const useFallback = () => {
+            if (closed || fallback) return;
+            if (worker) { worker.terminate(); worker = null; }
+            if (transferred) {
+                const next = canvas.cloneNode(false); canvas.replaceWith(next); canvas = next; replaceCanvas(next);
+            }
+            fallback = createMainHeroSmoke(canvas, vertex, fragment);
+            if (!fallback) { lost(); return; }
+            if (size) fallback.resize(size.width, size.height, size.scale, size.center);
+            if (lastFrame) fallback.draw(lastFrame.time, lastFrame.radius, lastFrame.wakes);
+        };
+        try {
+            worker = new Worker('/scripts/hero-smoke-worker.js?v=20261205-performance-1');
+            const offscreen = canvas.transferControlToOffscreen(); transferred = true;
+            worker.onmessage = event => {
+                if (event.data.type === 'unsupported') useFallback();
+                else if (event.data.type === 'lost') lost();
+                else if (event.data.type === 'ready') canvas.dataset.smokeRenderer = 'worker';
+            };
+            worker.onerror = event => { event.preventDefault(); useFallback(); };
+            worker.postMessage({ type: 'init', canvas: offscreen, vertex, fragment }, [offscreen]);
+        } catch (_) { useFallback(); }
+        return {
+            resize(width, height, scale, center) {
+                size = { width, height, scale, center };
+                if (fallback) fallback.resize(width, height, scale, center);
+            },
+            draw(time, radius, wakes) {
+                lastFrame = { time, radius, wakes };
+                if (closed || !size) return;
+                if (fallback) fallback.draw(time, radius, wakes);
+                else if (worker) worker.postMessage({ type: 'frame', size, time, radius, wakes });
+            },
+            destroy() { closed = true; if (worker) worker.terminate(); if (fallback) fallback.destroy(); }
+        };
+    }
+
     function enhanceHero(hero) {
         if (!hero) return () => {};
         const ctx = restContext();
-        const canvas = document.createElement('canvas');
+        let canvas = document.createElement('canvas');
         canvas.className = 'home3d-hero-smog';
         canvas.setAttribute('aria-hidden', 'true');
         canvas.setAttribute('inert', '');
-        const gl = canvas.getContext('webgl2', { alpha: true, antialias: false,
-            depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'low-power' });
-        if (!gl) return () => {};
-        const shaders = [];
-        const compile = (type, source) => {
-            const shader = gl.createShader(type);
-            shaders.push(shader);
-            gl.shaderSource(shader, source); gl.compileShader(shader);
-            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error('smog shader');
-            return shader;
-        };
-        let program, buffer;
-        try {
-            program = gl.createProgram();
-            gl.attachShader(program, compile(gl.VERTEX_SHADER, `#version 300 es
+        const vertexSource = `#version 300 es
                 in vec2 position;
-                void main(){gl_Position=vec4(position,0.,1.);}`));
-            gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `#version 300 es
+                void main(){gl_Position=vec4(position,0.,1.);}`;
+        const fragmentSource = `#version 300 es
                 precision highp float;
                 uniform vec2 resolution;
                 uniform vec2 ring;
@@ -348,20 +420,12 @@
                         +mix(vec3(.463,.471,.929),vec3(.945,.529,.004),clamp(wake*.3,0.,.3))*pointerFog*3.*max(.3,readingArea);
                     float alpha=clamp(max(max(light.r,light.g),light.b),0.,.88);
                     color=vec4(light,alpha);
-                }`));
-            gl.linkProgram(program);
-            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('smog program');
-            gl.useProgram(program);
-            buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
-            const position = gl.getAttribLocation(program, 'position');
-            gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-        } catch (_) {
-            shaders.forEach(shader => gl.deleteShader(shader));
-            if (program) gl.deleteProgram(program);
-            if (buffer) gl.deleteBuffer(buffer);
-            return () => {};
-        }
+                }`;
+        const renderer = createHeroSmokeRenderer(canvas, vertexSource, fragmentSource, node => {
+            canvas = node;
+            ctx.on(canvas, 'webglcontextlost', e => { e.preventDefault(); ctx.destroy(); });
+        }, () => ctx.destroy());
+        if (!renderer) return () => {};
         ctx.mark(hero, 'home3d-hero'); ctx.mark(root, 'home3d-atmosphere');
         ctx.store(hero);
         const originalHero = [...hero.childNodes];
@@ -427,10 +491,10 @@
             const profiles = [1, -1].map(balance => {
                 let path = '';
                 for (const side of [1, -1]) {
-                    const step = side * Math.PI * 2 / 48;
+                    const step = side * Math.PI * 2 / 16;
                     let a = side === 1 ? 0 : Math.PI * 2, p = point(a, side, balance);
                     path += (side === 1 ? 'M' : 'L') + xy(p.x, p.y);
-                    for (let i = 0; i < 48; i++) {
+                    for (let i = 0; i < 16; i++) {
                         const q = point(a + step, side, balance);
                         path += 'C' + xy(p.x + p.dx * step / 3, p.y + p.dy * step / 3) + ' ' +
                             xy(q.x - q.dx * step / 3, q.y - q.dy * step / 3) + ' ' + xy(q.x, q.y);
@@ -442,12 +506,6 @@
             ringBand.setAttribute('d', profiles[0]);
             bandMorph.setAttribute('values', profiles[0] + ';' + profiles[1] + ';' + profiles[0]);
         };
-        const sizeUniform = gl.getUniformLocation(program, 'resolution');
-        const ringUniform = gl.getUniformLocation(program, 'ring');
-        const radiusUniform = gl.getUniformLocation(program, 'ringRadius');
-        gl.uniform1f(gl.getUniformLocation(program, 'ringRim'), 0);
-        const timeUniform = gl.getUniformLocation(program, 'time');
-        const wakesUniform = gl.getUniformLocation(program, 'wakes[0]');
         const wakeData = new Float32Array(32);
         const wakes = Array.from({ length: 8 }, () => ({ x: 0, y: 0, born: -100, strength: 0 }));
         let frame = 0, visible = false, previous = 0, age = 0, drawn = 0;
@@ -545,12 +603,7 @@
             age += dt;
             previous = drawn = now;
             if (layoutDirty) {
-                if (canvas.width !== wantedWidth || canvas.height !== wantedHeight) {
-                    canvas.width = wantedWidth; canvas.height = wantedHeight;
-                    gl.viewport(0, 0, wantedWidth, wantedHeight);
-                }
-                gl.uniform2f(sizeUniform, wantedWidth, wantedHeight);
-                gl.uniform2f(ringUniform, ringSize * scale, (ringCenter + headerInset) * scale);
+                renderer.resize(wantedWidth, wantedHeight, ringSize * scale, (ringCenter + headerInset) * scale);
                 layoutDirty = false;
             }
             for (let i = 0; i < wakes.length; i++) {
@@ -558,12 +611,7 @@
                 wakeData[i * 4] = mark.x; wakeData[i * 4 + 1] = mark.y;
                 wakeData[i * 4 + 2] = mark.strength * Math.exp(-(now / 1000 - mark.born) * 2.4);
             }
-            gl.uniform1f(timeUniform, age);
-            // Change the radius inside the shader, never the canvas scale.
-            // A smooth curve has no thresholds or size jumps during scrolling.
-            gl.uniform1f(radiusUniform, radius);
-            gl.uniform4fv(wakesUniform, wakeData);
-            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            renderer.draw(age, radius, wakeData);
         };
         const wake = () => {
             cancelAnimationFrame(frame); frame = 0; previous = drawn = geometryTime = 0;
@@ -605,7 +653,7 @@
         ctx.cleanups.push(() => {
             cancelAnimationFrame(frame); observer.disconnect(); size.disconnect(); canvas.remove();
             if (ringSvg) ringSvg.remove();
-            shaders.forEach(shader => gl.deleteShader(shader)); gl.deleteBuffer(buffer); gl.deleteProgram(program);
+            renderer.destroy();
         });
         measure();
         return () => ctx.destroy();
@@ -1479,8 +1527,6 @@
             ctx.store(card);
             const originalNodes = [...card.childNodes];
             const heading = card.querySelector('h3');
-            const description = card.querySelector('p');
-            const paragraphNodes = [...description.childNodes];
             const link = card.querySelector('a');
             const header = document.createElement('div');
             header.className = 'home3d-service-header';
@@ -1488,6 +1534,18 @@
             art.classList.add('home3d-service-art');
             header.append(heading, art);
             card.prepend(header);
+            const existingDetails = card.querySelector('.home3d-service-details');
+            if (existingDetails) {
+                solidServiceArtwork(art);
+                ctx.on(existingDetails, 'toggle', () => card.classList.toggle('home3d-service-expanded', existingDetails.open));
+                ctx.cleanups.push(() => {
+                    card.classList.remove('home3d-service-expanded');
+                    card.replaceChildren(...originalNodes);
+                });
+                return;
+            }
+            const description = card.querySelector('p');
+            const paragraphNodes = [...description.childNodes];
             const intro = document.createElement('p');
             intro.className = 'home3d-service-intro';
             // Move the existing opening paragraph, rather than cloning or
@@ -1821,7 +1879,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-card-text-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-performance-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }

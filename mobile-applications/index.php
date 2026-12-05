@@ -8,11 +8,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- Preconnect / DNS Prefetch -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- More specific keywords based on content -->
@@ -39,9 +35,9 @@
         integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usznumpJZHc8y+WMpmWMvKbmksZLIylc9KIosN7aDMa2sTr7QvoQoP37FeO+KA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-menu-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-menu-1" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-performance-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-performance-1" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.css?v=20261205-performance-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 </head>
@@ -580,7 +576,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.js?v=20261205-mobile-menu-1" defer></script>
+    <script src="/scripts/scripts.js?v=20261205-performance-1" defer></script>
 
 </body>
 

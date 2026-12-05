@@ -4,12 +4,7 @@
 <head><meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <title>Portfolio — Terra Connect | AI Agency in London</title>
@@ -42,17 +37,15 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.css?v=20261205-mobile-menu-1" as="style" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-        media="print" onload="this.media='all'" />
+    <link rel="preload" href="/styles/index.css?v=20261205-performance-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-menu-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-menu-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-performance-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-performance-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.css?v=20261205-performance-1" />
 
     <script type="application/ld+json">
         {
@@ -78,8 +71,6 @@ media="print" onload="this.media='all'" />
         connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com https://app.chatwoot.com;
         " />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 
 <body>
@@ -229,7 +220,7 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.js?v=20261205-mobile-menu-1"></script>
+    <script src="/scripts/scripts.js?v=20261205-performance-1"></script>
 </body>
 
 </html>

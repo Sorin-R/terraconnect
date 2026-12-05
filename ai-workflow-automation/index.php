@@ -5,12 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <title>Workflow Automation Services in the UK | Terra Connect</title>
@@ -42,16 +37,14 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.css?v=20261205-mobile-menu-1" as="style" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-        media="print" onload="this.media='all'" />
+    <link rel="preload" href="/styles/index.css?v=20261205-performance-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-menu-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-menu-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-performance-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-performance-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-workflow-automation.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/pages/ai-workflow-automation.css?v=20261205-performance-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -333,7 +326,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.js?v=20261205-mobile-menu-1" defer></script>
+    <script src="/scripts/scripts.js?v=20261205-performance-1" defer></script>
 </body>
 
 </html>
