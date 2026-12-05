@@ -52,7 +52,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-2" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-3" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -64,10 +64,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/frontend-development.css?v=20261205-original-blue-2" />
+    <link rel="stylesheet" href="/styles/pages/frontend-development.css?v=20261205-original-blue-3" />
 
     <!-- Structured Data for Service Page -->
     <script type="application/ld+json">

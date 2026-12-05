@@ -32,14 +32,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-2" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-3" as="style" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-quality-assurance.css?v=20261205-original-blue-2" />
+    <link rel="stylesheet" href="/styles/pages/process-quality-assurance.css?v=20261205-original-blue-3" />
 
     <script type="application/ld+json">
     {

@@ -52,7 +52,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-2" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-3" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -64,10 +64,16 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-2" media="(max-width: 1024px)" />
+    <script>
+        if (!new URLSearchParams(location.search).has('flat') &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !(navigator.connection && navigator.connection.saveData))
+            document.documentElement.classList.add('home3d-boot');
+    </script>
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-original-blue-2" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-original-blue-3" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -248,9 +254,10 @@ media="print" onload="this.media='all'" />
         <main id="main">
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
+                <div class="hero-content">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1">
-                        Ai Agency & Digital Solutions that <br /> Drive Growth for <br /> Startups & Businesses
+                        <span class="home3d-hero-title-line">Ai Agency &amp; Digital </span><span class="home3d-hero-title-line">Solutions that </span><br /><span class="home3d-hero-title-line">Drive Growth for </span><br /><span class="home3d-hero-title-line">Startups &amp; Businesses</span>
                     </h1>
                     <div class="hero-p-background">
                         <p class="hero-p">
@@ -264,6 +271,7 @@ media="print" onload="this.media='all'" />
                 <div class="hero-cta">
                     <a class="btn focus-ring" href="/get-a-quote/">GET A QUOTE</a>
                     <a class="btn secondary focus-ring" href="/about-us/">KNOW MORE</a>
+                </div>
                 </div>
             </section>
 
@@ -891,15 +899,13 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-original-blue-2';
+                    home3d.src = '/scripts/home3d.js?v=20261205-original-blue-3';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }
-                // The hero atmosphere starts after the page loads, including
-                // on phones. Give critical rendering idle time first.
-                if ('requestIdleCallback' in window)
-                    window.requestIdleCallback(activateHome3d, { timeout: 1500 });
-                else window.setTimeout(activateHome3d, 300);
+                // The static hero already has its final layout. Start the
+                // decorative layer after load without an extra idle delay.
+                activateHome3d();
             }, 0);
         }, { once: true });
     </script>

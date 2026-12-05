@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-original-blue-2';
+    sheet.href = '/styles/home3d.css?v=20261205-original-blue-3';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -370,6 +370,7 @@
         for (const node of originalHeading) {
             if (node.nodeType !== Node.TEXT_NODE) { titleLines.push(node); continue; }
             const text = node.textContent;
+            if (!text.trim()) continue;
             const split = text.indexOf('Solutions that');
             const parts = split > 0 ? [text.slice(0, split), text.slice(split)] : [text];
             for (const part of parts) {
@@ -380,10 +381,8 @@
         }
         heading.replaceChildren(...titleLines);
         ctx.cleanups.push(() => heading.replaceChildren(...originalHeading));
-        const content = document.createElement('div');
-        content.className = 'home3d-hero-content';
-        content.append(hero.querySelector('.hero-text'), hero.querySelector('.hero-cta'));
-        hero.appendChild(content);
+        const content = hero.querySelector('.hero-content');
+        ctx.mark(content, 'home3d-hero-content');
         ctx.cleanups.push(() => hero.replaceChildren(...originalHero));
         hero.prepend(canvas);
         const sizeUniform = gl.getUniformLocation(program, 'resolution');
@@ -395,8 +394,8 @@
         const wakes = Array.from({ length: 8 }, () => ({ x: 0, y: 0, born: -100, strength: 0 }));
         let frame = 0, visible = false, previous = 0, age = 0, drawn = 0;
         let wantedWidth = 1, wantedHeight = 1, cssWidth = 0, ringSize = 980, scale = 1;
-        let layoutDirty = true, lastPointer = null, lastWake = -100;
-        let headerInset = 0, ringCenter = 400, radius = .397, lastTitleSize = -1, titleFactor = .064;
+        let layoutDirty = true, lastPointer = null, lastWake = -100, lastViewportHeight = 0;
+        let headerInset = 0, ringCenter = 400, radius = .397, lastTitleSize = -1, titleFactor = .064, bodySize = 18;
         const updateGeometry = () => {
             if (ctx.closed) return;
             // One scroll position drives both the HTML and shader geometry.
@@ -409,7 +408,7 @@
             const ratio = radius / .397;
             hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
             hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-body-size', ((phone.matches ? 16 : 18) * ratio).toFixed(2) + 'px');
+            hero.style.setProperty('--hero-body-size', (bodySize * ratio).toFixed(2) + 'px');
             hero.style.setProperty('--hero-group-gap', ((phone.matches ? (cssWidth <= 360 ? 6 : 12) : 24) * ratio).toFixed(2) + 'px');
             hero.style.setProperty('--hero-button-size', ((phone.matches ? 14 : 18) * ratio).toFixed(2) + 'px');
             hero.style.setProperty('--hero-button-width', ((phone.matches ? (cssWidth <= 360 ? 100 : 108) : 180) * ratio).toFixed(2) + 'px');
@@ -420,13 +419,14 @@
         };
         const measure = () => {
             if (ctx.closed) return;
-            if (hero.clientWidth === cssWidth) return;
+            const viewportHeight = root.clientHeight || innerHeight;
+            if (hero.clientWidth === cssWidth && (phone.matches || viewportHeight === lastViewportHeight)) return;
             cssWidth = hero.clientWidth;
+            lastViewportHeight = viewportHeight;
             // Cover the whole hero. Height is stable during headline shrink,
             // and the ring uses one pixel scale for both axes of this plane.
             headerInset = Math.max(0, hero.getBoundingClientRect().top + scrollY);
-            const viewportHeight = root.clientHeight || innerHeight;
-            const sceneHeight = Math.max(phone.matches ? 620 : 800, Math.min(980, viewportHeight - headerInset));
+            const sceneHeight = Math.max(1, Math.min(980, viewportHeight - headerInset));
             ringCenter = sceneHeight / 2;
             hero.style.setProperty('--hero-scene-height', sceneHeight + 'px');
             const cssHeight = Math.max(980, hero.clientHeight + headerInset);
@@ -435,9 +435,13 @@
             scale = Math.min(1, (phone.matches ? 320 : 980) / cssWidth);
             wantedWidth = Math.max(1, Math.round(cssWidth * scale));
             wantedHeight = Math.max(1, Math.round(cssHeight * scale));
-            ringSize = Math.min(980, cssWidth * (phone.matches ? 1.24 : 1.15));
+            const initialDiameter = Math.max(1, Math.min(
+                Math.min(980, cssWidth * (phone.matches ? 1.24 : 1.15)) * .794 * .94,
+                cssWidth - 32, sceneHeight - 32));
+            ringSize = initialDiameter / .794;
+            bodySize = phone.matches ? Math.min(16, Math.max(1, sceneHeight - 32) * .04) :
+                Math.min(18, Math.max(1, sceneHeight - 32) * 18 / 778.12);
             titleFactor = phone.matches ? (cssWidth <= 360 ? .057 : .06) : .064;
-            const initialDiameter = ringSize * .794;
             hero.style.setProperty('--hero-ring-center', ringCenter + 'px');
             hero.style.setProperty('--hero-title-size', (ringSize * radius * 2 * titleFactor).toFixed(2) + 'px');
             hero.style.setProperty('--hero-title-width', (ringSize * radius * 1.6).toFixed(2) + 'px');
@@ -483,6 +487,7 @@
         const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; wake(); });
         observer.observe(hero);
         const size = new ResizeObserver(measure); size.observe(hero);
+        ctx.on(window, 'resize', measure, { passive: true });
         ctx.on(window, 'scroll', updateGeometry, { passive: true });
         ctx.on(document, 'visibilitychange', wake);
         ctx.on(window, 'pagehide', () => { visible = false; wake(); });
@@ -1693,7 +1698,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-original-blue-2';
+        replacement.src = '/scripts/home3d.js?v=20261205-original-blue-3';
         replacement.async = true;
         document.body.appendChild(replacement);
     }
