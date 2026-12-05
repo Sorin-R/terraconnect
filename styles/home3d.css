@@ -1013,7 +1013,6 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     opacity: 0;
     animation: home3d-ring-reveal 1.2s ease-out forwards;
 }
-.home3d-hero-ring circle { stroke: #ffce63; stroke-width: 1; opacity: .65; }
 @keyframes home3d-ring-reveal { to { opacity: 1; } }
 .home3d-hero .hero-text { position: static; padding: 0; margin: 0; gap: var(--hero-group-gap, 24px); width: 100%; }
 .home3d-hero .hero-h1 {

@@ -900,7 +900,7 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-hero-fire-pulse-1';
+                    home3d.src = '/scripts/home3d.js?v=20261205-hero-fire-pulse-2';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

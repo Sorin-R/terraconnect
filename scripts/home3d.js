@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-hero-fire-pulse-1';
+    sheet.href = '/styles/home3d.css?v=20261205-hero-fire-pulse-2';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -414,11 +414,13 @@
             canvas.after(ringSvg);
         }
         const paintFireBand = radius => {
-            // Two stationary profiles trade thickness between top and bottom.
+            // Stationary profiles trade thickness on both opposing axes.
             // Matching cubic commands morph evenly, without rotating the ring.
             const point = (angle, side, balance) => {
                 const s = Math.sin(angle), c = Math.cos(angle);
-                const r = radius + side * (6 - 4 * s * balance) / 2, slope = -side * 2 * c * balance;
+                const weight = c * c * c - s * s * s;
+                const r = radius + side * (6 + 4 * weight * balance) / 2;
+                const slope = -side * 6 * s * c * (c + s) * balance;
                 return { x: r * c, y: r * s, dx: slope * c - r * s, dy: slope * s + r * c };
             };
             const xy = (x, y) => x.toFixed(3) + ' ' + y.toFixed(3);
@@ -1803,7 +1805,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-hero-fire-pulse-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-hero-fire-pulse-2';
         replacement.async = true;
         document.body.appendChild(replacement);
     }
