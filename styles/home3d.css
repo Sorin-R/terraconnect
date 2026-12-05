@@ -121,7 +121,7 @@ html.has-3d #catalog { isolation: isolate; }
     filter: drop-shadow(0 0 4px rgba(25, 15, 65, 0.3));
 }
 
-.home3d-particle-process { isolation: isolate; }
+.home3d-particle-process { isolation: isolate; touch-action: pan-y pinch-zoom; }
 .home3d-process-particles {
     position: absolute;
     inset: 0;
@@ -512,6 +512,23 @@ body.home3d-camera-page { overflow-x: clip !important; }
 #catalog.home3d-catalog .home3d-dragging,
 #catalog.home3d-catalog .home3d-dragging * { cursor: grabbing; user-select: none; }
 @media (max-width: 1024px) {
+    .has-home3d-ui .mobile-align-blocks {
+        overflow: visible;
+        padding: 32px 16px 48px;
+    }
+    .has-home3d-ui .mobile-align-blocks .home3d-tile {
+        width: min(125px, calc((100vw - 64px) / 2.6));
+        height: min(125px, calc((100vw - 64px) / 2.6));
+    }
+    #catalog.home3d-catalog .home3d-catalog-stage {
+        grid-template-rows: auto minmax(0, 1fr) 106px;
+    }
+    #catalog.home3d-catalog .home3d-catalog-controls {
+        position: relative;
+        inset: auto;
+        grid-row: 3;
+    }
+    #catalog.home3d-catalog #carouselWrap { top: 50%; }
     #catalog.home3d-catalog .holl { padding: 18px 18px 12px; gap: 12px; }
     #catalog.home3d-catalog .holl h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
     #catalog.home3d-catalog .holl .btn { padding: 10px 12px !important; }
@@ -946,6 +963,7 @@ html.home3d-paused .home3d-service-orbit { animation-play-state: paused; }
     clip-path: inset(-160px 0 0);
     padding: 0;
     min-height: var(--hero-scene-height, 816px);
+    touch-action: pan-y pinch-zoom;
 }
 html.home3d-atmosphere #site-header:not(.scrolled) {
     background: transparent !important;

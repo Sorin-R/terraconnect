@@ -52,7 +52,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-original-blue-3" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-mobile-fixes-1" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -70,10 +70,10 @@ media="print" onload="this.media='all'" />
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-original-blue-3" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-original-blue-3" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-fixes-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-fixes-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-original-blue-3" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-mobile-fixes-1" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -899,7 +899,7 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-original-blue-3';
+                    home3d.src = '/scripts/home3d.js?v=20261205-mobile-fixes-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

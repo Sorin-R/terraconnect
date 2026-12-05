@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-original-blue-3';
+    sheet.href = '/styles/home3d.css?v=20261205-mobile-fixes-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -492,8 +492,7 @@
         ctx.on(document, 'visibilitychange', wake);
         ctx.on(window, 'pagehide', () => { visible = false; wake(); });
         ctx.on(window, 'pageshow', () => { visible = hero.getBoundingClientRect().bottom > 0; wake(); });
-        ctx.on(window, 'pointermove', e => {
-            if (!pointer.matches || e.pointerType === 'touch') return;
+        const disturbSmog = e => {
             const area = hero.getBoundingClientRect();
             if (e.clientY < Math.max(0, area.top - headerInset) || e.clientY > area.bottom) return;
             const r = canvas.getBoundingClientRect();
@@ -505,7 +504,15 @@
             wakes.pop();
             wakes.unshift({ x, y, born: stamp, strength: Math.min(1, .45 + distance * 8) });
             lastPointer = { x, y }; lastWake = stamp;
+        };
+        ctx.on(window, 'pointermove', e => {
+            if (pointer.matches && e.pointerType !== 'touch') disturbSmog(e);
         }, { passive: true });
+        for (const event of ['touchstart', 'touchmove']) ctx.on(window, event, e => {
+            const touch = e.touches[0];
+            if (touch) disturbSmog(touch);
+        }, { passive: true });
+        ctx.on(window, 'touchend', () => { lastPointer = null; }, { passive: true });
         ctx.on(document, 'pointerleave', () => { lastPointer = null; });
         ctx.on(canvas, 'webglcontextlost', e => { e.preventDefault(); ctx.destroy(); });
         ctx.cleanups.push(() => {
@@ -790,22 +797,30 @@
             }
             if(busy)frame=requestAnimationFrame(draw);else last=0;
         }
-        states.forEach(state=>{
-            const disturb=e=>{
-                if(!pointer.matches||e.pointerType==='touch'||state.tile.contains(document.activeElement))return;
+        const disturbTile=(state,e,touch=false)=>{
+                if(!touch&&(!pointer.matches||e.pointerType==='touch'||state.tile.contains(document.activeElement)))return;
                 const r=state.tile.getBoundingClientRect();
                 const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
-                const x=(dx+dy)*Math.SQRT1_2,y=(-dx+dy)*Math.SQRT1_2,radius=state.tile.offsetWidth*.13,now=performance.now();
+                const x=(dx+dy)*Math.SQRT1_2,y=(-dx+dy)*Math.SQRT1_2,radius=state.tile.offsetWidth*(touch?.18:.13),now=performance.now();
                 state.brushes=state.brushes.filter(brush=>now-brush.start<1000);
                 const near=state.brushes.find(brush=>Math.hypot(brush.x-x,brush.y-y)<radius*.65);
                 if(near){near.x+=(x-near.x)*.6;near.y+=(y-near.y)*.6;if(now-near.start>50)near.start=now-50;}
                 else{if(state.brushes.length===6)state.brushes.shift();state.brushes.push({x,y,radius,start:now});}
                 state.tile.classList.add('home3d-disintegrating');wake();
-            };
+        };
+        states.forEach(state=>{
+            const disturb=e=>disturbTile(state,e);
             ctx.on(state.tile,'pointerenter',disturb);ctx.on(state.tile,'pointermove',disturb,{passive:true});
             ctx.on(state.tile,'focusin',()=>{reset(state);wake(true);});
-            ctx.on(state.tile,'pointerdown',()=>{reset(state);wake(true);});
+            ctx.on(state.tile,'pointerdown',e=>{if(e.pointerType!=='touch'){reset(state);wake(true);}});
         });
+        for(const event of ['touchstart','touchmove'])ctx.on(scene,event,e=>{
+            const touch=e.touches[0];if(!touch)return;
+            const hit=document.elementFromPoint(touch.clientX,touch.clientY);
+            const tile=hit&&hit.closest('.home3d-tile');
+            const state=states.find(state=>state.tile===tile);
+            if(state)disturbTile(state,touch,true);
+        },{passive:true});
         const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)resetAll();else wake();});
         observer.observe(section);
         const size=new ResizeObserver(measure);size.observe(section);
@@ -1027,8 +1042,8 @@
             const inset = Math.ceil(header ? header.getBoundingClientRect().bottom + 8 : 80);
             const copyHeight = stage.querySelector('.holl').offsetHeight;
             const available = innerHeight - inset;
-            const minimum = copyHeight + cardHeight + 106;
-            pinned = available >= minimum;
+            const minimum = copyHeight + cardHeight + 106 + (phone.matches ? 64 : 0);
+            pinned = !phone.matches && available >= minimum;
             stageHeight = Math.max(available, minimum);
             travel = pinned ? (phone.matches ? 2300 : 3100) : 1;
             catalog.classList.toggle('home3d-catalog-unpinned', !pinned);
@@ -1037,7 +1052,7 @@
             catalog.style.height = (stageHeight + (pinned ? travel : 0)) + 'px';
             top = catalog.getBoundingClientRect().top + scrollY - inset;
             progress = clamp((scrollY - top) / travel);
-            hint.textContent = pinned ? 'Scroll to explore' : 'Drag to explore';
+            hint.textContent = phone.matches ? 'Swipe to explore' : pinned ? 'Scroll to explore' : 'Drag to explore';
             if (!state) state = target();
             visible = catalog.getBoundingClientRect().top < innerHeight && catalog.getBoundingClientRect().bottom > 0;
             wake();
@@ -1223,6 +1238,10 @@
             if (setup) { jobs.delete(el); active.push(setup(el)); }
         };
         let observer;
+        // Prepare disclosure layout before the reader reaches Services. Moving
+        // its long paragraphs while it is on screen can shift the scroll anchor.
+        const services = document.querySelector('.services-home');
+        if (services) activate(services);
         if ('IntersectionObserver' in window) {
             observer = new IntersectionObserver(entries => {
                 for (const entry of entries) if (entry.isIntersecting) {
@@ -1698,7 +1717,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-original-blue-3';
+        replacement.src = '/scripts/home3d.js?v=20261205-mobile-fixes-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }
