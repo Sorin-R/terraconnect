@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-hero-fullheight-1';
+    sheet.href = '/styles/home3d.css?v=20261205-hero-fire-pulse-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -388,7 +388,7 @@
         hero.prepend(canvas);
         // Keep the rim independent of the slower smoke shader on every screen.
         // Its actual SVG radius changes, so it always remains a true circle.
-        let ringSvg = null, ringCircle = null, ringBand = null, ringOrigin = null;
+        let ringSvg = null, ringCircle = null, ringBand = null, ringOrigin = null, bandMorph = null;
         {
             const ns = 'http://www.w3.org/2000/svg';
             ringSvg = document.createElementNS(ns, 'svg');
@@ -400,42 +400,45 @@
                 '<stop offset=".55" stop-color="#F18701"/><stop offset=".8" stop-color="#F35B04"/>' +
                 '<stop offset="1" stop-color="#b92713"/></linearGradient></defs>';
             ringOrigin = document.createElementNS(ns, 'g');
-            const orbit = document.createElementNS(ns, 'g');
-            orbit.classList.add('home3d-ring-fire-orbit');
             ringBand = document.createElementNS(ns, 'path');
             ringBand.classList.add('home3d-ring-fire-band');
             ringBand.setAttribute('fill', 'url(#home3d-hero-fire)');
-            const spin = document.createElementNS(ns, 'animateTransform');
-            for (const [key, value] of Object.entries({ attributeName: 'transform', type: 'rotate',
-                from: '0 0 0', to: '360 0 0', dur: '7s', repeatCount: 'indefinite' })) spin.setAttribute(key, value);
-            orbit.append(ringBand, spin);
-            ringOrigin.appendChild(orbit);
+            bandMorph = document.createElementNS(ns, 'animate');
+            for (const [key, value] of Object.entries({ attributeName: 'd', dur: '5.6s',
+                repeatCount: 'indefinite', calcMode: 'spline', keyTimes: '0;.5;1',
+                keySplines: '.42 0 .58 1;.42 0 .58 1' })) bandMorph.setAttribute(key, value);
+            ringBand.appendChild(bandMorph);
+            ringOrigin.appendChild(ringBand);
             ringCircle = document.createElementNS(ns, 'circle');
             ringSvg.append(ringOrigin, ringCircle);
             canvas.after(ringSvg);
         }
         const paintFireBand = radius => {
-            // Smooth closed ribbon: 20px at the hot end, 2px opposite it.
-            // Cubic tangents keep the taper continuous; rotation moves it intact.
-            const point = (angle, side) => {
+            // Two stationary profiles trade thickness between top and bottom.
+            // Matching cubic commands morph evenly, without rotating the ring.
+            const point = (angle, side, balance) => {
                 const s = Math.sin(angle), c = Math.cos(angle);
-                const r = radius + side * (11 - 9 * s) / 2, slope = -side * 4.5 * c;
+                const r = radius + side * (6 - 4 * s * balance) / 2, slope = -side * 2 * c * balance;
                 return { x: r * c, y: r * s, dx: slope * c - r * s, dy: slope * s + r * c };
             };
             const xy = (x, y) => x.toFixed(3) + ' ' + y.toFixed(3);
-            let path = '';
-            for (const side of [1, -1]) {
-                const step = side * Math.PI * 2 / 48;
-                let a = side === 1 ? 0 : Math.PI * 2, p = point(a, side);
-                path += (side === 1 ? 'M' : 'L') + xy(p.x, p.y);
-                for (let i = 0; i < 48; i++) {
-                    const q = point(a + step, side);
-                    path += 'C' + xy(p.x + p.dx * step / 3, p.y + p.dy * step / 3) + ' ' +
-                        xy(q.x - q.dx * step / 3, q.y - q.dy * step / 3) + ' ' + xy(q.x, q.y);
-                    a += step; p = q;
+            const profiles = [1, -1].map(balance => {
+                let path = '';
+                for (const side of [1, -1]) {
+                    const step = side * Math.PI * 2 / 48;
+                    let a = side === 1 ? 0 : Math.PI * 2, p = point(a, side, balance);
+                    path += (side === 1 ? 'M' : 'L') + xy(p.x, p.y);
+                    for (let i = 0; i < 48; i++) {
+                        const q = point(a + step, side, balance);
+                        path += 'C' + xy(p.x + p.dx * step / 3, p.y + p.dy * step / 3) + ' ' +
+                            xy(q.x - q.dx * step / 3, q.y - q.dy * step / 3) + ' ' + xy(q.x, q.y);
+                        a += step; p = q;
+                    }
                 }
-            }
-            ringBand.setAttribute('d', path + 'Z');
+                return path + 'Z';
+            });
+            ringBand.setAttribute('d', profiles[0]);
+            bandMorph.setAttribute('values', profiles[0] + ';' + profiles[1] + ';' + profiles[0]);
         };
         const sizeUniform = gl.getUniformLocation(program, 'resolution');
         const ringUniform = gl.getUniformLocation(program, 'ring');
@@ -1800,7 +1803,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-hero-fullheight-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-hero-fire-pulse-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }
