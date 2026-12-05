@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-mobile-ring-gold-1';
+    sheet.href = '/styles/home3d.css?v=20261205-hero-fullheight-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -386,23 +386,61 @@
         ctx.mark(content, 'home3d-hero-content');
         ctx.cleanups.push(() => hero.replaceChildren(...originalHero));
         hero.prepend(canvas);
-        // Keep the fine mobile rim independent of the slower smoke shader.
+        // Keep the rim independent of the slower smoke shader on every screen.
         // Its actual SVG radius changes, so it always remains a true circle.
-        let ringSvg = null, ringCircle = null;
-        if (phone.matches) {
+        let ringSvg = null, ringCircle = null, ringBand = null, ringOrigin = null;
+        {
             const ns = 'http://www.w3.org/2000/svg';
             ringSvg = document.createElementNS(ns, 'svg');
             ringSvg.classList.add('home3d-hero-ring');
             ringSvg.setAttribute('aria-hidden', 'true');
             ringSvg.setAttribute('focusable', 'false');
+            ringSvg.innerHTML = '<defs><linearGradient id="home3d-hero-fire" x1="50%" y1="0%" x2="50%" y2="100%">' +
+                '<stop offset="0" stop-color="#fff0a3"/><stop offset=".2" stop-color="#F7B801"/>' +
+                '<stop offset=".55" stop-color="#F18701"/><stop offset=".8" stop-color="#F35B04"/>' +
+                '<stop offset="1" stop-color="#b92713"/></linearGradient></defs>';
+            ringOrigin = document.createElementNS(ns, 'g');
+            const orbit = document.createElementNS(ns, 'g');
+            orbit.classList.add('home3d-ring-fire-orbit');
+            ringBand = document.createElementNS(ns, 'path');
+            ringBand.classList.add('home3d-ring-fire-band');
+            ringBand.setAttribute('fill', 'url(#home3d-hero-fire)');
+            const spin = document.createElementNS(ns, 'animateTransform');
+            for (const [key, value] of Object.entries({ attributeName: 'transform', type: 'rotate',
+                from: '0 0 0', to: '360 0 0', dur: '7s', repeatCount: 'indefinite' })) spin.setAttribute(key, value);
+            orbit.append(ringBand, spin);
+            ringOrigin.appendChild(orbit);
             ringCircle = document.createElementNS(ns, 'circle');
-            ringSvg.appendChild(ringCircle);
+            ringSvg.append(ringOrigin, ringCircle);
             canvas.after(ringSvg);
         }
+        const paintFireBand = radius => {
+            // Smooth closed ribbon: 20px at the hot end, 2px opposite it.
+            // Cubic tangents keep the taper continuous; rotation moves it intact.
+            const point = (angle, side) => {
+                const s = Math.sin(angle), c = Math.cos(angle);
+                const r = radius + side * (11 - 9 * s) / 2, slope = -side * 4.5 * c;
+                return { x: r * c, y: r * s, dx: slope * c - r * s, dy: slope * s + r * c };
+            };
+            const xy = (x, y) => x.toFixed(3) + ' ' + y.toFixed(3);
+            let path = '';
+            for (const side of [1, -1]) {
+                const step = side * Math.PI * 2 / 48;
+                let a = side === 1 ? 0 : Math.PI * 2, p = point(a, side);
+                path += (side === 1 ? 'M' : 'L') + xy(p.x, p.y);
+                for (let i = 0; i < 48; i++) {
+                    const q = point(a + step, side);
+                    path += 'C' + xy(p.x + p.dx * step / 3, p.y + p.dy * step / 3) + ' ' +
+                        xy(q.x - q.dx * step / 3, q.y - q.dy * step / 3) + ' ' + xy(q.x, q.y);
+                    a += step; p = q;
+                }
+            }
+            ringBand.setAttribute('d', path + 'Z');
+        };
         const sizeUniform = gl.getUniformLocation(program, 'resolution');
         const ringUniform = gl.getUniformLocation(program, 'ring');
         const radiusUniform = gl.getUniformLocation(program, 'ringRadius');
-        gl.uniform1f(gl.getUniformLocation(program, 'ringRim'), phone.matches ? 0 : 1);
+        gl.uniform1f(gl.getUniformLocation(program, 'ringRim'), 0);
         const timeUniform = gl.getUniformLocation(program, 'time');
         const wakesUniform = gl.getUniformLocation(program, 'wakes[0]');
         const wakeData = new Float32Array(32);
@@ -431,12 +469,16 @@
             const ratio = radius / .397;
             if (phone.matches) {
                 const buttonHeight = (14 * 1.25 + (cssWidth <= 360 ? 6 : 7) * 2) * ratio + 4;
-                ringCenter = (sceneHeight - 24 - buttonHeight) / 2;
+                ringCenter = (sceneHeight + 96 - 24 - buttonHeight) / 2;
                 hero.style.setProperty('--hero-ring-center', ringCenter.toFixed(3) + 'px');
                 ringCircle.setAttribute('cy', ringCenter.toFixed(3));
+                ringOrigin.setAttribute('transform', 'translate(' + cssWidth / 2 + ' ' + ringCenter.toFixed(3) + ')');
                 layoutDirty = true;
             }
-            if (ringCircle) ringCircle.setAttribute('r', (diameter / 2).toFixed(3));
+            if (ringCircle) {
+                ringCircle.setAttribute('r', (diameter / 2).toFixed(3));
+                paintFireBand(diameter / 2);
+            }
             hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
             hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
             hero.style.setProperty('--hero-body-size', (bodySize * ratio).toFixed(2) + 'px');
@@ -450,15 +492,16 @@
         };
         const measure = () => {
             if (ctx.closed) return;
-            const viewportHeight = root.clientHeight || innerHeight;
-            if (hero.clientWidth === cssWidth && (phone.matches || viewportHeight === lastViewportHeight)) return;
+            const viewportHeight = hero.clientHeight;
+            if (hero.clientWidth === cssWidth && viewportHeight === lastViewportHeight) return;
             cssWidth = hero.clientWidth;
             lastViewportHeight = viewportHeight;
             // Cover the whole hero. Height is stable during headline shrink,
             // and the ring uses one pixel scale for both axes of this plane.
             headerInset = Math.max(0, hero.getBoundingClientRect().top + scrollY);
-            sceneHeight = Math.max(1, Math.min(980, viewportHeight - headerInset));
-            ringCenter = sceneHeight / 2;
+            sceneHeight = Math.max(1, viewportHeight);
+            const availableHeight = Math.max(1, sceneHeight - 96);
+            ringCenter = (sceneHeight + 96) / 2;
             hero.style.setProperty('--hero-scene-height', sceneHeight + 'px');
             const cssHeight = Math.max(980, hero.clientHeight + headerInset);
             canvas.style.height = cssHeight + 'px';
@@ -468,15 +511,16 @@
             wantedHeight = Math.max(1, Math.round(cssHeight * scale));
             const initialDiameter = Math.max(1, Math.min(
                 Math.min(980, cssWidth * (phone.matches ? 1.24 : 1.15)) * .794 * (phone.matches ? .80 : .94),
-                cssWidth - (phone.matches ? 48 : 32), sceneHeight - (phone.matches ? 128 : 32)));
+                cssWidth - (phone.matches ? 48 : 32), availableHeight - (phone.matches ? 128 : 32)));
             ringSize = initialDiameter / .794;
             if (ringSvg) {
                 ringSvg.setAttribute('viewBox', '0 0 ' + cssWidth + ' ' + sceneHeight);
                 ringCircle.setAttribute('cx', cssWidth / 2);
                 ringCircle.setAttribute('cy', ringCenter);
+                ringOrigin.setAttribute('transform', 'translate(' + cssWidth / 2 + ' ' + ringCenter + ')');
             }
-            bodySize = phone.matches ? Math.min(16, Math.max(1, sceneHeight - 32) * .04) :
-                Math.min(18, Math.max(1, sceneHeight - 32) * 18 / 778.12);
+            bodySize = phone.matches ? Math.min(16, Math.max(1, availableHeight - 32) * .04) :
+                Math.min(18, Math.max(1, availableHeight - 32) * 18 / 778.12);
             titleFactor = phone.matches ? (cssWidth <= 360 ? .057 : .06) : .064;
             hero.style.setProperty('--hero-ring-center', ringCenter + 'px');
             hero.style.setProperty('--hero-title-size', (ringSize * radius * 2 * titleFactor).toFixed(2) + 'px');
@@ -1756,7 +1800,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-mobile-ring-gold-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-hero-fullheight-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }

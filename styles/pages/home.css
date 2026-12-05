@@ -27,12 +27,12 @@
         /* Match the enhanced geometry on the first paint; decoration still
            starts after load. Flat, reduced-motion and no-JS keep normal flow. */
         .home3d-boot .hero {
-            --hero-scene-height: min(calc(100svh - 96px), 980px);
-            --hero-base-diameter: min(calc(min(980px, 115vw) * .74636), calc(100vw - 32px), calc(var(--hero-scene-height) - 32px));
-            --hero-ring-center: calc(var(--hero-scene-height) / 2);
+            --hero-scene-height: 100vh;
+            --hero-base-diameter: min(calc(min(980px, 115vw) * .74636), calc(100vw - 32px), calc(var(--hero-scene-height) - 128px));
+            --hero-ring-center: calc((var(--hero-scene-height) + 96px) / 2);
             --hero-title-width: calc(var(--hero-base-diameter) * .8);
             --hero-title-size: calc(var(--hero-base-diameter) * .064);
-            --hero-body-size: min(18px, calc((var(--hero-scene-height) - 32px) * .02313216));
+            --hero-body-size: min(18px, calc((var(--hero-scene-height) - 128px) * .02313216));
             --hero-group-gap: 24px;
             --hero-button-size: 18px;
             --hero-button-width: 180px;
@@ -40,7 +40,8 @@
             --hero-button-pad-x: 20px;
             --hero-button-gap: 18px;
             padding: 0;
-            min-height: var(--hero-scene-height);
+            height: 100vh;
+            min-height: 100vh;
         }
         .home3d-boot .hero-content {
             position: absolute; left: 50%; top: var(--hero-ring-center);
@@ -77,12 +78,12 @@
                 width: max(128px, var(--hero-button-width, 108px)) !important;
             }
             .home3d-boot .hero {
-                --hero-base-diameter: min(calc(min(980px, 124vw) * .6352), calc(100vw - 48px), calc(var(--hero-scene-height) - 128px));
+                --hero-base-diameter: min(calc(min(980px, 124vw) * .6352), calc(100vw - 48px), calc(var(--hero-scene-height) - 224px));
                 --hero-title-size: calc(var(--hero-base-diameter) * .06);
-                --hero-body-size: min(16px, calc((var(--hero-scene-height) - 32px) * .04)); --hero-group-gap: 12px;
+                --hero-body-size: min(16px, calc((var(--hero-scene-height) - 128px) * .04)); --hero-group-gap: 12px;
                 --hero-button-size: 14px; --hero-button-width: 108px;
                 --hero-button-pad-y: 7px; --hero-button-pad-x: 6px; --hero-button-gap: 12px;
-                --hero-ring-center: calc((var(--hero-scene-height) - 28px - var(--hero-button-size) * 1.25 - var(--hero-button-pad-y) * 2) / 2);
+                --hero-ring-center: calc((var(--hero-scene-height) + 68px - var(--hero-button-size) * 1.25 - var(--hero-button-pad-y) * 2) / 2);
             }
             .home3d-boot .hero .hero-cta .btn { line-height: 1.25; }
             .home3d-boot .hero .hero-p { line-height: 1.5; }
@@ -106,6 +107,7 @@
             text-align: center;
             color: var(--tc-text);
             padding: 120px 2px 80px;
+            min-height: 100vh;
             /* background: rgba(var(--tc-surface-rgb), 0.5); */
         }
 
@@ -164,7 +166,7 @@
             min-height: 100vh;
             background: rgba(5, 5, 23, 0.8);
             text-align: left;
-            padding-top: 96px;
+            padding-top: 0;
         }
 
         /* ======== Mobile / Tablet Styles (<= 1024px) ======== */

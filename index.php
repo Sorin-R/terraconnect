@@ -73,7 +73,7 @@ media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/styles/index.css?v=20261205-mobile-smooth-1" />
     <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-mobile-smooth-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-mobile-cta-1" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-hero-fullheight-1" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -900,7 +900,7 @@ media="print" onload="this.media='all'" />
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.js?v=20261205-mobile-ring-gold-1';
+                    home3d.src = '/scripts/home3d.js?v=20261205-hero-fullheight-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }
