@@ -15,7 +15,7 @@
     if (!main || !catalog) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-mobile-menu-1';
+    sheet.href = '/styles/home3d.css?v=20261205-mobile-smooth-1';
     // Let late fonts from the existing asynchronous stylesheet settle first.
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
@@ -296,6 +296,7 @@
                 uniform vec4 wakes[8];
                 uniform float time;
                 uniform float ringRadius;
+                uniform float ringRim;
                 out vec4 color;
                 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
                 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -343,7 +344,7 @@
                     float readingArea=mix(1.,.12,copyZone);
                     vec3 light=(vec3(.463,.471,.929)*(cloud*1.9+wisps*.95)
                         *readingArea
-                        +vec3(.945,.529,.004)*halo*.35+vec3(.969,.722,.004)*rim*1.1)*edge
+                        +vec3(.945,.529,.004)*halo*.35+vec3(.969,.722,.004)*rim*1.1*ringRim)*edge
                         +mix(vec3(.463,.471,.929),vec3(.945,.529,.004),clamp(wake*.3,0.,.3))*pointerFog*3.*max(.3,readingArea);
                     float alpha=clamp(max(max(light.r,light.g),light.b),0.,.88);
                     color=vec4(light,alpha);
@@ -385,9 +386,23 @@
         ctx.mark(content, 'home3d-hero-content');
         ctx.cleanups.push(() => hero.replaceChildren(...originalHero));
         hero.prepend(canvas);
+        // Keep the fine mobile rim independent of the slower smoke shader.
+        // Its actual SVG radius changes, so it always remains a true circle.
+        let ringSvg = null, ringCircle = null;
+        if (phone.matches) {
+            const ns = 'http://www.w3.org/2000/svg';
+            ringSvg = document.createElementNS(ns, 'svg');
+            ringSvg.classList.add('home3d-hero-ring');
+            ringSvg.setAttribute('aria-hidden', 'true');
+            ringSvg.setAttribute('focusable', 'false');
+            ringCircle = document.createElementNS(ns, 'circle');
+            ringSvg.appendChild(ringCircle);
+            canvas.after(ringSvg);
+        }
         const sizeUniform = gl.getUniformLocation(program, 'resolution');
         const ringUniform = gl.getUniformLocation(program, 'ring');
         const radiusUniform = gl.getUniformLocation(program, 'ringRadius');
+        gl.uniform1f(gl.getUniformLocation(program, 'ringRim'), phone.matches ? 0 : 1);
         const timeUniform = gl.getUniformLocation(program, 'time');
         const wakesUniform = gl.getUniformLocation(program, 'wakes[0]');
         const wakeData = new Float32Array(32);
@@ -396,16 +411,25 @@
         let wantedWidth = 1, wantedHeight = 1, cssWidth = 0, ringSize = 980, scale = 1;
         let layoutDirty = true, lastPointer = null, lastWake = -100, lastViewportHeight = 0;
         let headerInset = 0, ringCenter = 400, radius = .397, lastTitleSize = -1, titleFactor = .064, bodySize = 18;
-        const updateGeometry = () => {
+        let geometryTime = 0;
+        const updateGeometry = (now = performance.now(), immediate = false) => {
             if (ctx.closed) return;
-            // One scroll position drives both the HTML and shader geometry.
-            // Keep type responsive even while the smoke renders at a lower rate.
+            // A short, time-based catch-up absorbs uneven touch-scroll events.
+            // The circle, text and shader share this one interpolated radius.
             const travel = Math.max(0, scrollY) / 420;
-            radius = .16 + .237 * Math.exp(-travel * travel);
+            const target = .16 + .237 * Math.exp(-travel * travel);
+            if (!phone.matches || immediate) radius = target;
+            else {
+                const dt = Math.min(.034, Math.max(0, (now - (geometryTime || now - 16.67)) / 1000));
+                radius += (target - radius) * (1 - Math.exp(-18 * dt));
+                if (Math.abs(target - radius) < .00002) radius = target;
+            }
+            geometryTime = now;
             const diameter = ringSize * radius * 2;
             const titleSize = diameter * titleFactor;
             if (Math.abs(titleSize - lastTitleSize) <= .01) return;
             const ratio = radius / .397;
+            if (ringCircle) ringCircle.setAttribute('r', (diameter / 2).toFixed(3));
             hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
             hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
             hero.style.setProperty('--hero-body-size', (bodySize * ratio).toFixed(2) + 'px');
@@ -439,6 +463,11 @@
                 Math.min(980, cssWidth * (phone.matches ? 1.24 : 1.15)) * .794 * (phone.matches ? .80 : .94),
                 cssWidth - (phone.matches ? 48 : 32), sceneHeight - (phone.matches ? 128 : 32)));
             ringSize = initialDiameter / .794;
+            if (ringSvg) {
+                ringSvg.setAttribute('viewBox', '0 0 ' + cssWidth + ' ' + sceneHeight);
+                ringCircle.setAttribute('cx', cssWidth / 2);
+                ringCircle.setAttribute('cy', ringCenter);
+            }
             bodySize = phone.matches ? Math.min(16, Math.max(1, sceneHeight - 32) * .04) :
                 Math.min(18, Math.max(1, sceneHeight - 32) * 18 / 778.12);
             titleFactor = phone.matches ? (cssWidth <= 360 ? .057 : .06) : .064;
@@ -447,13 +476,14 @@
             hero.style.setProperty('--hero-title-width', (ringSize * radius * 1.6).toFixed(2) + 'px');
             hero.style.setProperty('--hero-base-diameter', initialDiameter + 'px');
             lastTitleSize = -1;
-            updateGeometry();
+            updateGeometry(performance.now(), true);
             layoutDirty = true;
         };
         const draw = now => {
             frame = 0;
             if (ctx.closed || !visible || document.hidden) return;
             frame = requestAnimationFrame(draw);
+            updateGeometry(now);
             if (phone.matches && now - drawn < 32) return;
             const dt = Math.min((now - (previous || now)) / 1000, .1);
             age += dt;
@@ -475,20 +505,21 @@
             gl.uniform1f(timeUniform, age);
             // Change the radius inside the shader, never the canvas scale.
             // A smooth curve has no thresholds or size jumps during scrolling.
-            updateGeometry();
             gl.uniform1f(radiusUniform, radius);
             gl.uniform4fv(wakesUniform, wakeData);
             gl.drawArrays(gl.TRIANGLES, 0, 6);
         };
         const wake = () => {
-            cancelAnimationFrame(frame); frame = 0; previous = drawn = 0;
+            cancelAnimationFrame(frame); frame = 0; previous = drawn = geometryTime = 0;
             if (visible && !document.hidden && !ctx.closed) frame = requestAnimationFrame(draw);
         };
         const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; wake(); });
         observer.observe(hero);
         const size = new ResizeObserver(measure); size.observe(hero);
         ctx.on(window, 'resize', measure, { passive: true });
-        ctx.on(window, 'scroll', updateGeometry, { passive: true });
+        ctx.on(window, 'scroll', () => {
+            if (!phone.matches) updateGeometry();
+        }, { passive: true });
         ctx.on(document, 'visibilitychange', wake);
         ctx.on(window, 'pagehide', () => { visible = false; wake(); });
         ctx.on(window, 'pageshow', () => { visible = hero.getBoundingClientRect().bottom > 0; wake(); });
@@ -517,6 +548,7 @@
         ctx.on(canvas, 'webglcontextlost', e => { e.preventDefault(); ctx.destroy(); });
         ctx.cleanups.push(() => {
             cancelAnimationFrame(frame); observer.disconnect(); size.disconnect(); canvas.remove();
+            if (ringSvg) ringSvg.remove();
             shaders.forEach(shader => gl.deleteShader(shader)); gl.deleteBuffer(buffer); gl.deleteProgram(program);
         });
         measure();
@@ -1717,7 +1749,7 @@
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-mobile-menu-1';
+        replacement.src = '/scripts/home3d.js?v=20261205-mobile-smooth-1';
         replacement.async = true;
         document.body.appendChild(replacement);
     }
