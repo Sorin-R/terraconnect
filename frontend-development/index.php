@@ -48,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css?v=20261205-performance-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261205-minified-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +56,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css?v=20261205-performance-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-performance-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261205-minified-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261205-minified-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/frontend-development.css?v=20261205-performance-1" />
+    <link rel="stylesheet" href="/styles/pages/frontend-development.min.css?v=20261205-minified-1" />
 
     <!-- Structured Data for Service Page -->
     <script type="application/ld+json">
@@ -290,7 +290,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.js?v=20261205-performance-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261205-minified-1" defer></script>
 
 </body>
 
