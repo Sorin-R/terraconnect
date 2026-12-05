@@ -14,8 +14,8 @@
             overflow-x: hidden !important;
             font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial,
                 sans-serif;
-            background-color: rgb(2, 10, 34);
-            color: #fff;
+            background-color: var(--tc-surface);
+            color: var(--tc-text);
             background-image: url('/images/img-webp/jeremiah.webp');
             background-size: cover;
             background-position: center;
@@ -26,14 +26,14 @@
         /* ============ Hero ============ */
         .hero {
             text-align: center;
-            color: #ffffff;
+            color: var(--tc-text);
             padding: 120px 2px 80px;
         }
 
         .hero-h1 {
             font-size: 3.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -57,7 +57,7 @@
 
         .hero-p {
             position: static;
-            color: #ffffff;
+            color: var(--tc-text);
             margin: 0;
             text-align: center;
             transform: translateX(100%);
@@ -150,7 +150,7 @@
         }
 
 /* Inline style replacements */
-.inline-style-1 { font-size: 2.5rem; color: #4657ed; }
+.inline-style-1 { font-size: 2.5rem; color: var(--tc-yellow); }
 .inline-style-2 { text-align: center; }
 .inline-style-3 { font-size: 1.2rem; margin-bottom: 40px; }
 .inline-style-4 { margin-bottom: 40px; }

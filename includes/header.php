@@ -1,6 +1,6 @@
 <header id="site-header">
     <a href="/" class="logo-link" aria-label="Terra Connect Home">
-        <img class="logo-header" src="/images/img-svg/logo.svg" alt="Terra Connect logo" width="200" height="60"
+        <img class="logo-header" src="/images/img-svg/logo.svg?v=20261205-vector2" alt="Terra Connect logo" width="200" height="50"
             fetchpriority="high" />
     </a>
 

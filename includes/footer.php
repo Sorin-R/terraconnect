@@ -2,7 +2,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-column">
-                <img src="/images/img-svg/logo.svg" alt="Terra Connect logo" width="200" height="60" loading="lazy" />
+                <img src="/images/img-svg/logo.svg?v=20261205-vector2" alt="Terra Connect logo" width="200" height="50" loading="lazy" />
                 <p class="footer-tagline">AI Agency &amp; Digital Solutions in London</p>
                 <div class="footer-contact-info">
                     <p><i class="fas fa-envelope" aria-hidden="true"></i> <a

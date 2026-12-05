@@ -44,7 +44,7 @@
         content="London AI Agency: web & app development. We build fast, accessible AI chatbots, websites, apps, and backend systems for UK businesses." />
 
     <!-- App / Theme -->
-    <meta name="theme-color" content="#06B6D4" />
+    <meta name="theme-color" content="#3D348B" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
@@ -52,7 +52,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-hero-stars-2" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -64,10 +64,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20260402-5" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/home.css" />
+    <link rel="stylesheet" href="/styles/pages/home.css?v=20261205-hero-stars-2" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -322,10 +322,10 @@ media="print" onload="this.media='all'" />
 
             <!-- Progress section (desktop) -->
             <section class="progress-section" aria-labelledby="process-heading">
-                <h2 id="process-heading">See how your projects will go through!</h2>
+                <h2 id="process-heading">How we work</h2>
 
                 <div class="align-blocks" aria-label="Project process">
-                    <aside class="top-block">
+                    <aside class="top-block visible">
                         <div class="top-block-row a-1">
                             <h3>2</h3>
                             <p>Identify Optimal Solutions</p>
@@ -351,7 +351,7 @@ media="print" onload="this.media='all'" />
                         </div>
                     </aside>
 
-                    <aside class="lower-block">
+                    <aside class="lower-block visible">
                         <div class="lower-block-row radius-left a-5">
                             <h3>1</h3>
                             <p>Initial Consultation &amp; Project Scoping</p>
@@ -880,7 +880,29 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.js?v=20260402-4" defer></script>
+    <script src="/scripts/scripts.js?v=20261201-3" defer></script>
+    <script>
+        window.addEventListener('load', function () {
+            window.setTimeout(function () {
+                if (new URLSearchParams(window.location.search).has('flat') ||
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                    (navigator.connection && navigator.connection.saveData)) return;
+                function activateHome3d() {
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                        (navigator.connection && navigator.connection.saveData)) return;
+                    var home3d = document.createElement('script');
+                    home3d.src = '/scripts/home3d.js?v=20261205-hero-stars-2';
+                    home3d.async = true;
+                    document.body.appendChild(home3d);
+                }
+                // The hero atmosphere starts after the page loads, including
+                // on phones. Give critical rendering idle time first.
+                if ('requestIdleCallback' in window)
+                    window.requestIdleCallback(activateHome3d, { timeout: 1500 });
+                else window.setTimeout(activateHome3d, 300);
+            }, 0);
+        }, { once: true });
+    </script>
 
 </body>
 

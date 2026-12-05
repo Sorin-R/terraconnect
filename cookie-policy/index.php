@@ -35,7 +35,7 @@
     <meta name="twitter:title" content="Cookie Policy — Terra Connect Ltd" />
 
     <!-- App / Theme -->
-    <meta name="theme-color" content="#06B6D4" />
+    <meta name="theme-color" content="#3D348B" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
@@ -47,10 +47,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20260402-5" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/cookie-policy.css" />
+    <link rel="stylesheet" href="/styles/pages/cookie-policy.css?v=20261205-hero-stars-2" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="

@@ -14,7 +14,7 @@
             overflow-x: hidden !important;
             font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial,
                 sans-serif;
-            color: #fff;
+            color: var(--tc-text);
             background-image: url('/images/img-webp/jeremiah.webp');
             background-size: cover;
             background-position: center;
@@ -25,7 +25,7 @@
         /* ============ Hero ============ */
         .hero {
             text-align: center;
-            color: #ffffff;
+            color: var(--tc-text);
             padding: 120px 20px 80px;
         }
 
@@ -40,7 +40,7 @@
         .hero-h1 {
             font-size: 3.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -51,7 +51,7 @@
         .hero-p {
             font-size: 1.3rem;
             font-weight: 400;
-            color: #e5e7eb;line-height: 1.6;
+            color: rgb(226, 224, 240);line-height: 1.6;
         }
 
         .hero-cta {
@@ -67,8 +67,8 @@
         .btn {
             display: inline-block;
             padding: 15px 30px;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
-            color: #fff;
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
+            color: var(--tc-text);
             text-decoration: none;
             border-radius: 50px;
             font-weight: 600;
@@ -76,23 +76,23 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(70, 87, 237, 0.3);
+            box-shadow: 0 4px 15px rgba(25, 15, 65, 0.18);
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(70, 87, 237, 0.4);
+            box-shadow: 0 8px 25px rgba(25, 15, 65, 0.24);
         }
 
         .btn.secondary {
             background: transparent;
-            border: 2px solid #4657ed;
-            color: #4657ed;
+            border: 2px solid var(--tc-lavender);
+            color: var(--tc-yellow);
         }
 
         .btn.secondary:hover {
-            background: #4657ed;
-            color: #fff;
+            background: var(--tc-lavender);
+            color: var(--tc-text);
         }
 
         /* ============ Layout Backgrounds ============ */
@@ -113,18 +113,18 @@
         }
 
         .content-section {
-            background: rgba(2, 10, 34, 0.9);
+            background: rgba(var(--tc-surface-rgb), 0.9);
             border-radius: 20px;
             margin-bottom: 40px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(70, 87, 237, 0.2);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.2);
             padding: 40px;
         }
 
         .section-title {
             font-size: 2.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -135,7 +135,7 @@
         .section-content {
             font-size: 1.1rem;
             line-height: 1.8;
-            color: #e5e7eb;
+            color: rgb(226, 224, 240);
             margin-bottom: 30px;
         }
 
@@ -144,7 +144,7 @@
         }
 
         .section-content strong {
-            color: #fff;
+            color: var(--tc-text);
             font-weight: 600;
         }
 
@@ -159,9 +159,9 @@
             align-items: flex-start;
             margin-bottom: 15px;
             padding: 15px;
-            background: rgba(70, 87, 237, 0.1);
+            background: rgba(var(--tc-lavender-rgb), 0.1);
             border-radius: 10px;
-            border-left: 4px solid #4657ed;
+            border-left: 4px solid var(--tc-lavender);
             transition: transform 0.3s ease;
         }
 
@@ -171,7 +171,7 @@
 
         .feature-list li::before {
             content: '✓';
-            color: #06b6d4;
+            color: var(--tc-yellow);
             font-weight: bold;
             font-size: 1.2rem;
             margin-right: 15px;
@@ -187,17 +187,17 @@
         }
 
         .process-step {
-            background: rgba(70, 87, 237, 0.1);
+            background: rgba(var(--tc-lavender-rgb), 0.1);
             padding: 30px;
             border-radius: 15px;
-            border: 1px solid rgba(70, 87, 237, 0.3);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.3);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             text-align: center;
         }
 
         .process-step:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(70, 87, 237, 0.2);
+            box-shadow: 0 10px 30px rgba(25, 15, 65, 0.12);
         }
 
         .step-number {
@@ -206,9 +206,9 @@
             justify-content: center;
             width: 60px;
             height: 60px;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
             border-radius: 50%;
-            color: #fff;
+            color: var(--tc-text);
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 20px;
@@ -217,19 +217,19 @@
         .step-title {
             font-size: 1.3rem;
             font-weight: 600;
-            color: #fff;
+            color: var(--tc-text);
             margin-bottom: 15px;
         }
 
         .step-description {
-            color: #e5e7eb;
+            color: rgb(226, 224, 240);
             line-height: 1.6;
         }
 
         /* ============ Highlight Boxes ============ */
         .highlight-box {
-            background: linear-gradient(135deg, rgba(70, 87, 237, 0.2), rgba(6, 182, 212, 0.2));
-            border: 1px solid rgba(70, 87, 237, 0.4);
+            background: linear-gradient(135deg, rgba(var(--tc-lavender-rgb), 0.2), rgba(var(--tc-accent-rgb), 0.2));
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.4);
             border-radius: 15px;
             padding: 30px;
             margin: 30px 0;
@@ -238,20 +238,20 @@
 
         .highlight-box h3 {
             font-size: 1.5rem;
-            color: #fff;
+            color: var(--tc-text);
             margin-bottom: 15px;
         }
 
         .highlight-box p {
-            color: #e5e7eb;
+            color: rgb(226, 224, 240);
             font-size: 1.1rem;
             line-height: 1.6;
         }
 
         /* ============ CTA Section ============ */
         .cta-section {
-            background: linear-gradient(135deg, rgba(70, 87, 237, 0.3), rgba(6, 182, 212, 0.3));
-            border: 1px solid rgba(70, 87, 237, 0.5);
+            background: linear-gradient(135deg, rgba(var(--tc-lavender-rgb), 0.3), rgba(var(--tc-accent-rgb), 0.3));
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.5);
             text-align: center;
             padding: 50px 40px;
         }
@@ -264,7 +264,7 @@
         .cta-section p {
             font-size: 1.2rem;
             margin-bottom: 30px;
-            color: #e5e7eb;
+            color: rgb(226, 224, 240);
         }
 
         /* ======== Mobile / Tablet Styles (<= 1024px) ======== */
@@ -313,8 +313,8 @@
 
         /* ============ Footer ============ */
         footer {
-            box-shadow: rgb(70, 87, 237) 0 0 100px 0;
-            background-color: rgb(2, 10, 34);
+            box-shadow: rgba(25, 15, 65, 0.3) 0 0 100px 0;
+            background-color: var(--tc-surface);
         }
 
         .footer-box-content {
@@ -333,7 +333,7 @@
 
         .footer-menu a {
             display: block;
-            color: #f5f5f5;
+            color: var(--tc-text);
             font-size: 15px;
             margin: 8px 0;
             text-decoration: none;
@@ -353,7 +353,7 @@
         .contact-us h4 {
             font-size: 40px;
             margin-bottom: 30px;
-            color: #f5f5f5;
+            color: var(--tc-text);
         }
 
         .copyright {
@@ -365,7 +365,7 @@
 
         .copyright h5 {
             margin-bottom: 10px;
-            color: #f5f5f5;
+            color: var(--tc-text);
             font-weight: 300;
         }
 

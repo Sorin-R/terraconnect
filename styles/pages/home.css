@@ -14,7 +14,7 @@
             overflow-x: hidden !important;
             font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial,
                 sans-serif;
-            color: #fff;
+            color: var(--tc-text);
             background-image: url('/images/img-webp/jeremiah.webp');
             background-size: cover;
             background-position: center;
@@ -24,10 +24,12 @@
 
         /* ============ Hero ============ */
         .hero {
+            position: relative;
+            isolation: isolate;
             text-align: center;
-            color: #ffffff;
+            color: var(--tc-text);
             padding: 120px 2px 80px;
-            /* background: rgba(5, 5, 23, 0.5); */
+            /* background: rgba(var(--tc-surface-rgb), 0.5); */
         }
 
         .hero-h1 {
@@ -51,7 +53,7 @@
         }
 
         .hero-p {
-            position: static;color: #ffffff;
+            position: static;color: var(--tc-text);
             margin: 0;
             text-align: center;
             transform: translateX(100%);
@@ -83,7 +85,7 @@
         /* ============ Layout Backgrounds ============ */
         main {
             min-height: 100vh;
-            background: rgba(5, 5, 23, 0.8);
+            background: rgba(var(--tc-surface-rgb), 0.8);
             text-align: left;
             padding-top: 96px;
         }

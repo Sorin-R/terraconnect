@@ -758,7 +758,10 @@
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
 
-    if (carouselWrap && prevBtn && nextBtn) {
+    function initFlatCarousel(initialIndex = 0) {
+        const events = new AbortController();
+        const listen = (target, type, handler, options = {}) =>
+            target.addEventListener(type, handler, { ...options, signal: events.signal });
         let currentIndex = 0;
 
         function getStep() {
@@ -894,13 +897,13 @@
             applyTransform();
         }
 
-        prevBtn.addEventListener('click', e => {
+        listen(prevBtn, 'click', e => {
             e.preventDefault();
             e.stopPropagation();
             if (prevBtn.disabled) return;
             move('prev');
         });
-        nextBtn.addEventListener('click', e => {
+        listen(nextBtn, 'click', e => {
             e.preventDefault();
             e.stopPropagation();
             if (nextBtn.disabled) return;
@@ -908,7 +911,7 @@
         });
 
         // Keyboard when carousel has focus
-        carouselWrap.addEventListener('keydown', e => {
+        listen(carouselWrap, 'keydown', e => {
             if (e.key === 'ArrowLeft') move('prev');
             if (e.key === 'ArrowRight') move('next');
         });
@@ -916,7 +919,7 @@
         // Touch / swipe
         let startX = 0;
         let dragging = false;
-        carouselWrap.addEventListener(
+        listen(carouselWrap,
             'touchstart',
             e => {
                 if (!e.touches[0]) return;
@@ -926,7 +929,7 @@
             { passive: true }
         );
 
-        carouselWrap.addEventListener('touchend', e => {
+        listen(carouselWrap, 'touchend', e => {
             if (!dragging) return;
             dragging = false;
             const endX =
@@ -939,6 +942,7 @@
 
         // Resize observer keeps measurements fresh
         const ro = new ResizeObserver(() => {
+            if (events.signal.aborted) return;
             currentIndex = Math.min(currentIndex, maxIndex());
             buildDots();
             applyTransform();
@@ -947,9 +951,23 @@
         ro.observe(carouselWrap.closest('.carousel-container'));
 
         // Init
-        currentIndex = 0;
+        currentIndex = Math.max(0, Math.min(initialIndex, maxIndex()));
         buildDots();
         applyTransform();
+        return {
+            get index() { return currentIndex; },
+            stop() { events.abort(); ro.disconnect(); },
+        };
+    }
+
+    // Progressive enhancement can take over without leaving the flat carousel's
+    // handlers or resize observer running. Flat/reduced-motion loads use it as-is.
+    if (carouselWrap && prevBtn && nextBtn) {
+        let flat = initFlatCarousel();
+        window.tcHomeFlatCarousel = {
+            pause() { const index = flat.index; flat.stop(); return index; },
+            resume(index = 0) { flat.stop(); flat = initFlatCarousel(index); },
+        };
     }
 
     /* =======================

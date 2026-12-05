@@ -39,9 +39,9 @@
         integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usznumpJZHc8y+WMpmWMvKbmksZLIylc9KIosN7aDMa2sTr7QvoQoP37FeO+KA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.css" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20260402-5" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.css" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.css?v=20261205-hero-stars-2" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 </head>

@@ -4,8 +4,8 @@
         body {
             overflow-x: hidden !important;
             font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-            background-color: rgb(2, 10, 34);
-            color: #fff;
+            background-color: var(--tc-surface);
+            color: var(--tc-text);
             background-image: url('/images/img-webp/jeremiah.webp');
             background-size: cover;
             background-position: center;
@@ -23,7 +23,7 @@
 
         .hero {
             text-align: center;
-            color: #ffffff;
+            color: var(--tc-text);
             padding: 120px 8px 48px;
         }
 
@@ -39,7 +39,7 @@
             position: static;
             font-size: 3rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -51,7 +51,7 @@
 
         .hero-p {
             position: static;
-            color: #ffffff;
+            color: var(--tc-text);
             margin: 0;
             text-align: center;
             transform: translateX(100%);
@@ -70,8 +70,8 @@
         .service-intro,
         .service-section,
         .service-cta {
-            background: rgba(2, 10, 34, 0.9);
-            border: 1px solid rgba(70, 87, 237, 0.28);
+            background: rgba(var(--tc-surface-rgb), 0.9);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.28);
             border-radius: 16px;
             padding: 28px;
             margin-bottom: 18px;
@@ -80,13 +80,13 @@
         .service-intro p,
         .service-section p,
         .service-cta p {
-            color: #dbe2f2;
+            color: rgb(222, 219, 242);
             line-height: 1.75;
         }
 
         .service-section h2 {
             margin-bottom: 14px;
-            color: #f2f5ff;
+            color: var(--tc-text);
             font-size: 1.55rem;
         }
 
@@ -99,11 +99,11 @@
         }
 
         .deliver-list li {
-            background: rgba(70, 87, 237, 0.14);
-            border: 1px solid rgba(70, 87, 237, 0.35);
+            background: rgba(var(--tc-lavender-rgb), 0.14);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.35);
             border-radius: 10px;
             padding: 10px 12px;
-            color: #eaf0ff;
+            color: var(--tc-text);
             line-height: 1.6;
         }
 

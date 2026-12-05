@@ -5,8 +5,8 @@
         body {
             overflow-x: hidden !important;
             font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-            background-color: rgb(2, 10, 34);
-            color: #fff;
+            background-color: var(--tc-surface);
+            color: var(--tc-text);
             background-image: url('/images/img-webp/jeremiah.webp');
             background-size: cover;
             background-position: center;
@@ -24,7 +24,7 @@
 
         .hero {
             text-align: center;
-            color: #ffffff;
+            color: var(--tc-text);
             padding: 120px 8px 48px;
         }
 
@@ -40,7 +40,7 @@
             position: static;
             font-size: 3.2rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #4657ed, #06b6d4);
+            background: linear-gradient(135deg, var(--tc-lavender), var(--tc-yellow));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -52,7 +52,7 @@
 
         .hero-p {
             position: static;
-            color: #ffffff;
+            color: var(--tc-text);
             margin: 0;
             text-align: center;
             transform: translateX(100%);
@@ -72,19 +72,19 @@
         }
 
         .services-intro {
-            background: rgba(2, 10, 34, 0.9);
+            background: rgba(var(--tc-surface-rgb), 0.9);
             border-radius: 16px;
-            border: 1px solid rgba(70, 87, 237, 0.26);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.26);
             padding: 26px;
             margin-bottom: 24px;
             line-height: 1.75;
-            color: #dbe2f2;
+            color: rgb(222, 219, 242);
         }
 
         .services-section-title {
             margin: 24px 0 14px;
             font-size: 1.35rem;
-            color: #f3f7ff;
+            color: var(--tc-text);
             letter-spacing: 0.01em;
         }
 
@@ -95,8 +95,8 @@
         }
 
         .service-card {
-            background: rgba(2, 10, 34, 0.9);
-            border: 1px solid rgba(70, 87, 237, 0.3);
+            background: rgba(var(--tc-surface-rgb), 0.9);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.3);
             border-radius: 14px;
             padding: 18px;
             display: flex;
@@ -106,12 +106,12 @@
 
         .service-card h3 {
             font-size: 1.08rem;
-            color: #f7f9ff;
+            color: var(--tc-text);
             line-height: 1.45;
         }
 
         .service-card p {
-            color: #c9d2e8;
+            color: rgb(205, 201, 232);
             line-height: 1.65;
             font-size: 0.96rem;
         }
@@ -133,9 +133,9 @@
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
-            border: 1px solid rgba(70, 87, 237, 0.35);
-            background: rgba(70, 87, 237, 0.16);
-            color: #eaf0ff;
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.35);
+            background: rgba(var(--tc-lavender-rgb), 0.16);
+            color: var(--tc-text);
         }
 
         .service-badge.live {
@@ -155,13 +155,13 @@
             margin-top: 26px;
             padding: 30px 22px;
             border-radius: 16px;
-            border: 1px solid rgba(70, 87, 237, 0.32);
-            background: rgba(2, 10, 34, 0.9);
+            border: 1px solid rgba(var(--tc-lavender-rgb), 0.32);
+            background: rgba(var(--tc-surface-rgb), 0.9);
             text-align: center;
         }
 
         .services-cta p {
-            color: #cfdaef;
+            color: rgb(211, 207, 239);
             line-height: 1.7;
             margin-bottom: 14px;
         }

@@ -43,7 +43,7 @@
         content="Professional backend development services in London. We build secure, scalable backend systems, databases, and APIs." />
 
     <!-- App / Theme -->
-    <meta name="theme-color" content="#06B6D4" />
+    <meta name="theme-color" content="#3D348B" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
@@ -51,7 +51,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.css" as="style" />
+    <link rel="preload" href="/styles/index.css?v=20261205-hero-stars-2" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
         as="style" />
 
@@ -63,10 +63,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.css" />
-    <link rel="stylesheet" href="/styles/mobile-index.css?v=20260402-5" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.css?v=20261205-hero-stars-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.css?v=20261205-hero-stars-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/backend-development.css" />
+    <link rel="stylesheet" href="/styles/pages/backend-development.css?v=20261205-hero-stars-2" />
 
     <!-- Structured Data for Service Page -->
     <script type="application/ld+json">
