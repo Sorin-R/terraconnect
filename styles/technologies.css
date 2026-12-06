@@ -46,11 +46,18 @@
     position: relative;
     display: block;
     min-width: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     text-align: center;
     text-transform: none;
     border-radius: 18px;
 }
-.home3d-tech .web-icon > div {
+.home3d-tech .web-icon > span {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -67,7 +74,7 @@
     opacity: 0;
     pointer-events: none;
 }
-.home3d-tech .web-icon h3 {
+.home3d-tech .web-icon .tech-label {
     order: 2;
     margin: 0;
     font: 500 .9375rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -75,8 +82,8 @@
     letter-spacing: -.025em;
     transition: color 200ms;
 }
-.home3d-tech .web-icon:hover h3,
-.home3d-tech .web-icon:focus-visible h3 { color: var(--tc-text); }
+.home3d-tech .web-icon:hover .tech-label,
+.home3d-tech .web-icon:focus-visible .tech-label { color: var(--tc-text); }
 .home3d-tech-sculpture {
     --tech-size: 126px;
     position: relative;
@@ -183,7 +190,7 @@ html.home3d-paused .home3d-tech-float { animation-play-state: paused; }
     .tech-emblem-face::after { border-radius: 17px; inset: 4px; }
     .tech-emblem-face svg { width: 46px; height: 46px; }
     .tech-emblem-pedestal { width: 72px; height: 22px; bottom: 14px; }
-    .home3d-tech .web-icon h3 {
+    .home3d-tech .web-icon .tech-label {
         font-size: .875rem;
         padding: 2px;
         border-radius: 4px;

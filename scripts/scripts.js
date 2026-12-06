@@ -367,19 +367,12 @@
             if (!info) return;
 
             icon.classList.add('is-interactive');
-            icon.setAttribute('role', 'button');
-            icon.setAttribute('tabindex', '0');
             icon.setAttribute('aria-haspopup', 'dialog');
-            const visibleLabel = icon.querySelector('h3')?.textContent.trim() || info.title;
+            const visibleLabel = icon.querySelector('.tech-label')?.textContent.trim() || info.title;
             icon.setAttribute('aria-label', `${visibleLabel} — learn more`);
 
             icon.addEventListener('click', () => openModal(techKey, icon));
-            icon.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    openModal(techKey, icon);
-                }
-            });
+            // Native buttons provide Enter and Space activation through the click event.
         });
 
         modal.addEventListener('click', event => {
