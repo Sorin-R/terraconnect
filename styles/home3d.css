@@ -817,6 +817,12 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     opacity: 0;
     animation: home3d-smog-reveal 1.8s ease-out forwards;
 }
+.home3d-hero-presentation {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
 .home3d-hero-content {
     position: absolute;
     isolation: isolate;
@@ -828,6 +834,16 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     flex-direction: column;
     align-items: center;
     gap: var(--hero-group-gap, 24px);
+    pointer-events: auto;
+}
+@media (max-width: 1024px) {
+    .hero.home3d-hero .home3d-hero-presentation {
+        transform: translate3d(0, var(--hero-center-shift, 0px), 0)
+            scale(var(--hero-content-scale, 1));
+        transform-origin: 50% var(--hero-ring-center, 400px);
+        transition: transform 80ms linear;
+        will-change: transform;
+    }
 }
 .home3d-hero-ring {
     position: absolute;

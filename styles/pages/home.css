@@ -77,6 +77,19 @@
             margin: 0; white-space: nowrap;
         }
         @media (max-width: 1024px) {
+            html.home3d-boot body { isolation: isolate; }
+            html.home3d-boot body::before {
+                content: '';
+                position: fixed;
+                inset: 0 0 auto;
+                height: var(--tc-viewport-height, 100vh);
+                background-image: var(--tc-photo);
+                background-size: cover;
+                background-position: center top;
+                background-repeat: no-repeat;
+                pointer-events: none;
+                z-index: -1;
+            }
             .hero .hero-know-more { display: none; }
             .hero .hero-explore-3d {
                 display: inline-flex;

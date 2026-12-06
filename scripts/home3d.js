@@ -20,32 +20,9 @@
     sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     sheet.onerror = () => sheet.remove();
     document.head.appendChild(sheet);
-    let previewHero = null;
-
     function ready() {
         if (disabled()) { sheet.remove(); return; }
-        if (phone.matches && scrollY <= 1) {
-            // The opening phone view needs only its smoke shader. Keep the
-            // full-screen particle field and other scenes deferred until scroll.
-            previewHero = enhanceHero(document.querySelector('.hero'));
-            const pending = new AbortController();
-            const discard = () => {
-                pending.abort();
-                if (previewHero) previewHero();
-                previewHero = null;
-                sheet.remove();
-            };
-            const begin = () => {
-                if (disabled()) { discard(); return; }
-                if (phone.matches && scrollY <= 1) return;
-                pending.abort(); start();
-            };
-            window.addEventListener('scroll', begin, { passive: true, signal: pending.signal });
-            phone.addEventListener('change', begin, { signal: pending.signal });
-            motion.addEventListener('change', () => { if (disabled()) discard(); }, { signal: pending.signal });
-            if (connection) connection.addEventListener('change', () => { if (disabled()) discard(); }, { signal: pending.signal });
-            return;
-        }
+        // Establish the page backdrop/layout before the first gesture.
         start();
     }
 
@@ -101,15 +78,20 @@
             layer.className = 'home3d-surface';
             layer.setAttribute('aria-hidden', 'true');
             layer.setAttribute('inert', '');
-            const photo = document.createElement('div');
-            photo.className = 'home3d-photo';
-            photo.style.backgroundImage = image;
-            photos.push(photo);
+            // Mobile uses the same CSS photo plane from the first paint.
+            // The canvas adds lights without replacing that background.
+            const photo = phone.matches ? null : document.createElement('div');
+            if (photo) {
+                photo.className = 'home3d-photo';
+                photo.style.backgroundImage = image;
+                photos.push(photo);
+                layer.appendChild(photo);
+            }
             const canvas = document.createElement('canvas');
             canvas.className = 'home3d-specks';
             canvas.dataset.count = String(specks.length);
             fields.push({ canvas, context: canvas.getContext('2d', { alpha: true }) });
-            layer.append(photo, canvas);
+            layer.appendChild(canvas);
             return layer;
         }
         const background = surface();
@@ -257,8 +239,7 @@
         measure();
         void background.offsetWidth;
         root.classList.add('has-3d');
-        cleanupHero = previewHero || enhanceHero(document.querySelector('.hero'));
-        previewHero = null;
+        cleanupHero = enhanceHero(document.querySelector('.hero'));
         cleanupUI = scheduleHomeUI();
         cleanupRest = scheduleRestUI();
         resume();
@@ -448,6 +429,10 @@
         ctx.cleanups.push(() => heading.replaceChildren(...originalHeading));
         const content = hero.querySelector('.hero-content');
         ctx.mark(content, 'home3d-hero-content');
+        const presentation = document.createElement('div');
+        presentation.className = 'home3d-hero-presentation';
+        presentation.appendChild(content);
+        hero.appendChild(presentation);
         ctx.cleanups.push(() => hero.replaceChildren(...originalHero));
         hero.prepend(canvas);
         // Keep the rim independent of the slower smoke shader on every screen.
@@ -475,7 +460,7 @@
             ringOrigin.appendChild(ringBand);
             ringCircle = document.createElementNS(ns, 'circle');
             ringSvg.append(ringOrigin, ringCircle);
-            canvas.after(ringSvg);
+            presentation.prepend(ringSvg);
         }
         const paintFireBand = radius => {
             // Stationary profiles trade thickness on both opposing axes.
@@ -509,10 +494,10 @@
         const wakeData = new Float32Array(32);
         const wakes = Array.from({ length: 8 }, () => ({ x: 0, y: 0, born: -100, strength: 0 }));
         let frame = 0, visible = false, previous = 0, age = 0, drawn = 0;
-        let wantedWidth = 1, wantedHeight = 1, cssWidth = 0, ringSize = 980, scale = 1;
+        let wantedWidth = 1, wantedHeight = 1, cssWidth = 0, canvasHeight = 980, ringSize = 980, scale = 1;
         let layoutDirty = true, lastPointer = null, lastWake = -100, lastViewportHeight = 0;
         let headerInset = 0, ringCenter = 400, sceneHeight = 800, contentHeight = 800, radius = .397, lastTitleSize = -1, titleFactor = .064, bodySize = 18;
-        let geometryTime = 0;
+        let geometryTime = 0, baseRingCenter = 400;
         const updateGeometry = (now = performance.now(), immediate = false) => {
             if (ctx.closed) return;
             // A short, time-based catch-up absorbs uneven touch-scroll events.
@@ -521,36 +506,37 @@
             const target = .16 + .237 * Math.exp(-travel * travel);
             if (!phone.matches || immediate) radius = target;
             else {
-                const dt = Math.min(.034, Math.max(0, (now - (geometryTime || now - 16.67)) / 1000));
-                radius += (target - radius) * (1 - Math.exp(-18 * dt));
+                const dt = Math.min(.1, Math.max(0, (now - (geometryTime || now - 16.67)) / 1000));
+                radius += (target - radius) * (1 - Math.exp(-12 * dt));
                 if (Math.abs(target - radius) < .00002) radius = target;
             }
             geometryTime = now;
             const diameter = ringSize * radius * 2;
             const titleSize = diameter * titleFactor;
-            if (Math.abs(titleSize - lastTitleSize) <= .01) return;
+            if (Math.abs(titleSize - lastTitleSize) <= .0001) return;
             const ratio = radius / .397;
             if (phone.matches) {
-                const buttonHeight = (14 * 1.25 + (cssWidth <= 360 ? 6 : 7) * 2) * ratio + 4;
-                ringCenter = (contentHeight + 96 - 24 - buttonHeight) / 2;
-                hero.style.setProperty('--hero-ring-center', ringCenter.toFixed(3) + 'px');
-                ringCircle.setAttribute('cy', ringCenter.toFixed(3));
-                ringOrigin.setAttribute('transform', 'translate(' + cssWidth / 2 + ' ' + ringCenter.toFixed(3) + ')');
+                const buttonHeight = (14 * 1.25 + (cssWidth <= 360 ? 6 : 7) * 2 + 4);
+                ringCenter = (contentHeight + 96 - (24 + buttonHeight) * ratio) / 2;
+                hero.style.setProperty('--hero-content-scale', ratio.toFixed(6));
+                hero.style.setProperty('--hero-center-shift', (ringCenter - baseRingCenter).toFixed(3) + 'px');
                 layoutDirty = true;
             }
-            if (ringCircle) {
+            if (ringCircle && !phone.matches) {
                 ringCircle.setAttribute('r', (diameter / 2).toFixed(3));
                 paintFireBand(diameter / 2);
             }
-            hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
-            hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-body-size', (bodySize * ratio).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-group-gap', ((phone.matches ? (cssWidth <= 360 ? 6 : 12) : 24) * ratio).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-button-size', ((phone.matches ? 14 : 18) * ratio).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-button-width', ((phone.matches ? (cssWidth <= 360 ? 100 : 108) : 180) * ratio).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-button-pad-y', ((phone.matches ? (cssWidth <= 360 ? 6 : 7) : 12) * ratio).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-button-pad-x', ((phone.matches ? 6 : 20) * ratio).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-button-gap', ((phone.matches ? (cssWidth <= 360 ? 10 : 12) : 18) * ratio).toFixed(2) + 'px');
+            if (!phone.matches) {
+                hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
+                hero.style.setProperty('--hero-title-width', (diameter * .8).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-body-size', (bodySize * ratio).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-group-gap', (24 * ratio).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-button-size', (18 * ratio).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-button-width', (180 * ratio).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-button-pad-y', (12 * ratio).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-button-pad-x', (20 * ratio).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-button-gap', (18 * ratio).toFixed(2) + 'px');
+            }
             lastTitleSize = titleSize;
         };
         const measure = () => {
@@ -568,6 +554,7 @@
             ringCenter = (contentHeight + 96) / 2;
             hero.style.setProperty('--hero-scene-height', contentHeight + 'px');
             const cssHeight = Math.max(980, hero.clientHeight + headerInset);
+            canvasHeight = cssHeight;
             canvas.style.height = cssHeight + 'px';
             canvas.style.top = -headerInset + 'px';
             scale = Math.min(1, (phone.matches ? 320 : 980) / cssWidth);
@@ -586,10 +573,23 @@
             bodySize = phone.matches ? Math.min(16, Math.max(1, availableHeight - 32) * .04) :
                 Math.min(18, Math.max(1, availableHeight - 32) * 18 / 778.12);
             titleFactor = phone.matches ? (cssWidth <= 360 ? .057 : .06) : .064;
-            hero.style.setProperty('--hero-ring-center', ringCenter + 'px');
-            hero.style.setProperty('--hero-title-size', (ringSize * radius * 2 * titleFactor).toFixed(2) + 'px');
-            hero.style.setProperty('--hero-title-width', (ringSize * radius * 1.6).toFixed(2) + 'px');
+            if (phone.matches) {
+                const buttonHeight = 14 * 1.25 + (cssWidth <= 360 ? 6 : 7) * 2 + 4;
+                baseRingCenter = (contentHeight + 96 - 24 - buttonHeight) / 2;
+                ringCircle.setAttribute('r', initialDiameter / 2);
+                ringCircle.setAttribute('cy', baseRingCenter);
+                ringOrigin.setAttribute('transform', 'translate(' + cssWidth / 2 + ' ' + baseRingCenter + ')');
+                hero.style.setProperty('--hero-ring-center', baseRingCenter + 'px');
+                hero.style.setProperty('--hero-title-size', (initialDiameter * titleFactor).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-title-width', (initialDiameter * .8).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-body-size', bodySize + 'px');
+            } else {
+                hero.style.setProperty('--hero-ring-center', ringCenter + 'px');
+                hero.style.setProperty('--hero-title-size', (ringSize * radius * 2 * titleFactor).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-title-width', (ringSize * radius * 1.6).toFixed(2) + 'px');
+            }
             hero.style.setProperty('--hero-base-diameter', initialDiameter + 'px');
+            if (phone.matches) paintFireBand(initialDiameter / 2);
             lastTitleSize = -1;
             updateGeometry(performance.now(), true);
             layoutDirty = true;
@@ -598,6 +598,17 @@
             frame = 0;
             if (ctx.closed || !visible || document.hidden) return;
             frame = requestAnimationFrame(draw);
+            // Main-thread WebGL fallback must leave time for touch/typography.
+            // Worker smoke retains the existing resolution; only soft smoke
+            // sampling changes here, never the photo or the SVG circle.
+            const limit = phone.matches ? (canvas.dataset.smokeRenderer === 'main' ? 160 : 320) : 980;
+            const nextScale = Math.min(1, limit / cssWidth);
+            if (Math.abs(scale - nextScale) > .00001) {
+                scale = nextScale;
+                wantedWidth = Math.max(1, Math.round(cssWidth * scale));
+                wantedHeight = Math.max(1, Math.round(canvasHeight * scale));
+                layoutDirty = true;
+            }
             updateGeometry(now);
             if (phone.matches && now - drawn < 32) return;
             const dt = Math.min((now - (previous || now)) / 1000, .1);
