@@ -1,5 +1,5 @@
 {
-  "version": "20261206-safari-stable-1",
+  "version": "20261206-first-paint-1",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -45,7 +45,8 @@
     "styles/pages/services-react-native-app-development.css",
     "styles/pages/services-web-app-development.css",
     "styles/pages/subprocessor-list.css",
-    "styles/pages/terms-of-service.css"
+    "styles/pages/terms-of-service.css",
+    "styles/technologies.css"
   ],
   "js": [
     "scripts/scripts.js",
@@ -96,6 +97,7 @@
     "services/react-native-app-development/index.php",
     "services/web-app-development/index.php",
     "subprocessor-list/index.php",
-    "terms-of-service/index.php"
+    "terms-of-service/index.php",
+    "includes/technologies.php"
   ]
 }

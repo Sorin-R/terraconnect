@@ -18,10 +18,6 @@
         background: rgba(var(--tc-surface-rgb), 0.62) !important;
     }
 
-    .web-section {
-        background-color: rgba(var(--tc-surface-rgb), 0.45) !important;
-    }
-
     /* Header adjustments */
     header {
         padding: 12px 5%;
@@ -154,49 +150,6 @@
         background: rgba(var(--tc-lavender-rgb), 0.3) !important;
         border-radius: 10px !important;
         color: var(--tc-text) !important;
-    }
-
-    /* Tech icons strip --- Web section on mobile --- */
-    .web-section .web-icon h2 {
-        display: none;
-    }
-
-    .web-section {
-        display: flex;
-        flex-direction: row;
-        gap: 16px;
-        padding: 10px 20px;
-        min-height: 140px;
-        overflow-x: auto; /* allow horizontal scroll */
-        overflow-y: hidden; /* prevent vertical scroll */
-        scroll-snap-type: x mandatory; /* snap behavior for smooth swiping */
-        -webkit-overflow-scrolling: touch; /* momentum scroll on iOS */
-        box-sizing: border-box;
-        width: 100vw;
-        position: relative;
-        left: calc(-50vw + 50%);
-        align-items: center;
-        justify-content: flex-start;
-    }
-
-    .web-section .web-icon {
-        flex: 0 0 auto; /* prevent shrinking, keep width */
-        scroll-snap-align: start;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-width: 120px;
-    }
-
-    .web-section img {
-        width: 80px;
-        height: auto;
-        margin-top: 10px;
-        border-radius: 12px;
-        box-shadow: rgba(25, 15, 65, 0.3) 0 0 5px 2px;
-        background-color: var(--tc-surface);
     }
 
     /* Progress section */

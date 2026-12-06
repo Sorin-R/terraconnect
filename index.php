@@ -46,7 +46,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/homepage.min.css?v=20261206-safari-stable-1" as="style" />
+    <link rel="preload" href="/styles/homepage.min.css?v=20261206-first-paint-1" as="style" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
@@ -57,12 +57,40 @@
 
     <!-- CSS -->
     <script>
+        // Mobile browser bars can emit height changes while the page scrolls.
+        // Capture the page and content heights once; only a width/orientation
+        // change can replace them. No scroll event writes the hero height.
+        (function () {
+            var lockedWidth = 0;
+            var root = document.documentElement;
+            function lockHeroHeight() {
+                var width = root.clientWidth || window.innerWidth;
+                if (width > 1024 || (!navigator.maxTouchPoints && !matchMedia('(pointer: coarse)').matches)) {
+                    root.style.removeProperty('--tc-viewport-height');
+                    root.style.removeProperty('--tc-hero-content-height');
+                    lockedWidth = 0;
+                    return;
+                }
+                if (width === lockedWidth) return;
+                lockedWidth = width;
+                var contentHeight = Math.round(Math.max(root.clientHeight, window.innerHeight));
+                var screenHeight = contentHeight;
+                if (navigator.maxTouchPoints > 0) {
+                    screenHeight = width < contentHeight ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+                }
+                root.style.setProperty('--tc-viewport-height', Math.max(contentHeight, screenHeight) + 'px');
+                root.style.setProperty('--tc-hero-content-height', contentHeight + 'px');
+            }
+            lockHeroHeight();
+            window.addEventListener('resize', lockHeroHeight, { passive: true });
+            window.addEventListener('pageshow', lockHeroHeight, { passive: true });
+        })();
         if (!new URLSearchParams(location.search).has('flat') &&
             !matchMedia('(prefers-reduced-motion: reduce)').matches &&
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-safari-stable-1" />
+    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-first-paint-1" />
 
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
@@ -264,57 +292,7 @@
             </section>
 
             <!-- Tech stack icons -->
-            <section class="web-section" aria-labelledby="web-services-heading">
-                <h2 id="web-services-heading" class="visually-hidden">Technologies we use</h2>
-                
-                <article class="web-icon" data-tech="html">
-                    <div title="HTML5 web development">
-                        <h3>{ HTML 5 }</h3>
-                        <img class="first-image" src="/images/img-webp/tech-html.webp"
-                            alt="HTML5 web development technology" width="100" height="100" loading="lazy" />
-                    </div>
-                </article>
-
-                <article class="web-icon" data-tech="css">
-                    <div title="CSS3 styling and design">
-                        <h3>{ CSS 3 }</h3>
-                        <img src="/images/img-webp/tech-css.webp" alt="CSS3 styling and responsive design"
-                            width="100" height="100" loading="lazy" />
-                    </div>
-                </article>
-
-                <article class="web-icon" data-tech="javascript">
-                    <div title="JavaScript programming">
-                        <h3>{ JS }</h3>
-                        <img src="/images/img-webp/tech-js.webp" alt="JavaScript programming language"
-                            width="100" height="100" loading="lazy" />
-                    </div>
-                </article>
-
-                <article class="web-icon" data-tech="bootstrap">
-                    <div title="Bootstrap framework">
-                        <h3>{ B }</h3>
-                        <img src="/images/img-webp/tech-bootstrap.webp" alt="Bootstrap CSS framework"
-                            width="100" height="100" loading="lazy" />
-                    </div>
-                </article>
-
-                <article class="web-icon" data-tech="react">
-                    <div title="React framework">
-                        <h3>{ React }</h3>
-                        <img src="/images/img-webp/tech-react.webp" alt="React JavaScript framework"
-                            width="100" height="100" loading="lazy" />
-                    </div>
-                </article>
-
-                <article class="web-icon" data-tech="nodejs">
-                    <div title="Node.js runtime">
-                        <h3>{ Node }</h3>
-                        <img src="/images/img-webp/tech-node.webp" alt="Node.js backend runtime environment"
-                            width="100" height="100" loading="lazy" />
-                    </div>
-                </article>
-            </section>
+            <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/technologies.php'; ?>
 
             <!-- Progress section (desktop) -->
             <section class="progress-section" aria-labelledby="process-heading">
@@ -778,7 +756,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-safari-stable-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-first-paint-1" defer></script>
     <script>
         window.addEventListener('load', function () {
             window.setTimeout(function () {
@@ -789,7 +767,7 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261206-safari-stable-1';
+                    home3d.src = '/scripts/home3d.min.js?v=20261206-first-paint-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

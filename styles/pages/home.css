@@ -34,7 +34,7 @@
         /* Match the enhanced geometry on the first paint; decoration still
            starts after load. Flat, reduced-motion and no-JS keep normal flow. */
         .home3d-boot .hero {
-            --hero-scene-height: var(--tc-viewport-height, 100vh);
+            --hero-scene-height: var(--tc-hero-content-height, var(--tc-viewport-height, 100vh));
             --hero-base-diameter: min(calc(min(980px, 115vw) * .74636), calc(100vw - 32px), calc(var(--hero-scene-height) - 128px));
             --hero-ring-center: calc((var(--hero-scene-height) + 96px) / 2);
             --hero-title-width: calc(var(--hero-base-diameter) * .8);

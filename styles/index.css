@@ -291,52 +291,7 @@ h2.visible {
     transform: scale(1);
 }
 
-/* ============ Tech Icons ============ */
-.web-section {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 160px;
-    padding: 0 10%;
-    gap: 5vw;
-    background-color: var(--tc-surface);
-    box-shadow: rgba(25, 15, 65, 0.3) 0 0 200px 0;
-    width: 100%;
-}
-.web-section .web-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-transform: uppercase;
-}
-.web-section .web-icon h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-    font-weight: 700px;
-    text-align: center;
-}
-.web-section img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    margin-top: 6px;
-    box-shadow: rgba(25, 15, 65, 0.3) 0 0 5px 2px;
-    padding: 20px;
-    border-radius: 20px;
-    background-color: var(--tc-surface);
-}
-.web-section img:hover {
-    transform: scale(1.05);
-}
-
-.web-icon h3 {
-    font-size: 20px;
-    margin-bottom: auto;
-    text-shadow: none;
-    font-weight: bold;
-    color: var(--tc-text);
-}
-
+/* Technology modal interaction; card layout lives in technologies.css. */
 .web-section .web-icon.is-interactive {
     cursor: pointer;
 }
@@ -2278,7 +2233,7 @@ h2.visible {
 #navMenu ul li a.nav-3d { background: transparent; border-color: var(--tc-border); box-shadow: none; }
 #navMenu ul li a.nav-3d:hover { border-color: var(--tc-accent); color: var(--tc-accent); box-shadow: none; }
 header.scrolled { background: var(--tc-surface); box-shadow: 0 0 5px 2px rgba(var(--tc-blue-rgb), .45); }
-.web-section { box-shadow: 0 0 200px var(--tc-blue); border: 0; }
+
 #catalog { box-shadow: 0 0 100px var(--tc-blue); border: 0; }
 .footer-background > footer {
     background: radial-gradient(circle at 12% -20%, rgba(var(--tc-blue-rgb), .28), transparent 45%),
@@ -2303,7 +2258,7 @@ header.scrolled { background: var(--tc-surface); box-shadow: 0 0 5px 2px rgba(va
 }
 
 /* Saturated surfaces and a deliberate yellow/orange accent rhythm. */
-.web-section { background-color: var(--tc-surface); }
+
 #navMenu ul li a.active-page::before,
 #navMenu ul li a.active-page::after { background-color: var(--tc-yellow); }
 #navMenu ul li a.nav-3d { background: rgba(var(--tc-lavender-rgb), .16); border-color: var(--tc-lavender); }
@@ -2334,5 +2289,5 @@ header.scrolled { background: var(--tc-surface); box-shadow: 0 0 5px 2px rgba(va
 .testimonial-card:nth-child(2) { --review-accent: var(--tc-yellow); }
 .testimonial-card:nth-child(3) { --review-accent: var(--tc-orange); }
 @media (max-width: 1024px) {
-    .web-section { background-color: var(--tc-surface) !important; box-shadow: 0 0 110px var(--tc-blue); }
+
 }
