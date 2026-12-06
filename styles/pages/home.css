@@ -22,10 +22,11 @@
             background-attachment: fixed;
         }
 
-        /* Follow the visible viewport as mobile browser controls open/close. */
+        /* Keep the scene stable while Safari animates its browser controls.
+           The large viewport covers the screen without resizing on scroll. */
         :root { --tc-viewport-height: 100vh; }
-        @supports (height: 100dvh) {
-            :root { --tc-viewport-height: 100dvh; }
+        @supports (height: 100lvh) {
+            :root { --tc-viewport-height: 100lvh; }
         }
 
         /* ============ Hero ============ */
