@@ -330,21 +330,7 @@
         font-size: 2rem;
     }
 
-    .back-holl,
-    .right-holl,
-    .right-hall {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        width: 0 !important;
-        min-width: 0 !important;
-        max-width: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-    }
-
-    #catalog {
+#catalog {
         padding: 30px 0;
         flex-direction: column;
         background-image: none !important;
@@ -352,13 +338,7 @@
         background-attachment: scroll;
     }
 
-    #catalog .back-holl,
-    #catalog .right-holl {
-        background-image: none !important;
-        background-color: transparent !important;
-    }
-
-    /* Services */
+/* Services */
     .services-home h2 {
         margin-top: 40px;
     }
@@ -513,17 +493,6 @@
         text-align: center;
     }
 }
-/* ======== Motion / Parallax performance ======== */
-/* @media (max-width: 1024px) {
-    .background,
-    main,
-    #catalog,
-    .holl,
-    .right-holl {
-        background-attachment: scroll !important;
-    }
-} */
-
 /* ======== Subtle animation on container (non-essential) ======== */
 @media (prefers-reduced-motion: no-preference) {
     .backend-development-content {

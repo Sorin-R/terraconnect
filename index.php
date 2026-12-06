@@ -46,11 +46,13 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/homepage.min.css?v=20261206-header-drawer-1" as="style" />
+    <link rel="preload" href="/styles/homepage.min.css?v=20261206-server-scenes-1" as="style" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
     <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
+
+    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261206-server-scenes-1" as="script" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
@@ -90,8 +92,20 @@
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-header-drawer-1" />
+    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-server-scenes-1" />
 
+    <noscript><style>
+        .hero-h1,.hero-p{opacity:1!important;transform:none!important}
+        #catalog.home3d-catalog{height:auto!important}
+        #catalog.home3d-catalog .home3d-catalog-stage{height:auto;position:relative;top:auto;display:block}
+        #catalog.home3d-catalog .carousel-container{overflow-x:auto;padding:24px}
+        #catalog.home3d-catalog #carouselWrap{position:relative;left:auto;top:auto;translate:none;margin:0;width:max-content;height:auto;display:flex;gap:24px}
+        #catalog.home3d-catalog #carouselWrap>.caroucel-link{position:relative;inset:auto;width:var(--catalog-card-width);height:auto;visibility:visible!important}
+        #catalog .home3d-catalog-controls,.home3d-quotes>.home3d-quote-controls{display:none!important}
+        .home3d-quotes{display:grid;grid-template-rows:none;row-gap:24px}
+        .home3d-quotes>.testimonial-card{grid-area:auto;transform:none!important;opacity:1!important}
+        .home3d-quotes>.testimonial-card>*{visibility:visible!important}
+    </style></noscript>
     <!-- Structured Data for Organization -->
     <script type="application/ld+json">
     {
@@ -267,6 +281,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main">
+            <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/home-scenes.php'; ?>
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-content">
@@ -295,30 +310,30 @@
             <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/technologies.php'; ?>
 
             <!-- Progress section (desktop) -->
-            <section class="progress-section" aria-labelledby="process-heading">
+            <section class="progress-section home3d-particle-process" aria-labelledby="process-heading">
                 <h2 id="process-heading">How we work</h2>
 
                 <div class="align-blocks" aria-label="Project process">
                     <aside class="top-block visible">
-                        <div class="top-block-row a-1">
+                        <div class="top-block-row a-1 home3d-tile">
                             <h3>2</h3>
                             <p>Identify Optimal Solutions</p>
                             <a class="tile-link" href="/process/optimal-solutions/"
                                 aria-label="Identify Optimal Solutions"></a>
                         </div>
-                        <div class="top-block-row a-2">
+                        <div class="top-block-row a-2 home3d-tile">
                             <h3>4</h3>
                             <p>Create a Working Prototype</p>
                             <a class="tile-link" href="/process/working-prototype/"
                                 aria-label="Create a Working Prototype"></a>
                         </div>
-                        <div class="top-block-row a-3">
+                        <div class="top-block-row a-3 home3d-tile">
                             <h3>6</h3>
                             <p>Conduct Quality Assurance Testing</p>
                             <a class="tile-link" href="/process/quality-assurance/"
                                 aria-label="Conduct Quality Assurance Testing"></a>
                         </div>
-                        <div class="top-block-row radius-right a-4">
+                        <div class="top-block-row radius-right a-4 home3d-tile">
                             <h3>8</h3>
                             <p>Support and Updates</p>
                             <a class="tile-link" href="/process/support-updates/" aria-label="Support and Updates"></a>
@@ -326,25 +341,25 @@
                     </aside>
 
                     <aside class="lower-block visible">
-                        <div class="lower-block-row radius-left a-5">
+                        <div class="lower-block-row radius-left a-5 home3d-tile">
                             <h3>1</h3>
                             <p>Initial Consultation &amp; Project Scoping</p>
                             <a class="tile-link" href="/process/initial-consultation/"
                                 aria-label="Initial Consultation & Project Scoping"></a>
                         </div>
-                        <div class="lower-block-row a-6">
+                        <div class="lower-block-row a-6 home3d-tile">
                             <h3>3</h3>
                             <p>Design User Interface</p>
                             <a class="tile-link" href="/process/design-user-interface/"
                                 aria-label="Design User Interface"></a>
                         </div>
-                        <div class="lower-block-row a-7">
+                        <div class="lower-block-row a-7 home3d-tile">
                             <h3>5</h3>
                             <p>Implement Agile Development</p>
                             <a class="tile-link" href="/process/agile-development/"
                                 aria-label="Implement Agile Development"></a>
                         </div>
-                        <div class="lower-block-row a-8">
+                        <div class="lower-block-row a-8 home3d-tile">
                             <h3>7</h3>
                             <p>Launch the Product</p>
                             <a class="tile-link" href="/process/launch-product/" aria-label="Launch the Product"></a>
@@ -356,7 +371,7 @@
 
                 <div class="mobile-align-blocks" aria-label="Project process (mobile)">
                     <aside class="left-block">
-                        <div class="left-block-row">
+                        <div class="left-block-row home3d-tile">
                             <a href="/process/initial-consultation/" class="tile-link"
                                 aria-label="Initial Consultation & Project Scoping"></a>
                             <div class="content">
@@ -365,7 +380,7 @@
                             </div>
                         </div>
 
-                        <div class="left-block-row">
+                        <div class="left-block-row home3d-tile">
                             <a href="/process/agile-development/" class="tile-link"
                                 aria-label="Implement Agile Development"></a>
                             <div class="content">
@@ -374,7 +389,7 @@
                             </div>
                         </div>
 
-                        <div class="left-block-row midle-block-row-8">
+                        <div class="left-block-row midle-block-row-8 home3d-tile">
                             <a href="/process/support-updates/" class="tile-link" aria-label="Support and Updates"></a>
                             <div class="content">
                                 <h3>8</h3>
@@ -384,7 +399,7 @@
                     </aside>
 
                     <aside class="midle-block">
-                        <div class="midle-block-row midle-block-row-2">
+                        <div class="midle-block-row midle-block-row-2 home3d-tile">
                             <a href="/process/optimal-solutions/" class="tile-link"
                                 aria-label="Identify Optimal Solutions"></a>
                             <div class="content">
@@ -393,7 +408,7 @@
                             </div>
                         </div>
 
-                        <div class="midle-block-row">
+                        <div class="midle-block-row home3d-tile">
                             <a href="/process/working-prototype/" class="tile-link"
                                 aria-label="Create a Working Prototype"></a>
                             <div class="content">
@@ -402,7 +417,7 @@
                             </div>
                         </div>
 
-                        <div class="midle-block-row">
+                        <div class="midle-block-row home3d-tile">
                             <a href="/process/launch-product/" class="tile-link" aria-label="Launch the Product"></a>
                             <div class="content">
                                 <h3>7</h3>
@@ -412,7 +427,7 @@
                     </aside>
 
                     <aside class="right-block">
-                        <div class="right-block-row">
+                        <div class="right-block-row home3d-tile">
                             <a href="/process/design-user-interface/" class="tile-link"
                                 aria-label="Design User Interface"></a>
                             <div class="content">
@@ -421,7 +436,7 @@
                             </div>
                         </div>
 
-                        <div class="right-block-row">
+                        <div class="right-block-row home3d-tile">
                             <a href="/process/quality-assurance/" class="tile-link"
                                 aria-label="Conduct Quality Assurance Testing"></a>
                             <div class="content">
@@ -430,7 +445,7 @@
                             </div>
                         </div>
 
-                        <div class="right-block-row midle-block-row-9">
+                        <div class="right-block-row midle-block-row-9 home3d-tile">
                             <a href="/process/support-updates/" class="tile-link"
                                 aria-label="Monitoring & Optimization"></a>
                             <div class="content">
@@ -447,7 +462,8 @@
             </section>
             <!-- End Progress section for mobile-->
             <!-- Portfolio Carousel -->
-            <section id="catalog" role="region" aria-roledescription="carousel" aria-label="Our works">
+            <section class="home3d-catalog" id="catalog" role="region" aria-roledescription="carousel" aria-label="Our works">
+                <div class="home3d-catalog-stage">
                 <div class="holl">
                     <h2>Unlock the Power of AI</h2>
                     <div class="hero-cta">
@@ -455,16 +471,14 @@
                         
                     </div>
                 </div>
-                <div class="back-holl" aria-hidden="true"></div>
-                <div class="right-holl" aria-hidden="true"></div>
 
                 <div class="carousel-container">
-                    <button class="nav-arrow prev-arrow focus-ring" id="prevBtn" aria-label="Previous slide">‹</button>
-                    <button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button>
+
+
                     <div class="caroucel-wrap" id="carouselWrap" tabindex="0">
 
-                        <a href="/mobile-applications/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/mobile-applications/" class="caroucel-link is-current" style="--card-index:0">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('native') ?>
                                 <h3 id="catalog-react-native-title">React Native</h3>
                                 <p>Need to create a React Native app that performs across devices? Our team delivers
                                     react native development services for startups and growing businesses. We plan
@@ -473,10 +487,10 @@
                                     maintainability.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/mobile-applications/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/mobile-applications/" class="caroucel-link" style="--card-index:1">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('mobile') ?>
                                 <h3>Mobile App</h3>
                                 <p>Our mobile app development process covers product strategy, UI design, coding, and
                                     launch support in one workflow. We deliver ios and android app development with
@@ -485,10 +499,10 @@
                                     your business goals and timeline.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/ai-workflow-automation/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/ai-workflow-automation/" class="caroucel-link" style="--card-index:2">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('workflow') ?>
                                 <h3>AI Workflow</h3>
                                 <p>Scale operations with ai workflow automation built for real business processes.
                                     We connect CRM, email, forms, payments, and internal tools to remove repetitive
@@ -497,10 +511,10 @@
                                     faster with reliable automation.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/marketing-automation-services/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/marketing-automation-services/" class="caroucel-link" style="--card-index:3">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('marketing') ?>
                                 <h3>Marketing Automation</h3>
                                 <p>As your marketing automation consultant, we implement journeys that turn leads
                                     into opportunities using practical data and segmentation. Our ai marketing
@@ -510,10 +524,10 @@
                                     pipeline.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/backend-development/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/backend-development/" class="caroucel-link" style="--card-index:4">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('backend') ?>
                                 <h3>Backend Development</h3>
                                 <p>Our backend development services are designed for performance, security, and
                                     stable scaling under growth. We build API-first systems, optimize database
@@ -522,10 +536,10 @@
                                     deliver reliable architecture and maintainable code standards.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/frontend-development/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/frontend-development/" class="caroucel-link" style="--card-index:5">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('frontend') ?>
                                 <h3>Front End Development</h3>
                                 <p>We provide front end React development focused on speed, usability, and clean UI
                                     architecture. If you need a react js developer or a react front end developer for
@@ -534,10 +548,10 @@
                                     engagement and smoother product experience.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/our-services/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/our-services/" class="caroucel-link" style="--card-index:6">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('custom') ?>
                                 <h3>Custom Software</h3>
                                 <p>Looking for custom software development that fits your workflows and growth plans?
                                     We deliver tailored products with modern architecture, secure integrations, and
@@ -546,10 +560,10 @@
                                     requirements into scalable, business-ready digital solutions.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/our-services/" class="caroucel-link">
-                            <div class="caroucel-item no-image">
+                        <a href="/our-services/" class="caroucel-link" style="--card-index:7">
+                            <div class="caroucel-item no-image"><?= tcHomeArtwork('webapp') ?>
                                 <h3>Web Application</h3>
                                 <p>We build web application development projects for teams that need speed, clarity,
                                     and strong technical execution. From MVP products to enterprise portals, our
@@ -558,25 +572,25 @@
                                     operations, and long-term product roadmap.</p>
                                 <span class="caroucel-item-cta">Learn More</span>
                             </div>
-                        </a>
+                        <?= tcHomeCardEdge() ?></a>
 
                         
 
                     </div>
-                    <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators">
-                        <!-- Dots generated by JS based on scroll steps -->
-                    </div>
+                </div>
+            <div class="home3d-catalog-controls"><button class="nav-arrow prev-arrow focus-ring" id="prevBtn" aria-label="Previous slide">‹</button><button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button><div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators"><button type="button" class="carousel-dot active" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 4" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 5" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 6" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 7" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 8" aria-selected="false"></button></div><div class="home3d-camera-hint">Scroll to explore</div><span class="home3d-camera-count" role="status" aria-live="polite">1 / 8</span></div>
                 </div>
             </section>
+            <script src="/scripts/home-scenes.min.js?v=20261206-server-scenes-1"></script>
             <!-- End Portfolio Carousel -->
 
             <!-- Services -->
             <div class="services-home-background">
-                <section class="services-home" aria-labelledby="services-heading">
+                <section class="services-home home3d-services" aria-labelledby="services-heading">
                     <h2 id="services-heading">Services we provide</h2>
 
                     <article class="service-block">
-                        <h3>Front-End Development</h3>
+                        <div class="home3d-service-header"><h3>Front-End Development</h3><?= tcHomeArtwork('frontend', true) ?></div>
                         <hr>
                         <p class="home3d-service-intro">
                             Looking for a web development company in London that can help your business grow?
@@ -598,7 +612,7 @@
                         <a class="btn focus-ring" href="/frontend-development/">Read More...</a>
                     </article>
                     <article class="service-block">
-                        <h3>Back-End Development</h3>
+                        <div class="home3d-service-header"><h3>Back-End Development</h3><?= tcHomeArtwork('backend', true) ?></div>
                         <hr>
                         <p class="home3d-service-intro">
                             Looking for a London development team that handles the nitty-gritty work your website or app
@@ -619,7 +633,7 @@
                         <a class="btn focus-ring" href="/backend-development/">Read More...</a>
                     </article>
                     <article class="service-block">
-                        <h3>AI Agency & Automation</h3>
+                        <div class="home3d-service-header"><h3>AI Agency & Automation</h3><?= tcHomeArtwork('custom', true) ?></div>
                         <hr>
                         <p class="home3d-service-intro">
                             Artificial intelligence (AI) has moved far beyond being just a trendy term—it’s now a core
@@ -639,7 +653,7 @@
                         <a class="btn focus-ring" href="/ai-automation-agency/">Read More...</a>
                     </article>
                     <article class="service-block">
-                        <h3>AI Workflow Automation</h3>
+                        <div class="home3d-service-header"><h3>AI Workflow Automation</h3><?= tcHomeArtwork('workflow', true) ?></div>
                         <hr>
                         <p class="home3d-service-intro">
                             Manual tasks slow down growth and create bottlenecks across sales, operations, and support.
@@ -657,7 +671,7 @@
                         <a class="btn focus-ring" href="/ai-workflow-automation/">Read More...</a>
                     </article>
                     <article class="service-block">
-                        <h3>Marketing Automation Services</h3>
+                        <div class="home3d-service-header"><h3>Marketing Automation Services</h3><?= tcHomeArtwork('marketing', true) ?></div>
                         <hr>
                         <p class="home3d-service-intro">
                             We help you automate the full marketing funnel with smarter campaigns, better segmentation,
@@ -674,7 +688,7 @@
                         <a class="btn focus-ring" href="/marketing-automation-services/">Read More...</a>
                     </article>
                     <article class="service-block">
-                        <h3>Mobile Application Development</h3>
+                        <div class="home3d-service-header"><h3>Mobile Application Development</h3><?= tcHomeArtwork('mobile', true) ?></div>
                         <hr>
                         <p class="home3d-service-intro">
                             In today’s mobile-first world, having a dedicated mobile application is essential for
@@ -705,10 +719,10 @@
             </div>
 
             <!-- Testimonials -->
-            <section class="testimonials-section" aria-labelledby="testimonials-heading">
+            <section class="testimonials-section home3d-ratings" aria-labelledby="testimonials-heading">
                 <h2 id="testimonials-heading">What Our Clients Say</h2>
-                <div class="testimonials-grid">
-                    <article class="testimonial-card">
+                <div class="testimonials-grid home3d-quotes">
+                    <article class="testimonial-card"><?= tcHomeRatingStar(0) ?>
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
                         </div>
                         <blockquote>
@@ -716,13 +730,11 @@
                                 increased customer engagement by 300%. Professional team with outstanding communication
                                 throughout the project.&rdquo;</p>
                         </blockquote>
-                        <footer>
-                            <strong>Sarah J.</strong>
-                            <span class="testimonial-role">CEO, Tech Startup</span>
-                        </footer>
+                        <footer><span class="home3d-rating-initials" aria-hidden="true">SJ</span><span class="home3d-rating-author"><strong>Sarah J.</strong>
+                            <span class="testimonial-role">CEO, Tech Startup</span></span></footer>
                     </article>
 
-                    <article class="testimonial-card">
+                    <article class="testimonial-card"><?= tcHomeRatingStar(1) ?>
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
                         </div>
                         <blockquote>
@@ -730,24 +742,21 @@
                                 communicated every step of the way. Our new website loads 40% faster and converts
                                 significantly better.&rdquo;</p>
                         </blockquote>
-                        <footer>
-                            <strong>Michael C.</strong>
-                            <span class="testimonial-role">Founder, E-commerce Brand</span>
-                        </footer>
+                        <footer><span class="home3d-rating-initials" aria-hidden="true">MC</span><span class="home3d-rating-author"><strong>Michael C.</strong>
+                            <span class="testimonial-role">Founder, E-commerce Brand</span></span></footer>
                     </article>
 
-                    <article class="testimonial-card">
+                    <article class="testimonial-card"><?= tcHomeRatingStar(2) ?>
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
                         </div>
                         <blockquote>
                             <p>&ldquo;Our mobile app now has 42% better retention rates. The development quality is
                                 exceptional and the ongoing support keeps everything running smoothly.&rdquo;</p>
                         </blockquote>
-                        <footer>
-                            <strong>Emma R.</strong>
-                            <span class="testimonial-role">Product Manager, FinTech Company</span>
-                        </footer>
+                        <footer><span class="home3d-rating-initials" aria-hidden="true">ER</span><span class="home3d-rating-author"><strong>Emma R.</strong>
+                            <span class="testimonial-role">Product Manager, FinTech Company</span></span></footer>
                     </article>
+                    <div class="home3d-quote-controls"><button type="button" class="home3d-quote-prev focus-ring" aria-label="Previous testimonial">‹</button><span class="home3d-quote-status" role="status" aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" class="home3d-quote-next focus-ring" aria-label="Next testimonial">›</button></div>
                 </div>
             </section>
         </main>
@@ -756,7 +765,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-header-drawer-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-1" defer></script>
     <script>
         window.addEventListener('load', function () {
             window.setTimeout(function () {
@@ -767,7 +776,7 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261206-header-drawer-1';
+                    home3d.src = '/scripts/home3d.min.js?v=20261206-server-scenes-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

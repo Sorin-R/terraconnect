@@ -745,29 +745,6 @@ h2.visible {
     margin: 0 auto;
 }
 
-.back-holl {
-    max-width: 550px;
-    height: 600px;
-    background-color: #000;
-    margin-left: 650px;
-    border-radius: 0 20px 20px 0;
-}
-
-.right-holl {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50px;
-    height: 100%;
-    background-image: var(--tc-photo);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    z-index: 10;
-    box-shadow: #000 0 0 10px 0;
-}
-
 @media (max-width: 1024px) {
     header,
     #site-header,
@@ -775,21 +752,7 @@ h2.visible {
         top: 0 !important;
     }
 
-    #catalog .back-holl,
-    #catalog .right-holl,
-    #catalog .right-hall {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        width: 0 !important;
-        min-width: 0 !important;
-        max-width: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-    }
-
-    #catalog .holl {
+#catalog .holl {
         box-shadow: none !important;
     }
 }

@@ -13,21 +13,17 @@
     const main = document.querySelector('main');
     const catalog = document.getElementById('catalog');
     if (!main || !catalog) return;
-    const sheet = document.createElement('link');
-    sheet.rel = 'stylesheet';
-    sheet.href = '/styles/home3d.css?v=20261205-performance-1';
-    // Let late fonts from the existing asynchronous stylesheet settle first.
-    sheet.onload = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
-    sheet.onerror = () => sheet.remove();
-    document.head.appendChild(sheet);
+    // All current layouts and models arrive in the initial response.
+    // Only motion waits until load; there is no late stylesheet swap.
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
     function ready() {
-        if (disabled()) { sheet.remove(); return; }
+        if (disabled()) { return; }
         // Establish the page backdrop/layout before the first gesture.
         start();
     }
 
     function start() {
-        if (disabled()) { sheet.remove(); return; }
+        if (disabled()) { return; }
         if (phone.matches) { startMobile(); return; }
         const nodes = [], photos = [], fields = [], listeners = [];
         let cleanupUI = () => {}, cleanupRest = () => {}, cleanupHero = () => {};
@@ -46,7 +42,7 @@
         // views of the same camera keep the catalog's opaque panels bright.
         const veil = getComputedStyle(main).backgroundColor;
         const image = getComputedStyle(document.body).backgroundImage;
-        if (image === 'none' || veil === 'transparent') { sheet.remove(); return; }
+        if (image === 'none' || veil === 'transparent') { return; }
 
         let seed = 7391;
         const random = () => {
@@ -72,7 +68,7 @@
             context.fillRect(0, 0, 32, 32);
             return sprite;
         });
-        if (sprites.some(sprite => !sprite)) { sheet.remove(); return; }
+        if (sprites.some(sprite => !sprite)) { return; }
 
         function surface() {
             const layer = document.createElement('div');
@@ -99,7 +95,7 @@
         nodes.push(background);
         document.body.prepend(background);
         if (!phone.matches) {
-            for (const panel of [catalog, catalog.querySelector('.holl'), catalog.querySelector('.right-holl')]) {
+            for (const panel of [catalog, catalog.querySelector('.holl')]) {
                 if (!panel) continue;
                 const window = document.createElement('div');
                 window.className = 'home3d-window';
@@ -130,7 +126,7 @@
             for (const remove of listeners) remove();
             resizeObserver.disconnect();
             for (const node of nodes) node.remove();
-            sheet.remove();
+
         }
         function sizeField(field) {
             const w = Math.round(width * dpr), h = Math.round(height * dpr);
@@ -252,7 +248,6 @@
         ctx.cleanups.push(enhanceHero(document.querySelector('.hero')));
         ctx.cleanups.push(scheduleHomeUI());
         ctx.cleanups.push(scheduleRestUI());
-        ctx.cleanups.push(() => sheet.remove());
         ctx.on(phone, 'change', () => { ctx.destroy(); if (!disabled()) startAgain(); });
         ctx.on(motion, 'change', () => { if (disabled()) ctx.destroy(); });
         if (connection) ctx.on(connection, 'change', () => { if (disabled()) ctx.destroy(); });
@@ -684,8 +679,7 @@
         return () => ctx.destroy();
     }
 
-    // Leave below-the-fold 3D scenes unallocated during the first view. The
-    // original HTML and flat controller keep working until this handoff.
+    // Layout is server-rendered. Allocate decorative process motion only nearby.
     function scheduleHomeUI() {
         let closed = false, started = false, destroy = () => {};
         let observer;
@@ -704,13 +698,10 @@
         return () => { closed = true; if (observer) observer.disconnect(); destroy(); };
     }
 
-    /* Phase 2: CSS process depth and a single, accessible carousel controller. */
+    /* Process particles and pointer tilt. Layout and navigation already exist. */
     function enhanceHomeUI() {
         const section = document.querySelector('.progress-section');
-        const wrap = document.getElementById('carouselWrap');
-        const container = wrap && wrap.closest('.carousel-container');
-        const flat = window.tcHomeFlatCarousel;
-        if (!section || !container || !flat) return () => {};
+        if (!section) return () => {};
         const events = new AbortController();
         const cleanups = [];
         const snapshots = new Map();
@@ -721,9 +712,6 @@
             if (!snapshots.has(el)) snapshots.set(el, attrs.map(name => [name, el.getAttribute(name)]));
         };
         const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-        const cards = [...wrap.querySelectorAll(':scope > .caroucel-link')];
-        const count = cards.length;
-        if (count < 2) return () => {};
         root.classList.add('has-home3d-ui');
 
         const scene = section.querySelector(phone.matches ? '.mobile-align-blocks' : '.align-blocks');
@@ -785,7 +773,6 @@
 
         const destroyParticles = enhanceProcessParticles(section);
         cleanups.push(destroyParticles);
-        const destroyCatalog = scheduleCatalogCamera(container, flat);
         on(document, 'visibilitychange', () => {
             animations.filter(a => a.playState !== 'finished' && a.playState !== 'idle')
                 .forEach(a => document.hidden ? a.pause() : a.play());
@@ -808,7 +795,6 @@
                 if (name === 'style') el.getAttribute(name);
                 if (value === null) el.removeAttribute(name); else el.setAttribute(name, value);
             }
-            destroyCatalog();
         };
     }
 
@@ -991,375 +977,10 @@
             resetAll();observer.disconnect();size.disconnect();canvas.remove();
             shaders.forEach(shader=>gl.deleteShader(shader));gl.deleteBuffer(buffer);gl.deleteProgram(program);
         });
-        measure();settleSectionAnchor(section,'#process-heading',ctx);
+        measure();
         return()=>ctx.destroy();
     }
 
-    function scheduleCatalogCamera(container, flat) {
-        let closed = false, destroy = null, observer = null;
-        const activate = () => {
-            if (closed || destroy || disabled()) return;
-            if (observer) observer.disconnect();
-            destroy = enhanceCatalogCamera(container, flat);
-        };
-        if ('IntersectionObserver' in window) {
-            observer = new IntersectionObserver(entries => {
-                if (entries.some(entry => entry.isIntersecting)) activate();
-            }, { rootMargin: '200px 0px' });
-            observer.observe(catalog);
-        } else activate();
-        return () => { closed = true; if (observer) observer.disconnect(); if (destroy) destroy(); };
-    }
-
-    // A sticky HTML stage: the viewpoint orbits a deep arc, then visits each
-    // card. Scroll, buttons, drag and keyboard share one timeline.
-    function enhanceCatalogCamera(container, flat) {
-        const ctx = restContext();
-        const wrap = document.getElementById('carouselWrap');
-        const cards = [...wrap.querySelectorAll(':scope > .caroucel-link')];
-        const items = cards.map(card => card.querySelector('.caroucel-item'));
-        const prev = document.getElementById('prevBtn');
-        const next = document.getElementById('nextBtn');
-        const dots = document.getElementById('carouselDots');
-        const count = cards.length;
-        const initial = flat.pause();
-        const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
-        const smooth = n => { n = clamp(n); return n * n * (3 - 2 * n); };
-        const lerp = (a, b, t) => a + (b - a) * t;
-        const originalChildren = [...catalog.children].filter(el => !el.classList.contains('home3d-window'));
-        const stage = document.createElement('div');
-        stage.className = 'home3d-catalog-stage';
-        catalog.appendChild(stage);
-        originalChildren.forEach(el => stage.appendChild(el));
-        const hint = document.createElement('div');
-        hint.className = 'home3d-camera-hint';
-        hint.textContent = 'Scroll to explore';
-        const status = document.createElement('span');
-        status.className = 'home3d-camera-count';
-        status.setAttribute('role', 'status');
-        status.setAttribute('aria-live', 'polite');
-        // Keep controls outside perspective: transformed card faces must never
-        // participate in the controls' paint order or pointer hit testing.
-        const controls = document.createElement('div');
-        controls.className = 'home3d-catalog-controls';
-        controls.append(prev, next, dots, hint, status);
-        stage.appendChild(controls);
-        ctx.store(catalog);
-        ctx.store(wrap);
-        ctx.store(container);
-        ctx.cleanups.push(() => container.classList.remove('home3d-reading'));
-        ctx.store(prev, ['disabled', 'aria-disabled']);
-        ctx.store(next, ['disabled', 'aria-disabled']);
-        cards.forEach(card => ctx.store(card, ['style', 'class', 'tabindex', 'aria-current']));
-        items.forEach(item => ctx.store(item));
-        const artTypes = ['native', 'mobile', 'workflow', 'marketing', 'backend', 'frontend', 'custom', 'webapp'];
-        const artwork = items.map((item, i) => {
-            const art = createServiceArtwork(artTypes[i % artTypes.length]);
-            item.prepend(art);
-            return art;
-        });
-        ctx.mark(catalog, 'home3d-catalog');
-        ctx.mark(document.body, 'home3d-camera-page');
-        let width = 360, cardHeight = 500, stageHeight = 800, travel = 3000;
-        let top = 0, selected = clamp(initial, 0, count - 1), previous = -1;
-        let progress = 0, manual = selected, pinned = true, visible = false;
-        let frame = 0, last = 0, settleFrames = 0, dragging = null, suppressUntil = 0;
-        let state = null, lastScroll = scrollY;
-        const cycle = index => ((index % count) + count) % count;
-        const readingProgress = index => 0.12 + clamp(index, 0, count - 1) / (count - 1) * 0.76;
-        // Cards have solid fronts, backs, and a 14px edge. These are decorative
-        // surfaces only: every heading, paragraph and link stays original HTML.
-        const edges = cards.map(card => {
-            const edge = document.createElement('span');
-            edge.className = 'home3d-card-edge';
-            edge.setAttribute('aria-hidden', 'true');
-            edge.innerHTML = Array.from({ length: 6 }, (_, layer) =>
-                '<span class="home3d-card-slice" style="--home3d-edge-z:' +
-                (-5 + layer * 2) + 'px"></span>').join('');
-            card.appendChild(edge);
-            return edge;
-        });
-        const dotButtons = cards.map((card, i) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'carousel-dot';
-            dot.setAttribute('role', 'tab');
-            dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-            ctx.on(dot, 'click', () => go(i));
-            return dot;
-        });
-        dots.replaceChildren(...dotButtons);
-
-        function target() {
-            if (!pinned || dragging) {
-                return { index: manual, yaw: dragging ? clamp((manual - Math.round(manual)) * 28, -12, 12) : 0,
-                    pitch: dragging ? -3 : 0, z: 0, spread: 1.02, depth: 270, lift: 16, turn: 32 };
-            }
-            if (progress < 0.12) {
-                const approach = smooth(progress / 0.12);
-                return { index: 0, yaw: lerp(-14, 0, approach), pitch: lerp(4, 0, approach),
-                    z: lerp(-120, 0, approach), spread: 1.02, depth: 270, lift: 16, turn: 32 };
-            }
-            if (progress <= 0.88) {
-                const position = (progress - 0.12) / 0.76 * (count - 1);
-                const index = Math.min(count - 1, Math.floor(position));
-                const segment = smooth((position - index - 0.28) / 0.44);
-                const passing = Math.sin(segment * Math.PI);
-                return { index: index + segment, yaw: passing * (phone.matches ? 8 : 15),
-                    pitch: -passing * 3, z: -passing * 140, spread: 1.02,
-                    depth: 270, lift: 16, turn: 32 };
-            }
-            const retreat = smooth((progress - 0.88) / 0.12);
-            return { index: count - 1, yaw: -12 * retreat, pitch: 3 * retreat,
-                z: lerp(0, -140, retreat), spread: 1.02, depth: 270, lift: 16, turn: 32 };
-        }
-        function paint() {
-            const unit = phone.matches ? 0.72 : Math.min(1, container.clientWidth / 1200);
-            const reading = !dragging && Math.abs(state.index - Math.round(state.index)) < .0005 &&
-                Math.abs(state.yaw) < .01 && Math.abs(state.pitch) < .01 && Math.abs(state.z) < .01;
-            if (reading) alignReadingPosition();
-            wrap.style.transform = 'translateZ(' + (state.z * unit).toFixed(2) + 'px) rotateX(' +
-                state.pitch.toFixed(2) + 'deg) rotateY(' + state.yaw.toFixed(2) + 'deg)';
-            cards.forEach((card, i) => {
-                const d = ((i - state.index + count / 2) % count + count) % count - count / 2;
-                const distance = Math.abs(d);
-                const fade = 1 - smooth((distance - 1.2) / 0.65);
-                const focus = 1 - smooth((distance - 0.06) / 0.38);
-                card.style.transform = 'translate3d(' + (d * width * state.spread).toFixed(2) +
-                    'px,' + (d * d * state.lift * unit).toFixed(2) + 'px,' +
-                    ((-7 - distance * state.depth) * unit).toFixed(2) + 'px) rotateY(' +
-                    (-clamp(d, -3, 3) * state.turn).toFixed(2) + 'deg) scale(' +
-                    (1 - Math.min(distance, 1) * 0.13).toFixed(3) + ')';
-                // Opacity/filter on this preserving-3D parent would flatten its
-                // edge and front. Apply lighting to the face instead.
-                card.style.visibility = fade < 0.01 ? 'hidden' : 'visible';
-                card.style.pointerEvents = distance > 1.4 ? 'none' : '';
-                items[i].style.opacity = String(fade);
-                items[i].style.filter = distance < .001 ? 'none' :
-                    'brightness(' + (1 - Math.min(distance, 2) * 0.12).toFixed(3) + ')';
-                items[i].style.setProperty('--home3d-card-focus', focus.toFixed(3));
-                items[i].style.setProperty('--home3d-preview-art-shift', (d < 0 ? 280 : 0) + 'px');
-            });
-            // During the final overview keep the last reading selection stable.
-            selected = clamp(Math.round(state.index), 0, count - 1);
-            if (previous !== selected) {
-                previous = selected;
-                cards.forEach((card, i) => {
-                    card.classList.toggle('is-current', i === selected);
-                    card.tabIndex = i === selected ? 0 : -1;
-                    if (i === selected) card.setAttribute('aria-current', 'true');
-                    else card.removeAttribute('aria-current');
-                    dotButtons[i].classList.toggle('active', i === selected);
-                    dotButtons[i].setAttribute('aria-selected', String(i === selected));
-                });
-                status.textContent = (selected + 1) + ' / ' + count;
-            }
-            prev.disabled = next.disabled = false;
-            prev.setAttribute('aria-disabled', 'false'); next.setAttribute('aria-disabled', 'false');
-            container.classList.toggle('home3d-reading', reading);
-        }
-        function tick(now) {
-            frame = 0;
-            if (ctx.closed || document.hidden || !visible) { last = 0; return; }
-            progress = clamp((scrollY - top) / travel);
-            const goal = target();
-            const amount = dragging ? 1 : 1 - Math.exp(-12 * Math.min((now - (last || now - 16)) / 1000, 0.06));
-            last = now;
-            let difference = 0;
-            if (!state) state = { ...goal };
-            for (const key of Object.keys(goal)) {
-                const delta = goal[key] - state[key];
-                difference = Math.max(difference, Math.abs(delta));
-                state[key] += delta * amount;
-            }
-            if (!dragging && difference <= .002) state = { ...goal };
-            paint();
-            if (difference > 0.002 || settleFrames-- > 0) frame = requestAnimationFrame(tick);
-            else last = 0;
-        }
-        function wake() {
-            if (visible && !frame && !ctx.closed && !document.hidden) frame = requestAnimationFrame(tick);
-        }
-        function go(index, focus = false) {
-            index = cycle(Math.round(index));
-            manual = index;
-            if (pinned) {
-                window.scrollTo({ top: top + readingProgress(index) * travel, behavior: 'smooth' });
-            }
-            settleFrames = 4;
-            wake();
-            if (focus) cards[index].focus({ preventScroll: true });
-        }
-        function alignReadingPosition() {
-            const ratio = devicePixelRatio || 1, rect = container.getBoundingClientRect();
-            const x = (container.clientWidth - width) / 2;
-            const y = container.clientHeight * (phone.matches ? .5 : .45) - cardHeight / 2;
-            container.style.setProperty('--home3d-reading-left', (Math.round((rect.left + x) * ratio) / ratio - rect.left) + 'px');
-            container.style.setProperty('--home3d-reading-top', (Math.round((rect.top + y) * ratio) / ratio - rect.top) + 'px');
-        }
-        function measure() {
-            if (ctx.closed) return;
-            width = Math.min(phone.matches ? 350 : 820, container.clientWidth * (phone.matches ? 0.88 : 0.62));
-            width = Math.max(260, Math.round(width / 2) * 2);
-            wrap.style.width = width + 'px';
-            wrap.style.marginLeft = (-width / 2) + 'px';
-            cards.forEach(card => {
-                card.style.width = width + 'px';
-            });
-            // Measure real copy at its final width, including text zoom. Never
-            // clip a paragraph to make a card fit the scene.
-            items.forEach(item => { item.style.height = 'auto'; });
-            cardHeight = Math.max(phone.matches ? 430 : 420, ...items.map(item => item.offsetHeight + 2));
-            items.forEach(item => { item.style.height = ''; });
-            wrap.style.height = cardHeight + 'px';
-            cards.forEach(card => { card.style.height = cardHeight + 'px'; });
-            const header = document.getElementById('site-header');
-            const inset = Math.ceil(header ? header.getBoundingClientRect().bottom + 8 : 80);
-            const copyHeight = stage.querySelector('.holl').offsetHeight;
-            const mobileHeight = parseFloat(root.style.getPropertyValue('--tc-hero-content-height')) || innerHeight;
-            const available = (phone.matches ? mobileHeight : innerHeight) - inset;
-            const minimum = copyHeight + cardHeight + 106 + (phone.matches ? 64 : 0);
-            pinned = !phone.matches && available >= minimum;
-            stageHeight = Math.max(available, minimum);
-            travel = pinned ? (phone.matches ? 2300 : 3100) : 1;
-            catalog.classList.toggle('home3d-catalog-unpinned', !pinned);
-            catalog.style.setProperty('--home3d-stage-height', stageHeight + 'px');
-            catalog.style.setProperty('--home3d-stage-top', inset + 'px');
-            catalog.style.height = (stageHeight + (pinned ? travel : 0)) + 'px';
-            container.style.setProperty('--home3d-unit', String(phone.matches ? .72 : Math.min(1, container.clientWidth / 1200)));
-            alignReadingPosition();
-            top = catalog.getBoundingClientRect().top + scrollY - inset;
-            progress = clamp((scrollY - top) / travel);
-            hint.textContent = phone.matches ? 'Swipe to explore' : pinned ? 'Scroll to explore' : 'Drag to explore';
-            if (!state) state = target();
-            visible = catalog.getBoundingClientRect().top < innerHeight && catalog.getBoundingClientRect().bottom > 0;
-            wake();
-        }
-        ctx.on(prev, 'click', e => { e.preventDefault(); go(selected - 1); });
-        ctx.on(next, 'click', e => { e.preventDefault(); go(selected + 1); });
-        ctx.on(stage, 'keydown', e => {
-            if (!container.contains(e.target) && !controls.contains(e.target)) return;
-            if (e.altKey || e.ctrlKey || e.metaKey) return;
-            let index;
-            if (e.key === 'ArrowLeft') index = selected - 1;
-            else if (e.key === 'ArrowRight') index = selected + 1;
-            else if (e.key === 'Home') index = 0;
-            else if (e.key === 'End') index = count - 1;
-            else return;
-            e.preventDefault();
-            go(index, Boolean(e.target.closest('.caroucel-link')));
-        });
-        ctx.on(wrap, 'focusin', e => {
-            const index = cards.indexOf(e.target.closest('.caroucel-link'));
-            if (index >= 0 && (index !== selected ||
-                (pinned && Math.abs(progress - readingProgress(index)) > 0.015))) go(index);
-        });
-        ctx.on(wrap, 'click', e => {
-            const index = cards.indexOf(e.target.closest('.caroucel-link'));
-            if (index >= 0 && index !== selected) { e.preventDefault(); go(index); }
-        });
-        ctx.on(container, 'pointerdown', e => {
-            if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
-            dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, index: selected, active: false };
-            manual = selected;
-        });
-        ctx.on(container, 'pointermove', e => {
-            if (!dragging || e.pointerId !== dragging.id) return;
-            const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
-            if (!dragging.active && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { dragging = null; return; }
-            if (!dragging.active && Math.abs(dx) < 8) return;
-            dragging.active = true;
-            container.setPointerCapture(e.pointerId);
-            container.classList.add('home3d-dragging');
-            manual = clamp(dragging.index - dx / (width * 0.72), 0, count - 1);
-            e.preventDefault();
-            wake();
-        });
-        function endDrag(e) {
-            if (!dragging || e.pointerId !== dragging.id) return;
-            const gesture = dragging;
-            dragging = null;
-            container.classList.remove('home3d-dragging');
-            if (container.hasPointerCapture(e.pointerId)) container.releasePointerCapture(e.pointerId);
-            if (!gesture.active) { wake(); return; }
-            suppressUntil = performance.now() + 400;
-            let index = Math.round(manual);
-            const dx = e.clientX - gesture.x;
-            if (index === gesture.index && Math.abs(dx) > 35) index += dx < 0 ? 1 : -1;
-            go(e.type === 'pointercancel' ? gesture.index : index);
-        }
-        ctx.on(container, 'pointerup', endDrag);
-        ctx.on(container, 'pointercancel', endDrag);
-        ctx.on(container, 'lostpointercapture', e => {
-            if (e.target === container && dragging) endDrag(e);
-        });
-        ctx.on(container, 'click', e => {
-            if (e.detail && performance.now() < suppressUntil) { e.preventDefault(); e.stopPropagation(); }
-        }, { capture: true });
-        ctx.on(container, 'dragstart', e => e.preventDefault());
-        ctx.on(window, 'scroll', () => {
-            // No wheel interception, snap points, or automatic scrolling. A
-            // stationary scroll position is also a stationary camera.
-            if (Math.abs(scrollY - lastScroll) < 0.2) return;
-            lastScroll = scrollY;
-            if (!observer) {
-                const rect = catalog.getBoundingClientRect();
-                visible = rect.top < innerHeight && rect.bottom > 0;
-            }
-            wake();
-        }, { passive: true });
-        ctx.on(window, 'resize', measure, { passive: true });
-        ctx.on(document, 'visibilitychange', () => {
-            if (document.hidden) { cancelAnimationFrame(frame); frame = 0; last = 0; }
-            else wake();
-        });
-        const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-            visible = entries[0].isIntersecting;
-            if (visible) { measure(); wake(); }
-            else { cancelAnimationFrame(frame); frame = 0; last = 0; }
-        }) : null;
-        if (observer) observer.observe(catalog);
-        const resize = new ResizeObserver(measure);
-        resize.observe(container);
-        resize.observe(stage.querySelector('.holl'));
-        measure();
-        return () => {
-            cancelAnimationFrame(frame);
-            if (observer) observer.disconnect();
-            resize.disconnect();
-            edges.forEach(edge => edge.remove());
-            artwork.forEach(art => art.remove());
-            hint.remove(); status.remove();
-            container.prepend(prev, next);
-            container.appendChild(dots);
-            controls.remove();
-            catalog.classList.remove('home3d-catalog-unpinned');
-            originalChildren.forEach(el => catalog.appendChild(el));
-            stage.remove();
-            ctx.destroy();
-            flat.resume(selected);
-        };
-    }
-
-    function createServiceArtwork(kind) {
-        const artMarkup = {
-            native: '<div class="art-orbit"></div><div class="art-phone phone-back"><i></i><b></b><em></em></div><div class="art-phone phone-front"><i></i><b></b><em></em><small></small></div><div class="art-spark"></div>',
-            mobile: '<div class="art-phone phone-back"><i></i><b></b><em></em></div><div class="art-phone phone-front"><i></i><b></b><em></em><small></small></div><div class="art-widget"><i></i><b></b><em></em></div>',
-            workflow: '<div class="art-wire wire-one"></div><div class="art-wire wire-two"></div><div class="art-wire wire-three"></div><div class="art-core"><i></i><b></b></div><div class="art-node node-one"><i></i></div><div class="art-node node-two"><i></i></div><div class="art-node node-three"><i></i></div>',
-            marketing: '<div class="art-window"><i class="art-toolbar"></i><div class="art-bars"><i></i><i></i><i></i><i></i></div></div><div class="art-envelope"><i></i></div><div class="art-node node-three"><i></i></div>',
-            backend: '<div class="art-server server-one"><i></i><b></b><em></em></div><div class="art-server server-two"><i></i><b></b><em></em></div><div class="art-server server-three"><i></i><b></b><em></em></div><div class="art-orbit"></div>',
-            frontend: '<div class="art-window window-back"><i class="art-toolbar"></i><b></b></div><div class="art-window window-front"><i class="art-toolbar"></i><div class="art-browser-layout"><b></b><em></em><small></small></div></div><div class="art-widget"><i></i><b></b><em></em></div>',
-            custom: '<div class="art-module module-one"><i></i></div><div class="art-module module-two"><i></i></div><div class="art-module module-three"><i></i></div><div class="art-module module-four"><i></i></div><div class="art-orbit"></div>',
-            webapp: '<div class="art-window window-back"><i class="art-toolbar"></i></div><div class="art-window window-front"><i class="art-toolbar"></i><div class="art-dashboard"><b></b><em></em><small></small><div class="art-bars"><i></i><i></i><i></i><i></i></div></div></div><div class="art-spark"></div>'
-        };
-        const art = document.createElement('div');
-        art.className = 'home3d-card-art art-' + kind;
-        art.setAttribute('aria-hidden', 'true');
-        art.innerHTML = '<div class="art-ground"></div><div class="art-model">' + artMarkup[kind] + '</div>';
-        return art;
-    }
-
-    // One tilt implementation for process diamonds and testimonials.
     function tilt(el, on, cleanups, maxAngle = 12, lift = 22, base = 'rotateZ(45deg)', steadyControls = false, hitTarget = el) {
         let pending = 0, x = 0, y = 0;
         const cancelMotion = () => el.getAnimations().forEach(animation => {
@@ -1401,7 +1022,7 @@
     }
 
 
-    // Each Phase 3 section starts independently, only when it reaches the view.
+    // Start decorative motion independently when each rendered section is nearby.
     function scheduleRestUI() {
         let closed = false;
         const active = [];
@@ -1442,7 +1063,7 @@
             const attrs = snapshots.get(el);
             for (const name of names) if (!attrs.has(name)) attrs.set(name, el.getAttribute(name));
         };
-        const mark = (el, name) => { el.classList.add(name); cleanups.push(() => el.classList.remove(name)); };
+        const mark = (el, name) => { if (!el.classList.contains(name)) { el.classList.add(name); cleanups.push(() => el.classList.remove(name)); } };
         on(document, 'visibilitychange', () => {
             animations.filter(a => a.playState !== 'idle' && a.playState !== 'finished')
                 .forEach(a => document.hidden ? a.pause() : a.play());
@@ -1481,52 +1102,13 @@
         const ctx = restContext();
         const cards = [...section.querySelectorAll('.service-block')];
         ctx.mark(section, 'home3d-services');
-        const artTypes = ['frontend', 'backend', 'custom', 'workflow', 'marketing', 'mobile'];
         const artworks = [];
-        cards.forEach((card, index) => {
+        cards.forEach(card => {
             ctx.store(card);
-            const originalNodes = [...card.childNodes];
-            const heading = card.querySelector('h3');
-            const link = card.querySelector('a');
-            const header = document.createElement('div');
-            header.className = 'home3d-service-header';
-            const art = createServiceArtwork(artTypes[index % artTypes.length]);
-            art.classList.add('home3d-service-art');
-            artworks.push(art);
-            header.append(heading, art);
-            card.prepend(header);
-            const existingDetails = card.querySelector('.home3d-service-details');
-            if (existingDetails) {
-                ctx.on(existingDetails, 'toggle', () => card.classList.toggle('home3d-service-expanded', existingDetails.open));
-                ctx.cleanups.push(() => {
-                    card.classList.remove('home3d-service-expanded');
-                    card.replaceChildren(...originalNodes);
-                });
-                return;
-            }
-            const description = card.querySelector('p');
-            const paragraphNodes = [...description.childNodes];
-            const intro = document.createElement('p');
-            intro.className = 'home3d-service-intro';
-            // Move the existing opening paragraph, rather than cloning or
-            // shortening its words. Keep every remaining node in the disclosure.
-            for (const node of paragraphNodes) {
-                if (node.nodeName === 'BR') break;
-                intro.appendChild(node);
-            }
-            const details = document.createElement('details');
-            details.className = 'home3d-service-details';
-            const summary = document.createElement('summary');
-            summary.textContent = 'Full description';
-            details.append(summary, description);
-            card.insertBefore(intro, link);
-            card.insertBefore(details, link);
+            artworks.push(card.querySelector('.home3d-service-art'));
+            const details = card.querySelector('.home3d-service-details');
             ctx.on(details, 'toggle', () => card.classList.toggle('home3d-service-expanded', details.open));
-            ctx.cleanups.push(() => {
-                card.classList.remove('home3d-service-expanded');
-                description.replaceChildren(...paragraphNodes);
-                card.replaceChildren(...originalNodes);
-            });
+            ctx.cleanups.push(() => card.classList.remove('home3d-service-expanded'));
         });
         let depthReady = false;
         const prepareDepth = () => {
@@ -1547,41 +1129,8 @@
             observer.observe(section);
             ctx.cleanups.push(() => observer.disconnect());
         } else prepareDepth();
-        settleSectionAnchor(section, '#services-heading', ctx);
-        return () => ctx.destroy();
-    }
 
-    function settleSectionAnchor(section, hash, ctx) {
-        if (location.hash === hash) {
-            // Earlier lazy sections can grow while this deep link loads.
-            // Follow those initial layout changes, then release the viewport.
-            const guard = new AbortController();
-            let pending = 0, closed = false;
-            const align = () => {
-                pending = 0;
-                if (closed || ctx.closed) return;
-                const header = document.getElementById('site-header');
-                const inset = header ? header.getBoundingClientRect().bottom : 100;
-                const target = section.getBoundingClientRect().top + scrollY - inset;
-                if (Math.abs(scrollY - target) > 2) window.scrollTo({ top: target, behavior: 'instant' });
-            };
-            const observer = new ResizeObserver(() => {
-                if (!closed && !pending) pending = requestAnimationFrame(align);
-            });
-            observer.observe(main);
-            const stop = () => {
-                closed = true;
-                guard.abort();
-                observer.disconnect();
-                cancelAnimationFrame(pending);
-                clearTimeout(timer);
-            };
-            const timer = setTimeout(stop, 1500);
-            for (const event of ['wheel', 'pointerdown', 'keydown', 'touchmove'])
-                window.addEventListener(event, stop, { passive: true, once: true, signal: guard.signal });
-            pending = requestAnimationFrame(align);
-            ctx.cleanups.push(stop);
-        }
+        return () => ctx.destroy();
     }
 
     function solidServiceArtworks(arts) {
@@ -1699,165 +1248,20 @@
     function enhanceTestimonials(grid) {
         const ctx = restContext();
         const cards = [...grid.querySelectorAll('.testimonial-card')];
-        ctx.mark(grid, 'home3d-quotes');
-        ctx.mark(grid.closest('.testimonials-section'), 'home3d-ratings');
-        cards.forEach(card => ctx.store(card, ['style', 'aria-hidden', 'inert']));
-        const starPoints = [[50,0],[62,34],[98,36],[70,59],[79,96],[50,75],[21,96],[30,59],[2,36],[38,34]];
-        const starPolygon = starPoints.map(p => p.join(',')).join(' ');
-        const starFace = '<svg viewBox="0 0 100 100" focusable="false" aria-hidden="true"><polygon points="' + starPolygon + '"/></svg>';
-        const starEdges = starPoints.map((point, i) => {
-            const next = starPoints[(i + 1) % starPoints.length];
-            const x = point[0] * .74, y = point[1] * .74;
-            const dx = (next[0] - point[0]) * .74, dy = (next[1] - point[1]) * .74;
-            const length = Math.hypot(dx, dy).toFixed(3);
-            const angle = (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(3);
-            return '<span class="home3d-star-edge" style="width:' + length +
-                'px;background:var(--tc-' + (i % 2 ? 'orange' : 'tangerine') +
-                ');transform:translate3d(' + x.toFixed(3) + 'px,' + y.toFixed(3) +
-                'px,-5px) rotateZ(' + angle + 'deg) rotateX(90deg)"></span>';
-        }).join('');
-        cards.forEach((card, index) => {
-            const star = document.createElement('div');
-            star.className = 'home3d-rating-scene';
-            star.setAttribute('aria-hidden', 'true');
-            star.setAttribute('inert', '');
-            star.innerHTML = '<span class="home3d-rating-shadow"></span><span class="home3d-rating-star">' +
-                '<span class="home3d-star-face home3d-star-back">' + starFace + '</span>' +
-                starEdges + '<span class="home3d-star-face home3d-star-front">' + starFace + '</span></span>';
-            star.style.setProperty('--rating-delay', (-index * 1.8) + 's');
-            card.prepend(star);
-            const footer = card.querySelector('footer');
-            const originalNodes = [...footer.childNodes];
-            const author = document.createElement('span');
-            author.className = 'home3d-rating-author';
-            author.append(...originalNodes);
-            const initials = document.createElement('span');
-            initials.className = 'home3d-rating-initials';
-            initials.setAttribute('aria-hidden', 'true');
-            initials.textContent = author.querySelector('strong').textContent.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('');
-            footer.append(initials, author);
-            ctx.cleanups.push(() => { star.remove(); footer.replaceChildren(...originalNodes); });
-        });
         const visible = new IntersectionObserver(entries => {
             grid.classList.toggle('home3d-ratings-visible', entries[0].isIntersecting);
         });
         visible.observe(grid);
-        settleSectionAnchor(grid.closest('.testimonials-section'), '#testimonials-heading', ctx);
         ctx.cleanups.push(() => { visible.disconnect(); grid.classList.remove('home3d-ratings-visible'); });
         if (!phone.matches) {
             const middle = Math.floor(cards.length / 2);
             cards.forEach((card, i) => {
                 const side = Math.sign(i - middle);
-                const base = side ? 'translate3d(' + (side * 2) +
-                    'px,12px,-22px) rotateY(' + (-side * 8) + 'deg) rotateZ(' + (side * 1.5) + 'deg)' :
-                    'translateZ(34px)';
-                card.style.transform = base;
+                const base = side ? 'translate3d(' + (side * 2) + 'px,12px,-22px) rotateY(' + (-side * 8) + 'deg) rotateZ(' + (side * 1.5) + 'deg)' : 'translateZ(34px)';
                 tilt(card, ctx.on, ctx.cleanups, 6, 14, base);
             });
-            return () => ctx.destroy();
+            ctx.cleanups.push(() => { if (!phone.matches) cards.forEach(card => card.style.removeProperty('transform')); });
         }
-
-        ctx.store(grid, ['style', 'role', 'aria-roledescription', 'aria-labelledby', 'tabindex']);
-        ctx.mark(grid, 'home3d-quote-stack');
-        grid.setAttribute('role', 'group');
-        grid.setAttribute('aria-roledescription', 'carousel');
-        grid.setAttribute('aria-labelledby', 'testimonials-heading');
-        grid.tabIndex = 0;
-        const controls = document.createElement('div');
-        controls.className = 'home3d-quote-controls';
-        const button = (label, glyph, name) => {
-            const el = document.createElement('button');
-            el.type = 'button'; el.className = name + ' focus-ring';
-            el.setAttribute('aria-label', label); el.textContent = glyph;
-            return el;
-        };
-        const prev = button('Previous testimonial', '‹', 'home3d-quote-prev');
-        const next = button('Next testimonial', '›', 'home3d-quote-next');
-        const status = document.createElement('span');
-        status.className = 'home3d-quote-status';
-        status.setAttribute('role', 'status');
-        status.setAttribute('aria-live', 'polite');
-        status.setAttribute('aria-atomic', 'true');
-        controls.append(prev, status, next);
-        grid.appendChild(controls);
-        ctx.cleanups.push(() => controls.remove());
-        let selected = 0, drag = null;
-        const paint = () => {
-            cards.forEach((card, i) => {
-                const depth = (i - selected + cards.length) % cards.length;
-                const x = depth ? (depth % 2 ? 8 : -8) : 0;
-                card.style.transform = 'translate3d(' + x + 'px,' + (depth * 14) + 'px,' +
-                    (24 - depth * 24) + 'px) scale(' + (1 - depth * 0.04) +
-                    ') rotateZ(' + (depth ? (depth % 2 ? 1.5 : -1.5) : 0) + 'deg)';
-                card.style.zIndex = String(cards.length - depth);
-                card.style.opacity = depth ? String(0.65 - (depth - 1) * 0.2) : '1';
-                card.setAttribute('aria-hidden', String(depth !== 0));
-                card.inert = depth !== 0;
-            });
-            status.textContent = (selected + 1) + ' / ' + cards.length;
-        };
-        const go = value => {
-            selected = (value % cards.length + cards.length) % cards.length;
-            paint();
-        };
-        const measure = () => {
-            if (ctx.closed) return;
-            const height = Math.max(...cards.map(card => card.offsetHeight)) + 104;
-            if (grid.style.height !== height + 'px') grid.style.height = height + 'px';
-        };
-        paint(); measure();
-        ctx.on(prev, 'click', () => go(selected - 1));
-        ctx.on(next, 'click', () => go(selected + 1));
-        ctx.on(grid, 'keydown', e => {
-            if (e.altKey || e.ctrlKey || e.metaKey) return;
-            if (e.key === 'ArrowLeft') go(selected - 1);
-            else if (e.key === 'ArrowRight') go(selected + 1);
-            else if (e.key === 'Home') go(0);
-            else if (e.key === 'End') go(cards.length - 1);
-            else return;
-            e.preventDefault();
-        });
-        ctx.on(grid, 'pointerdown', e => {
-            if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-            drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, active: false };
-        });
-        ctx.on(grid, 'pointermove', e => {
-            if (!drag || drag.id !== e.pointerId) return;
-            const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-            if (!drag.active && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { drag = null; return; }
-            if (!drag.active && Math.abs(dx) < 8) return;
-            if (!drag.active) {
-                drag.active = true;
-                grid.setPointerCapture(e.pointerId);
-                grid.classList.add('home3d-quote-dragging');
-            }
-            e.preventDefault();
-            drag.dx = dx;
-            cards[selected].style.transform = 'translate3d(' + dx.toFixed(2) +
-                'px,0,24px) rotateZ(' + (dx / grid.clientWidth * 6).toFixed(2) + 'deg)';
-        });
-        const end = e => {
-            if (!drag || drag.id !== e.pointerId) return;
-            const gesture = drag; drag = null;
-            grid.classList.remove('home3d-quote-dragging');
-            if (grid.hasPointerCapture(e.pointerId)) grid.releasePointerCapture(e.pointerId);
-            if (gesture.active && Math.abs(gesture.dx) > 40 && e.type !== 'pointercancel')
-                go(selected + (gesture.dx < 0 ? 1 : -1));
-            else paint();
-        };
-        ctx.on(grid, 'pointerup', end);
-        ctx.on(grid, 'pointercancel', end);
-        ctx.on(grid, 'lostpointercapture', e => {
-            if (e.target === grid && drag) { drag = null; grid.classList.remove('home3d-quote-dragging'); paint(); }
-        });
-        ctx.on(grid, 'dragstart', e => e.preventDefault());
-        const size = new ResizeObserver(measure);
-        size.observe(grid);
-        ctx.cleanups.push(() => {
-            size.disconnect();
-            if (drag && grid.hasPointerCapture(drag.id)) grid.releasePointerCapture(drag.id);
-            grid.classList.remove('home3d-quote-dragging');
-        });
         return () => ctx.destroy();
     }
 

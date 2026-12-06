@@ -37,15 +37,15 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261206-header-drawer-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-header-drawer-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-header-drawer-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/our-services.min.css?v=20261206-header-drawer-1" />
+    <link rel="stylesheet" href="/styles/pages/our-services.min.css?v=20261206-server-scenes-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -191,7 +191,7 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-header-drawer-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-1"></script>
 </body>
 
 </html>

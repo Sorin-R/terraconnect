@@ -43,7 +43,7 @@ function css(source, output) {
     // Preserve the original stylesheet order and mobile link's media condition.
     // All three inputs use absolute asset URLs, so combining them is safe.
     const homepage = read('styles/index.css') + '\n@media (max-width: 1024px) {\n' +
-        read('styles/mobile-index.css') + '\n}\n' + read('styles/pages/home.css') + '\n' + read('styles/technologies.css');
+        read('styles/mobile-index.css') + '\n}\n' + read('styles/pages/home.css') + '\n' + read('styles/technologies.css') + '\n' + read('styles/home3d.css');
     css(homepage, 'styles/homepage.min.css');
     for (const file of config.js) {
         const source = references(read(file));

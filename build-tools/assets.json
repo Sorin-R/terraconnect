@@ -1,5 +1,5 @@
 {
-  "version": "20261206-header-drawer-1",
+  "version": "20261206-server-scenes-1",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -51,7 +51,8 @@
   "js": [
     "scripts/scripts.js",
     "scripts/home3d.js",
-    "scripts/hero-smoke-worker.js"
+    "scripts/hero-smoke-worker.js",
+    "scripts/home-scenes.js"
   ],
   "pages": [
     "about-us/index.php",
@@ -98,6 +99,7 @@
     "services/web-app-development/index.php",
     "subprocessor-list/index.php",
     "terms-of-service/index.php",
-    "includes/technologies.php"
+    "includes/technologies.php",
+    "includes/home-scenes.php"
   ]
 }
