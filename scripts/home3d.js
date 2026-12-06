@@ -621,12 +621,13 @@
         observer.observe(hero);
         const size = new ResizeObserver(measure); size.observe(hero);
         ctx.on(window, 'resize', measure, { passive: true });
+        if (window.visualViewport) ctx.on(visualViewport, 'resize', measure, { passive: true });
         ctx.on(window, 'scroll', () => {
             if (!phone.matches) updateGeometry();
         }, { passive: true });
         ctx.on(document, 'visibilitychange', wake);
         ctx.on(window, 'pagehide', () => { visible = false; wake(); });
-        ctx.on(window, 'pageshow', () => { visible = hero.getBoundingClientRect().bottom > 0; wake(); });
+        ctx.on(window, 'pageshow', () => { measure(); visible = hero.getBoundingClientRect().bottom > 0; wake(); });
         const disturbSmog = e => {
             const area = hero.getBoundingClientRect();
             if (e.clientY < Math.max(0, area.top - headerInset) || e.clientY > area.bottom) return;

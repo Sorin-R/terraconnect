@@ -22,12 +22,18 @@
             background-attachment: fixed;
         }
 
+        /* Follow the visible viewport as mobile browser controls open/close. */
+        :root { --tc-viewport-height: 100vh; }
+        @supports (height: 100dvh) {
+            :root { --tc-viewport-height: 100dvh; }
+        }
+
         /* ============ Hero ============ */
         .hero-explore-3d { display: none; }
         /* Match the enhanced geometry on the first paint; decoration still
            starts after load. Flat, reduced-motion and no-JS keep normal flow. */
         .home3d-boot .hero {
-            --hero-scene-height: 100vh;
+            --hero-scene-height: var(--tc-viewport-height, 100vh);
             --hero-base-diameter: min(calc(min(980px, 115vw) * .74636), calc(100vw - 32px), calc(var(--hero-scene-height) - 128px));
             --hero-ring-center: calc((var(--hero-scene-height) + 96px) / 2);
             --hero-title-width: calc(var(--hero-base-diameter) * .8);
@@ -40,8 +46,8 @@
             --hero-button-pad-x: 20px;
             --hero-button-gap: 18px;
             padding: 0;
-            height: 100vh;
-            min-height: 100vh;
+            height: var(--tc-viewport-height, 100vh);
+            min-height: var(--tc-viewport-height, 100vh);
         }
         .home3d-boot .hero-content {
             position: absolute; left: 50%; top: var(--hero-ring-center);
@@ -107,7 +113,7 @@
             text-align: center;
             color: var(--tc-text);
             padding: 120px 2px 80px;
-            min-height: 100vh;
+            min-height: var(--tc-viewport-height, 100vh);
             /* background: rgba(var(--tc-surface-rgb), 0.5); */
         }
 

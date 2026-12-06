@@ -983,8 +983,8 @@ html.home3d-paused .home3d-service-orbit { animation-play-state: paused; }
     overflow: visible;
     clip-path: inset(-160px 0 0);
     padding: 0;
-    height: 100vh;
-    min-height: 100vh;
+    height: var(--tc-viewport-height, 100vh);
+    min-height: var(--tc-viewport-height, 100vh);
     touch-action: pan-y pinch-zoom;
 }
 html.home3d-atmosphere #site-header:not(.scrolled) {
