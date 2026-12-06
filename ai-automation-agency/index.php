@@ -50,7 +50,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261206-smooth-scroll-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-smooth-scroll-2" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -58,10 +58,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-smooth-scroll-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-smooth-scroll-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-smooth-scroll-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-smooth-scroll-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261206-smooth-scroll-1" />
+    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261206-smooth-scroll-2" />
 
     <!-- Structured Data for Article -->
     <script type="application/ld+json">
@@ -762,7 +762,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261206-smooth-scroll-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-smooth-scroll-2" defer></script>
 
 </body>
 

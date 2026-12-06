@@ -1469,6 +1469,7 @@
         const cards = [...section.querySelectorAll('.service-block')];
         ctx.mark(section, 'home3d-services');
         const artTypes = ['frontend', 'backend', 'custom', 'workflow', 'marketing', 'mobile'];
+        const artworks = [];
         cards.forEach((card, index) => {
             ctx.store(card);
             const originalNodes = [...card.childNodes];
@@ -1478,11 +1479,11 @@
             header.className = 'home3d-service-header';
             const art = createServiceArtwork(artTypes[index % artTypes.length]);
             art.classList.add('home3d-service-art');
+            artworks.push(art);
             header.append(heading, art);
             card.prepend(header);
             const existingDetails = card.querySelector('.home3d-service-details');
             if (existingDetails) {
-                solidServiceArtwork(art);
                 ctx.on(existingDetails, 'toggle', () => card.classList.toggle('home3d-service-expanded', existingDetails.open));
                 ctx.cleanups.push(() => {
                     card.classList.remove('home3d-service-expanded');
@@ -1507,7 +1508,6 @@
             details.append(summary, description);
             card.insertBefore(intro, link);
             card.insertBefore(details, link);
-            solidServiceArtwork(art);
             ctx.on(details, 'toggle', () => card.classList.toggle('home3d-service-expanded', details.open));
             ctx.cleanups.push(() => {
                 card.classList.remove('home3d-service-expanded');
@@ -1515,6 +1515,7 @@
                 card.replaceChildren(...originalNodes);
             });
         });
+        solidServiceArtworks(artworks);
         serviceDepthMotion(section, cards, ctx);
         settleSectionAnchor(section, '#services-heading', ctx);
         return () => ctx.destroy();
@@ -1553,21 +1554,28 @@
         }
     }
 
-    function solidServiceArtwork(art) {
-        art.setAttribute('inert', '');
-        const model = art.querySelector('.art-model');
-        const orbit = document.createElement('div');
-        orbit.className = 'home3d-service-orbit';
-        model.before(orbit);
-        orbit.appendChild(model);
-        const objects = [...model.querySelectorAll(':scope > .art-phone,:scope > .art-window,' +
-            ':scope > .art-widget,:scope > .art-core,:scope > .art-node,:scope > .art-server,' +
-            ':scope > .art-module,:scope > .art-envelope')].map(face => {
-            const css = getComputedStyle(face);
-            return { face, left: css.left, top: css.top, width: css.width,
-                height: css.height, radius: css.borderRadius, transform: css.transform };
+    function solidServiceArtworks(arts) {
+        // Write all structures, read all face geometry, then write extrusions.
+        // Interleaving these phases for each card forces repeated page layouts.
+        const models = arts.map(art => {
+            art.setAttribute('inert', '');
+            const model = art.querySelector('.art-model');
+            const orbit = document.createElement('div');
+            orbit.className = 'home3d-service-orbit';
+            model.before(orbit);
+            orbit.appendChild(model);
+            return model;
         });
-        objects.forEach((object, index) => {
+        const objects = models.flatMap(model =>
+            [...model.querySelectorAll(':scope > .art-phone,:scope > .art-window,' +
+                ':scope > .art-widget,:scope > .art-core,:scope > .art-node,:scope > .art-server,' +
+                ':scope > .art-module,:scope > .art-envelope')].map((face, index) => {
+                const css = getComputedStyle(face);
+                return { face, index, left: css.left, top: css.top, width: css.width,
+                    height: css.height, radius: css.borderRadius, transform: css.transform };
+            }));
+        objects.forEach(object => {
+            const index = object.index;
             const body = document.createElement('div');
             body.className = 'home3d-solid-object';
             Object.assign(body.style, { left: object.left, top: object.top, width: object.width,
