@@ -466,7 +466,7 @@
     initTechInfoModal();
 
     /* =======================
-     Mobile menu toggle
+     Header drawer toggle
   ======================= */
 
     function setMenuToggleIcon(isOpen) {
@@ -481,15 +481,17 @@
     const previousBodyStyle = new Map();
 
     function openMenu() {
-        if (!mobileMenu.matches) return;
+        if (navMenu.classList.contains('active')) return;
         navMenu.inert = false;
         navMenu.removeAttribute('aria-hidden');
         navMenu.classList.add('active');
         menuScrollY = window.scrollY;
+        const pageWidth = document.documentElement.clientWidth;
+        document.documentElement.style.setProperty('--menu-scrollbar', (window.innerWidth - pageWidth) + 'px');
         for (const name of ['position', 'top', 'width']) previousBodyStyle.set(name, body.style[name]);
         body.style.position = 'fixed';
         body.style.top = -menuScrollY + 'px';
-        body.style.width = '100%';
+        body.style.width = pageWidth + 'px';
         body.classList.add('no-scroll', 'nav-open');
         menuBackground.forEach(el => { previousInert.set(el, el.inert); el.inert = true; });
         menuToggle.setAttribute('aria-expanded', 'true');
@@ -504,16 +506,16 @@
         body.classList.remove('no-scroll', 'nav-open');
         for (const [name, value] of previousBodyStyle) body.style[name] = value;
         previousBodyStyle.clear();
+        document.documentElement.style.removeProperty('--menu-scrollbar');
         if (wasOpen) window.scrollTo({ top: menuScrollY, behavior: 'instant' });
         menuBackground.forEach(el => { if (previousInert.has(el)) el.inert = previousInert.get(el); });
         previousInert.clear();
-        navMenu.inert = mobileMenu.matches;
-        if (mobileMenu.matches) navMenu.setAttribute('aria-hidden', 'true');
-        else navMenu.removeAttribute('aria-hidden');
+        navMenu.inert = true;
+        navMenu.setAttribute('aria-hidden', 'true');
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Open menu');
         setMenuToggleIcon(false);
-        if (restoreFocus && mobileMenu.matches) menuToggle.focus({ preventScroll: true });
+        if (restoreFocus) menuToggle.focus({ preventScroll: true });
     }
 
     function toggleMenu() {
@@ -524,8 +526,8 @@
 
     if (menuToggle && navMenu) {
         setMenuToggleIcon(false);
-        navMenu.inert = mobileMenu.matches;
-        if (mobileMenu.matches) navMenu.setAttribute('aria-hidden', 'true');
+        navMenu.inert = true;
+        navMenu.setAttribute('aria-hidden', 'true');
         [...navMenu.querySelectorAll('li')].forEach((el, i) => el.style.setProperty('--menu-order', i));
         mobileMenu.addEventListener('change', () => closeMenu(false));
 
@@ -539,7 +541,7 @@
             toggleMenu();
         });
 
-        // Close when clicking outside the nav on small screens
+        // Close when clicking outside the drawer at any screen size
         document.addEventListener('click', e => {
             if (!navMenu.classList.contains('active')) return;
             const clickInsideNav =
@@ -552,8 +554,9 @@
             if (e.key === 'Escape' && navMenu.classList.contains('active')) {
                 closeMenu();
             }
-            if (e.key === 'Tab' && mobileMenu.matches && navMenu.classList.contains('active')) {
-                const targets = [menuToggle, ...navMenu.querySelectorAll('a[href]')];
+            if (e.key === 'Tab' && navMenu.classList.contains('active')) {
+                const targets = [...document.querySelectorAll('.header-explore-3d'), menuToggle, ...navMenu.querySelectorAll('a[href]')]
+                    .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
                 const first = targets[0], last = targets[targets.length - 1];
                 if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
                 else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }

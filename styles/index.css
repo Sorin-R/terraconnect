@@ -97,8 +97,8 @@ header {
 }
 
 header.scrolled {
-    background-color: var(--tc-surface);
-    box-shadow: rgba(25, 15, 65, 0.3) 0 0 5px 2px;
+    background-color: transparent;
+    box-shadow: none;
 }
 
 #navMenu {
@@ -200,6 +200,121 @@ header.scrolled {
     width: 250px;
     height: auto;
     z-index: 100;
+}
+
+
+/* Shared burger controls; the header itself stays transparent while scrolling. */
+#site-header, #site-header.scrolled {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+.header-actions { position: relative; z-index: 1112; display: flex; align-items: center; gap: 18px; }
+body.nav-open #site-header .logo-link { position: relative; z-index: 1112; }
+.header-explore-3d {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 8px 20px; box-sizing: border-box;
+    border: 1px solid var(--tc-lavender); border-radius: 999px;
+    color: var(--tc-text); font-size: 15px; line-height: 1.4; font-weight: 600;
+    white-space: nowrap; background: rgba(var(--tc-surface-rgb), .18);
+    transition: background-color 180ms, border-color 180ms;
+}
+.header-explore-3d:hover { border-color: var(--tc-yellow); background: rgba(var(--tc-lavender-rgb), .2); }
+.menu-backdrop {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+    z-index: 999; background: rgba(0, 4, 18, .52);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 300ms ease, visibility 0s linear 300ms;
+}
+body.nav-open .menu-backdrop {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 300ms ease;
+}
+#site-header #menuToggle {
+    width: 48px; height: 48px; flex-shrink: 0;
+    display: inline-grid !important; place-items: center; padding: 0;
+    border: 1px solid rgba(var(--tc-lavender-rgb), .65); border-radius: 15px;
+    background: linear-gradient(145deg, #1f2c65, #071027);
+    box-shadow: inset 0 1px 0 #ffffff20, 0 4px 0 #010619, 0 8px 20px #0004;
+    transform-style: preserve-3d;
+    transition: transform 500ms cubic-bezier(.22,.8,.25,1), border-color 300ms;
+}
+#site-header #menuToggle.is-open { transform: rotateY(180deg); border-color: var(--tc-yellow); }
+.menu-glyph { position: relative; display: block; width: 23px; height: 20px; transform: translateZ(4px); transition: transform 500ms cubic-bezier(.22,.8,.25,1); }
+.is-open .menu-glyph { transform: rotateY(180deg) translateZ(4px); }
+.menu-glyph > span {
+    position: absolute; left: 0; top: 2px; width: 23px; height: 2px;
+    border-radius: 2px; background: var(--tc-text);
+    transition: transform 450ms cubic-bezier(.22,.8,.25,1), opacity 250ms, width 350ms;
+}
+.menu-glyph > span:nth-child(2) { top: 9px; width: 16px; background: var(--tc-yellow); }
+.menu-glyph > span:nth-child(3) { top: 16px; width: 20px; }
+.is-open .menu-glyph > span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.is-open .menu-glyph > span:nth-child(2) { opacity: 0; transform: translateX(8px); }
+.is-open .menu-glyph > span:nth-child(3) { width: 23px; transform: translateY(-7px) rotate(-45deg); }
+
+@media (min-width: 1025px) {
+    #site-header { right: calc(10px + var(--menu-scrollbar, 0px)); }
+    #site-header #navMenu {
+        position: fixed; inset: 0 0 0 auto; display: block;
+        width: min(440px, 100%); height: 100vh; height: 100dvh; box-sizing: border-box;
+        padding: 124px 32px 36px; overflow-y: auto; overscroll-behavior: contain;
+        background: radial-gradient(ellipse at 100% 100%, #3d348b55, transparent 65%), #020a22;
+        border-left: 1px solid rgba(var(--tc-lavender-rgb), .28);
+        box-shadow: -20px 0 60px #0004; z-index: 1000;
+        transform: translate3d(100%, 0, 0); opacity: 0;
+        visibility: hidden; pointer-events: none;
+        transition: transform 500ms cubic-bezier(.22,.8,.25,1), opacity 250ms, visibility 0s linear 500ms;
+    }
+    #site-header #navMenu.active {
+        transform: translate3d(0, 0, 0); opacity: 1; visibility: visible; pointer-events: auto;
+        transition: transform 550ms cubic-bezier(.22,.8,.25,1), opacity 250ms;
+    }
+    #site-header #navMenu ul {
+        display: flex; flex-direction: column; align-items: stretch;
+        width: 100%; margin: 0; padding: 0; gap: 12px; perspective: 1000px;
+    }
+    #site-header #navMenu li {
+        margin: 0; width: 100%; opacity: 0; transform: translate3d(24px, 0, -40px) rotateY(-14deg);
+        transform-origin: right center;
+        transition: transform 400ms cubic-bezier(.22,.8,.25,1), opacity 200ms;
+    }
+    #site-header #navMenu.active li {
+        opacity: 1; transform: translate3d(0, 0, 0) rotateY(0);
+        transition-delay: calc(60ms + var(--menu-order, 0) * 35ms);
+    }
+    #site-header #navMenu li a {
+        display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px;
+        box-sizing: border-box; padding: 15px 18px; font-size: 18px; line-height: 1.35;
+        border: 1px solid #7678ed45; border-radius: 16px;
+        background: linear-gradient(130deg, #17234c, #09132c);
+        box-shadow: inset 0 1px #ffffff0e, 0 3px 0 #010619;
+        transition: border-color 180ms, background-color 180ms, transform 180ms;
+    }
+    #site-header #navMenu li a:hover { border-color: var(--tc-lavender); transform: translateX(-3px); }
+    #site-header #navMenu li a.active-page {
+        color: var(--tc-text); background: linear-gradient(125deg, #3d348b, #1d2852) !important;
+        border-color: var(--tc-yellow); border-radius: 16px;
+    }
+    #site-header #navMenu li a::before, #site-header #navMenu li a::after { display: none; }
+    #site-header #navMenu .menu-link-icon {
+        display: block; flex: 0 0 23px; width: 23px; height: 23px;
+        fill: none; stroke: currentColor; stroke-width: 1.65;
+        stroke-linecap: round; stroke-linejoin: round; color: var(--tc-lavender);
+    }
+    #site-header #navMenu a.active-page .menu-link-icon { color: var(--tc-yellow); }
+    body.nav-open #chatwootCustomLauncher,
+    body.nav-open .woot-widget-holder,
+    body.nav-open .woot-widget-bubble { visibility: hidden !important; pointer-events: none !important; }
+}
+@media (max-width: 1024px) {
+    /* Mobile already has its own Explore in 3D action beside the hero CTA. */
+    .header-explore-3d { display: none; }
+    .header-actions { gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #site-header #navMenu, #site-header #navMenu li, #site-header #menuToggle,
+    .menu-glyph, .menu-glyph > span, .menu-backdrop { transition: none !important; }
 }
 
 a {
@@ -2232,7 +2347,7 @@ h2.visible {
 }
 #navMenu ul li a.nav-3d { background: transparent; border-color: var(--tc-border); box-shadow: none; }
 #navMenu ul li a.nav-3d:hover { border-color: var(--tc-accent); color: var(--tc-accent); box-shadow: none; }
-header.scrolled { background: var(--tc-surface); box-shadow: 0 0 5px 2px rgba(var(--tc-blue-rgb), .45); }
+header.scrolled { background: transparent; box-shadow: none; }
 
 #catalog { box-shadow: 0 0 100px var(--tc-blue); border: 0; }
 .footer-background > footer {

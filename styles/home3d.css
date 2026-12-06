@@ -802,7 +802,8 @@ html.home3d-atmosphere #site-header:not(.scrolled) {
     border-color: transparent !important;
 }
 html.home3d-atmosphere #site-header.scrolled {
-    background: var(--tc-surface) !important;
+    background: transparent !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
 }
 html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 0.3); }
