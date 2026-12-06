@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('contacts'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -11,9 +12,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
-    <title>Contact Us — Terra Connect | AI Agency in London</title>
+    <title<?= tc_cms_attrs('contacts.f0001', 'v1') ?>><?= tc_cms_content('contacts.f0001', 'v1') ?></title>
     <meta name="description"
-        content="Get in touch with Terra Connect, London's premier AI agency. Contact us for web development, AI chatbots, and app development services. Located in Basildon, UK." />
+        content="<?= tc_cms_attribute('contacts.f0002') ?>" <?= tc_cms_bindings(['content' => 'contacts.f0002']) ?>/>
     <meta name="keywords"
         content="contact AI agency London, web development contact, app development UK, get a quote, London tech company, Basildon web development" />
 
@@ -25,18 +26,18 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/contacts/" />
-    <meta property="og:title" content="Contact Terra Connect — AI Agency in London" />
+    <meta property="og:title" content="<?= tc_cms_attribute('contacts.f0003') ?>" <?= tc_cms_bindings(['content' => 'contacts.f0003']) ?>/>
     <meta property="og:description"
-        content="Get in touch with Terra Connect for AI development services. Located in Basildon, serving London and the UK." />
+        content="<?= tc_cms_attribute('contacts.f0004') ?>" <?= tc_cms_bindings(['content' => 'contacts.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@terraconnect" />
     <meta name="twitter:creator" content="@terraconnect" />
-    <meta name="twitter:title" content="Contact Terra Connect — AI Agency in London" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('contacts.f0005') ?>" <?= tc_cms_bindings(['content' => 'contacts.f0005']) ?>/>
     <meta name="twitter:description"
-        content="Get in touch with Terra Connect for AI development services. Located in Basildon, serving London and the UK." />
+        content="<?= tc_cms_attribute('contacts.f0006') ?>" <?= tc_cms_bindings(['content' => 'contacts.f0006']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -47,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -55,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/contacts.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/contacts.min.css?v=20261206-editor-1" />
 
     <!-- Structured Data for Contact Page -->
     <script type="application/ld+json">
@@ -97,7 +98,7 @@ media="print" onload="this.media='all'" />
 
 <body>
     <!-- Skip link -->
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('contacts.f0007') ?>"<?= tc_cms_attrs('contacts.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'contacts.f0007']) ?>><?= tc_cms_content('contacts.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -106,19 +107,13 @@ media="print" onload="this.media='all'" />
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-text">
-                    <h1 id="hero-heading" class="hero-h1">
-                        Get In Touch
-                    </h1>
-                    <p class="hero-p">
-                        Ready to transform your business with AI?<br>
-                        Let's discuss your project in detail<br>
-                        and create something extraordinary together.
-                    </p>
+                    <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('contacts.f0009', 'v1') ?>><?= tc_cms_content('contacts.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('contacts.f0010', 'v1') ?>><?= tc_cms_content('contacts.f0010', 'v1') ?></p>
                 </div>
 
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="#form">Send Message</a>
-                    <a class="btn secondary focus-ring" href="#contact-details">View Details</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('contacts.f0011') ?>"<?= tc_cms_attrs('contacts.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'contacts.f0011']) ?>><?= tc_cms_content('contacts.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('contacts.f0013') ?>"<?= tc_cms_attrs('contacts.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'contacts.f0013']) ?>><?= tc_cms_content('contacts.f0014', 'v1') ?></a>
                 </div>
             </section>
 
@@ -130,11 +125,9 @@ media="print" onload="this.media='all'" />
                             <div class="contact-icon">
                                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                             </div>
-                            <h3 class="contact-title">Our Location</h3>
+                            <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0015', 'v1') ?>><?= tc_cms_content('contacts.f0015', 'v1') ?></h3>
                             <div class="contact-details">
-                                <p>Basildon, Essex<br>
-                                    SS15 6ND<br>
-                                    United Kingdom</p>
+                                <p<?= tc_cms_attrs('contacts.f0016', 'v1') ?>><?= tc_cms_content('contacts.f0016', 'v1') ?></p>
                             </div>
                         </div>
 
@@ -142,10 +135,10 @@ media="print" onload="this.media='all'" />
                             <div class="contact-icon">
                                 <i class="fas fa-envelope" aria-hidden="true"></i>
                             </div>
-                            <h3 class="contact-title">Email Us</h3>
+                            <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0017', 'v1') ?>><?= tc_cms_content('contacts.f0017', 'v1') ?></h3>
                             <div class="contact-details">
-                                <p><a href="mailto:info@terraconnect.co.uk">info@terraconnect.co.uk</a></p>
-                                <p><a href="mailto:hello@terraconnect.co.uk">hello@terraconnect.co.uk</a></p>
+                                <p<?= tc_cms_attrs('contacts.f0018', 'v1') ?>><?= tc_cms_content('contacts.f0018', 'v1') ?></p>
+                                <p<?= tc_cms_attrs('contacts.f0019', 'v1') ?>><?= tc_cms_content('contacts.f0019', 'v1') ?></p>
                             </div>
                         </div>
 
@@ -153,10 +146,10 @@ media="print" onload="this.media='all'" />
                             <div class="contact-icon">
                                 <i class="fas fa-phone" aria-hidden="true"></i>
                             </div>
-                            <h3 class="contact-title">Call Us</h3>
+                            <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0020', 'v1') ?>><?= tc_cms_content('contacts.f0020', 'v1') ?></h3>
                             <div class="contact-details">
-                                <p><a href="tel:+447537988738">+44 7537 988 738</a></p>
-                                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                                <p><a href="<?= tc_cms_attribute('contacts.f0021') ?>"<?= tc_cms_bindings(['href' => 'contacts.f0021']) ?>>+44 7537 988 738</a></p>
+                                <p<?= tc_cms_attrs('contacts.f0022', 'v1') ?>><?= tc_cms_content('contacts.f0022', 'v1') ?></p>
                             </div>
                         </div>
 
@@ -164,30 +157,28 @@ media="print" onload="this.media='all'" />
                             <div class="contact-icon">
                                 <i class="fas fa-clock" aria-hidden="true"></i>
                             </div>
-                            <h3 class="contact-title">Business Hours</h3>
+                            <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0023', 'v1') ?>><?= tc_cms_content('contacts.f0023', 'v1') ?></h3>
                             <div class="contact-details">
-                                <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
-                                    Saturday: 10:00 AM - 4:00 PM<br>
-                                    Sunday: Closed</p>
+                                <p<?= tc_cms_attrs('contacts.f0024', 'v1') ?>><?= tc_cms_content('contacts.f0024', 'v1') ?></p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Social Links -->
                     <div class="social-links">
-                        <a href="https://www.facebook.com/TerraConnectLtd" class="social-link"
-                            aria-label="Follow us on Facebook" target="_blank" rel="noopener">
+                        <a href="<?= tc_cms_attribute('contacts.f0025') ?>" class="social-link"
+                            aria-label="Follow us on Facebook" target="_blank" rel="noopener"<?= tc_cms_bindings(['href' => 'contacts.f0025']) ?>>
                             <i class="fab fa-facebook-f" aria-hidden="true"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/sorin-rotaru-terraconnect/" class="social-link"
-                            aria-label="Connect with us on LinkedIn" target="_blank" rel="noopener">
+                        <a href="<?= tc_cms_attribute('contacts.f0026') ?>" class="social-link"
+                            aria-label="Connect with us on LinkedIn" target="_blank" rel="noopener"<?= tc_cms_bindings(['href' => 'contacts.f0026']) ?>>
                             <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                         </a>
-                        <a href="https://x.com/sorin03032839?s=11" class="social-link" aria-label="Follow us on Twitter"
-                            target="_blank" rel="noopener">
+                        <a href="<?= tc_cms_attribute('contacts.f0027') ?>" class="social-link" aria-label="Follow us on Twitter"
+                            target="_blank" rel="noopener"<?= tc_cms_bindings(['href' => 'contacts.f0027']) ?>>
                             <i class="fab fa-twitter" aria-hidden="true"></i>
                         </a>
-                        <a href="mailto:info@terraconnect.co.uk" class="social-link" aria-label="Send us an email">
+                        <a href="<?= tc_cms_attribute('contacts.f0028') ?>" class="social-link" aria-label="Send us an email"<?= tc_cms_bindings(['href' => 'contacts.f0028']) ?>>
                             <i class="fas fa-envelope" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -196,7 +187,7 @@ media="print" onload="this.media='all'" />
                 <!-- Contact Form -->
                 <section id="form" class="contact-section">
                     <div class="form-section">
-                        <h2 id="contact-form-title" class="section-title">Send Us a Message</h2>
+                        <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('contacts.f0029', 'v1') ?>><?= tc_cms_content('contacts.f0029', 'v1') ?></h2>
                         <form id="contact-form" class="contact-form" action="#" method="POST"
                             aria-labelledby="contact-form-title" data-emailjs-service="service_pkq52m8"
                             data-emailjs-template="template_dlwb3sa" data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
@@ -212,78 +203,78 @@ media="print" onload="this.media='all'" />
                             <input type="hidden" name="submittedAt" value="">
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="firstName">First Name *</label>
+                                    <label for="firstName"<?= tc_cms_attrs('contacts.f0030', 'v1') ?>><?= tc_cms_content('contacts.f0030', 'v1') ?></label>
                                     <input type="text" id="firstName" name="firstName" required aria-required="true">
                                 </div>
                                 <div class="form-group">
-                                    <label for="lastName">Last Name *</label>
+                                    <label for="lastName"<?= tc_cms_attrs('contacts.f0031', 'v1') ?>><?= tc_cms_content('contacts.f0031', 'v1') ?></label>
                                     <input type="text" id="lastName" name="lastName" required aria-required="true">
                                 </div>
                             </div>
 
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="email">Email Address *</label>
+                                    <label for="email"<?= tc_cms_attrs('contacts.f0032', 'v1') ?>><?= tc_cms_content('contacts.f0032', 'v1') ?></label>
                                     <input type="email" id="email" name="email" required aria-required="true">
                                 </div>
                                 <div class="form-group">
-                                    <label for="phone">Phone Number</label>
+                                    <label for="phone"<?= tc_cms_attrs('contacts.f0033', 'v1') ?>><?= tc_cms_content('contacts.f0033', 'v1') ?></label>
                                     <input type="tel" id="phone" name="phone">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label for="company">Company Name</label>
+                                <label for="company"<?= tc_cms_attrs('contacts.f0034', 'v1') ?>><?= tc_cms_content('contacts.f0034', 'v1') ?></label>
                                 <input type="text" id="company" name="company">
                             </div>
 
                             <div class="form-group">
-                                <label for="service">Service Interest</label>
+                                <label for="service"<?= tc_cms_attrs('contacts.f0035', 'v1') ?>><?= tc_cms_content('contacts.f0035', 'v1') ?></label>
                                 <select id="service" name="service">
-                                    <option value="">Please select a service</option>
-                                    <option value="ai-chatbots">AI Chatbots</option>
-                                    <option value="web-development">Web Development</option>
-                                    <option value="app-development">App Development</option>
-                                    <option value="backend-systems">Backend Systems</option>
-                                    <option value="ai-integration">AI Integration</option>
-                                    <option value="consultation">Consultation</option>
-                                    <option value="other">Other</option>
+                                    <option value=""<?= tc_cms_attrs('contacts.f0036', 'v1') ?>><?= tc_cms_content('contacts.f0036', 'v1') ?></option>
+                                    <option value="ai-chatbots"<?= tc_cms_attrs('contacts.f0037', 'v1') ?>><?= tc_cms_content('contacts.f0037', 'v1') ?></option>
+                                    <option value="web-development"<?= tc_cms_attrs('contacts.f0038', 'v1') ?>><?= tc_cms_content('contacts.f0038', 'v1') ?></option>
+                                    <option value="app-development"<?= tc_cms_attrs('contacts.f0039', 'v1') ?>><?= tc_cms_content('contacts.f0039', 'v1') ?></option>
+                                    <option value="backend-systems"<?= tc_cms_attrs('contacts.f0040', 'v1') ?>><?= tc_cms_content('contacts.f0040', 'v1') ?></option>
+                                    <option value="ai-integration"<?= tc_cms_attrs('contacts.f0041', 'v1') ?>><?= tc_cms_content('contacts.f0041', 'v1') ?></option>
+                                    <option value="consultation"<?= tc_cms_attrs('contacts.f0042', 'v1') ?>><?= tc_cms_content('contacts.f0042', 'v1') ?></option>
+                                    <option value="other"<?= tc_cms_attrs('contacts.f0043', 'v1') ?>><?= tc_cms_content('contacts.f0043', 'v1') ?></option>
                                 </select>
                             </div>
 
                             <div class="form-group">
-                                <label for="budget">Project Budget</label>
+                                <label for="budget"<?= tc_cms_attrs('contacts.f0044', 'v1') ?>><?= tc_cms_content('contacts.f0044', 'v1') ?></label>
                                 <select id="budget" name="budget">
-                                    <option value="">Please select budget range</option>
-                                    <option value="under-5k">Under £5,000</option>
+                                    <option value=""<?= tc_cms_attrs('contacts.f0045', 'v1') ?>><?= tc_cms_content('contacts.f0045', 'v1') ?></option>
+                                    <option value="under-5k"<?= tc_cms_attrs('contacts.f0046', 'v1') ?>><?= tc_cms_content('contacts.f0046', 'v1') ?></option>
                                     <option value="5k-15k">£5,000 - £15,000</option>
                                     <option value="15k-30k">£15,000 - £30,000</option>
                                     <option value="30k-50k">£30,000 - £50,000</option>
-                                    <option value="over-50k">Over £50,000</option>
+                                    <option value="over-50k"<?= tc_cms_attrs('contacts.f0047', 'v1') ?>><?= tc_cms_content('contacts.f0047', 'v1') ?></option>
                                 </select>
                             </div>
 
                             <div class="form-group">
-                                <label for="timeline">Project Timeline</label>
+                                <label for="timeline"<?= tc_cms_attrs('contacts.f0048', 'v1') ?>><?= tc_cms_content('contacts.f0048', 'v1') ?></label>
                                 <select id="timeline" name="timeline">
-                                    <option value="">When do you need this completed?</option>
-                                    <option value="asap">ASAP (Rush job)</option>
-                                    <option value="1-month">Within 1 month</option>
-                                    <option value="2-3-months">2-3 months</option>
-                                    <option value="3-6-months">3-6 months</option>
-                                    <option value="6-months-plus">6+ months</option>
-                                    <option value="flexible">Flexible</option>
+                                    <option value=""<?= tc_cms_attrs('contacts.f0049', 'v1') ?>><?= tc_cms_content('contacts.f0049', 'v1') ?></option>
+                                    <option value="asap"<?= tc_cms_attrs('contacts.f0050', 'v1') ?>><?= tc_cms_content('contacts.f0050', 'v1') ?></option>
+                                    <option value="1-month"<?= tc_cms_attrs('contacts.f0051', 'v1') ?>><?= tc_cms_content('contacts.f0051', 'v1') ?></option>
+                                    <option value="2-3-months"<?= tc_cms_attrs('contacts.f0052', 'v1') ?>><?= tc_cms_content('contacts.f0052', 'v1') ?></option>
+                                    <option value="3-6-months"<?= tc_cms_attrs('contacts.f0053', 'v1') ?>><?= tc_cms_content('contacts.f0053', 'v1') ?></option>
+                                    <option value="6-months-plus"<?= tc_cms_attrs('contacts.f0054', 'v1') ?>><?= tc_cms_content('contacts.f0054', 'v1') ?></option>
+                                    <option value="flexible"<?= tc_cms_attrs('contacts.f0055', 'v1') ?>><?= tc_cms_content('contacts.f0055', 'v1') ?></option>
                                 </select>
                             </div>
 
                             <div class="form-group">
-                                <label for="message">Project Details *</label>
+                                <label for="message"<?= tc_cms_attrs('contacts.f0056', 'v1') ?>><?= tc_cms_content('contacts.f0056', 'v1') ?></label>
                                 <textarea id="message" name="message" required aria-required="true"
                                     placeholder="Please describe your project requirements, goals, and any specific features you need..."></textarea>
                             </div>
 
                             <div class="form-submit">
-                                <button type="submit" class="btn focus-ring">Send Message</button>
+                                <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('contacts.f0057', 'v1') ?>><?= tc_cms_content('contacts.f0057', 'v1') ?></button>
                             </div>
                             <p class="form-status" role="status" aria-live="polite"></p>
                         </form>
@@ -307,24 +298,19 @@ media="print" onload="this.media='all'" />
                 <!-- Why Choose Us CTA -->
                 <section class="contact-section">
                     <div class="form-section inline-style-2">
-                        <h2 class="section-title">Why Work With Terra Connect?</h2>
+                        <h2 class="section-title"<?= tc_cms_attrs('contacts.f0058', 'v1') ?>><?= tc_cms_content('contacts.f0058', 'v1') ?></h2>
                         <div
                             class="inline-style-3">
-                            <p class="inline-style-4">As London's premier AI agency, we combine cutting-edge
-                                technology with practical business solutions. Our team understands the unique challenges
-                                facing UK businesses and delivers solutions that drive real results.</p>
+                            <p class="inline-style-4"<?= tc_cms_attrs('contacts.f0059', 'v1') ?>><?= tc_cms_content('contacts.f0059', 'v1') ?></p>
 
-                            <p class="inline-style-4">From AI-powered chatbots that enhance customer service to
-                                sophisticated web applications that streamline operations, we're committed to helping
-                                your business thrive in the digital age.</p>
+                            <p class="inline-style-4"<?= tc_cms_attrs('contacts.f0060', 'v1') ?>><?= tc_cms_content('contacts.f0060', 'v1') ?></p>
 
-                            <p><strong>Ready to start your AI journey? Get in touch today for a free
-                                    consultation.</strong></p>
+                            <p<?= tc_cms_attrs('contacts.f0061', 'v1') ?>><?= tc_cms_content('contacts.f0061', 'v1') ?></p>
                         </div>
 
                         <div class="inline-style-5">
-                            <a class="btn focus-ring" href="tel:+447537988738">Call Now</a>
-                            <a class="btn secondary focus-ring" href="mailto:info@terraconnect.co.uk">Email Us</a>
+                            <a class="btn focus-ring" href="<?= tc_cms_attribute('contacts.f0062') ?>"<?= tc_cms_attrs('contacts.f0063', 'v1') ?><?= tc_cms_bindings(['href' => 'contacts.f0062']) ?>><?= tc_cms_content('contacts.f0063', 'v1') ?></a>
+                            <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('contacts.f0064') ?>"<?= tc_cms_attrs('contacts.f0065', 'v1') ?><?= tc_cms_bindings(['href' => 'contacts.f0064']) ?>><?= tc_cms_content('contacts.f0065', 'v1') ?></a>
                         </div>
                     </div>
                 </section>
@@ -336,7 +322,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 
 </body>
 

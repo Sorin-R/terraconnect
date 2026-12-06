@@ -7,6 +7,14 @@ RewriteRule ^ https://terraconnect.co.uk%{REQUEST_URI} [L,R=301,NE]
 
 DirectoryIndex index.php index.html
 
+# Never cache an authenticated editor response or index private admin pages.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/admin(?:/|$)" TC_CMS_ADMIN=1
+  SetEnvIf Cookie "(^|;[[:space:]]*)TC_CMS_SESSION=" TC_CMS_ADMIN=1
+</IfModule>
+RewriteCond %{QUERY_STRING} (^|&)edit=1(&|$)
+RewriteRule ^ - [E=TC_CMS_ADMIN:1]
+
 # Redirect legacy index.html URLs to clean directory URLs
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
@@ -31,7 +39,8 @@ RewriteRule ^(.*/)?index\.php$ /$1 [L,R=301]
   Header always set X-Content-Type-Options "nosniff"
 
   # Add Referrer policy
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin" env=!TC_CMS_ADMIN
+  Header always set Referrer-Policy "same-origin" env=TC_CMS_ADMIN
 </IfModule>
 
 # ----------------------------------------------------------------------
@@ -94,9 +103,11 @@ RewriteRule ^(.*/)?index\.php$ /$1 [L,R=301]
 # ----------------------------------------------------------------------
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|htm|php)$">
-    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
-    Header unset Pragma
-    Header unset Expires
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate" env=!TC_CMS_ADMIN
+    Header unset Pragma env=!TC_CMS_ADMIN
+    Header unset Expires env=!TC_CMS_ADMIN
+    Header always set Cache-Control "private, no-store, max-age=0" env=TC_CMS_ADMIN
+    Header always merge Vary "Cookie"
   </FilesMatch>
 </IfModule>
 
@@ -105,7 +116,8 @@ RewriteRule ^(.*/)?index\.php$ /$1 [L,R=301]
 # ----------------------------------------------------------------------
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|htm|php)$">
-    Header set X-Robots-Tag "index, follow, max-image-preview:large"
+    Header set X-Robots-Tag "index, follow, max-image-preview:large" env=!TC_CMS_ADMIN
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=TC_CMS_ADMIN
   </FilesMatch>
 </IfModule>
 

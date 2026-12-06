@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('process.quality-assurance'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head><meta charset="UTF-8" />
@@ -6,21 +7,21 @@
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <title>Quality Assurance Testing — Terra Connect | Software QA Services London</title>
-    <meta name="description" content="Comprehensive quality assurance and software testing services in London. We deliver bug-free, high-performance applications through rigorous manual and automated testing." />
+    <title<?= tc_cms_attrs('process.quality-assurance.f0001', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('process.quality-assurance.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.quality-assurance.f0002']) ?>/>
     <meta name="keywords" content="quality assurance testing London, software QA services UK, automated testing services, manual testing agency London, performance testing services, security testing London, software testing company UK, QA testing consultancy" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/quality-assurance/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Quality Assurance Testing — Terra Connect | Software QA Services London" />
-    <meta property="og:description" content="Comprehensive quality assurance and software testing services in London. We deliver bug-free, high-performance applications through rigorous manual and automated testing." />
+    <meta property="og:title" content="<?= tc_cms_attribute('process.quality-assurance.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.quality-assurance.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('process.quality-assurance.f0004') ?>" <?= tc_cms_bindings(['content' => 'process.quality-assurance.f0004']) ?>/>
     <meta property="og:url" content="https://terraconnect.co.uk/process/quality-assurance/" />
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Quality Assurance Testing — Terra Connect | Software QA Services London" />
-    <meta name="twitter:description" content="Comprehensive quality assurance and software testing services in London. We deliver bug-free, high-performance applications through rigorous manual and automated testing." />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('process.quality-assurance.f0005') ?>" <?= tc_cms_bindings(['content' => 'process.quality-assurance.f0005']) ?>/>
+    <meta name="twitter:description" content="<?= tc_cms_attribute('process.quality-assurance.f0006') ?>" <?= tc_cms_bindings(['content' => 'process.quality-assurance.f0006']) ?>/>
     <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
 
     <meta name="theme-color" content="#4657ed" />
@@ -28,13 +29,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-quality-assurance.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/process-quality-assurance.min.css?v=20261206-editor-1" />
 
     <script type="application/ld+json">
     {
@@ -71,30 +72,30 @@
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('process.quality-assurance.f0007') ?>"<?= tc_cms_attrs('process.quality-assurance.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'process.quality-assurance.f0007']) ?>><?= tc_cms_content('process.quality-assurance.f0008', 'v1') ?></a>
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main">
             <section class="hero">
                 <div class="hero-text">
-                    <h1 class="hero-h1">Conduct Quality Assurance Testing</h1>
-                    <p class="hero-p">We put every feature through rigorous manual and automated testing<br>to ensure your application is rock-solid, performant, and secure<br>before it reaches your users.</p>
+                    <h1 class="hero-h1"<?= tc_cms_attrs('process.quality-assurance.f0009', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('process.quality-assurance.f0010', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0010', 'v1') ?></p>
                 </div>
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/contacts/">Discuss Your QA Needs</a>
-                    <a class="btn secondary focus-ring" href="/process/launch-product/">Next Step: Launch the Product</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('process.quality-assurance.f0011') ?>"<?= tc_cms_attrs('process.quality-assurance.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'process.quality-assurance.f0011']) ?>><?= tc_cms_content('process.quality-assurance.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.quality-assurance.f0013') ?>"<?= tc_cms_attrs('process.quality-assurance.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.quality-assurance.f0013']) ?>><?= tc_cms_content('process.quality-assurance.f0014', 'v1') ?></a>
                 </div>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
-                        <li class="process-roadmap-step"><a href="/process/initial-consultation/"><span class="process-roadmap-dot">1</span><span class="process-roadmap-label">Consultation</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/optimal-solutions/"><span class="process-roadmap-dot">2</span><span class="process-roadmap-label">Solutions</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/design-user-interface/"><span class="process-roadmap-dot">3</span><span class="process-roadmap-label">UI Design</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/working-prototype/"><span class="process-roadmap-dot">4</span><span class="process-roadmap-label">Prototype</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/agile-development/"><span class="process-roadmap-dot">5</span><span class="process-roadmap-label">Agile Dev</span></a></li>
-                        <li class="process-roadmap-step is-current"><a href="/process/quality-assurance/" aria-current="page"><span class="process-roadmap-dot">6</span><span class="process-roadmap-label">QA Testing</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/launch-product/"><span class="process-roadmap-dot">7</span><span class="process-roadmap-label">Launch</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/support-updates/"><span class="process-roadmap-dot">8</span><span class="process-roadmap-label">Support</span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0015') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0015']) ?>><span class="process-roadmap-dot">1</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0016', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0016', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0017') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0017']) ?>><span class="process-roadmap-dot">2</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0018', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0018', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0019') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0019']) ?>><span class="process-roadmap-dot">3</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0020', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0020', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0021') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0021']) ?>><span class="process-roadmap-dot">4</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0022', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0022', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0023') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0023']) ?>><span class="process-roadmap-dot">5</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0024', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0024', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step is-current"><a href="<?= tc_cms_attribute('process.quality-assurance.f0025') ?>" aria-current="page"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0025']) ?>><span class="process-roadmap-dot">6</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0026', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0026', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0027') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0027']) ?>><span class="process-roadmap-dot">7</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0028', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0028', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.quality-assurance.f0029') ?>"<?= tc_cms_bindings(['href' => 'process.quality-assurance.f0029']) ?>><span class="process-roadmap-dot">8</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.quality-assurance.f0030', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0030', 'v1') ?></span></a></li>
                     </ol>
                 </div>
             </section>
@@ -102,144 +103,144 @@
             <div class="content-container">
 
                 <section class="content-section">
-                    <h2 class="section-title">Our QA Testing Methodology</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0031', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0031', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Quality assurance is not an afterthought at Terra Connect — it is woven into every stage of our development process. Our <strong>comprehensive QA testing methodology</strong> combines the precision of manual exploratory testing with the efficiency and repeatability of automated test suites to deliver software that performs flawlessly under real-world conditions.</p>
-                        <p>As a leading <strong>software testing company in the UK</strong>, we follow a structured testing strategy that begins during the design phase and continues well beyond launch. Every user story includes clearly defined acceptance criteria, and every feature is validated against those criteria through multiple layers of testing before it is considered complete.</p>
-                        <p>Our QA engineers work alongside our developers throughout the sprint, not in isolation at the end. This shift-left testing approach means defects are caught when they are cheapest to fix — during development, not after deployment. We maintain detailed test plans, comprehensive test case repositories, and automated regression suites that grow with your application.</p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0032', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0032', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0033', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0033', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0034', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0034', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Shift-Left Testing</strong> — QA engineers are embedded in the development team from day one, catching defects early when they are simplest and least expensive to resolve.</li>
-                        <li><strong>Risk-Based Test Planning</strong> — we prioritise testing effort on the features and workflows that matter most to your business and your users.</li>
-                        <li><strong>Continuous Testing</strong> — automated tests run on every code commit, providing immediate feedback on whether changes have introduced regressions.</li>
-                        <li><strong>Comprehensive Documentation</strong> — detailed test plans, test cases, and defect reports provide full traceability and transparency throughout the testing process.</li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0035', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0035', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0036', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0036', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0037', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0037', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0038', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0038', 'v1') ?></li>
                     </ul>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Types of Testing We Perform</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0039', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0039', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Delivering reliable software requires multiple layers of testing, each serving a distinct purpose. Our <strong>quality assurance services in London</strong> encompass every type of testing needed to ensure your application works correctly at every level — from individual functions to complete user journeys.</p>
-                        <p>We design our testing strategy as a pyramid: a broad foundation of fast unit tests, a middle layer of integration tests that verify component interactions, and a focused set of end-to-end tests that validate complete user workflows. This approach provides maximum coverage with optimal execution speed, enabling rapid feedback without sacrificing thoroughness.</p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0040', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0040', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0041', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0041', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number">1</div>
-                            <h3 class="step-title">Unit Testing</h3>
-                            <p class="step-description">Individual functions and components are tested in isolation to verify they produce correct outputs for given inputs. We aim for 80%+ code coverage on all critical modules.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0042', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0042', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0043', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0043', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">2</div>
-                            <h3 class="step-title">Integration Testing</h3>
-                            <p class="step-description">We verify that different modules, services, and APIs work correctly together, testing data flow between components and external system interactions.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0044', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0044', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0045', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0045', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">3</div>
-                            <h3 class="step-title">End-to-End Testing</h3>
-                            <p class="step-description">Complete user journeys are simulated from start to finish using tools like Cypress and Playwright, ensuring the full application works as users expect.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0046', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0046', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0047', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0047', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">4</div>
-                            <h3 class="step-title">Regression Testing</h3>
-                            <p class="step-description">Automated regression suites run after every change to ensure new features and fixes have not broken existing functionality elsewhere in the application.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0048', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0048', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0049', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0049', 'v1') ?></p>
                         </div>
                     </div>
                     <div class="highlight-box">
-                        <h3>Testing at Every Layer</h3>
-                        <p>Our multi-layered testing approach catches different categories of defects at each level, providing comprehensive coverage that single-layer testing simply cannot achieve.</p>
+                        <h3<?= tc_cms_attrs('process.quality-assurance.f0050', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0050', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0051', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0051', 'v1') ?></p>
                     </div>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Automated Testing Frameworks</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0052', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0052', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Manual testing alone cannot keep pace with modern agile development. Our <strong>automated testing services</strong> leverage industry-leading frameworks and tools to execute thousands of test cases in minutes, providing rapid and reliable feedback on every code change.</p>
-                        <p>We select the right testing tools for each project based on the technology stack, application architecture, and testing requirements. Our QA engineers are proficient across a wide range of <strong>automated testing frameworks</strong>, allowing us to build test suites that are maintainable, fast, and comprehensive.</p>
-                        <p>Automated tests are integrated directly into our CI/CD pipeline, running automatically on every pull request and deployment. Failed tests block the deployment pipeline, ensuring that defective code never reaches staging or production environments. We also generate detailed test reports with screenshots, videos, and trace logs to make debugging straightforward when issues arise.</p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0053', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0053', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0054', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0054', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0055', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0055', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Jest and Vitest</strong> — fast, reliable unit and integration testing for JavaScript and TypeScript applications with snapshot testing and mocking capabilities.</li>
-                        <li><strong>Cypress and Playwright</strong> — modern end-to-end testing frameworks that simulate real user interactions in actual browsers with visual regression support.</li>
-                        <li><strong>React Testing Library</strong> — component-level testing that validates user-facing behaviour rather than implementation details, producing more resilient tests.</li>
-                        <li><strong>Supertest and Postman</strong> — API testing tools that validate endpoint responses, error handling, authentication, and data integrity across all backend services.</li>
-                        <li><strong>Lighthouse CI</strong> — automated performance, accessibility, and SEO audits that run on every build to maintain web quality standards.</li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0056', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0056', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0057', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0057', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0058', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0058', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0059', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0059', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0060', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0060', 'v1') ?></li>
                     </ul>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Performance and Security Testing</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0061', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0061', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>A feature that works correctly but loads slowly or has security vulnerabilities is not truly ready for production. Our <strong>performance testing services</strong> verify that your application can handle real-world traffic loads with acceptable response times, while our <strong>security testing in London</strong> identifies and addresses vulnerabilities before they can be exploited.</p>
-                        <p>We conduct load testing to simulate hundreds or thousands of concurrent users, measuring response times, throughput, and resource utilisation under stress. This testing reveals bottlenecks in your application architecture — whether in database queries, API responses, or front-end rendering — so we can optimise performance before launch.</p>
-                        <p>Our security testing process includes automated vulnerability scanning, dependency auditing, and manual penetration testing of critical workflows. We test for the OWASP Top 10 vulnerabilities, including SQL injection, cross-site scripting (XSS), broken authentication, and insecure data exposure. Every security finding is documented with severity ratings and remediation guidance.</p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0062', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0062', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0063', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0063', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0064', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0064', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-tachometer-alt" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Load Testing</h3>
-                            <p class="step-description">We simulate realistic traffic patterns to verify your application maintains acceptable performance under expected and peak load conditions.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0065', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0065', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0066', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0066', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-bolt" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Stress Testing</h3>
-                            <p class="step-description">We push your application beyond its limits to identify breaking points and ensure graceful degradation rather than catastrophic failure.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0067', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0067', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0068', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0068', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-lock" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Security Scanning</h3>
-                            <p class="step-description">Automated tools scan for known vulnerabilities, outdated dependencies, and common security misconfigurations across your entire stack.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0069', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0069', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0070', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0070', 'v1') ?></p>
                         </div>
                     </div>
                     <div class="highlight-box">
-                        <h3>OWASP Top 10 Compliance</h3>
-                        <p>Every application we deliver is tested against the OWASP Top 10 security risks, ensuring your software meets industry-recognised security standards and protects your users' data.</p>
+                        <h3<?= tc_cms_attrs('process.quality-assurance.f0071', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0071', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0072', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0072', 'v1') ?></p>
                     </div>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Cross-Browser and Cross-Device Testing</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0073', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0073', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Your users access your application from a wide range of devices, browsers, and operating systems. Our <strong>cross-browser and cross-device testing</strong> ensures a consistent, high-quality experience regardless of how your audience connects. We test across Chrome, Firefox, Safari, and Edge on both desktop and mobile platforms.</p>
-                        <p>We use a combination of real devices and cloud-based testing platforms to validate your application across dozens of device and browser combinations. Responsive layouts are tested at multiple breakpoints to verify that content reflows correctly, touch interactions work smoothly on mobile, and all functionality remains accessible on smaller screens.</p>
-                        <p>Accessibility testing is also a core part of our QA process. We validate conformance with WCAG 2.1 guidelines, testing keyboard navigation, screen reader compatibility, colour contrast ratios, and focus management. Every user deserves a seamless experience, and our testing ensures your application delivers exactly that.</p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0074', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0074', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0075', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0075', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0076', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0076', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Real Device Testing</strong> — we test on physical iPhones, Android devices, tablets, and desktops to catch issues that emulators might miss.</li>
-                        <li><strong>Browser Compatibility</strong> — comprehensive testing across Chrome, Firefox, Safari, Edge, and their mobile variants ensures consistent functionality everywhere.</li>
-                        <li><strong>Responsive Design Validation</strong> — layouts are tested at all standard breakpoints and custom sizes to verify fluid, adaptive behaviour.</li>
-                        <li><strong>Accessibility Auditing</strong> — automated and manual accessibility testing against WCAG 2.1 AA standards ensures inclusivity for all users.</li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0077', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0077', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0078', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0078', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0079', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0079', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0080', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0080', 'v1') ?></li>
                     </ul>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Bug Tracking and Resolution Workflow</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0081', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0081', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>When our QA team identifies a defect, it enters a structured <strong>bug tracking and resolution workflow</strong> designed for speed and accountability. Every bug is documented with detailed reproduction steps, expected versus actual behaviour, severity classification, screenshots, and environment information — giving developers everything they need to resolve the issue efficiently.</p>
-                        <p>We categorise defects by severity — critical, major, minor, and cosmetic — and by priority based on business impact. Critical and major defects block the current sprint release and are addressed immediately. Minor and cosmetic issues are tracked and scheduled into upcoming sprints based on priority.</p>
-                        <p>Our QA engineers verify every fix through targeted retesting and then run the full regression suite to confirm the fix has not introduced new issues elsewhere. This closed-loop process ensures that resolved bugs stay resolved, and your application's quality improves steadily with each release cycle.</p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0082', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0082', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0083', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0083', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.quality-assurance.f0084', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0084', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number">1</div>
-                            <h3 class="step-title">Identify and Document</h3>
-                            <p class="step-description">Defects are logged with detailed reproduction steps, screenshots, severity ratings, and environment details for efficient developer handoff.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0085', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0085', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0086', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0086', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">2</div>
-                            <h3 class="step-title">Prioritise and Assign</h3>
-                            <p class="step-description">Bugs are triaged based on severity and business impact, then assigned to the appropriate developer with clear resolution deadlines.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0087', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0087', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0088', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0088', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">3</div>
-                            <h3 class="step-title">Fix and Verify</h3>
-                            <p class="step-description">Developers resolve the issue, QA engineers verify the fix through targeted retesting, and the full regression suite confirms no new regressions.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.quality-assurance.f0089', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0089', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0090', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0090', 'v1') ?></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="content-section cta-section inline-style-1">
-                    <h2>Demand Quality in Every Release</h2>
-                    <p>Partner with Terra Connect for rigorous quality assurance testing that gives you confidence in every deployment. Your users deserve software that works flawlessly.</p>
+                    <h2<?= tc_cms_attrs('process.quality-assurance.f0091', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0091', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('process.quality-assurance.f0092', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0092', 'v1') ?></p>
                     
                 </section>
 
@@ -248,6 +249,6 @@
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

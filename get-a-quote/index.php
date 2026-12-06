@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('get-a-quote'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -11,9 +12,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
-    <title>Get a Quote — Terra Connect | AI Agency in London</title>
+    <title<?= tc_cms_attrs('get-a-quote.f0001', 'v1') ?>><?= tc_cms_content('get-a-quote.f0001', 'v1') ?></title>
     <meta name="description"
-        content="Get a free quote for AI development services from Terra Connect. Request pricing for web development, AI chatbots, app development, and automation solutions in London." />
+        content="<?= tc_cms_attribute('get-a-quote.f0002') ?>" <?= tc_cms_bindings(['content' => 'get-a-quote.f0002']) ?>/>
     <meta name="keywords"
         content="get a quote, AI development quote, web development pricing, app development cost, London AI agency quote, project estimation" />
 
@@ -25,18 +26,18 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/get-a-quote/" />
-    <meta property="og:title" content="Get a Quote — Terra Connect | AI Agency in London" />
+    <meta property="og:title" content="<?= tc_cms_attribute('get-a-quote.f0003') ?>" <?= tc_cms_bindings(['content' => 'get-a-quote.f0003']) ?>/>
     <meta property="og:description"
-        content="Get a free quote for AI development services from Terra Connect. Request pricing for web development, AI chatbots, and app development in London." />
+        content="<?= tc_cms_attribute('get-a-quote.f0004') ?>" <?= tc_cms_bindings(['content' => 'get-a-quote.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@terraconnect" />
     <meta name="twitter:creator" content="@terraconnect" />
-    <meta name="twitter:title" content="Get a Quote — Terra Connect | AI Agency in London" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('get-a-quote.f0005') ?>" <?= tc_cms_bindings(['content' => 'get-a-quote.f0005']) ?>/>
     <meta name="twitter:description"
-        content="Get a free quote for AI development services from Terra Connect. Request pricing for web development, AI chatbots, and app development in London." />
+        content="<?= tc_cms_attribute('get-a-quote.f0006') ?>" <?= tc_cms_bindings(['content' => 'get-a-quote.f0006']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -47,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -55,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261206-editor-1" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -97,7 +98,7 @@ media="print" onload="this.media='all'" />
 
 <body>
     <!-- Skip link -->
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('get-a-quote.f0007') ?>"<?= tc_cms_attrs('get-a-quote.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'get-a-quote.f0007']) ?>><?= tc_cms_content('get-a-quote.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -105,7 +106,7 @@ media="print" onload="this.media='all'" />
             <!-- Contact Form -->
             <section class="contact-section get-a-quote-contact-section">
                 <div class="form-section">
-                    <h1 id="contact-form-title" class="section-title">Get a Quote</h1>
+                    <h1 id="contact-form-title" class="section-title"<?= tc_cms_attrs('get-a-quote.f0009', 'v1') ?>><?= tc_cms_content('get-a-quote.f0009', 'v1') ?></h1>
                     <form id="quote-form" class="contact-form" action="#" method="POST" aria-labelledby="contact-form-title"
                         data-emailjs-service="service_pkq52m8" data-emailjs-template="template_dlwb3sa"
                         data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
@@ -121,78 +122,78 @@ media="print" onload="this.media='all'" />
                         <input type="hidden" name="submittedAt" value="">
                         <div class="form-grid">
                             <div class="form-group">
-                                <label for="firstName">First Name *</label>
+                                <label for="firstName"<?= tc_cms_attrs('get-a-quote.f0010', 'v1') ?>><?= tc_cms_content('get-a-quote.f0010', 'v1') ?></label>
                                 <input type="text" id="firstName" name="firstName" required aria-required="true">
                             </div>
                             <div class="form-group">
-                                <label for="lastName">Last Name *</label>
+                                <label for="lastName"<?= tc_cms_attrs('get-a-quote.f0011', 'v1') ?>><?= tc_cms_content('get-a-quote.f0011', 'v1') ?></label>
                                 <input type="text" id="lastName" name="lastName" required aria-required="true">
                             </div>
                         </div>
 
                         <div class="form-grid">
                             <div class="form-group">
-                                <label for="email">Email Address *</label>
+                                <label for="email"<?= tc_cms_attrs('get-a-quote.f0012', 'v1') ?>><?= tc_cms_content('get-a-quote.f0012', 'v1') ?></label>
                                 <input type="email" id="email" name="email" required aria-required="true">
                             </div>
                             <div class="form-group">
-                                <label for="phone">Phone Number</label>
+                                <label for="phone"<?= tc_cms_attrs('get-a-quote.f0013', 'v1') ?>><?= tc_cms_content('get-a-quote.f0013', 'v1') ?></label>
                                 <input type="tel" id="phone" name="phone">
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="company">Company Name</label>
+                            <label for="company"<?= tc_cms_attrs('get-a-quote.f0014', 'v1') ?>><?= tc_cms_content('get-a-quote.f0014', 'v1') ?></label>
                             <input type="text" id="company" name="company">
                         </div>
 
                         <div class="form-group">
-                            <label for="service">Service Interest</label>
+                            <label for="service"<?= tc_cms_attrs('get-a-quote.f0015', 'v1') ?>><?= tc_cms_content('get-a-quote.f0015', 'v1') ?></label>
                             <select id="service" name="service">
-                                <option value="">Please select a service</option>
-                                <option value="ai-chatbots">AI Chatbots</option>
-                                <option value="web-development">Web Development</option>
-                                <option value="app-development">App Development</option>
-                                <option value="backend-systems">Backend Systems</option>
-                                <option value="ai-integration">AI Integration</option>
-                                <option value="consultation">Consultation</option>
-                                <option value="other">Other</option>
+                                <option value=""<?= tc_cms_attrs('get-a-quote.f0016', 'v1') ?>><?= tc_cms_content('get-a-quote.f0016', 'v1') ?></option>
+                                <option value="ai-chatbots"<?= tc_cms_attrs('get-a-quote.f0017', 'v1') ?>><?= tc_cms_content('get-a-quote.f0017', 'v1') ?></option>
+                                <option value="web-development"<?= tc_cms_attrs('get-a-quote.f0018', 'v1') ?>><?= tc_cms_content('get-a-quote.f0018', 'v1') ?></option>
+                                <option value="app-development"<?= tc_cms_attrs('get-a-quote.f0019', 'v1') ?>><?= tc_cms_content('get-a-quote.f0019', 'v1') ?></option>
+                                <option value="backend-systems"<?= tc_cms_attrs('get-a-quote.f0020', 'v1') ?>><?= tc_cms_content('get-a-quote.f0020', 'v1') ?></option>
+                                <option value="ai-integration"<?= tc_cms_attrs('get-a-quote.f0021', 'v1') ?>><?= tc_cms_content('get-a-quote.f0021', 'v1') ?></option>
+                                <option value="consultation"<?= tc_cms_attrs('get-a-quote.f0022', 'v1') ?>><?= tc_cms_content('get-a-quote.f0022', 'v1') ?></option>
+                                <option value="other"<?= tc_cms_attrs('get-a-quote.f0023', 'v1') ?>><?= tc_cms_content('get-a-quote.f0023', 'v1') ?></option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="budget">Project Budget</label>
+                            <label for="budget"<?= tc_cms_attrs('get-a-quote.f0024', 'v1') ?>><?= tc_cms_content('get-a-quote.f0024', 'v1') ?></label>
                             <select id="budget" name="budget">
-                                <option value="">Please select budget range</option>
-                                <option value="under-5k">Under £5,000</option>
+                                <option value=""<?= tc_cms_attrs('get-a-quote.f0025', 'v1') ?>><?= tc_cms_content('get-a-quote.f0025', 'v1') ?></option>
+                                <option value="under-5k"<?= tc_cms_attrs('get-a-quote.f0026', 'v1') ?>><?= tc_cms_content('get-a-quote.f0026', 'v1') ?></option>
                                 <option value="5k-15k">£5,000 - £15,000</option>
                                 <option value="15k-30k">£15,000 - £30,000</option>
                                 <option value="30k-50k">£30,000 - £50,000</option>
-                                <option value="over-50k">Over £50,000</option>
+                                <option value="over-50k"<?= tc_cms_attrs('get-a-quote.f0027', 'v1') ?>><?= tc_cms_content('get-a-quote.f0027', 'v1') ?></option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="timeline">Project Timeline</label>
+                            <label for="timeline"<?= tc_cms_attrs('get-a-quote.f0028', 'v1') ?>><?= tc_cms_content('get-a-quote.f0028', 'v1') ?></label>
                             <select id="timeline" name="timeline">
-                                <option value="">When do you need this completed?</option>
-                                <option value="asap">ASAP (Rush job)</option>
-                                <option value="1-month">Within 1 month</option>
-                                <option value="2-3-months">2-3 months</option>
-                                <option value="3-6-months">3-6 months</option>
-                                <option value="6-months-plus">6+ months</option>
-                                <option value="flexible">Flexible</option>
+                                <option value=""<?= tc_cms_attrs('get-a-quote.f0029', 'v1') ?>><?= tc_cms_content('get-a-quote.f0029', 'v1') ?></option>
+                                <option value="asap"<?= tc_cms_attrs('get-a-quote.f0030', 'v1') ?>><?= tc_cms_content('get-a-quote.f0030', 'v1') ?></option>
+                                <option value="1-month"<?= tc_cms_attrs('get-a-quote.f0031', 'v1') ?>><?= tc_cms_content('get-a-quote.f0031', 'v1') ?></option>
+                                <option value="2-3-months"<?= tc_cms_attrs('get-a-quote.f0032', 'v1') ?>><?= tc_cms_content('get-a-quote.f0032', 'v1') ?></option>
+                                <option value="3-6-months"<?= tc_cms_attrs('get-a-quote.f0033', 'v1') ?>><?= tc_cms_content('get-a-quote.f0033', 'v1') ?></option>
+                                <option value="6-months-plus"<?= tc_cms_attrs('get-a-quote.f0034', 'v1') ?>><?= tc_cms_content('get-a-quote.f0034', 'v1') ?></option>
+                                <option value="flexible"<?= tc_cms_attrs('get-a-quote.f0035', 'v1') ?>><?= tc_cms_content('get-a-quote.f0035', 'v1') ?></option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="message">Project Details *</label>
+                            <label for="message"<?= tc_cms_attrs('get-a-quote.f0036', 'v1') ?>><?= tc_cms_content('get-a-quote.f0036', 'v1') ?></label>
                             <textarea id="message" name="message" required aria-required="true"
                                 placeholder="Please describe your project requirements, goals, and any specific features you need..."></textarea>
                         </div>
 
                         <div class="form-submit">
-                            <button type="submit" class="btn focus-ring">Send Message</button>
+                            <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('get-a-quote.f0037', 'v1') ?>><?= tc_cms_content('get-a-quote.f0037', 'v1') ?></button>
                         </div>
                         <p class="form-status" role="status" aria-live="polite"></p>
                     </form>
@@ -206,7 +207,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 
 </body>
 

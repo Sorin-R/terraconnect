@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('ai-automation-agency'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -15,10 +16,8 @@
         digital transformation, AI agents, marketing automation, UK AI agency, London AI automation" />
 
     <!-- Primary SEO -->
-    <title>AI Automation Agency London UK: How AI Chatbots Drive Marketing Success | Terra Connect</title>
-    <meta name="description" content="Discover how AI automation agencies use chatbots and AI marketing 
-    strategies to boost business efficiency by 85% and reduce costs by 
-    60%. Get expert guidance on choosing the right AI partner in the UK." />
+    <title<?= tc_cms_attrs('ai-automation-agency.f0001', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('ai-automation-agency.f0002') ?>" <?= tc_cms_bindings(['content' => 'ai-automation-agency.f0002']) ?>/>
 
     <!-- Canonical / Hreflang - CORRECTED -->
     <link rel="canonical" href="https://terraconnect.co.uk/ai-automation-agency/" />
@@ -28,18 +27,16 @@
     <!-- Open Graph / Twitter - FIXED -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/ai-automation-agency/" />
-    <meta property="og:title" content="AI Automation Agency Guide: How AI Chatbots Drive Marketing Success" />
-    <meta property="og:description" content="Discover how AI automation agencies use chatbots and AI marketing 
-        strategies to boost business efficiency by 85% and reduce costs by 60%." />
+    <meta property="og:title" content="<?= tc_cms_attribute('ai-automation-agency.f0003') ?>" <?= tc_cms_bindings(['content' => 'ai-automation-agency.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('ai-automation-agency.f0004') ?>" <?= tc_cms_bindings(['content' => 'ai-automation-agency.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@terraconnect" />
     <meta name="twitter:creator" content="@terraconnect" />
-    <meta name="twitter:title" content="AI Automation Agency Guide: How AI Chatbots Drive Marketing Success" />
-    <meta name="twitter:description" content="Discover how AI automation agencies use chatbots and AI marketing 
-        strategies to boost business efficiency by 85% and reduce costs by 60%." />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('ai-automation-agency.f0005') ?>" <?= tc_cms_bindings(['content' => 'ai-automation-agency.f0005']) ?>/>
+    <meta name="twitter:description" content="<?= tc_cms_attribute('ai-automation-agency.f0006') ?>" <?= tc_cms_bindings(['content' => 'ai-automation-agency.f0006']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -50,7 +47,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -58,10 +55,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261206-editor-1" />
 
     <!-- Structured Data for Article -->
     <script type="application/ld+json">
@@ -108,7 +105,7 @@ media="print" onload="this.media='all'" />
 
 <body>
     <!-- Skip link -->
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('ai-automation-agency.f0007') ?>"<?= tc_cms_attrs('ai-automation-agency.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0007']) ?>><?= tc_cms_content('ai-automation-agency.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -116,545 +113,432 @@ media="print" onload="this.media='all'" />
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-text">
-                    <h1 id="hero-heading" class="hero-h1">
-                        AI Automation Agency Guide: <br> AI Chatbots is Marketing Success
-                    </h1>
+                    <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('ai-automation-agency.f0009', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0009', 'v1') ?></h1>
                     <div class="hero-p-background">
-                        <p class="hero-p">
-                            "We design and develop AI agents, chatbots, and websites<br>
-                            plus mobile apps and backend systems<br>
-                            that help your business grow and scale."
-                        </p>
+                        <p class="hero-p"<?= tc_cms_attrs('ai-automation-agency.f0010', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0010', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/get-a-quote/">GET A QUOTE</a>
-                    <a class="btn secondary focus-ring" href="/about-us/">KNOW MORE</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('ai-automation-agency.f0011') ?>"<?= tc_cms_attrs('ai-automation-agency.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0011']) ?>><?= tc_cms_content('ai-automation-agency.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('ai-automation-agency.f0013') ?>"<?= tc_cms_attrs('ai-automation-agency.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0013']) ?>><?= tc_cms_content('ai-automation-agency.f0014', 'v1') ?></a>
                 </div>
             </section>
 
             <!-- Notes Section -->
             <section class="content-section">
                 <div class="notes-section">
-                    <p><strong>Author:</strong> S Rotaru</p>
-                    <p>Published: <time datetime="2023-09-14">September 14, 2025</time></p>
+                    <p<?= tc_cms_attrs('ai-automation-agency.f0015', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0015', 'v1') ?></p>
+                    <p><span<?= tc_cms_attrs('ai-automation-agency.f0016', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0016', 'v1') ?></span><time datetime="2023-09-14"<?= tc_cms_attrs('ai-automation-agency.f0017', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0017', 'v1') ?></time></p>
                 </div>
             </section>
 
             <!-- Main Content -->
             <section class="content-section">
-                <h2>Unlock Business Potential with an <a href="/ai-automation-agency/">AI Automation Agency</a></h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0018', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0018', 'v1') ?></h2>
 
-                <p>Today's business world moves fast. So, staying ahead is key. An <a href="/ai-automation-agency/">AI
-                        automation agency</a> will help you win. In fact, they make work easier and boost results.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0019', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0019', 'v1') ?></p>
 
-                <p>Also, these agencies offer custom help for unique business needs. For example, they cover AI-driven
-                    SEO and creative ideas. So, businesses can save money and get more done.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0020', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0020', 'v1') ?></p>
 
-                <p>Plus, AI agencies lead new ideas. They help businesses change and grow. So, working with
-                    them can unlock new power.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0021', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0021', 'v1') ?></p>
 
-                <p>Knowing their role is key to growth. Also, they give insights into new tech and market trends. So,
-                    this knowledge gives businesses an edge.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0022', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0022', 'v1') ?></p>
 
-                <p>Yet, AI automation agencies are not service providers alone. Instead, they are strategic partners in
-                    business transformation. Also, their expertise can change operations and marketing strategies.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0023', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0023', 'v1') ?></p>
 
-                <p>
-                    First, explore how an AI agency can lift your business. Next, discover the benefits and services
-                    they
-                    provide, from productivity improvements to cost savings. Finally, take action now to unlock your
-                    business
-                    potential and stay aligned with the latest innovations.
-                </p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0024', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0024', 'v1') ?></p>
 
-                <p>
-                    This focus on innovation is also reflected in the UK Government's 2021 National AI Strategy, which
-                    outlines a ten-year plan to position Britain as a global AI superpower. By leveraging the strengths
-                    of
-                    universities and startups, the strategy aims to transform businesses, harness the benefits of
-                    innovation,
-                    and apply AI to solve major 21st-century challenges while driving sustainable growth and prosperity
-                    across the nation.
-                </p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0025', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0025', 'v1') ?></p>
 
-                <p>
-                    <strong>Citation:</strong> UK Government. (2021). <em>National AI Strategy</em>. Command Paper 525.
-                    Retrieved from <a
-                        href="https://assets.publishing.service.gov.uk/media/614db4d1e90e077a2cbdf3c4/National_AI_Strategy_-_PDF_version.pdf"
-                        target="_blank">gov.uk</a>
-                </p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0026', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0026', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>What is an Automation Agency?</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0027', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0027', 'v1') ?></h2>
 
-                <p>An <a href="/ai-automation-agency/">Automation agency</a> uses smart tech to make business work
-                    better. They focus on adding AI to different work areas. So, this boosts how well things work.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0028', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0028', 'v1') ?></p>
 
-                <p>Also, they offer custom help to meet different business needs. For instance, main services
-                    include AI marketing ideas. Plus, they give work improvements and creative thoughts.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0029', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0029', 'v1') ?></p>
 
-                <p>Also, an artificial intelligence agency connects smart tech with business goals. They help companies change and
-                    grow. So, changes become smooth and work well.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0030', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0030', 'v1') ?></p>
 
-                <h3>Key areas where an agency do great work include:</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0031', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0031', 'v1') ?></h3>
                 <ul>
-                    <li>First, using AI to make work easier.</li>
-                    <li>Second, using AI for marketing efforts.</li>
-                    <li>Third, providing advice on automation.</li>
-                    <li>Finally, offering support for digital change</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0032', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0032', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0033', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0033', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0034', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0034', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0035', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0035', 'v1') ?></li>
                 </ul>
 
-                <p>But, they do not only offer tech help. Instead, they also give smart insights and ongoing
-                    support. So, this helps businesses stay ahead in their fields. Plus, it also cuts risks.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0036', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0036', 'v1') ?></p>
 
-                <p>So, knowing their role is key for businesses. In fact, it helps with long-term growth.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0037', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0037', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>What They Do and Why</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0038', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0038', 'v1') ?></h2>
 
-                <p>An automation services company puts AI tech into business systems. They want to make things work better and
-                    help you beat others. Also, they make hard processes simple. Plus, they give automated
-                    help that can grow.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0039', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0039', 'v1') ?></p>
 
-                <p>In the end, they help businesses use AI. So, this changes how they work.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0040', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0040', 'v1') ?></p>
 
-                <h3>How They Differ from Old Marketing Agencies</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0041', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0041', 'v1') ?></h3>
 
-                <p>Unlike old agencies, AI integration services focus on AI and data. So, they give new, data-driven
-                    ideas.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0042', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0042', 'v1') ?></p>
 
-                <h4>Key differences include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0043', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0043', 'v1') ?></h4>
                 <ul>
-                    <li>First, focus on AI tech</li>
-                    <li>Second, heavy use of machine learning</li>
-                    <li>Third, aiming for personal touch on a big scale</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0044', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0044', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0045', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0045', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0046', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0046', 'v1') ?></li>
                 </ul>
 
-                <p>In contrast, old agencies use standard methods. Plus, they don't have the same tech skills. But, AI
-                    agencies bring advanced skills. Also, they offer a dynamic, forward-thinking way.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0047', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0047', 'v1') ?></p>
 
-                <p>So, this difference puts businesses on a winning path.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0048', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0048', 'v1') ?></p>
             </section>
 
             <!-- Benefits Section with Animated Counters -->
             <section class="benefits-section" id="benefits">
-                <h2>Benefits of Working with AI experts for businesses</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0049', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0049', 'v1') ?></h2>
 
                 <div class="content-section">
-                    <p>Working with an AI expert gives many benefits. They make work flow smoother. Also,
-                        they boost results in big ways.</p>
+                    <p<?= tc_cms_attrs('ai-automation-agency.f0050', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0050', 'v1') ?></p>
 
-                    <p>Plus, they make custom help to meet business needs in exact ways.</p>
+                    <p<?= tc_cms_attrs('ai-automation-agency.f0051', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0051', 'v1') ?></p>
 
-                    <h3>Key benefits include:</h3>
+                    <h3<?= tc_cms_attrs('ai-automation-agency.f0052', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0052', 'v1') ?></h3>
                     <ul>
-                        <li>First, better productivity</li>
-                        <li>Second, lower costs</li>
-                        <li>Third, access to new technology</li>
-                        <li>Finally, improved decision-making skills</li>
+                        <li<?= tc_cms_attrs('ai-automation-agency.f0053', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0053', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('ai-automation-agency.f0054', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0054', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('ai-automation-agency.f0055', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0055', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('ai-automation-agency.f0056', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0056', 'v1') ?></li>
                     </ul>
 
-                    <p>Also, partnerships help businesses use their resources better. Plus, AI agencies give smart
-                        insights. So, this creates an edge over others.</p>
+                    <p<?= tc_cms_attrs('ai-automation-agency.f0057', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0057', 'v1') ?></p>
 
-                    <p>Also, they offer ongoing support for smooth AI tech use. So, this teamwork helps growth and new
-                        ideas in many areas. So, working with an expert helps secure your business's
-                        future.</p>
+                    <p<?= tc_cms_attrs('ai-automation-agency.f0058', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0058', 'v1') ?></p>
                 </div>
 
                 <div class="benefits-grid">
                     <div class="benefit-card" id="increase-efficiency">
                         <div class="benefit-counter" data-target="85">0%</div>
-                        <div class="benefit-label"><a href="#increase-efficiency">Increase Efficiency</a></div>
-                        <div class="benefit-description">AI automation streamlines workflows and eliminates repetitive
-                            tasks, boosting overall productivity.</div>
+                        <div class="benefit-label"><a href="<?= tc_cms_attribute('ai-automation-agency.f0059') ?>"<?= tc_cms_attrs('ai-automation-agency.f0060', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0059']) ?>><?= tc_cms_content('ai-automation-agency.f0060', 'v1') ?></a></div>
+                        <div class="benefit-description"><span<?= tc_cms_attrs('ai-automation-agency.f0061', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0061', 'v1') ?></span></div>
                     </div>
                     <div class="benefit-card" id="reduce-costs">
                         <div class="benefit-counter" data-target="60">0%</div>
-                        <div class="benefit-label"><a href="#reduce-costs">Reduce Costs</a></div>
-                        <div class="benefit-description">Automated processes significantly lower operational expenses
-                            while maintaining quality.</div>
+                        <div class="benefit-label"><a href="<?= tc_cms_attribute('ai-automation-agency.f0062') ?>"<?= tc_cms_attrs('ai-automation-agency.f0063', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0062']) ?>><?= tc_cms_content('ai-automation-agency.f0063', 'v1') ?></a></div>
+                        <div class="benefit-description"><span<?= tc_cms_attrs('ai-automation-agency.f0064', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0064', 'v1') ?></span></div>
                     </div>
                     <div class="benefit-card" id="competitive-advantages">
                         <div class="benefit-counter" data-target="95">0%</div>
-                        <div class="benefit-label"><a href="#competitive-advantages">Competitive Advantages</a></div>
-                        <div class="benefit-description">Stay ahead with cutting-edge AI technology that gives you a
-                            market edge.</div>
+                        <div class="benefit-label"><a href="<?= tc_cms_attribute('ai-automation-agency.f0065') ?>"<?= tc_cms_attrs('ai-automation-agency.f0066', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0065']) ?>><?= tc_cms_content('ai-automation-agency.f0066', 'v1') ?></a></div>
+                        <div class="benefit-description"><span<?= tc_cms_attrs('ai-automation-agency.f0067', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0067', 'v1') ?></span></div>
                     </div>
                 </div>
             </section>
 
             <section class="content-section">
-                <h3>Better Work Speed and Getting More Done</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0068', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0068', 'v1') ?></h3>
 
-                <p>AI technology specialists are great at boosting productivity. They automate repeat tasks. So, this frees
-                    up valuable resources.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0069', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0069', 'v1') ?></p>
 
-                <h4>This leads to:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0070', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0070', 'v1') ?></h4>
                 <ul>
-                    <li>First, faster work speed</li>
-                    <li>Second, fewer human errors</li>
-                    <li>Finally, better resource use</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0071', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0071', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0072', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0072', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0073', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0073', 'v1') ?></li>
                 </ul>
 
-                <p>Also, these services use data-driven ways to make workflows better. So, businesses get more done with
-                    less effort. Plus, their skills in using AI solutions give clear productivity gains.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0074', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0074', 'v1') ?></p>
 
-                <h3>Money-Saving Solutions</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0075', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0075', 'v1') ?></h3>
 
-                <p>Putting money into automation is both smart and cheap. Also, an agency give cost-effective
-                    solutions. So, these lower work costs.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0076', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0076', 'v1') ?></p>
 
-                <p>Plus, AI tech automates routine tasks. So, this cuts labor costs.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0077', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0077', 'v1') ?></p>
 
-                <p>Also, smart money strategies are a key part of these agencies. Also, they get the most returns on
-                    investment with little resource use. So, over time, businesses see big savings and more profit.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0078', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0078', 'v1') ?></p>
 
-                <h3>Access to Latest Tech</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0079', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0079', 'v1') ?></h3>
 
-                <p>AI automation agencies give access to the newest tech. They use advanced tools to create new
-                    solutions. So, this access helps businesses stay ahead in a fast-changing world.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0080', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0080', 'v1') ?></p>
 
-                <p>Also, using latest tech makes market position stronger. Plus, agencies keep up with new trends. So,
-                    this makes sure clients have a tech edge.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0081', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0081', 'v1') ?></p>
 
-                <p>So, this forward-thinking way sets them apart. Also, it allows constant business growth.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0082', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0082', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>Services Offered by AI Automation Agencies</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0083', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0083', 'v1') ?></h2>
 
-                <p>An AI consulting agency give a wide range of services. Also, these services help different business
-                    needs. For example, from AI-driven SEO to digital marketing, their skills span many areas.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0084', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0084', 'v1') ?></p>
 
-                <h3>Key services include:</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0085', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0085', 'v1') ?></h3>
                 <ul>
-                    <li>First, making AI agents and chatbots</li>
-                    <li>Second, advanced AI marketing ideas</li>
-                    <li>Finally, full automation help</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0086', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0086', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0087', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0087', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0088', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0088', 'v1') ?></li>
                 </ul>
 
-                <p>Plus, these AI automation firms put AI across business work. Also, custom solutions make sure smooth changes.
-                    So, this makes work better.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0089', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0089', 'v1') ?></p>
 
-                <p>Also, they offer custom strategies. These combine creativity with tech. So, this mix helps businesses
-                    reach their change goals.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0090', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0090', 'v1') ?></p>
 
-                <p>Also, a trusted AI partner give strong support systems. So, this makes sure smooth work after setup. Plus,
-                    every service boosts productivity and drives growth.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0091', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0091', 'v1') ?></p>
 
-                <h3 id="ai-chatbots">AI Agents and <a href="#ai-chatbots">AI Chatbots</a></h3>
+                <h3 id="ai-chatbots"<?= tc_cms_attrs('ai-automation-agency.f0092', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0092', 'v1') ?></h3>
 
-                <p>AI agents and <a href="#ai-chatbots">chatbots</a> are key services. They make customer service work
-                    better and keep people engaged. Also, chatbots automate talks. So, they give 24/7 support.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0093', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0093', 'v1') ?></p>
 
-                <h4>Key features include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0094', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0094', 'v1') ?></h4>
                 <ul>
-                    <li>First, quick responses for customers</li>
-                    <li>Second, a personal touch for many</li>
-                    <li>Finally, easy handling of questions</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0095', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0095', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0096', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0096', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0097', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0097', 'v1') ?></li>
                 </ul>
 
-                <p>Also, these tools make communication processes smoother. So, this cuts workload. Plus, <a
-                        href="#ai-chatbots">AI chatbots</a> learn and grow. So, they offer accurate help.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0098', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0098', 'v1') ?></p>
 
-                <p>Also, agencies make sure their smooth use into existing systems.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0099', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0099', 'v1') ?></p>
 
-                <h3>AI Marketing Strategies</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0100', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0100', 'v1') ?></h3>
 
-                <p>AI marketing services are great at making marketing strategies. These strategies use machine
-                    learning for better outcomes. Also, AI-driven marketing is exact and data-focused.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0101', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0101', 'v1') ?></p>
 
-                <h4>Core strategies include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0102', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0102', 'v1') ?></h4>
                 <ul>
-                    <li>First, predictive analytics</li>
-                    <li>Second, customer behavior insights</li>
-                    <li>Finally, custom campaign optimization</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0103', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0103', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0104', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0104', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0105', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0105', 'v1') ?></li>
                 </ul>
 
-                <p>Also, these strategies get the most marketing ROI. Plus, AI makes sure campaigns are timely and
-                    relevant. So, this makes consumer engagement better.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0106', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0106', 'v1') ?></p>
 
-                <p>So, marketing becomes more efficient and cost-effective.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0107', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0107', 'v1') ?></p>
 
-                <h3>AI Automation Help Services</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0108', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0108', 'v1') ?></h3>
 
-                <p>AI automation help services guide digital change. Agencies check current systems. Then, they suggest
-                    AI additions.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0109', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0109', 'v1') ?></p>
 
-                <p>Also, they give insights into best practices and new trends.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0110', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0110', 'v1') ?></p>
 
-                <p>Also, consultants offer strategic advice to make operations better. So, this help makes sure a smooth
-                    move to AI systems. Plus, the focus is on making processes better for top results and impact.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0111', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0111', 'v1') ?></p>
 
-                <h3>Custom Solutions and Integrations</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0112', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0112', 'v1') ?></h3>
 
-                <p>AI technology specialists make custom AI solutions. They tailor AI additions to meet business needs in exact ways.
-                    Also, solutions align with unique challenges and goals through careful planning.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0113', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0113', 'v1') ?></p>
 
-                <p>Also, these personal additions increase work flexibility. Plus, agencies make sure compatibility with
-                    existing systems. So, the outcome is a smooth blend of tech with business goals.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0114', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0114', 'v1') ?></p>
 
-                <h3>AI Digital Marketing Services</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0115', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0115', 'v1') ?></h3>
 
-                <p>AI digital marketing services redefine engagement. Agencies use AI to drive online presence and
-                    performance. Also, these services use data for impactful strategies.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0116', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0116', 'v1') ?></p>
 
-                <h4>Key services include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0117', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0117', 'v1') ?></h4>
                 <ul>
-                    <li>First, programmatic advertising</li>
-                    <li>Second, content personalization</li>
-                    <li>Finally, engagement analytics</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0118', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0118', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0119', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0119', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0120', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0120', 'v1') ?></li>
                 </ul>
 
-                <p>Also, AI-powered marketing makes brand visibility and interaction better. Plus, businesses enjoy
-                    targeted approaches. So, this improves conversion rates.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0121', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0121', 'v1') ?></p>
 
-                <p>So, this new technique positions brands in the digital space with great effect.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0122', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0122', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>Choosing the top AI automation agency in UK</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0123', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0123', 'v1') ?></h2>
 
-                <p>Picking the best automation partner is key. Also, it needs careful thought and research. Plus,
-                    businesses must check several aspects to find a good partner.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0124', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0124', 'v1') ?></p>
 
-                <p>First, check the agency's skills. Look for a proven track record in delivering AI solutions. Also, an
-                    experienced agency will understand your needs better.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0125', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0125', 'v1') ?></p>
 
-                <p>Next, think about the range of services they offer. Also, make sure their services align with your
-                    business goals. Plus, a full service offering shows versatility and ability.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0126', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0126', 'v1') ?></p>
 
-                <h3>Key selection criteria should include:</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0127', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0127', 'v1') ?></h3>
                 <ul>
-                    <li>First, industry experience</li>
-                    <li>Second, client testimonials</li>
-                    <li>Finally, tech skills</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0128', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0128', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0129', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0129', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0130', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0130', 'v1') ?></li>
                 </ul>
 
-                <p>Also, check the agency's ability to give support. Also, after-setup support is key for long-term
-                    success. So, choose an agency committed to ongoing improvement and working together.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0131', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0131', 'v1') ?></p>
 
-                <h3>Key Factors to Think About</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0132', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0132', 'v1') ?></h3>
 
-                <p>When picking an AI automation service, several key factors matter. These elements help make sure
-                    alignment and satisfaction.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0133', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0133', 'v1') ?></p>
 
-                <h4>Key factors include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0134', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0134', 'v1') ?></h4>
                 <ul>
-                    <li>First, the agency's reputation and reviews</li>
-                    <li>Second, the flexibility and scalability of their solutions</li>
-                    <li>Finally, the level of client customization available</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0135', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0135', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0136', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0136', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0137', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0137', 'v1') ?></li>
                 </ul>
 
-                <p>Also, check the agency's skills in your industry. So, this makes sure solutions help with specific
-                    sector challenges in exact ways. Plus, make sure they have a reputation for keeping strong client
-                    relationships.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0138', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0138', 'v1') ?></p>
 
-                <h3>Top AI Automation Company in the UK</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0139', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0139', 'v1') ?></h3>
 
-                <p>The UK has several top automation agencies. Also, these agencies lead in new ideas and tech.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0140', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0140', 'v1') ?></p>
 
-                <h4>Notable agencies include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0141', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0141', 'v1') ?></h4>
                 <ul>
-                    <li>First, a leading AI company that focuses on financial solutions</li>
-                    <li>Second, a well-known agency that works in creative industries</li>
-                    <li>Finally, a top performer in AI marketing changes</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0142', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0142', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0143', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0143', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0144', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0144', 'v1') ?></li>
                 </ul>
 
-                <p>Also, research these agencies to understand their strengths. Plus, client success stories and case
-                    studies show insight into how well they work. So, pick agencies with a strong presence in your
-                    business area.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0145', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0145', 'v1') ?></p>
 
-                <h3>How to Test Competitive Automation Agencies Near You</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0146', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0146', 'v1') ?></h3>
 
-                <p>Checking local AI agencies involves clear steps. Also, it helps in choosing the right partner.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0147', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0147', 'v1') ?></p>
 
-                <h4>Check steps include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0148', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0148', 'v1') ?></h4>
                 <ul>
-                    <li>First, visiting the agency in person</li>
-                    <li>Second, looking at their tech stack</li>
-                    <li>Finally, checking local market skills</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0149', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0149', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0150', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0150', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0151', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0151', 'v1') ?></li>
                 </ul>
 
-                <p>Also, local agencies offer the benefit of regional insights. Plus, think about their ability to adapt
-                    solutions to local markets. Also, face-to-face talks can make understanding and working together
-                    better.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0152', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0152', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>Real-World Uses</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0153', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0153', 'v1') ?></h2>
 
-                <p>AI automation agencies drive big improvements across industries. Also, their impact is clear through
-                    real-world uses. Plus, these uses highlight how versatile and effective AI is.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0154', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0154', 'v1') ?></p>
 
-                <p>From manufacturing to retail, AI lifts work standards. Also, its benefits include increased accuracy
-                    and reduced costs. Plus, industries use AI for needs and goals that matter most.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0155', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0155', 'v1') ?></p>
 
-                <p>Also, uses of AI extend beyond basic automation. Plus, they also promote new ideas and discovery.
-                    Also, businesses get growth by using AI insights and strategies.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0156', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0156', 'v1') ?></p>
 
-                <h3>Notable uses of AI in real-world scenarios include:</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0157', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0157', 'v1') ?></h3>
                 <ul>
-                    <li>First, making customer service better with AI chatbots</li>
-                    <li>Second, making supply chains more efficient with predictive analytics</li>
-                    <li>Finally, customizing marketing efforts using advanced data analysis</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0158', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0158', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0159', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0159', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0160', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0160', 'v1') ?></li>
                 </ul>
 
-                <h3>Case Studies of Success Stories</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0161', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0161', 'v1') ?></h3>
 
-                <p>Many businesses have changed using AI. For example, one key case involves a retailer making stock
-                    management better. So, this improvement resulted in a 20% efficiency increase.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0162', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0162', 'v1') ?></p>
 
-                <p>In another example, a financial company used AI for fraud detection. So, this led to a notable drop
-                    in fraudulent activities. So, these success stories show AI's power.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0163', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0163', 'v1') ?></p>
 
-                <h3>Common Uses in Different Industries</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0164', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0164', 'v1') ?></h3>
 
-                <p>AI finds uses across diverse fields. Also, each industry uses AI for different purposes.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0165', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0165', 'v1') ?></p>
 
-                <h4>Common uses across sectors include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0166', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0166', 'v1') ?></h4>
                 <ul>
-                    <li>First, in healthcare: making it easier to manage patient data</li>
-                    <li>Second, in finance: automating transaction processes with precision</li>
-                    <li>Finally, in retail: improving how we connect with customers</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0167', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0167', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0168', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0168', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0169', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0169', 'v1') ?></li>
                 </ul>
 
-                <p>Also, understanding these cases helps in finding potential benefits. Plus, industries can adapt AI
-                    for challenges that matter most. So, AI's adaptability makes sure widespread adoption and success.
-                </p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0170', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0170', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>The Future of AI Automation and Digital Change</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0171', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0171', 'v1') ?></h2>
 
-                <p>AI automation is paving the path for future digital new ideas. Also, businesses continue to put AI
-                    across functions. Plus, this trend signals ongoing digital change.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0172', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0172', 'v1') ?></p>
 
-                <p>Also, several industries are redefining standards with AI. So, the future holds potential for even
-                    greater efficiency. Also, AI solutions are growing to meet complex challenges.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0173', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0173', 'v1') ?></p>
 
-                <h3>Key areas seeing AI influence include:</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0174', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0174', 'v1') ?></h3>
                 <ul>
-                    <li>First, processing data and analyzing it in real-time</li>
-                    <li>Second, better personalization in how we interact with customers</li>
-                    <li>Finally, more automation for everyday tasks</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0175', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0175', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0176', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0176', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0177', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0177', 'v1') ?></li>
                 </ul>
 
-                <p>As AI tech advances, businesses can expect richer insights. Also, these developments promise
-                    revolutionary changes. So, they craft a dynamic future.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0178', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0178', 'v1') ?></p>
 
-                <h3>New Trends in AI Tech</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0179', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0179', 'v1') ?></h3>
 
-                <p>AI tech is advancing at a fast pace. Also, it reveals new trends. Plus, these trends are key to
-                    future growth.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0180', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0180', 'v1') ?></p>
 
-                <p>So, businesses should stay informed about these developments.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0181', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0181', 'v1') ?></p>
 
-                <h4>Major advances include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0182', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0182', 'v1') ?></h4>
                 <ul>
-                    <li>First, advanced machine learning methods</li>
-                    <li>Second, combining AI with IoT devices</li>
-                    <li>Finally, increasing focus on explainable AI</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0183', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0183', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0184', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0184', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0185', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0185', 'v1') ?></li>
                 </ul>
 
-                <p>Also, each trend presents unique opportunities and challenges. Plus, adopting these new ideas can
-                    make sure competitive advantages. So, staying updated is key for future success.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0186', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0186', 'v1') ?></p>
 
-                <h3>Role of AI in Digital Marketing</h3>
+                <h3<?= tc_cms_attrs('ai-automation-agency.f0187', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0187', 'v1') ?></h3>
 
-                <p>Digital marketing is being changed by AI. Also, this evolution makes marketing strategies better.
-                    Plus, AI gives marketers powerful tools.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0188', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0188', 'v1') ?></p>
 
-                <h4>Key contributions of AI in marketing include:</h4>
+                <h4<?= tc_cms_attrs('ai-automation-agency.f0189', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0189', 'v1') ?></h4>
                 <ul>
-                    <li>First, using predictive analytics to predict market trends</li>
-                    <li>Second, automating customer segmentation and targeting</li>
-                    <li>Finally, making ad placements better with programmatic buying</li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0190', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0190', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0191', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0191', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0192', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0192', 'v1') ?></li>
                 </ul>
 
-                <p>Also, these new ideas lead to more effective campaigns. Plus, AI drives precision in marketing
-                    efforts. So, as AI grows, its role in marketing will continue to expand.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0193', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0193', 'v1') ?></p>
             </section>
 
             <section class="content-section">
-                <h2>Conclusion: Speed up Your Business Growth with AI Automation</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0194', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0194', 'v1') ?></h2>
 
-                <p>AI automation offers transformative potential for businesses. Also, it empowers enterprises to
-                    streamline operations and seize opportunities.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0195', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0195', 'v1') ?></p>
 
-                <p>By using AI, businesses can get a competitive advantage and achieve real growth.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0196', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0196', 'v1') ?></p>
 
-                <p>Plus, partnering with an AI automation agency makes this journey easier. Also, these agencies bring
-                    skills and cutting-edge solutions. So, embrace AI today to unlock unprecedented business potential
-                    and innovation.</p>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0197', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0197', 'v1') ?></p>
             </section>
 
             <!-- FAQ Section -->
             <section class="faq-section" id="faq">
-                <h2>Frequently Asked Questions</h2>
+                <h2<?= tc_cms_attrs('ai-automation-agency.f0198', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0198', 'v1') ?></h2>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false">
-                        What is an AI automation agency?
-                        <span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0199', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0199', 'v1') ?></span><span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>An AI automation agency specializes in implementing artificial intelligence solutions to
-                            streamline business operations, enhance marketing efforts, and drive digital transformation
-                            through advanced technology integration.</p>
+                        <p<?= tc_cms_attrs('ai-automation-agency.f0200', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0200', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false">
-                        How can AI chatbots improve my business?
-                        <span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0201', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0201', 'v1') ?></span><span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>AI chatbots provide 24/7 customer support, handle multiple inquiries simultaneously, reduce
-                            response times, and free up human resources for more complex tasks, ultimately improving
-                            customer satisfaction and operational efficiency.</p>
+                        <p<?= tc_cms_attrs('ai-automation-agency.f0202', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0202', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false">
-                        What is the ROI of AI automation?
-                        <span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0203', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0203', 'v1') ?></span><span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Businesses typically see 60-85% cost reduction in automated processes, 50-70% improvement in
-                            efficiency, and 40% increase in customer satisfaction within the first year of
-                            implementation.</p>
+                        <p<?= tc_cms_attrs('ai-automation-agency.f0204', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0204', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false">
-                        How long does AI implementation take?
-                        <span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0205', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0205', 'v1') ?></span><span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Implementation timelines vary based on project scope. Simple chatbot deployments can take 2-4
-                            weeks, while comprehensive automation solutions typically require 2-6 months for full
-                            integration and optimization.</p>
+                        <p<?= tc_cms_attrs('ai-automation-agency.f0206', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0206', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false">
-                        Is AI automation suitable for small businesses?
-                        <span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0207', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0207', 'v1') ?></span><span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Absolutely! AI automation is scalable and can be tailored to fit any budget. Small businesses
-                            often see the greatest relative impact, as automation allows them to compete with larger
-                            competitors more effectively.</p>
+                        <p<?= tc_cms_attrs('ai-automation-agency.f0208', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0208', 'v1') ?></p>
                     </div>
                 </div>
             </section>
@@ -662,7 +546,7 @@ media="print" onload="this.media='all'" />
             <!-- Contact Form -->
             <section class="contact-section">
                 <div class="form-section">
-                    <h2 id="contact-form-title" class="section-title">Send Us a Message</h2>
+                    <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('ai-automation-agency.f0209', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0209', 'v1') ?></h2>
                     <form id="ai-automation-form" class="contact-form" action="#" method="POST"
                         aria-labelledby="contact-form-title" data-emailjs-service="service_pkq52m8"
                         data-emailjs-template="template_dlwb3sa" data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
@@ -678,78 +562,78 @@ media="print" onload="this.media='all'" />
                         <input type="hidden" name="submittedAt" value="">
                         <div class="form-grid">
                             <div class="form-group">
-                                <label for="firstName">First Name *</label>
+                                <label for="firstName"<?= tc_cms_attrs('ai-automation-agency.f0210', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0210', 'v1') ?></label>
                                 <input type="text" id="firstName" name="firstName" required aria-required="true">
                             </div>
                             <div class="form-group">
-                                <label for="lastName">Last Name *</label>
+                                <label for="lastName"<?= tc_cms_attrs('ai-automation-agency.f0211', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0211', 'v1') ?></label>
                                 <input type="text" id="lastName" name="lastName" required aria-required="true">
                             </div>
                         </div>
 
                         <div class="form-grid">
                             <div class="form-group">
-                                <label for="email">Email Address *</label>
+                                <label for="email"<?= tc_cms_attrs('ai-automation-agency.f0212', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0212', 'v1') ?></label>
                                 <input type="email" id="email" name="email" required aria-required="true">
                             </div>
                             <div class="form-group">
-                                <label for="phone">Phone Number</label>
+                                <label for="phone"<?= tc_cms_attrs('ai-automation-agency.f0213', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0213', 'v1') ?></label>
                                 <input type="tel" id="phone" name="phone">
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="company">Company Name</label>
+                            <label for="company"<?= tc_cms_attrs('ai-automation-agency.f0214', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0214', 'v1') ?></label>
                             <input type="text" id="company" name="company">
                         </div>
 
                         <div class="form-group">
-                            <label for="service">Service Interest</label>
+                            <label for="service"<?= tc_cms_attrs('ai-automation-agency.f0215', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0215', 'v1') ?></label>
                             <select id="service" name="service">
-                                <option value="">Please select a service</option>
-                                <option value="ai-chatbots">AI Chatbots</option>
-                                <option value="web-development">Web Development</option>
-                                <option value="app-development">App Development</option>
-                                <option value="backend-systems">Backend Systems</option>
-                                <option value="ai-integration">AI Integration</option>
-                                <option value="consultation">Consultation</option>
-                                <option value="other">Other</option>
+                                <option value=""<?= tc_cms_attrs('ai-automation-agency.f0216', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0216', 'v1') ?></option>
+                                <option value="ai-chatbots"<?= tc_cms_attrs('ai-automation-agency.f0217', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0217', 'v1') ?></option>
+                                <option value="web-development"<?= tc_cms_attrs('ai-automation-agency.f0218', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0218', 'v1') ?></option>
+                                <option value="app-development"<?= tc_cms_attrs('ai-automation-agency.f0219', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0219', 'v1') ?></option>
+                                <option value="backend-systems"<?= tc_cms_attrs('ai-automation-agency.f0220', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0220', 'v1') ?></option>
+                                <option value="ai-integration"<?= tc_cms_attrs('ai-automation-agency.f0221', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0221', 'v1') ?></option>
+                                <option value="consultation"<?= tc_cms_attrs('ai-automation-agency.f0222', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0222', 'v1') ?></option>
+                                <option value="other"<?= tc_cms_attrs('ai-automation-agency.f0223', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0223', 'v1') ?></option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="budget">Project Budget</label>
+                            <label for="budget"<?= tc_cms_attrs('ai-automation-agency.f0224', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0224', 'v1') ?></label>
                             <select id="budget" name="budget">
-                                <option value="">Please select budget range</option>
-                                <option value="under-5k">Under £5,000</option>
+                                <option value=""<?= tc_cms_attrs('ai-automation-agency.f0225', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0225', 'v1') ?></option>
+                                <option value="under-5k"<?= tc_cms_attrs('ai-automation-agency.f0226', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0226', 'v1') ?></option>
                                 <option value="5k-15k">£5,000 - £15,000</option>
                                 <option value="15k-30k">£15,000 - £30,000</option>
                                 <option value="30k-50k">£30,000 - £50,000</option>
-                                <option value="over-50k">Over £50,000</option>
+                                <option value="over-50k"<?= tc_cms_attrs('ai-automation-agency.f0227', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0227', 'v1') ?></option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="timeline">Project Timeline</label>
+                            <label for="timeline"<?= tc_cms_attrs('ai-automation-agency.f0228', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0228', 'v1') ?></label>
                             <select id="timeline" name="timeline">
-                                <option value="">When do you need this completed?</option>
-                                <option value="asap">ASAP (Rush job)</option>
-                                <option value="1-month">Within 1 month</option>
-                                <option value="2-3-months">2-3 months</option>
-                                <option value="3-6-months">3-6 months</option>
-                                <option value="6-months-plus">6+ months</option>
-                                <option value="flexible">Flexible</option>
+                                <option value=""<?= tc_cms_attrs('ai-automation-agency.f0229', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0229', 'v1') ?></option>
+                                <option value="asap"<?= tc_cms_attrs('ai-automation-agency.f0230', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0230', 'v1') ?></option>
+                                <option value="1-month"<?= tc_cms_attrs('ai-automation-agency.f0231', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0231', 'v1') ?></option>
+                                <option value="2-3-months"<?= tc_cms_attrs('ai-automation-agency.f0232', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0232', 'v1') ?></option>
+                                <option value="3-6-months"<?= tc_cms_attrs('ai-automation-agency.f0233', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0233', 'v1') ?></option>
+                                <option value="6-months-plus"<?= tc_cms_attrs('ai-automation-agency.f0234', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0234', 'v1') ?></option>
+                                <option value="flexible"<?= tc_cms_attrs('ai-automation-agency.f0235', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0235', 'v1') ?></option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="message">Project Details *</label>
+                            <label for="message"<?= tc_cms_attrs('ai-automation-agency.f0236', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0236', 'v1') ?></label>
                             <textarea id="message" name="message" required aria-required="true"
                                 placeholder="Please describe your project requirements, goals, and any specific features you need..."></textarea>
                         </div>
 
                         <div class="form-submit">
-                            <button type="submit" class="btn focus-ring">Send Message</button>
+                            <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('ai-automation-agency.f0237', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0237', 'v1') ?></button>
                         </div>
                         <p class="form-status" role="status" aria-live="polite"></p>
                     </form>
@@ -762,7 +646,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 
 </body>
 

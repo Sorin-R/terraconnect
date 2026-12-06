@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('process.design-user-interface'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head><meta charset="UTF-8" />
@@ -6,21 +7,21 @@
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <title>Design User Interface — Terra Connect | UI/UX Design Services London</title>
-    <meta name="description" content="Professional UI/UX design services in London. We create intuitive, responsive user interfaces that engage visitors and drive conversions for businesses across the UK." />
+    <title<?= tc_cms_attrs('process.design-user-interface.f0001', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('process.design-user-interface.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0002']) ?>/>
     <meta name="keywords" content="UI design services London, user interface design UK, UX/UI design agency, responsive web design London, mobile-first design services, user experience design, wireframing and prototyping London, web design consultation UK" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/design-user-interface/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Design User Interface — Terra Connect | UI/UX Design Services London" />
-    <meta property="og:description" content="Professional UI/UX design services in London. We create intuitive, responsive user interfaces that engage visitors and drive conversions for businesses across the UK." />
+    <meta property="og:title" content="<?= tc_cms_attribute('process.design-user-interface.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('process.design-user-interface.f0004') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0004']) ?>/>
     <meta property="og:url" content="https://terraconnect.co.uk/process/design-user-interface/" />
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Design User Interface — Terra Connect | UI/UX Design Services London" />
-    <meta name="twitter:description" content="Professional UI/UX design services in London. We create intuitive, responsive user interfaces that engage visitors and drive conversions for businesses across the UK." />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('process.design-user-interface.f0005') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0005']) ?>/>
+    <meta name="twitter:description" content="<?= tc_cms_attribute('process.design-user-interface.f0006') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0006']) ?>/>
     <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
 
     <meta name="theme-color" content="#4657ed" />
@@ -28,13 +29,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-design-user-interface.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/process-design-user-interface.min.css?v=20261206-editor-1" />
 
     <script type="application/ld+json">
     {
@@ -71,30 +72,30 @@
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('process.design-user-interface.f0007') ?>"<?= tc_cms_attrs('process.design-user-interface.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'process.design-user-interface.f0007']) ?>><?= tc_cms_content('process.design-user-interface.f0008', 'v1') ?></a>
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main">
             <section class="hero">
                 <div class="hero-text">
-                    <h1 class="hero-h1">Design User Interface</h1>
-                    <p class="hero-p">Great design is invisible - users simply accomplish their goals without friction.<br>Our UI/UX design agency in London crafts intuitive, responsive interfaces<br>that look stunning, perform flawlessly, and turn visitors into loyal customers.</p>
+                    <h1 class="hero-h1"<?= tc_cms_attrs('process.design-user-interface.f0009', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('process.design-user-interface.f0010', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0010', 'v1') ?></p>
                 </div>
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/contacts/">Start Your Design Project</a>
-                    <a class="btn secondary focus-ring" href="/process/working-prototype/">Next Step: Create a Working Prototype</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('process.design-user-interface.f0011') ?>"<?= tc_cms_attrs('process.design-user-interface.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'process.design-user-interface.f0011']) ?>><?= tc_cms_content('process.design-user-interface.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.design-user-interface.f0013') ?>"<?= tc_cms_attrs('process.design-user-interface.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.design-user-interface.f0013']) ?>><?= tc_cms_content('process.design-user-interface.f0014', 'v1') ?></a>
                 </div>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
-                        <li class="process-roadmap-step"><a href="/process/initial-consultation/"><span class="process-roadmap-dot">1</span><span class="process-roadmap-label">Consultation</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/optimal-solutions/"><span class="process-roadmap-dot">2</span><span class="process-roadmap-label">Solutions</span></a></li>
-                        <li class="process-roadmap-step is-current"><a href="/process/design-user-interface/" aria-current="page"><span class="process-roadmap-dot">3</span><span class="process-roadmap-label">UI Design</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/working-prototype/"><span class="process-roadmap-dot">4</span><span class="process-roadmap-label">Prototype</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/agile-development/"><span class="process-roadmap-dot">5</span><span class="process-roadmap-label">Agile Dev</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/quality-assurance/"><span class="process-roadmap-dot">6</span><span class="process-roadmap-label">QA Testing</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/launch-product/"><span class="process-roadmap-dot">7</span><span class="process-roadmap-label">Launch</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/support-updates/"><span class="process-roadmap-dot">8</span><span class="process-roadmap-label">Support</span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0015') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0015']) ?>><span class="process-roadmap-dot">1</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0016', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0016', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0017') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0017']) ?>><span class="process-roadmap-dot">2</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0018', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0018', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step is-current"><a href="<?= tc_cms_attribute('process.design-user-interface.f0019') ?>" aria-current="page"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0019']) ?>><span class="process-roadmap-dot">3</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0020', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0020', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0021') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0021']) ?>><span class="process-roadmap-dot">4</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0022', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0022', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0023') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0023']) ?>><span class="process-roadmap-dot">5</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0024', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0024', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0025') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0025']) ?>><span class="process-roadmap-dot">6</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0026', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0026', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0027') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0027']) ?>><span class="process-roadmap-dot">7</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0028', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0028', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.design-user-interface.f0029') ?>"<?= tc_cms_bindings(['href' => 'process.design-user-interface.f0029']) ?>><span class="process-roadmap-dot">8</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.design-user-interface.f0030', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0030', 'v1') ?></span></a></li>
                     </ol>
                 </div>
             </section>
@@ -103,114 +104,114 @@
 
                 <!-- Section 1: Our UI/UX Design Methodology -->
                 <section class="content-section">
-                    <h2 class="section-title">Our UI/UX Design Methodology</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.design-user-interface.f0031', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0031', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>At Terra Connect, <strong>user interface design in the UK</strong> is not about decoration — it is about solving problems through visual communication. Every design decision we make is grounded in user research, validated by testing, and refined through iteration. Our methodology ensures that the interface we deliver is not merely attractive but genuinely effective at helping users accomplish their goals.</p>
-                        <p>Our <strong>UX/UI design agency</strong> follows a human-centred design philosophy. We begin by understanding who your users are, what they need to achieve, and what obstacles currently stand in their way. Only after building this deep understanding do we put pen to paper — or cursor to canvas. This research-first approach means that every layout, colour choice, and interaction pattern serves a purpose rooted in real user behaviour.</p>
-                        <p>We work in iterative cycles, sharing progress with your team at every stage. From rough sketches and low-fidelity wireframes through to polished, pixel-perfect mockups, you have visibility into the design process and the opportunity to provide feedback that shapes the final product. There are no surprises at the end — just a refined interface that reflects your brand, meets your users' needs, and exceeds your expectations.</p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0032', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0032', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0033', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0033', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0034', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0034', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li>Research-driven design grounded in real user data and behavioural insights</li>
-                        <li>Iterative design process with regular client review checkpoints</li>
-                        <li>Cross-functional collaboration between designers, developers, and stakeholders</li>
-                        <li>Design decisions documented and rationalised for full transparency</li>
-                        <li>Brand alignment ensuring visual consistency across all digital touchpoints</li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0035', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0035', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0036', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0036', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0037', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0037', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0038', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0038', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0039', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0039', 'v1') ?></li>
                     </ul>
                 </section>
 
                 <!-- Section 2: Wireframing & Visual Prototyping -->
                 <section class="content-section">
-                    <h2 class="section-title">Wireframing &amp; Visual Prototyping</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.design-user-interface.f0040', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0040', 'v1') ?></h2>
                     <div class="section-content">
-                        <p><strong>Wireframing and prototyping in London</strong> is the stage where ideas become tangible. Before investing in high-fidelity visual design, we create wireframes that map out the structure, layout, and information hierarchy of every screen. These low-fidelity representations allow us to test navigation flows, content placement, and user journeys without the distraction of colour, typography, or imagery.</p>
-                        <p>Our wireframes serve as a communication tool between designers, developers, and stakeholders. They make abstract concepts concrete and enable productive conversations about user experience before significant design effort is invested. Changes at the wireframe stage are fast and inexpensive; changes after visual design is complete are neither.</p>
-                        <p>Once wireframes are approved, we progress to high-fidelity visual prototypes that bring the interface to life. These interactive prototypes simulate the real user experience — clickable buttons, animated transitions, and realistic content — allowing you to experience the product as your users will. Our <strong>web design consultation in the UK</strong> uses these prototypes as a validation tool, testing assumptions and gathering feedback before a single line of front-end code is written.</p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0041', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0041', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0042', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0042', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0043', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0043', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number">1</div>
-                            <h3 class="step-title">Information Architecture</h3>
-                            <p class="step-description">We organise content and features into a logical structure that users can navigate intuitively, creating sitemaps and user flow diagrams.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.design-user-interface.f0044', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0044', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.design-user-interface.f0045', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0045', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">2</div>
-                            <h3 class="step-title">Low-Fidelity Wireframes</h3>
-                            <p class="step-description">Rough layouts establish the placement of key elements — navigation, content blocks, calls to action — without visual styling getting in the way.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.design-user-interface.f0046', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0046', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.design-user-interface.f0047', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0047', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">3</div>
-                            <h3 class="step-title">User Flow Validation</h3>
-                            <p class="step-description">We walk through every critical user journey to ensure the proposed structure supports task completion with minimal friction and confusion.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.design-user-interface.f0048', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0048', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.design-user-interface.f0049', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0049', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">4</div>
-                            <h3 class="step-title">High-Fidelity Mockups</h3>
-                            <p class="step-description">Polished visual designs apply your brand identity — colours, typography, imagery — to the validated wireframe structure for a realistic preview.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.design-user-interface.f0050', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0050', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.design-user-interface.f0051', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0051', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">5</div>
-                            <h3 class="step-title">Interactive Prototypes</h3>
-                            <p class="step-description">Clickable prototypes simulate the real product experience, allowing stakeholders and test users to interact with the design before development begins.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.design-user-interface.f0052', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0052', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.design-user-interface.f0053', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0053', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">6</div>
-                            <h3 class="step-title">Design Handoff</h3>
-                            <p class="step-description">Developers receive comprehensive design specifications — spacing, colours, assets, and interaction notes — ensuring pixel-perfect implementation.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.design-user-interface.f0054', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0054', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.design-user-interface.f0055', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0055', 'v1') ?></p>
                         </div>
                     </div>
                 </section>
 
                 <!-- Section 3: Responsive & Mobile-First Design -->
                 <section class="content-section">
-                    <h2 class="section-title">Responsive &amp; Mobile-First Design</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.design-user-interface.f0056', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0056', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>With mobile devices accounting for over half of all web traffic in the United Kingdom, <strong>mobile-first design services</strong> are no longer optional — they are essential. Our approach begins with the smallest screen and progressively enhances the experience for tablets, laptops, and large desktop monitors. This ensures that every user receives a first-class experience regardless of their device.</p>
-                        <p>Our <strong>responsive web design in London</strong> goes beyond simply making elements shrink or stack. We carefully consider how touch interactions differ from mouse and keyboard, how content should be prioritised on smaller screens, and how performance can be optimised for mobile networks. Every breakpoint is intentional, every layout shift is smooth, and every touch target meets accessibility guidelines.</p>
-                        <p>We test across a comprehensive matrix of devices, browsers, and operating systems. From the latest iPhones and Android flagships to older devices that your customers may still be using, we ensure consistent quality across the board. Our <strong>UI design services in London</strong> treat every screen size as a first-class citizen, not an afterthought.</p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0057', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0057', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0058', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0058', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0059', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0059', 'v1') ?></p>
                     </div>
                     <div class="highlight-box">
-                        <h3>Accessibility &amp; Inclusive Design</h3>
-                        <p>We design for everyone. Our <strong>user experience design</strong> practice adheres to WCAG 2.1 AA guidelines as a minimum standard. We ensure sufficient colour contrast, logical focus order, meaningful alt text, and keyboard navigability throughout every interface we create. Inclusive design is not a checkbox — it is a core principle that makes your product better for all users, including those with visual, motor, cognitive, or auditory impairments.</p>
+                        <h3<?= tc_cms_attrs('process.design-user-interface.f0060', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0060', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0061', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0061', 'v1') ?></p>
                     </div>
                 </section>
 
                 <!-- Section 4: Design Systems & Brand Consistency -->
                 <section class="content-section">
-                    <h2 class="section-title">Design Systems &amp; Brand Consistency</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.design-user-interface.f0062', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0062', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>A design system is the foundation of scalable, consistent user experiences. Our <strong>UI design services in London</strong> include the creation of comprehensive design systems that define reusable components, interaction patterns, colour palettes, typography scales, spacing rules, and iconography standards. These systems ensure that your product maintains visual coherence as it grows — whether you add new features, new pages, or entirely new platforms.</p>
-                        <p>Design systems also accelerate development. When every button, form field, card, and modal is defined once and reused consistently, both designers and developers work faster and with greater confidence. There is no ambiguity about how a component should look or behave because the system provides a single source of truth that the entire team references.</p>
-                        <p>We build design systems that integrate seamlessly with your brand guidelines. If you have an existing brand identity, we translate it faithfully into digital components. If you need a brand refresh or a new visual identity, our <strong>UX/UI design agency</strong> can create one that resonates with your target audience and differentiates you from competitors in your market.</p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0063', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0063', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0064', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0064', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0065', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0065', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li>Component libraries with documented usage guidelines and interaction states</li>
-                        <li>Typography and colour systems that maintain brand consistency across platforms</li>
-                        <li>Spacing and layout grids that create visual harmony and rhythm</li>
-                        <li>Icon sets designed or curated to match your brand personality</li>
-                        <li>Motion and animation guidelines for a cohesive interactive experience</li>
-                        <li>Design tokens that bridge the gap between design tools and production code</li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0066', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0066', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0067', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0067', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0068', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0068', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0069', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0069', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0070', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0070', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0071', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0071', 'v1') ?></li>
                     </ul>
                 </section>
 
                 <!-- Section 5: User Research & Persona Development -->
                 <section class="content-section">
-                    <h2 class="section-title">User Research &amp; Persona Development</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.design-user-interface.f0072', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0072', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Effective <strong>user experience design</strong> is built on evidence, not assumption. Before we design a single screen, we invest time in understanding who your users truly are. Our research methods include surveys, interviews, analytics review, competitive analysis, and — where possible — observation of real users interacting with existing systems.</p>
-                        <p>From this research, we develop detailed user personas that represent the key segments of your audience. Each persona captures demographics, goals, frustrations, technical proficiency, and preferred devices. These personas become a constant reference point throughout the design process, ensuring that every decision is made with a real user in mind rather than an abstract ideal.</p>
-                        <p>We also map out user journeys — the complete path a user takes from initial awareness through to their desired outcome. Journey mapping reveals friction points, drop-off risks, and opportunities to delight. Our <strong>web design consultation in the UK</strong> uses these insights to design interfaces that guide users naturally toward conversion while providing a genuinely satisfying experience along the way.</p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0073', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0073', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0074', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0074', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0075', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0075', 'v1') ?></p>
                     </div>
                     <div class="highlight-box">
-                        <h3>Design-to-Development Handoff</h3>
-                        <p>The transition from design to development is where many projects lose quality. Our handoff process eliminates this risk. Developers receive annotated design files with exact specifications for every element — pixel dimensions, hex colours, font weights, padding values, and detailed interaction notes. We use modern collaboration tools that allow developers to inspect designs, export assets, and extract CSS values directly, ensuring that the finished product faithfully reflects the approved design.</p>
+                        <h3<?= tc_cms_attrs('process.design-user-interface.f0076', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0076', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.design-user-interface.f0077', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0077', 'v1') ?></p>
                     </div>
                 </section>
 
                 <!-- CTA Section -->
                 <section class="content-section cta-section">
-                    <h2>Ready for a Better User Experience?</h2>
-                    <p>Let our London design team create an interface that your users will love. From wireframes to polished visual design, we deliver interfaces that are beautiful, accessible, and built to convert.</p>
-                    <a class="btn focus-ring" href="/contacts/">Discuss Your Design Project</a>
+                    <h2<?= tc_cms_attrs('process.design-user-interface.f0078', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0078', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('process.design-user-interface.f0079', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0079', 'v1') ?></p>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('process.design-user-interface.f0080') ?>"<?= tc_cms_attrs('process.design-user-interface.f0081', 'v1') ?><?= tc_cms_bindings(['href' => 'process.design-user-interface.f0080']) ?>><?= tc_cms_content('process.design-user-interface.f0081', 'v1') ?></a>
                 </section>
 
             </div>
@@ -218,6 +219,6 @@
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

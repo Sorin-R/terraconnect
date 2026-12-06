@@ -5,8 +5,37 @@ on:
     branches: [ main ]
 
 jobs:
+  verify-editor:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: cms_test
+          MYSQL_USER: cms_test
+          MYSQL_PASSWORD: ephemeral-ci-only
+          MYSQL_ROOT_PASSWORD: ephemeral-root-only
+        ports: [3306:3306]
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+    - uses: actions/checkout@v4
+    - name: Verify content publication on MySQL
+      env:
+        TC_CMS_TEST: '1'
+        TC_CMS_PRIVATE_DIR: ${{ runner.temp }}/terraconnect-cms-test
+        TC_CMS_TEST_DSN: mysql:host=127.0.0.1;port=3306;dbname=cms_test;charset=utf8mb4
+        TC_CMS_TEST_USER: cms_test
+        TC_CMS_TEST_PASSWORD: ephemeral-ci-only
+      run: |
+        php --version
+        php tools/cms-test.php
   deploy:
     runs-on: ubuntu-latest
+    needs: verify-editor
 
     steps:
     - name: Checkout code
@@ -14,12 +43,18 @@ jobs:
 
     - name: Deploy to Hostinger
       uses: appleboy/ssh-action@master
+      env:
+        TC_CMS_OWNER_EMAIL: ${{ vars.TC_CMS_OWNER_EMAIL }}
+        TC_CMS_SETUP_PUBLIC_KEY: ${{ vars.TC_CMS_SETUP_PUBLIC_KEY }}
       with:
         host: ${{ secrets.HOSTINGER_HOST }}
         username: ${{ secrets.HOSTINGER_USER }}
         key: ${{ secrets.HOSTINGER_KEY }}
         port: ${{ secrets.HOSTINGER_PORT }}
+        envs: TC_CMS_OWNER_EMAIL,TC_CMS_SETUP_PUBLIC_KEY
         script: |
+          set -e
           cd /home/u428592730/domains/terraconnect.co.uk/public_html
-          git pull origin main
+          git pull --ff-only origin main
+          php tools/cms-bootstrap.php
           echo "✅ Deployment completed at $(date)"

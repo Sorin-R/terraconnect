@@ -1,5 +1,5 @@
 {
-  "version": "20261206-server-scenes-2",
+  "version": "20261206-editor-1",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -46,13 +46,16 @@
     "styles/pages/services-web-app-development.css",
     "styles/pages/subprocessor-list.css",
     "styles/pages/terms-of-service.css",
-    "styles/technologies.css"
+    "styles/technologies.css",
+    "styles/cms-editor.css"
   ],
   "js": [
     "scripts/scripts.js",
     "scripts/home3d.js",
     "scripts/hero-smoke-worker.js",
-    "scripts/home-scenes.js"
+    "scripts/home-scenes.js",
+    "scripts/cms-editor.js",
+    "scripts/cms-setup.js"
   ],
   "pages": [
     "about-us/index.php",
@@ -100,6 +103,9 @@
     "subprocessor-list/index.php",
     "terms-of-service/index.php",
     "includes/technologies.php",
-    "includes/home-scenes.php"
+    "includes/home-scenes.php",
+    "includes/cms/bootstrap.php",
+    "admin/view.php",
+    "admin/setup/index.php"
   ]
 }

@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('security-policy'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -6,15 +7,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <title>Security Policy — Terra Connect Ltd</title>
-    <meta name="description" content="Security Policy for Terra Connect Ltd. How we protect your data, our security standards, and how we respond to data breaches under UK GDPR." />
+    <title<?= tc_cms_attrs('security-policy.f0001', 'v1') ?>><?= tc_cms_content('security-policy.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('security-policy.f0002') ?>" <?= tc_cms_bindings(['content' => 'security-policy.f0002']) ?>/>
     <link rel="canonical" href="https://terraconnect.co.uk/security-policy/" />
     <link rel="alternate" hreflang="en-gb" href="https://terraconnect.co.uk/security-policy/" />
     <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/security-policy/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/security-policy/" />
-    <meta property="og:title" content="Security Policy — Terra Connect Ltd" />
-    <meta property="og:description" content="Security Policy and Data Breach Response for Terra Connect Ltd." />
+    <meta property="og:title" content="<?= tc_cms_attribute('security-policy.f0003') ?>" <?= tc_cms_bindings(['content' => 'security-policy.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('security-policy.f0004') ?>" <?= tc_cms_bindings(['content' => 'security-policy.f0004']) ?>/>
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
@@ -22,125 +23,124 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/security-policy.min.css?v=20261206-server-scenes-2" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/security-policy.min.css?v=20261206-editor-1" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.chatwoot.com https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src https://app.chatwoot.com;" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('security-policy.f0005') ?>"<?= tc_cms_attrs('security-policy.f0006', 'v1') ?><?= tc_cms_bindings(['href' => 'security-policy.f0005']) ?>><?= tc_cms_content('security-policy.f0006', 'v1') ?></a>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
     <main id="main">
         <div class="content-section inline-style-1">
-            <h1 class="inline-style-2">Security Policy</h1>
-            <p class="inline-style-3"><strong>Last Updated:</strong> April 2026</p>
+            <h1 class="inline-style-2"<?= tc_cms_attrs('security-policy.f0007', 'v1') ?>><?= tc_cms_content('security-policy.f0007', 'v1') ?></h1>
+            <p class="inline-style-3"<?= tc_cms_attrs('security-policy.f0008', 'v1') ?>><?= tc_cms_content('security-policy.f0008', 'v1') ?></p>
 
-            <h2 class="inline-style-4">1. Our Security Commitment</h2>
-            <p>Terra Connect Ltd takes the security of personal data and client systems seriously. We implement technical and organisational measures proportionate to the risks involved in our processing activities, in compliance with <strong>UK GDPR Article 32</strong> and the <strong>Data Protection Act 2018</strong>.</p>
-            <p class="inline-style-5">Security is not a one-time activity &mdash; we continuously review and improve our security posture to keep pace with evolving threats.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0009', 'v1') ?>><?= tc_cms_content('security-policy.f0009', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('security-policy.f0010', 'v1') ?>><?= tc_cms_content('security-policy.f0010', 'v1') ?></p>
+            <p class="inline-style-5"<?= tc_cms_attrs('security-policy.f0011', 'v1') ?>><?= tc_cms_content('security-policy.f0011', 'v1') ?></p>
 
-            <h2 class="inline-style-4">2. Technical Security Measures</h2>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0012', 'v1') ?>><?= tc_cms_content('security-policy.f0012', 'v1') ?></h2>
             <div class="security-grid">
                 <div class="security-card">
-                    <h3>Encryption in Transit</h3>
-                    <p>All data transmitted between your browser and our website is encrypted using <strong>TLS 1.2 or higher</strong>. We enforce HTTPS across all pages with HSTS headers.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0013', 'v1') ?>><?= tc_cms_content('security-policy.f0013', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0014', 'v1') ?>><?= tc_cms_content('security-policy.f0014', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>Content Security Policy</h3>
-                    <p>Strict CSP headers prevent cross-site scripting (XSS) attacks by controlling which scripts, styles, and resources can load on our pages.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0015', 'v1') ?>><?= tc_cms_content('security-policy.f0015', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0016', 'v1') ?>><?= tc_cms_content('security-policy.f0016', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>Clickjacking Protection</h3>
-                    <p><code>X-Frame-Options: DENY</code> prevents our pages from being embedded in frames, protecting against clickjacking attacks.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0017', 'v1') ?>><?= tc_cms_content('security-policy.f0017', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0018', 'v1') ?>><?= tc_cms_content('security-policy.f0018', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>IP Anonymisation</h3>
-                    <p>Google Analytics is configured with <code>anonymize_ip: true</code>, ensuring IP addresses are truncated before storage.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0019', 'v1') ?>><?= tc_cms_content('security-policy.f0019', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0020', 'v1') ?>><?= tc_cms_content('security-policy.f0020', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>Access Control</h3>
-                    <p>Role-based access controls ensure only authorised personnel can access systems and data. Access is reviewed regularly and revoked on departure.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0021', 'v1') ?>><?= tc_cms_content('security-policy.f0021', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0022', 'v1') ?>><?= tc_cms_content('security-policy.f0022', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>Referrer Policy</h3>
-                    <p><code>Referrer-Policy: strict-origin-when-cross-origin</code> limits the information shared in referrer headers when navigating to external sites.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0023', 'v1') ?>><?= tc_cms_content('security-policy.f0023', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0024', 'v1') ?>><?= tc_cms_content('security-policy.f0024', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>Dependency Management</h3>
-                    <p>We regularly audit and update third-party libraries and dependencies to patch known vulnerabilities.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0025', 'v1') ?>><?= tc_cms_content('security-policy.f0025', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0026', 'v1') ?>><?= tc_cms_content('security-policy.f0026', 'v1') ?></p>
                 </div>
                 <div class="security-card">
-                    <h3>Backups</h3>
-                    <p>Regular backups of client data and system configurations are maintained to enable recovery in the event of data loss or system failure.</p>
+                    <h3<?= tc_cms_attrs('security-policy.f0027', 'v1') ?>><?= tc_cms_content('security-policy.f0027', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('security-policy.f0028', 'v1') ?>><?= tc_cms_content('security-policy.f0028', 'v1') ?></p>
                 </div>
             </div>
 
-            <h2 class="inline-style-4">3. Organisational Security Measures</h2>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0029', 'v1') ?>><?= tc_cms_content('security-policy.f0029', 'v1') ?></h2>
             <ul>
-                <li><strong>Confidentiality agreements:</strong> All staff, contractors, and sub-processors are bound by confidentiality obligations</li>
-                <li><strong>Security awareness:</strong> Team members are trained on data protection and information security best practices</li>
-                <li><strong>Principle of least privilege:</strong> Access to personal data is limited to those who need it to perform their role</li>
-                <li><strong>Security reviews:</strong> We conduct periodic security assessments of our systems and processes</li>
-                <li><strong>Vendor assessment:</strong> All third-party processors are assessed for security compliance before engagement</li>
-                <li><strong>Documented procedures:</strong> We maintain written security procedures including incident response plans</li>
+                <li<?= tc_cms_attrs('security-policy.f0030', 'v1') ?>><?= tc_cms_content('security-policy.f0030', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0031', 'v1') ?>><?= tc_cms_content('security-policy.f0031', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0032', 'v1') ?>><?= tc_cms_content('security-policy.f0032', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0033', 'v1') ?>><?= tc_cms_content('security-policy.f0033', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0034', 'v1') ?>><?= tc_cms_content('security-policy.f0034', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0035', 'v1') ?>><?= tc_cms_content('security-policy.f0035', 'v1') ?></li>
             </ul>
 
-            <h2 class="inline-style-4">4. Data Breach Response</h2>
-            <p>We have a documented incident response procedure. In the event of a suspected or confirmed personal data breach:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0036', 'v1') ?>><?= tc_cms_content('security-policy.f0036', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('security-policy.f0037', 'v1') ?>><?= tc_cms_content('security-policy.f0037', 'v1') ?></p>
 
-            <h3 class="inline-style-6">Detection &amp; Containment (Hours 0&ndash;4)</h3>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('security-policy.f0038', 'v1') ?>><?= tc_cms_content('security-policy.f0038', 'v1') ?></h3>
             <ul>
-                <li>The incident is identified and logged with a timestamp</li>
-                <li>Immediate containment measures are taken (e.g. isolating affected systems, revoking compromised credentials)</li>
-                <li>Our data protection contact is notified immediately</li>
+                <li<?= tc_cms_attrs('security-policy.f0039', 'v1') ?>><?= tc_cms_content('security-policy.f0039', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0040', 'v1') ?>><?= tc_cms_content('security-policy.f0040', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0041', 'v1') ?>><?= tc_cms_content('security-policy.f0041', 'v1') ?></li>
             </ul>
 
-            <h3 class="inline-style-6">Assessment (Hours 4&ndash;24)</h3>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('security-policy.f0042', 'v1') ?>><?= tc_cms_content('security-policy.f0042', 'v1') ?></h3>
             <ul>
-                <li>The scope and nature of the breach is assessed</li>
-                <li>Personal data categories and number of individuals affected is determined</li>
-                <li>Likelihood of risk to individuals is evaluated</li>
+                <li<?= tc_cms_attrs('security-policy.f0043', 'v1') ?>><?= tc_cms_content('security-policy.f0043', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0044', 'v1') ?>><?= tc_cms_content('security-policy.f0044', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0045', 'v1') ?>><?= tc_cms_content('security-policy.f0045', 'v1') ?></li>
             </ul>
 
-            <h3 class="inline-style-6">Notification (Within 72 Hours)</h3>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('security-policy.f0046', 'v1') ?>><?= tc_cms_content('security-policy.f0046', 'v1') ?></h3>
             <ul>
-                <li>If the breach is likely to result in a risk to individuals&rsquo; rights and freedoms, we notify the <strong>ICO within 72 hours</strong> of becoming aware (UK GDPR Article 33)</li>
-                <li>If the breach is likely to result in a <strong>high risk</strong> to individuals, we notify affected individuals without undue delay (UK GDPR Article 34)</li>
-                <li>If we are acting as a processor, we notify the controller without undue delay (within 24 hours where possible)</li>
+                <li<?= tc_cms_attrs('security-policy.f0047', 'v1') ?>><?= tc_cms_content('security-policy.f0047', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0048', 'v1') ?>><?= tc_cms_content('security-policy.f0048', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0049', 'v1') ?>><?= tc_cms_content('security-policy.f0049', 'v1') ?></li>
             </ul>
 
-            <h3 class="inline-style-6">Recovery &amp; Review (Post-incident)</h3>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('security-policy.f0050', 'v1') ?>><?= tc_cms_content('security-policy.f0050', 'v1') ?></h3>
             <ul>
-                <li>Full recovery of affected systems and data</li>
-                <li>Root cause analysis to understand how the breach occurred</li>
-                <li>Implementation of measures to prevent recurrence</li>
-                <li>Documentation of the breach, its effects, and actions taken (UK GDPR Article 33(5))</li>
+                <li<?= tc_cms_attrs('security-policy.f0051', 'v1') ?>><?= tc_cms_content('security-policy.f0051', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0052', 'v1') ?>><?= tc_cms_content('security-policy.f0052', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0053', 'v1') ?>><?= tc_cms_content('security-policy.f0053', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0054', 'v1') ?>><?= tc_cms_content('security-policy.f0054', 'v1') ?></li>
             </ul>
 
-            <h2 class="inline-style-4">5. Responsible Disclosure</h2>
-            <p>If you discover a security vulnerability in our website or systems, we ask that you report it to us responsibly. Please:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0055', 'v1') ?>><?= tc_cms_content('security-policy.f0055', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('security-policy.f0056', 'v1') ?>><?= tc_cms_content('security-policy.f0056', 'v1') ?></p>
             <ul>
-                <li>Contact us immediately at <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-7">privacy@terraconnect.co.uk</a> with the subject &ldquo;Security Vulnerability&rdquo;</li>
-                <li>Provide a detailed description of the vulnerability and how to reproduce it</li>
-                <li>Do not exploit the vulnerability or access data beyond what is necessary to demonstrate the issue</li>
-                <li>Do not publicly disclose the vulnerability until we have had reasonable time to investigate and remediate it</li>
+                <li><span<?= tc_cms_attrs('security-policy.f0057', 'v1') ?>><?= tc_cms_content('security-policy.f0057', 'v1') ?></span><a href="<?= tc_cms_attribute('security-policy.f0058') ?>" class="inline-style-7"<?= tc_cms_attrs('security-policy.f0059', 'v1') ?><?= tc_cms_bindings(['href' => 'security-policy.f0058']) ?>><?= tc_cms_content('security-policy.f0059', 'v1') ?></a><span<?= tc_cms_attrs('security-policy.f0060', 'v1') ?>><?= tc_cms_content('security-policy.f0060', 'v1') ?></span></li>
+                <li<?= tc_cms_attrs('security-policy.f0061', 'v1') ?>><?= tc_cms_content('security-policy.f0061', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0062', 'v1') ?>><?= tc_cms_content('security-policy.f0062', 'v1') ?></li>
+                <li<?= tc_cms_attrs('security-policy.f0063', 'v1') ?>><?= tc_cms_content('security-policy.f0063', 'v1') ?></li>
             </ul>
-            <p class="inline-style-5">We will acknowledge your report within <strong>2 business days</strong> and work to resolve confirmed vulnerabilities promptly. We do not currently operate a bug bounty programme.</p>
+            <p class="inline-style-5"<?= tc_cms_attrs('security-policy.f0064', 'v1') ?>><?= tc_cms_content('security-policy.f0064', 'v1') ?></p>
 
-            <h2 class="inline-style-4">6. Limitations</h2>
-            <p>While we implement industry-standard security measures, no system is completely secure. We cannot guarantee absolute security of data transmitted over the internet. We encourage you to use secure passwords, keep your devices updated, and be cautious about phishing attempts.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0065', 'v1') ?>><?= tc_cms_content('security-policy.f0065', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('security-policy.f0066', 'v1') ?>><?= tc_cms_content('security-policy.f0066', 'v1') ?></p>
 
-            <h2 class="inline-style-4">7. Contact</h2>
-            <p>For security concerns, vulnerability reports, or questions about this policy:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('security-policy.f0067', 'v1') ?>><?= tc_cms_content('security-policy.f0067', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('security-policy.f0068', 'v1') ?>><?= tc_cms_content('security-policy.f0068', 'v1') ?></p>
             <p class="inline-style-5">
-                <strong>Security / Data Protection:</strong> <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-7">privacy@terraconnect.co.uk</a><br />
-                <strong>General:</strong> <a href="mailto:hello@terraconnect.co.uk" class="inline-style-7">hello@terraconnect.co.uk</a><br />
-                <strong>Company:</strong> Terra Connect Ltd (Company No. 12492304)<br />
-                <strong>Address:</strong> 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom
-            </p>
-            <p class="inline-style-8">To report a breach directly to the regulator: <a href="https://ico.org.uk/for-organisations/report-a-breach/" rel="noopener noreferrer" target="_blank" class="inline-style-7">ico.org.uk/for-organisations/report-a-breach</a></p>
+                <strong<?= tc_cms_attrs('security-policy.f0069', 'v1') ?>><?= tc_cms_content('security-policy.f0069', 'v1') ?></strong> <a href="<?= tc_cms_attribute('security-policy.f0070') ?>" class="inline-style-7"<?= tc_cms_attrs('security-policy.f0071', 'v1') ?><?= tc_cms_bindings(['href' => 'security-policy.f0070']) ?>><?= tc_cms_content('security-policy.f0071', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('security-policy.f0072', 'v1') ?>><?= tc_cms_content('security-policy.f0072', 'v1') ?></strong> <a href="<?= tc_cms_attribute('security-policy.f0073') ?>" class="inline-style-7"<?= tc_cms_attrs('security-policy.f0074', 'v1') ?><?= tc_cms_bindings(['href' => 'security-policy.f0073']) ?>><?= tc_cms_content('security-policy.f0074', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('security-policy.f0075', 'v1') ?>><?= tc_cms_content('security-policy.f0075', 'v1') ?></strong><span<?= tc_cms_attrs('security-policy.f0076', 'v1') ?>><?= tc_cms_content('security-policy.f0076', 'v1') ?></span><br />
+                <strong<?= tc_cms_attrs('security-policy.f0077', 'v1') ?>><?= tc_cms_content('security-policy.f0077', 'v1') ?></strong><span<?= tc_cms_attrs('security-policy.f0078', 'v1') ?>><?= tc_cms_content('security-policy.f0078', 'v1') ?></span></p>
+            <p class="inline-style-8"><span<?= tc_cms_attrs('security-policy.f0079', 'v1') ?>><?= tc_cms_content('security-policy.f0079', 'v1') ?></span><a href="<?= tc_cms_attribute('security-policy.f0080') ?>" rel="noopener noreferrer" target="_blank" class="inline-style-7"<?= tc_cms_attrs('security-policy.f0081', 'v1') ?><?= tc_cms_bindings(['href' => 'security-policy.f0080']) ?>><?= tc_cms_content('security-policy.f0081', 'v1') ?></a></p>
         </div>
     </main>
 
@@ -148,6 +148,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('subprocessor-list'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -6,15 +7,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <title>Sub-processor List — Terra Connect Ltd</title>
-    <meta name="description" content="Sub-processor List for Terra Connect Ltd. A transparent list of all third-party processors we use to deliver our services, in compliance with UK GDPR Article 28." />
+    <title<?= tc_cms_attrs('subprocessor-list.f0001', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('subprocessor-list.f0002') ?>" <?= tc_cms_bindings(['content' => 'subprocessor-list.f0002']) ?>/>
     <link rel="canonical" href="https://terraconnect.co.uk/subprocessor-list/" />
     <link rel="alternate" hreflang="en-gb" href="https://terraconnect.co.uk/subprocessor-list/" />
     <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/subprocessor-list/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/subprocessor-list/" />
-    <meta property="og:title" content="Sub-processor List — Terra Connect Ltd" />
-    <meta property="og:description" content="Sub-processor List for Terra Connect Ltd." />
+    <meta property="og:title" content="<?= tc_cms_attribute('subprocessor-list.f0003') ?>" <?= tc_cms_bindings(['content' => 'subprocessor-list.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('subprocessor-list.f0004') ?>" <?= tc_cms_bindings(['content' => 'subprocessor-list.f0004']) ?>/>
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
@@ -22,110 +23,109 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/subprocessor-list.min.css?v=20261206-server-scenes-2" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/subprocessor-list.min.css?v=20261206-editor-1" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.chatwoot.com https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src https://app.chatwoot.com;" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('subprocessor-list.f0005') ?>"<?= tc_cms_attrs('subprocessor-list.f0006', 'v1') ?><?= tc_cms_bindings(['href' => 'subprocessor-list.f0005']) ?>><?= tc_cms_content('subprocessor-list.f0006', 'v1') ?></a>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
     <main id="main">
         <div class="content-section inline-style-1">
-            <h1 class="inline-style-2">Sub-processor List</h1>
-            <p class="inline-style-3"><strong>Last Updated:</strong> April 2026</p>
-            <p class="inline-style-4">This page lists all third-party sub-processors used by Terra Connect Ltd to deliver our services, in compliance with UK GDPR Article 28(2).</p>
+            <h1 class="inline-style-2"<?= tc_cms_attrs('subprocessor-list.f0007', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0007', 'v1') ?></h1>
+            <p class="inline-style-3"<?= tc_cms_attrs('subprocessor-list.f0008', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0008', 'v1') ?></p>
+            <p class="inline-style-4"<?= tc_cms_attrs('subprocessor-list.f0009', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0009', 'v1') ?></p>
 
-            <h2 class="inline-style-5">About This List</h2>
-            <p>A &ldquo;sub-processor&rdquo; is any third party to whom we transfer or grant access to personal data in order to provide our services. We maintain contracts (Data Processing Agreements) with each sub-processor and ensure they provide sufficient guarantees of compliance with UK GDPR.</p>
-            <p class="inline-style-6">For transfers outside the UK, we ensure appropriate safeguards are in place, including the <strong>UK International Data Transfer Agreement (IDTA)</strong> or the <strong>Addendum to the EU Standard Contractual Clauses</strong>.</p>
+            <h2 class="inline-style-5"<?= tc_cms_attrs('subprocessor-list.f0010', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0010', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('subprocessor-list.f0011', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0011', 'v1') ?></p>
+            <p class="inline-style-6"<?= tc_cms_attrs('subprocessor-list.f0012', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0012', 'v1') ?></p>
 
-            <h2 class="inline-style-7">Website Infrastructure Sub-processors</h2>
+            <h2 class="inline-style-7"<?= tc_cms_attrs('subprocessor-list.f0013', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0013', 'v1') ?></h2>
             <table class="sp-table">
                 <thead>
-                    <tr><th>Sub-processor</th><th>Purpose</th><th>Data Types</th><th>Location</th><th>Transfer Safeguard</th></tr>
+                    <tr><th<?= tc_cms_attrs('subprocessor-list.f0014', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0014', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0015', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0015', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0016', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0016', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0017', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0017', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0018', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0018', 'v1') ?></th></tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Google LLC</strong><br /><small>(Google Analytics)</small></td>
-                        <td>Website analytics &mdash; understanding traffic and usage patterns (consent-gated)</td>
-                        <td>Anonymised IP addresses, page views, session data, device/browser type</td>
-                        <td><span class="badge badge-usa">USA</span></td>
-                        <td>Google Data Processing Addendum + UK IDTA/SCCs</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0019', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0019', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0020', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0020', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0021', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0021', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0022', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0022', 'v1') ?></td>
+                        <td><span class="badge badge-usa"<?= tc_cms_attrs('subprocessor-list.f0023', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0023', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0024', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0024', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td><strong>Google LLC</strong><br /><small>(Google Tag Manager)</small></td>
-                        <td>Tag management for analytics consent control</td>
-                        <td>Script delivery only; no personal data stored by GTM itself</td>
-                        <td><span class="badge badge-usa">USA</span></td>
-                        <td>Google Data Processing Addendum + UK IDTA/SCCs</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0025', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0025', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0026', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0026', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0027', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0027', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0028', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0028', 'v1') ?></td>
+                        <td><span class="badge badge-usa"<?= tc_cms_attrs('subprocessor-list.f0029', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0029', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0030', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0030', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td><strong>Cloudflare Inc.</strong></td>
-                        <td>Content Delivery Network (CDN), DDoS protection, DNS</td>
-                        <td>IP addresses (anonymised), request metadata</td>
-                        <td><span class="badge badge-usa">USA / Global</span></td>
-                        <td>Cloudflare DPA + UK IDTA/SCCs</td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0031', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0031', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0032', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0032', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0033', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0033', 'v1') ?></td>
+                        <td><span class="badge badge-usa"<?= tc_cms_attrs('subprocessor-list.f0034', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0034', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0035', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0035', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td><strong>Google LLC</strong><br /><small>(Google Fonts)</small></td>
-                        <td>Web font delivery</td>
-                        <td>IP addresses (temporary, not logged per Google policy)</td>
-                        <td><span class="badge badge-usa">USA</span></td>
-                        <td>Google DPA; Google states no personal data is retained for Fonts</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0036', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0036', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0037', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0037', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0038', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0038', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0039', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0039', 'v1') ?></td>
+                        <td><span class="badge badge-usa"<?= tc_cms_attrs('subprocessor-list.f0040', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0040', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0041', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0041', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td><strong>jsDelivr / Cloudflare CDN</strong><br /><small>(Font Awesome)</small></td>
-                        <td>Icon font delivery</td>
-                        <td>IP addresses (temporary CDN logs)</td>
-                        <td><span class="badge badge-eu">EU / Global</span></td>
-                        <td>jsDelivr Privacy Policy; Cloudflare DPA</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0042', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0042', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0043', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0043', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0044', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0044', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0045', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0045', 'v1') ?></td>
+                        <td><span class="badge badge-eu"<?= tc_cms_attrs('subprocessor-list.f0046', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0046', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0047', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0047', 'v1') ?></td>
                     </tr>
                 </tbody>
             </table>
 
-            <h2 class="inline-style-7">Business Operations Sub-processors</h2>
+            <h2 class="inline-style-7"<?= tc_cms_attrs('subprocessor-list.f0048', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0048', 'v1') ?></h2>
             <table class="sp-table">
                 <thead>
-                    <tr><th>Sub-processor</th><th>Purpose</th><th>Data Types</th><th>Location</th><th>Transfer Safeguard</th></tr>
+                    <tr><th<?= tc_cms_attrs('subprocessor-list.f0049', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0049', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0050', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0050', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0051', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0051', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0052', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0052', 'v1') ?></th><th<?= tc_cms_attrs('subprocessor-list.f0053', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0053', 'v1') ?></th></tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Email Service Provider</strong><br /><small>(to be disclosed)</small></td>
-                        <td>Transactional and marketing email delivery</td>
-                        <td>Name, email address, email content</td>
-                        <td><span class="badge badge-uk">UK/EEA</span></td>
-                        <td>Provider DPA; UK GDPR compliant</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0054', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0054', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0055', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0055', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0056', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0056', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0057', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0057', 'v1') ?></td>
+                        <td><span class="badge badge-uk"<?= tc_cms_attrs('subprocessor-list.f0058', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0058', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0059', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0059', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td><strong>Payment Processor</strong><br /><small>(to be disclosed per project)</small></td>
-                        <td>Invoice and payment processing for service clients</td>
-                        <td>Name, billing address, payment details (held by processor, not Terra Connect)</td>
-                        <td><span class="badge badge-uk">UK/EEA</span></td>
-                        <td>Provider DPA; PCI-DSS certified</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0060', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0060', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0061', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0061', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0062', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0062', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0063', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0063', 'v1') ?></td>
+                        <td><span class="badge badge-uk"<?= tc_cms_attrs('subprocessor-list.f0064', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0064', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0065', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0065', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td><strong>Project Management Tools</strong><br /><small>(disclosed per engagement)</small></td>
-                        <td>Internal project management and client communication</td>
-                        <td>Contact details, project information, communications</td>
-                        <td><span class="badge badge-uk">UK/EEA</span></td>
-                        <td>Provider DPA</td>
+                        <td><strong<?= tc_cms_attrs('subprocessor-list.f0066', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0066', 'v1') ?></strong><br /><small<?= tc_cms_attrs('subprocessor-list.f0067', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0067', 'v1') ?></small></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0068', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0068', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0069', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0069', 'v1') ?></td>
+                        <td><span class="badge badge-uk"<?= tc_cms_attrs('subprocessor-list.f0070', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0070', 'v1') ?></span></td>
+                        <td<?= tc_cms_attrs('subprocessor-list.f0071', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0071', 'v1') ?></td>
                     </tr>
                 </tbody>
             </table>
 
-            <h2 class="inline-style-5">Changes to This List</h2>
-            <p>We will update this list when we add, remove, or change sub-processors. Where we add new sub-processors that process client personal data, we will notify affected clients <strong>at least 14 days in advance</strong> as specified in our <a href="/data-processing-agreement/" class="inline-style-8">Data Processing Agreement</a>.</p>
+            <h2 class="inline-style-5"<?= tc_cms_attrs('subprocessor-list.f0072', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0072', 'v1') ?></h2>
+            <p><span<?= tc_cms_attrs('subprocessor-list.f0073', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0073', 'v1') ?></span><strong<?= tc_cms_attrs('subprocessor-list.f0074', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0074', 'v1') ?></strong><span<?= tc_cms_attrs('subprocessor-list.f0075', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0075', 'v1') ?></span><a href="<?= tc_cms_attribute('subprocessor-list.f0076') ?>" class="inline-style-8"<?= tc_cms_attrs('subprocessor-list.f0077', 'v1') ?><?= tc_cms_bindings(['href' => 'subprocessor-list.f0076']) ?>><?= tc_cms_content('subprocessor-list.f0077', 'v1') ?></a>.</p>
 
-            <h2 class="inline-style-5">Questions</h2>
-            <p>If you have questions about our sub-processors or would like to object to the use of a particular sub-processor, please contact:</p>
+            <h2 class="inline-style-5"<?= tc_cms_attrs('subprocessor-list.f0078', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0078', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('subprocessor-list.f0079', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0079', 'v1') ?></p>
             <p class="inline-style-6">
-                <strong>Data Protection Contact:</strong> <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-8">privacy@terraconnect.co.uk</a><br />
-                <strong>Company:</strong> Terra Connect Ltd (Company No. 12492304)<br />
-                <strong>Address:</strong> 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom
-            </p>
+                <strong<?= tc_cms_attrs('subprocessor-list.f0080', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0080', 'v1') ?></strong> <a href="<?= tc_cms_attribute('subprocessor-list.f0081') ?>" class="inline-style-8"<?= tc_cms_attrs('subprocessor-list.f0082', 'v1') ?><?= tc_cms_bindings(['href' => 'subprocessor-list.f0081']) ?>><?= tc_cms_content('subprocessor-list.f0082', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('subprocessor-list.f0083', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0083', 'v1') ?></strong><span<?= tc_cms_attrs('subprocessor-list.f0084', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0084', 'v1') ?></span><br />
+                <strong<?= tc_cms_attrs('subprocessor-list.f0085', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0085', 'v1') ?></strong><span<?= tc_cms_attrs('subprocessor-list.f0086', 'v1') ?>><?= tc_cms_content('subprocessor-list.f0086', 'v1') ?></span></p>
         </div>
     </main>
 
@@ -133,6 +133,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

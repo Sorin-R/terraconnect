@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('portfolio'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -7,9 +8,9 @@
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <title>Portfolio — Terra Connect | AI Agency in London</title>
+    <title<?= tc_cms_attrs('portfolio.f0001', 'v1') ?>><?= tc_cms_content('portfolio.f0001', 'v1') ?></title>
     <meta name="description"
-        content="Explore Terra Connect portfolio projects across AI automation, websites, backend systems, and mobile experiences delivered for growth-focused businesses." />
+        content="<?= tc_cms_attribute('portfolio.f0002') ?>" <?= tc_cms_bindings(['content' => 'portfolio.f0002']) ?>/>
     <meta name="keywords"
         content="Terra Connect portfolio, AI agency projects London, web development case studies, mobile app portfolio, backend development projects" />
 
@@ -19,16 +20,16 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/portfolio/" />
-    <meta property="og:title" content="Portfolio — Terra Connect | AI Agency in London" />
+    <meta property="og:title" content="<?= tc_cms_attribute('portfolio.f0003') ?>" <?= tc_cms_bindings(['content' => 'portfolio.f0003']) ?>/>
     <meta property="og:description"
-        content="Selected projects from Terra Connect covering AI solutions, modern web platforms, mobile apps, and scalable backend systems." />
+        content="<?= tc_cms_attribute('portfolio.f0004') ?>" <?= tc_cms_bindings(['content' => 'portfolio.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Portfolio — Terra Connect | AI Agency in London" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('portfolio.f0005') ?>" <?= tc_cms_bindings(['content' => 'portfolio.f0005']) ?>/>
     <meta name="twitter:description"
-        content="Selected projects from Terra Connect covering AI solutions, modern web platforms, mobile apps, and scalable backend systems." />
+        content="<?= tc_cms_attribute('portfolio.f0006') ?>" <?= tc_cms_bindings(['content' => 'portfolio.f0006']) ?>/>
 
     <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -37,15 +38,15 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261206-editor-1" />
 
     <script type="application/ld+json">
         {
@@ -74,7 +75,7 @@ media="print" onload="this.media='all'" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('portfolio.f0007') ?>"<?= tc_cms_attrs('portfolio.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0007']) ?>><?= tc_cms_content('portfolio.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -82,137 +83,121 @@ media="print" onload="this.media='all'" />
         <main id="main">
             <section class="hero" aria-labelledby="portfolio-heading">
                 <div class="hero-text">
-                    <h1 id="portfolio-heading" class="hero-h1">Portfolio</h1>
-                    <p class="hero-p">
-                        Real work delivered for startups and growing businesses.<br>
-                        Explore selected builds across AI, web, backend, and mobile products<br>
-                        with clear outcomes and execution quality.
-                    </p>
+                    <h1 id="portfolio-heading" class="hero-h1"<?= tc_cms_attrs('portfolio.f0009', 'v1') ?>><?= tc_cms_content('portfolio.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('portfolio.f0010', 'v1') ?>><?= tc_cms_content('portfolio.f0010', 'v1') ?></p>
                 </div>
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/get-a-quote/">Start Your Project</a>
-                    <a class="btn secondary focus-ring" href="/contacts/">Talk to Us</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0011') ?>"<?= tc_cms_attrs('portfolio.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0011']) ?>><?= tc_cms_content('portfolio.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0013') ?>"<?= tc_cms_attrs('portfolio.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0013']) ?>><?= tc_cms_content('portfolio.f0014', 'v1') ?></a>
                 </div>
             </section>
 
             <section class="portfolio-wrap" aria-label="Portfolio projects">
-                <div class="portfolio-intro">
-                    Every project in this portfolio is built with the same objective: measurable business outcomes.
-                    We focus on clean UX, fast load times, scalable architecture, and conversion-focused user flows.
-                </div>
+                <div class="portfolio-intro"><span<?= tc_cms_attrs('portfolio.f0015', 'v1') ?>><?= tc_cms_content('portfolio.f0015', 'v1') ?></span></div>
 
                 <div class="portfolio-grid">
                     <article class="portfolio-card">
-                        <img src="/images/img-png/sorin.terraconnect.png" alt="Sorin Rotaru personal portfolio website project preview" loading="lazy" />
+                        <img src="/images/img-png/sorin.terraconnect.png" alt="<?= tc_cms_attribute('portfolio.f0016') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0016']) ?>/>
                         <div class="portfolio-content">
-                            <h3>Personal Portfolio Website</h3>
-                            <p>Professional portfolio website for Sorin Rotaru with a clean hero layout, structured
-                                navigation, and sections for about, portfolio, education, and contact.</p>
+                            <h3<?= tc_cms_attrs('portfolio.f0017', 'v1') ?>><?= tc_cms_content('portfolio.f0017', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('portfolio.f0018', 'v1') ?>><?= tc_cms_content('portfolio.f0018', 'v1') ?></p>
                             <ul class="portfolio-tags">
-                                <li>Portfolio Site</li>
-                                <li>Frontend Build</li>
-                                <li>Responsive UI</li>
+                                <li<?= tc_cms_attrs('portfolio.f0019', 'v1') ?>><?= tc_cms_content('portfolio.f0019', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0020', 'v1') ?>><?= tc_cms_content('portfolio.f0020', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0021', 'v1') ?>><?= tc_cms_content('portfolio.f0021', 'v1') ?></li>
                             </ul>
                             <div class="portfolio-actions">
-                                <a class="btn focus-ring" href="https://sorin.terraconnect.co.uk/" target="_blank" rel="noopener noreferrer">View Live</a>
+                                <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0022') ?>" target="_blank" rel="noopener noreferrer"<?= tc_cms_attrs('portfolio.f0023', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0022']) ?>><?= tc_cms_content('portfolio.f0023', 'v1') ?></a>
                             </div>
                         </div>
                     </article>
 
                     <article class="portfolio-card">
-                        <img src="/images/img-png/buy-zone.png" alt="Buy Zone e-commerce project preview" loading="lazy" />
+                        <img src="/images/img-png/buy-zone.png" alt="<?= tc_cms_attribute('portfolio.f0024') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0024']) ?>/>
                         <div class="portfolio-content">
-                            <h3>BuyZone E-commerce Store</h3>
-                            <p>Online retail storefront focused on gaming products with category navigation, search,
-                                promotions, and a streamlined path from discovery to checkout.</p>
+                            <h3<?= tc_cms_attrs('portfolio.f0025', 'v1') ?>><?= tc_cms_content('portfolio.f0025', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('portfolio.f0026', 'v1') ?>><?= tc_cms_content('portfolio.f0026', 'v1') ?></p>
                             <ul class="portfolio-tags">
-                                <li>E-commerce</li>
-                                <li>UI/UX</li>
-                                <li>Conversion Flow</li>
+                                <li<?= tc_cms_attrs('portfolio.f0027', 'v1') ?>><?= tc_cms_content('portfolio.f0027', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0028', 'v1') ?>><?= tc_cms_content('portfolio.f0028', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0029', 'v1') ?>><?= tc_cms_content('portfolio.f0029', 'v1') ?></li>
                             </ul>
                             <div class="portfolio-actions">
-                                <a class="btn focus-ring" href="https://buy-zone.co.uk/" target="_blank" rel="noopener noreferrer">View Live</a>
+                                <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0030') ?>" target="_blank" rel="noopener noreferrer"<?= tc_cms_attrs('portfolio.f0031', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0030']) ?>><?= tc_cms_content('portfolio.f0031', 'v1') ?></a>
                             </div>
                         </div>
                     </article>
 
                     <article class="portfolio-card">
-                        <img src="/images/img-png/gbone.png" alt="GBONE furniture assembly website project preview" loading="lazy" />
+                        <img src="/images/img-png/gbone.png" alt="<?= tc_cms_attribute('portfolio.f0032') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0032']) ?>/>
                         <div class="portfolio-content">
-                            <h3>GBONE Service Website</h3>
-                            <p>Service-business website for a furniture assembly brand, designed with clear service
-                                categories, strong trust messaging, and a lead-oriented homepage structure.</p>
+                            <h3<?= tc_cms_attrs('portfolio.f0033', 'v1') ?>><?= tc_cms_content('portfolio.f0033', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('portfolio.f0034', 'v1') ?>><?= tc_cms_content('portfolio.f0034', 'v1') ?></p>
                             <ul class="portfolio-tags">
-                                <li>Service Website</li>
-                                <li>Lead Generation</li>
-                                <li>Frontend</li>
+                                <li<?= tc_cms_attrs('portfolio.f0035', 'v1') ?>><?= tc_cms_content('portfolio.f0035', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0036', 'v1') ?>><?= tc_cms_content('portfolio.f0036', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0037', 'v1') ?>><?= tc_cms_content('portfolio.f0037', 'v1') ?></li>
                             </ul>
                             <div class="portfolio-actions">
-                                <a class="btn secondary focus-ring" href="/frontend-development/">Details</a>
+                                <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0038') ?>"<?= tc_cms_attrs('portfolio.f0039', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0038']) ?>><?= tc_cms_content('portfolio.f0039', 'v1') ?></a>
                             </div>
                         </div>
                     </article>
 
                     <article class="portfolio-card">
-                        <img src="/images/img-png/seo-tool.png" alt="SEO research dashboard web app project preview" loading="lazy" />
+                        <img src="/images/img-png/seo-tool.png" alt="<?= tc_cms_attribute('portfolio.f0040') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0040']) ?>/>
                         <div class="portfolio-content">
-                            <h3>SEO Analytics Dashboard</h3>
-                            <p>Data-driven SEO research tool with KPI cards, rank tracking, and multi-site
-                                visibility metrics designed for daily monitoring and decision support.</p>
+                            <h3<?= tc_cms_attrs('portfolio.f0041', 'v1') ?>><?= tc_cms_content('portfolio.f0041', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('portfolio.f0042', 'v1') ?>><?= tc_cms_content('portfolio.f0042', 'v1') ?></p>
                             <ul class="portfolio-tags">
-                                <li>Web App</li>
-                                <li>Analytics</li>
-                                <li>Dashboard UI</li>
+                                <li<?= tc_cms_attrs('portfolio.f0043', 'v1') ?>><?= tc_cms_content('portfolio.f0043', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0044', 'v1') ?>><?= tc_cms_content('portfolio.f0044', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0045', 'v1') ?>><?= tc_cms_content('portfolio.f0045', 'v1') ?></li>
                             </ul>
                             <div class="portfolio-actions">
-                                <a class="btn secondary focus-ring" href="/ai-workflow-automation/">Details</a>
+                                <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0046') ?>"<?= tc_cms_attrs('portfolio.f0047', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0046']) ?>><?= tc_cms_content('portfolio.f0047', 'v1') ?></a>
                             </div>
                         </div>
                     </article>
 
                     <article class="portfolio-card">
-                        <img src="/images/img-png/app.png" alt="Social-style mobile app interface project preview" loading="lazy" />
+                        <img src="/images/img-png/app.png" alt="<?= tc_cms_attribute('portfolio.f0048') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0048']) ?>/>
                         <div class="portfolio-content">
-                            <h3>Social Mobile App UI</h3>
-                            <p>Mobile-first interface concept with feed-style interactions, social actions, and
-                                engagement-focused navigation designed for daily usage.</p>
+                            <h3<?= tc_cms_attrs('portfolio.f0049', 'v1') ?>><?= tc_cms_content('portfolio.f0049', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('portfolio.f0050', 'v1') ?>><?= tc_cms_content('portfolio.f0050', 'v1') ?></p>
                             <ul class="portfolio-tags">
-                                <li>Mobile Apps</li>
-                                <li>UI Design</li>
-                                <li>User Engagement</li>
+                                <li<?= tc_cms_attrs('portfolio.f0051', 'v1') ?>><?= tc_cms_content('portfolio.f0051', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0052', 'v1') ?>><?= tc_cms_content('portfolio.f0052', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0053', 'v1') ?>><?= tc_cms_content('portfolio.f0053', 'v1') ?></li>
                             </ul>
                             <div class="portfolio-actions">
-                                <a class="btn secondary focus-ring" href="/mobile-applications/">Details</a>
+                                <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0054') ?>"<?= tc_cms_attrs('portfolio.f0055', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0054']) ?>><?= tc_cms_content('portfolio.f0055', 'v1') ?></a>
                             </div>
                         </div>
                     </article>
 
                     <article class="portfolio-card">
-                        <img src="/images/img-png/laptop.png" alt="Mental Muscle Movement event website project preview" loading="lazy" />
+                        <img src="/images/img-png/laptop.png" alt="<?= tc_cms_attribute('portfolio.f0056') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0056']) ?>/>
                         <div class="portfolio-content">
-                            <h3>Community Event Website</h3>
-                            <p>Website for a sports and wellness community featuring event promotion, registration
-                                paths, and content sections aligned to participation goals.</p>
+                            <h3<?= tc_cms_attrs('portfolio.f0057', 'v1') ?>><?= tc_cms_content('portfolio.f0057', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('portfolio.f0058', 'v1') ?>><?= tc_cms_content('portfolio.f0058', 'v1') ?></p>
                             <ul class="portfolio-tags">
-                                <li>Website Build</li>
-                                <li>Event Promotion</li>
-                                <li>Content Structure</li>
+                                <li<?= tc_cms_attrs('portfolio.f0059', 'v1') ?>><?= tc_cms_content('portfolio.f0059', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0060', 'v1') ?>><?= tc_cms_content('portfolio.f0060', 'v1') ?></li>
+                                <li<?= tc_cms_attrs('portfolio.f0061', 'v1') ?>><?= tc_cms_content('portfolio.f0061', 'v1') ?></li>
                             </ul>
                             <div class="portfolio-actions">
-                                <a class="btn secondary focus-ring" href="/frontend-development/">Details</a>
+                                <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0062') ?>"<?= tc_cms_attrs('portfolio.f0063', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0062']) ?>><?= tc_cms_content('portfolio.f0063', 'v1') ?></a>
                             </div>
                         </div>
                     </article>
                 </div>
 
                 <section class="portfolio-cta" aria-label="Portfolio call to action">
-                    <h2>Ready to Build Something Similar?</h2>
-                    <p>
-                        If you need a project with this level of quality and execution, we can plan the scope,
-                        timeline, and delivery approach with you.
-                    </p>
-                    <a class="btn focus-ring" href="/get-a-quote/">Get a Quote</a>
-                    <a class="btn secondary focus-ring" href="/contacts/">Contact Us</a>
+                    <h2<?= tc_cms_attrs('portfolio.f0064', 'v1') ?>><?= tc_cms_content('portfolio.f0064', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('portfolio.f0065', 'v1') ?>><?= tc_cms_content('portfolio.f0065', 'v1') ?></p>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0066') ?>"<?= tc_cms_attrs('portfolio.f0067', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0066']) ?>><?= tc_cms_content('portfolio.f0067', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0068') ?>"<?= tc_cms_attrs('portfolio.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0068']) ?>><?= tc_cms_content('portfolio.f0069', 'v1') ?></a>
                 </section>
             </section>
         </main>
@@ -220,7 +205,7 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2"></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1"></script>
 </body>
 
 </html>

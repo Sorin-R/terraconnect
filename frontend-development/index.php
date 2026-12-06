@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('frontend-development'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -12,9 +13,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
-    <title>Front End Web Developer Services in London | Terra Connect</title>
+    <title<?= tc_cms_attrs('frontend-development.f0001', 'v1') ?>><?= tc_cms_content('frontend-development.f0001', 'v1') ?></title>
     <meta name="description"
-        content="Expert front end web developer in London. Fast, responsive websites built for business growth. Hire professional web developers." />
+        content="<?= tc_cms_attribute('frontend-development.f0002') ?>" <?= tc_cms_bindings(['content' => 'frontend-development.f0002']) ?>/>
     <meta name="keywords"
         content="front end web developer, frontend development London, web development UK, responsive web design, London web developers" />
 
@@ -26,18 +27,18 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/frontend-development/" />
-    <meta property="og:title" content="Expert Front End Web Developer Services in London | Terra Connect" />
+    <meta property="og:title" content="<?= tc_cms_attribute('frontend-development.f0003') ?>" <?= tc_cms_bindings(['content' => 'frontend-development.f0003']) ?>/>
     <meta property="og:description"
-        content="Hire experienced front end web developers in London. Fast, responsive websites built for business growth." />
+        content="<?= tc_cms_attribute('frontend-development.f0004') ?>" <?= tc_cms_bindings(['content' => 'frontend-development.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@terraconnect" />
     <meta name="twitter:creator" content="@terraconnect" />
-    <meta name="twitter:title" content="Expert Front End Web Developer Services in London | Terra Connect" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('frontend-development.f0005') ?>" <?= tc_cms_bindings(['content' => 'frontend-development.f0005']) ?>/>
     <meta name="twitter:description"
-        content="Hire experienced front end web developers in London. Fast, responsive websites built for business growth." />
+        content="<?= tc_cms_attribute('frontend-development.f0006') ?>" <?= tc_cms_bindings(['content' => 'frontend-development.f0006']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -48,7 +49,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +57,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/frontend-development.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/frontend-development.min.css?v=20261206-editor-1" />
 
     <!-- Structured Data for Service Page -->
     <script type="application/ld+json">
@@ -100,7 +101,7 @@
 
 <body>
     <!-- Skip link -->
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('frontend-development.f0007') ?>"<?= tc_cms_attrs('frontend-development.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0007']) ?>><?= tc_cms_content('frontend-development.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -109,19 +110,13 @@
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-text">
-                    <h1 id="hero-heading" class="hero-h1">
-                        Expert Front End Web Developer Services in London
-                    </h1>
-                    <p class="hero-p">
-                        Hire experienced front end web developers who build fast, responsive websites.<br>
-                        We create engaging digital experiences that drive business growth<br>
-                        across the United Kingdom.
-                    </p>
+                    <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('frontend-development.f0009', 'v1') ?>><?= tc_cms_content('frontend-development.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('frontend-development.f0010', 'v1') ?>><?= tc_cms_content('frontend-development.f0010', 'v1') ?></p>
                 </div>
 
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/get-a-quote/">Start Your Project</a>
-                    <a class="btn secondary focus-ring" href="/about-us/">Learn More</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('frontend-development.f0011') ?>"<?= tc_cms_attrs('frontend-development.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0011']) ?>><?= tc_cms_content('frontend-development.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('frontend-development.f0013') ?>"<?= tc_cms_attrs('frontend-development.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0013']) ?>><?= tc_cms_content('frontend-development.f0014', 'v1') ?></a>
                 </div>
             </section>
 
@@ -129,13 +124,13 @@
                 <!-- Introduction -->
                 <section class="content-section">
                     <div class="section-content">
-                        <p>Looking for a skilled <strong>front end web developer</strong> in London? The digital world moves fast. Therefore, you need a strong online presence. Your website is your first impression. Clearly, this matters. Indeed, first impressions build trust.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0015', 'v1') ?>><?= tc_cms_content('frontend-development.f0015', 'v1') ?></p>
 
-                        <p>Our front end web developers understand this well. We know how important it is to look good. Moreover, we ensure great performance. Additionally, we add security. Also, we guarantee functionality. A professional <strong>front end web developer</strong> does more than code. Furthermore, we craft experiences. We solve problems. Ultimately, we create value.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0016', 'v1') ?>><?= tc_cms_content('frontend-development.f0016', 'v1') ?></p>
 
-                        <p>We help brands grow. Through web development, we drive real results. Specifically, we serve small businesses. Besides, we also serve large enterprises. In fact, both get solutions made for them. We don't use a one-size-fits-all approach. Instead, we learn your industry. Moreover, we understand your audience. Finally, we build strategies that work.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0017', 'v1') ?>><?= tc_cms_content('frontend-development.f0017', 'v1') ?></p>
 
-                        <p>Hiring our front end web developers means investing in results. We use modern technologies. Furthermore, we focus on user experience. Ultimately, we create sites that engage visitors. Additionally, our services are complete. Specifically, we build responsive design. We optimize speed. Moreover, we ensure access for all users. We build interactive features. Indeed, everything works on every device.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0018', 'v1') ?>><?= tc_cms_content('frontend-development.f0018', 'v1') ?></p>
                     </div>
                 </section>
 
@@ -143,144 +138,144 @@
                 <section class="content-section">
                     <figure class="section-figure">
                         <img src="/images/img-png/front-end-web-developer-services.png"
-                             alt="Front end web developer creating responsive website design and user interface"
+                             alt="<?= tc_cms_attribute('frontend-development.f0019') ?>"
                              title="Expert front end web developer building modern, fast-loading websites"
                              loading="lazy"
-                             width="800" height="400">
-                        <figcaption>Professional front end web developers building responsive, high-performance websites</figcaption>
+                             width="800" height="400"<?= tc_cms_bindings(['alt' => 'frontend-development.f0019']) ?>>
+                        <figcaption<?= tc_cms_attrs('frontend-development.f0020', 'v1') ?>><?= tc_cms_content('frontend-development.f0020', 'v1') ?></figcaption>
                     </figure>
                 </section>
 
                 <!-- Why Your Business Needs a Strong Digital Partner -->
                 <section class="content-section">
-                    <h2 class="section-title">Why You Need an Expert Front End Web Developer</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0021', 'v1') ?>><?= tc_cms_content('frontend-development.f0021', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Today's market is competitive. A website alone isn't enough. Customers want smooth sites. They want engaging features. They want safe interfaces. Therefore, hire a talented <strong>front end web developer</strong>. A good developer brings skills. Moreover, they build beautiful interfaces. Importantly, they ensure speed.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0022', 'v1') ?>><?= tc_cms_content('frontend-development.f0022', 'v1') ?></p>
 
-                        <p>In fact, the right developer makes a difference. Some sites lose visitors fast. Others gain loyal customers. We specialize in winning sites. Specifically, we build intuitive interfaces. They're fast. Additionally, they work for all users. Essentially, we care about every detail.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0023', 'v1') ?>><?= tc_cms_content('frontend-development.f0023', 'v1') ?></p>
 
-                        <p>Furthermore, our front end web developers know modern standards. We know what users want. Besides, we understand how people behave online. Consequently, we use best practices. When you hire us, you get developers. Also, you get partners. We care about your success. Clearly, we become part of your team.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0024', 'v1') ?>><?= tc_cms_content('frontend-development.f0024', 'v1') ?></p>
                     </div>
 
                     <ul class="feature-list">
-                        <li><strong>Fast loading:</strong> Our developers optimize every line of code. Thus, this ensures speed. Speed helps users. Moreover, it also helps rankings. Both matter.</li>
-                        <li><strong>Works everywhere:</strong> We ensure perfect display on all devices. Phones, tablets, desktops. Indeed, everything works. Certainly, this is essential today.</li>
-                        <li><strong>Safe and secure:</strong> We protect customer data. Therefore, your reputation stays safe. Clearly, security comes first.</li>
-                        <li><strong>Grows with you:</strong> As you grow, your site grows. Furthermore, we build systems that scale. No issues. Additionally, no limits.</li>
-                        <li><strong>Converts visitors:</strong> We understand user behavior. Moreover, we design to guide users. They naturally take action.</li>
+                        <li<?= tc_cms_attrs('frontend-development.f0025', 'v1') ?>><?= tc_cms_content('frontend-development.f0025', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0026', 'v1') ?>><?= tc_cms_content('frontend-development.f0026', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0027', 'v1') ?>><?= tc_cms_content('frontend-development.f0027', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0028', 'v1') ?>><?= tc_cms_content('frontend-development.f0028', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0029', 'v1') ?>><?= tc_cms_content('frontend-development.f0029', 'v1') ?></li>
                     </ul>
 
                     <div class="highlight-box">
-                        <h3>Your Partner for Life</h3>
-                        <p>Hire us and get a true partner. We stay invested in your success. After launch, we keep improving. Furthermore, we keep supporting. Indeed, we keep optimizing.</p>
+                        <h3<?= tc_cms_attrs('frontend-development.f0030', 'v1') ?>><?= tc_cms_content('frontend-development.f0030', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('frontend-development.f0031', 'v1') ?>><?= tc_cms_content('frontend-development.f0031', 'v1') ?></p>
                     </div>
                 </section>
 
                 <!-- Our Role as a Web Development Leader -->
                 <section class="content-section" id="our-approach">
-                    <h2 class="section-title">How We Work</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0032', 'v1') ?>><?= tc_cms_content('frontend-development.f0032', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>When you hire a front end web developer, you want more than code. You need a partner. Clearly, we understand this well. We balance creativity with user needs. Additionally, we mix strategy with technology. Ultimately, we deliver excellence.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0033', 'v1') ?>><?= tc_cms_content('frontend-development.f0033', 'v1') ?></p>
 
-                        <p>Our approach is methodical. Moreover, it's collaborative. We start with discovery. Then we optimize. Throughout, we keep things aligned. Everything matches your goals. Specifically, we have the experts. Also, we have experience. Indeed, we deliver results.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0034', 'v1') ?>><?= tc_cms_content('frontend-development.f0034', 'v1') ?></p>
 
-                        <p>Importantly, we share progress openly. You always know what's happening. Furthermore, you understand our choices. In fact, this is what makes us different.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0035', 'v1') ?>><?= tc_cms_content('frontend-development.f0035', 'v1') ?></p>
                     </div>
 
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number">1</div>
-                            <h3 class="step-title">Listen</h3>
-                            <p class="step-description">We start by listening. Moreover, we learn your business. We understand your audience. Finally, we know your goals.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0036', 'v1') ?>><?= tc_cms_content('frontend-development.f0036', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0037', 'v1') ?>><?= tc_cms_content('frontend-development.f0037', 'v1') ?></p>
                         </div>
 
                         <div class="process-step">
                             <div class="step-number">2</div>
-                            <h3 class="step-title">Build Plan</h3>
-                            <p class="step-description">Next, we pick tools. React. Vue. JavaScript. Specifically, we choose what works best for you.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0038', 'v1') ?>><?= tc_cms_content('frontend-development.f0038', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0039', 'v1') ?>><?= tc_cms_content('frontend-development.f0039', 'v1') ?></p>
                         </div>
 
                         <div class="process-step">
                             <div class="step-number">3</div>
-                            <h3 class="step-title">Create</h3>
-                            <p class="step-description">Then we build. We make interfaces. Furthermore, they're functional. Indeed, they work for all users.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0040', 'v1') ?>><?= tc_cms_content('frontend-development.f0040', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0041', 'v1') ?>><?= tc_cms_content('frontend-development.f0041', 'v1') ?></p>
                         </div>
 
                         <div class="process-step">
                             <div class="step-number">4</div>
-                            <h3 class="step-title">Test</h3>
-                            <p class="step-description">Before launch, we test. Phones, browsers, edge cases. Moreover, everything works. Then we launch.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0042', 'v1') ?>><?= tc_cms_content('frontend-development.f0042', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0043', 'v1') ?>><?= tc_cms_content('frontend-development.f0043', 'v1') ?></p>
                         </div>
 
                         <div class="process-step">
                             <div class="step-number">5</div>
-                            <h3 class="step-title">Support</h3>
-                            <p class="step-description">After launch, we stay. We monitor speed. Additionally, we add updates. Indeed, we improve constantly.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0044', 'v1') ?>><?= tc_cms_content('frontend-development.f0044', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0045', 'v1') ?>><?= tc_cms_content('frontend-development.f0045', 'v1') ?></p>
                         </div>
                     </div>
 
                     <div class="section-content">
-                        <p>We build many types of sites. Corporate sites. E-commerce sites. Web apps. Each is beautiful. Each performs well. Importantly, each lasts long. Moreover, we specialize in responsive design. It works on all devices. Furthermore, users get great experiences. Desktop, tablet, or mobile—all work great.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0046', 'v1') ?>><?= tc_cms_content('frontend-development.f0046', 'v1') ?></p>
 
-                        <p>We follow industry standards. Specifically, we reference <a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer">W3C Standards</a> for guidance. Additionally, we use <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>. Indeed, these ensure we stay current.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0047', 'v1') ?>><?= tc_cms_content('frontend-development.f0047', 'v1') ?></p>
                     </div>
                 </section>
 
                 <!-- Building Beyond Expectations -->
                 <section class="content-section">
-                    <h2 class="section-title">Our Services</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0048', 'v1') ?>><?= tc_cms_content('frontend-development.f0048', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>We specialize in great websites. We don't just build sites that exist. Importantly, we build sites that work. Moreover, we build sites that convert. Each project follows a strict process. Clearly, this ensures quality.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0049', 'v1') ?>><?= tc_cms_content('frontend-development.f0049', 'v1') ?></p>
 
-                        <p>Furthermore, we offer many services. They fit your needs. Also, we have deep expertise. In fact, here's what we do:</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0050', 'v1') ?>><?= tc_cms_content('frontend-development.f0050', 'v1') ?></p>
                     </div>
 
                     <ul class="feature-list">
-                        <li><strong>Responsive Design:</strong> Essentially, we build sites that work on all devices. Phones, tablets, desktops. Indeed, all work great.</li>
-                        <li><strong>User Experience:</strong> Moreover, we make easy interfaces. Navigation is clear. Additionally, users stay. We understand how people act.</li>
-                        <li><strong>Speed:</strong> Clearly, slow sites lose people. Therefore, we optimize fast. Load times are quick. Furthermore, everything feels smooth.</li>
-                        <li><strong>Modern Frameworks:</strong> Importantly, we master React, Vue, Angular. We build scalable apps. Thus, they last. Also, they improve.</li>
-                        <li><strong>Accessible:</strong> Specifically, all can use your site. People with disabilities included. Indeed, it's right. Furthermore, it's law.</li>
-                        <li><strong>Testing:</strong> In fact, we test everything. Phones, browsers, edge cases. Moreover, all works perfect.</li>
-                        <li><strong>SEO:</strong> Furthermore, we think about search. Better ranks follow. Additionally, more traffic comes. Clearly, users and search engines both win.</li>
+                        <li<?= tc_cms_attrs('frontend-development.f0051', 'v1') ?>><?= tc_cms_content('frontend-development.f0051', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0052', 'v1') ?>><?= tc_cms_content('frontend-development.f0052', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0053', 'v1') ?>><?= tc_cms_content('frontend-development.f0053', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0054', 'v1') ?>><?= tc_cms_content('frontend-development.f0054', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0055', 'v1') ?>><?= tc_cms_content('frontend-development.f0055', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0056', 'v1') ?>><?= tc_cms_content('frontend-development.f0056', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0057', 'v1') ?>><?= tc_cms_content('frontend-development.f0057', 'v1') ?></li>
                     </ul>
 
                     <div class="highlight-box">
-                        <h3>We Work Together</h3>
-                        <p>We share everything. When you hire us, you get honesty. Moreover, we keep you updated. We work together. Additionally, we talk openly. You're part of all decisions. In fact, from start to finish, you're involved.</p>
+                        <h3<?= tc_cms_attrs('frontend-development.f0058', 'v1') ?>><?= tc_cms_content('frontend-development.f0058', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('frontend-development.f0059', 'v1') ?>><?= tc_cms_content('frontend-development.f0059', 'v1') ?></p>
                     </div>
                 </section>
 
                 <!-- Why Front End Web Developers Matter -->
                 <section class="content-section">
-                    <h2 class="section-title">Why It Matters</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0060', 'v1') ?>><?= tc_cms_content('frontend-development.f0060', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Many businesses miss this. They think front end is just looks. However, it's so much more. A good developer ensures speed. Additionally, they add security. Moreover, they guarantee all users can access your site.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0061', 'v1') ?>><?= tc_cms_content('frontend-development.f0061', 'v1') ?></p>
 
-                        <p>Bad code destroys experience. Slow sites lose users. Broken buttons frustrate people. Mobile sites that don't work hurt badly. Clearly, these matter. Indeed, they hit profit.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0062', 'v1') ?>><?= tc_cms_content('frontend-development.f0062', 'v1') ?></p>
 
-                        <p>Furthermore, search engines check quality. They test speed. Additionally, they check mobile design. They check access. Consequently, good code brings better ranks. It brings more traffic. Moreover, it brings growth.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0063', 'v1') ?>><?= tc_cms_content('frontend-development.f0063', 'v1') ?></p>
 
-                        <p>In addition, quality saves money later. Bad code needs fixes. It has security holes. It breaks down. Furthermore, good code is stable. Costs drop. Also, your team is happy.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0064', 'v1') ?>><?= tc_cms_content('frontend-development.f0064', 'v1') ?></p>
 
-                        <p>Notably, we stay current. The web changes fast. New tools emerge. Best ways evolve. Therefore, we adapt. We learn. Finally, we stay modern. Your site lasts.</p>
+                        <p<?= tc_cms_attrs('frontend-development.f0065', 'v1') ?>><?= tc_cms_content('frontend-development.f0065', 'v1') ?></p>
                     </div>
                 </section>
 
                 <!-- Call to Action -->
                 <section class="content-section cta-section">
-                    <h2 class="section-title">Hire Us Today</h2>
-                    <p>Digital opportunity is huge. However, you need the right help. Importantly, we deliver. Specifically, whether you're new or big, we help you win.</p>
+                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0066', 'v1') ?>><?= tc_cms_content('frontend-development.f0066', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('frontend-development.f0067', 'v1') ?>><?= tc_cms_content('frontend-development.f0067', 'v1') ?></p>
 
-                    <p>We've built hundreds of sites. Corporate sites. Web apps. E-commerce sites. Digital experiences. Essentially, we build sites that work. Moreover, when you hire us, you get excellence.</p>
+                    <p<?= tc_cms_attrs('frontend-development.f0068', 'v1') ?>><?= tc_cms_content('frontend-development.f0068', 'v1') ?></p>
 
-                    <p>Furthermore, we stay after launch. Your win is our win. We don't leave. Additionally, we keep improving. We update. Consequently, your investment keeps paying off.</p>
+                    <p<?= tc_cms_attrs('frontend-development.f0069', 'v1') ?>><?= tc_cms_content('frontend-development.f0069', 'v1') ?></p>
 
-                    <p>Learn more at <a href="https://www.smashingmagazine.com/" target="_blank" rel="noopener noreferrer">Smashing Magazine</a>. <strong>Ready to transform?</strong> Contact us now. Also, discuss your project. Discover how we create great experiences. Finally, let's grow together.</p>
+                    <p<?= tc_cms_attrs('frontend-development.f0070', 'v1') ?>><?= tc_cms_content('frontend-development.f0070', 'v1') ?></p>
 
                     <div class="hero-cta">
-                        <a class="btn focus-ring" href="/contacts/">Contact Our Front End Web Developers</a>
-                        <a class="btn secondary focus-ring" href="/get-a-quote/">Get a Free Quote</a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('frontend-development.f0071') ?>"<?= tc_cms_attrs('frontend-development.f0072', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0071']) ?>><?= tc_cms_content('frontend-development.f0072', 'v1') ?></a>
+                        <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('frontend-development.f0073') ?>"<?= tc_cms_attrs('frontend-development.f0074', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0073']) ?>><?= tc_cms_content('frontend-development.f0074', 'v1') ?></a>
                     </div>
                 </section>
             </div>
@@ -290,7 +285,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 
 </body>
 

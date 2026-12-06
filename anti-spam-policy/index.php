@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('anti-spam-policy'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -6,15 +7,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <title>Anti-Spam Policy — Terra Connect Ltd</title>
-    <meta name="description" content="Anti-Spam and Email Marketing Policy for Terra Connect Ltd. Learn how we comply with PECR and UK GDPR for all marketing communications." />
+    <title<?= tc_cms_attrs('anti-spam-policy.f0001', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('anti-spam-policy.f0002') ?>" <?= tc_cms_bindings(['content' => 'anti-spam-policy.f0002']) ?>/>
     <link rel="canonical" href="https://terraconnect.co.uk/anti-spam-policy/" />
     <link rel="alternate" hreflang="en-gb" href="https://terraconnect.co.uk/anti-spam-policy/" />
     <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/anti-spam-policy/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/anti-spam-policy/" />
-    <meta property="og:title" content="Anti-Spam Policy — Terra Connect Ltd" />
-    <meta property="og:description" content="Anti-Spam and Email Marketing Policy for Terra Connect Ltd." />
+    <meta property="og:title" content="<?= tc_cms_attribute('anti-spam-policy.f0003') ?>" <?= tc_cms_bindings(['content' => 'anti-spam-policy.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('anti-spam-policy.f0004') ?>" <?= tc_cms_bindings(['content' => 'anti-spam-policy.f0004']) ?>/>
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
@@ -22,86 +23,85 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/anti-spam-policy.min.css?v=20261206-server-scenes-2" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/anti-spam-policy.min.css?v=20261206-editor-1" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.chatwoot.com https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src https://app.chatwoot.com;" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('anti-spam-policy.f0005') ?>"<?= tc_cms_attrs('anti-spam-policy.f0006', 'v1') ?><?= tc_cms_bindings(['href' => 'anti-spam-policy.f0005']) ?>><?= tc_cms_content('anti-spam-policy.f0006', 'v1') ?></a>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
     <main id="main">
         <div class="content-section inline-style-1">
-            <h1 class="inline-style-2">Anti-Spam &amp; Email Marketing Policy</h1>
-            <p class="inline-style-3"><strong>Last Updated:</strong> April 2026</p>
+            <h1 class="inline-style-2"<?= tc_cms_attrs('anti-spam-policy.f0007', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0007', 'v1') ?></h1>
+            <p class="inline-style-3"<?= tc_cms_attrs('anti-spam-policy.f0008', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0008', 'v1') ?></p>
 
-            <h2 class="inline-style-4">1. Our Commitment</h2>
-            <p>Terra Connect Ltd is committed to sending marketing and commercial communications only to those who have given valid consent or who have a legitimate expectation of receiving them. We comply fully with the <strong>Privacy and Electronic Communications Regulations 2003 (PECR)</strong>, the <strong>UK General Data Protection Regulation (UK GDPR)</strong>, and the <strong>Data Protection Act 2018</strong>.</p>
-            <p class="inline-style-5">We have a zero-tolerance policy for spam. We will never send unsolicited bulk email or engage in any practices that constitute spam under UK law.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0009', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0009', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0010', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0010', 'v1') ?></p>
+            <p class="inline-style-5"<?= tc_cms_attrs('anti-spam-policy.f0011', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0011', 'v1') ?></p>
 
-            <h2 class="inline-style-4">2. Legal Basis for Marketing Emails</h2>
-            <p>We send marketing emails only where we have a valid legal basis under PECR and UK GDPR:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0012', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0012', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0013', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0013', 'v1') ?></p>
 
-            <h3 class="inline-style-6">a) Explicit Consent</h3>
-            <p>Where you have actively opted in to receive marketing communications from us (e.g. by ticking an opt-in box on a form), we rely on your explicit consent. Consent is:</p>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('anti-spam-policy.f0014', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0014', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0015', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0015', 'v1') ?></p>
             <ul>
-                <li>Freely given (not bundled with other consents or made a condition of service)</li>
-                <li>Specific (you know what you are consenting to receive)</li>
-                <li>Informed (we tell you who we are and what we will send)</li>
-                <li>Unambiguous (via a positive opt-in action, not a pre-ticked box)</li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0016', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0016', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0017', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0017', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0018', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0018', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0019', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0019', 'v1') ?></li>
             </ul>
 
-            <h3 class="inline-style-6">b) Soft Opt-In (Existing Customers)</h3>
-            <p>Under PECR Regulation 22, we may contact you with marketing about our own similar products or services if you are an existing client and:</p>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('anti-spam-policy.f0020', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0020', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0021', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0021', 'v1') ?></p>
             <ul>
-                <li>We obtained your email address in the course of a sale or negotiation of a sale</li>
-                <li>We are marketing similar products or services to those you previously purchased or enquired about</li>
-                <li>You were given a clear opportunity to opt out at the time of collection, and you did not opt out</li>
-                <li>You are given a clear opportunity to opt out with every subsequent message</li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0022', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0022', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0023', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0023', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0024', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0024', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0025', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0025', 'v1') ?></li>
             </ul>
 
-            <h2 class="inline-style-4">3. What We Will Never Do</h2>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0026', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0026', 'v1') ?></h2>
             <ul>
-                <li>Send marketing emails to purchased, rented, or scraped email lists</li>
-                <li>Use deceptive or misleading subject lines or sender information</li>
-                <li>Conceal our identity in commercial communications</li>
-                <li>Omit our postal address from marketing emails</li>
-                <li>Send marketing by SMS or phone without prior express consent</li>
-                <li>Continue to market to you after you have unsubscribed</li>
-                <li>Use &ldquo;cookie stuffing&rdquo;, hidden pixels, or tracking methods without disclosure</li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0027', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0027', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0028', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0028', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0029', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0029', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0030', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0030', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0031', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0031', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0032', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0032', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0033', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0033', 'v1') ?></li>
             </ul>
 
-            <h2 class="inline-style-4">4. What Every Marketing Email Contains</h2>
-            <p>Every marketing email we send will include:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0034', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0034', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0035', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0035', 'v1') ?></p>
             <ul>
-                <li>Our company name: <strong>Terra Connect Ltd</strong></li>
-                <li>Our registered address: 57 Tonbridge Drive, Basildon, SS15 6ND, UK</li>
-                <li>A clear, honest subject line</li>
-                <li>A clear explanation of why you are receiving the email</li>
-                <li>A prominent, working <strong>unsubscribe link</strong> or opt-out mechanism</li>
-                <li>A link to our <a href="/privacy-policy/" class="inline-style-7">Privacy Policy</a></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0036', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0036', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0037', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0037', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0038', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0038', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0039', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0039', 'v1') ?></li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0040', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0040', 'v1') ?></li>
+                <li><span<?= tc_cms_attrs('anti-spam-policy.f0041', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0041', 'v1') ?></span><a href="<?= tc_cms_attribute('anti-spam-policy.f0042') ?>" class="inline-style-7"<?= tc_cms_attrs('anti-spam-policy.f0043', 'v1') ?><?= tc_cms_bindings(['href' => 'anti-spam-policy.f0042']) ?>><?= tc_cms_content('anti-spam-policy.f0043', 'v1') ?></a></li>
             </ul>
 
-            <h2 class="inline-style-4">5. How to Unsubscribe</h2>
-            <p>You can opt out of marketing communications at any time by:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0044', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0044', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0045', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0045', 'v1') ?></p>
             <ul>
-                <li>Clicking the <strong>unsubscribe link</strong> in any marketing email</li>
-                <li>Emailing <a href="mailto:hello@terraconnect.co.uk" class="inline-style-7">hello@terraconnect.co.uk</a> with the subject &ldquo;Unsubscribe&rdquo;</li>
+                <li<?= tc_cms_attrs('anti-spam-policy.f0046', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0046', 'v1') ?></li>
+                <li><span<?= tc_cms_attrs('anti-spam-policy.f0047', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0047', 'v1') ?></span><a href="<?= tc_cms_attribute('anti-spam-policy.f0048') ?>" class="inline-style-7"<?= tc_cms_attrs('anti-spam-policy.f0049', 'v1') ?><?= tc_cms_bindings(['href' => 'anti-spam-policy.f0048']) ?>><?= tc_cms_content('anti-spam-policy.f0049', 'v1') ?></a><span<?= tc_cms_attrs('anti-spam-policy.f0050', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0050', 'v1') ?></span></li>
             </ul>
-            <p class="inline-style-5">We will honour all unsubscribe requests within <strong>5 business days</strong>. Unsubscribing from marketing does not affect transactional emails related to services you have purchased or enquired about.</p>
+            <p class="inline-style-5"<?= tc_cms_attrs('anti-spam-policy.f0051', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0051', 'v1') ?></p>
 
-            <h2 class="inline-style-4">6. Retention of Consent Records</h2>
-            <p>We maintain records of all marketing consents received, including the date, method, and scope of consent. These records are kept for as long as you remain a subscriber plus 2 years, to enable us to demonstrate compliance if required.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0052', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0052', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0053', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0053', 'v1') ?></p>
 
-            <h2 class="inline-style-4">7. Reporting Spam</h2>
-            <p>If you believe you have received a message from us that constitutes spam or that you did not consent to, please contact us immediately:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('anti-spam-policy.f0054', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0054', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('anti-spam-policy.f0055', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0055', 'v1') ?></p>
             <p class="inline-style-5">
-                <strong>Email:</strong> <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-7">privacy@terraconnect.co.uk</a><br />
-                <strong>Subject:</strong> Spam Report
-            </p>
-            <p class="inline-style-5">You may also report spam to the <strong>Information Commissioner&rsquo;s Office (ICO)</strong> at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener noreferrer" target="_blank" class="inline-style-7">ico.org.uk</a>.</p>
+                <strong<?= tc_cms_attrs('anti-spam-policy.f0056', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0056', 'v1') ?></strong> <a href="<?= tc_cms_attribute('anti-spam-policy.f0057') ?>" class="inline-style-7"<?= tc_cms_attrs('anti-spam-policy.f0058', 'v1') ?><?= tc_cms_bindings(['href' => 'anti-spam-policy.f0057']) ?>><?= tc_cms_content('anti-spam-policy.f0058', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('anti-spam-policy.f0059', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0059', 'v1') ?></strong><span<?= tc_cms_attrs('anti-spam-policy.f0060', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0060', 'v1') ?></span></p>
+            <p class="inline-style-5"><span<?= tc_cms_attrs('anti-spam-policy.f0061', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0061', 'v1') ?></span><strong<?= tc_cms_attrs('anti-spam-policy.f0062', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0062', 'v1') ?></strong><span<?= tc_cms_attrs('anti-spam-policy.f0063', 'v1') ?>><?= tc_cms_content('anti-spam-policy.f0063', 'v1') ?></span><a href="<?= tc_cms_attribute('anti-spam-policy.f0064') ?>" rel="noopener noreferrer" target="_blank" class="inline-style-7"<?= tc_cms_attrs('anti-spam-policy.f0065', 'v1') ?><?= tc_cms_bindings(['href' => 'anti-spam-policy.f0064']) ?>><?= tc_cms_content('anti-spam-policy.f0065', 'v1') ?></a>.</p>
         </div>
     </main>
 
@@ -109,6 +109,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

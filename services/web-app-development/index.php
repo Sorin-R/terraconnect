@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('services.web-app-development'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -7,8 +8,8 @@
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <title>Web App Development Services — Terra Connect</title>
-    <meta name="description" content="Web app development services for SaaS platforms, dashboards, and internal tools. We plan, design, build, and launch web applications with clear milestones." />
+    <title<?= tc_cms_attrs('services.web-app-development.f0001', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('services.web-app-development.f0002') ?>" <?= tc_cms_bindings(['content' => 'services.web-app-development.f0002']) ?>/>
     <meta name="keywords" content="web app development, web application development, web app development services, web app development agency, web application development services" />
 
     <link rel="canonical" href="https://terraconnect.co.uk/services/web-app-development/" />
@@ -17,15 +18,15 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/services/web-app-development/" />
-    <meta property="og:title" content="Web App Development Services — Terra Connect" />
-    <meta property="og:description" content="Web app development services for SaaS platforms, dashboards, and internal tools. We plan, design, build, and launch web applications with clear milestones." />
+    <meta property="og:title" content="<?= tc_cms_attribute('services.web-app-development.f0003') ?>" <?= tc_cms_bindings(['content' => 'services.web-app-development.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('services.web-app-development.f0004') ?>" <?= tc_cms_bindings(['content' => 'services.web-app-development.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Web App Development Services — Terra Connect" />
-    <meta name="twitter:description" content="Web app development services for SaaS platforms, dashboards, and internal tools. We plan, design, build, and launch web applications with clear milestones." />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('services.web-app-development.f0005') ?>" <?= tc_cms_bindings(['content' => 'services.web-app-development.f0005']) ?>/>
+    <meta name="twitter:description" content="<?= tc_cms_attribute('services.web-app-development.f0006') ?>" <?= tc_cms_bindings(['content' => 'services.web-app-development.f0006']) ?>/>
 
     <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -34,13 +35,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/services-web-app-development.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/services-web-app-development.min.css?v=20261206-editor-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -53,7 +54,7 @@
         " /></head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('services.web-app-development.f0007') ?>"<?= tc_cms_attrs('services.web-app-development.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0007']) ?>><?= tc_cms_content('services.web-app-development.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -61,112 +62,112 @@
         <main id="main">
             <section class="hero" aria-labelledby="service-heading">
                 <div class="hero-text">
-                    <h1 id="service-heading" class="hero-h1">Web App Development Services</h1>
-                    <p class="hero-p">Web app development that fits your workflow and scales with your business.<br>Build dashboards, SaaS platforms, and internal tools with clear delivery steps.<br>Launch faster with a focused team, modern architecture, and stable releases.</p>
+                    <h1 id="service-heading" class="hero-h1"<?= tc_cms_attrs('services.web-app-development.f0009', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('services.web-app-development.f0010', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0010', 'v1') ?></p>
                 </div>
             </section>
 
             <section class="service-wrap" aria-label="Service details">
                 <div class="service-intro">
-                    <p>Web app development helps your business run on reliable digital tools. We plan, design, build, test, and launch web applications that fit how your team works. As a result, you get a product that is stable, fast, and ready to grow.</p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0011', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0011', 'v1') ?></p>
                 </div>
 
                 <article class="service-section">
-                    <h2>What Is Web App Development?</h2>
-                    <p>Web app development is the process of creating applications that run in a browser. Unlike static websites, web apps let users take actions, store data, and interact with your system in real time. For example, dashboards, booking tools, SaaS platforms, and admin panels are all web applications.</p>
-                    <p>First, web app development covers both the visible interface and the server logic behind it. Then, it includes database design, API connections, and security controls. Therefore, good web app development combines frontend skill, backend knowledge, and a strong delivery process.</p>
-                    <p><img src="/images/img-png/web-app-development-visual.png" alt="web app development workflow showing planning, design, and build stages" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin-top:14px;" /></p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0012', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0012', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0013', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0013', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0014', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0014', 'v1') ?></p>
+                    <p><img src="/images/img-png/web-app-development-visual.png" alt="<?= tc_cms_attribute('services.web-app-development.f0015') ?>" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin-top:14px;" <?= tc_cms_bindings(['alt' => 'services.web-app-development.f0015']) ?>/></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>Web App Development Services We Offer</h2>
-                    <p>We offer end-to-end web app development services for startups, scale-ups, and established businesses. Our team handles every stage from product discovery to post-launch support. So you do not need to manage multiple vendors or fill gaps with freelancers.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0016', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0016', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0017', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0017', 'v1') ?></p>
                     <ul class="deliver-list">
-                        <li>Product discovery and scope definition</li>
-                        <li>UX and interface design for web applications</li>
-                        <li>Frontend development with React, Next.js, or Vue</li>
-                        <li>Backend API and server logic development</li>
-                        <li>Database design and integration</li>
-                        <li>Role-based access control and user authentication</li>
-                        <li>Third-party API and service integration</li>
-                        <li>Performance and security testing</li>
-                        <li>Deployment, monitoring, and launch support</li>
-                        <li>Post-launch improvements and feature releases</li>
-                        <li>Documentation and team handover support</li>
-                        <li>SaaS platform and multi-tenant architecture</li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0018', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0018', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0019', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0019', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0020', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0020', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0021', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0021', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0022', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0022', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0023', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0023', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0024', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0024', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0025', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0025', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0026', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0026', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0027', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0027', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0028', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0028', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0029', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0029', 'v1') ?></li>
                     </ul>
                 </article>
 
                 <article class="service-section">
-                    <h2>Our Web App Development Process</h2>
-                    <h3>1. Discovery and Scope</h3>
-                    <p>First, we define your users, core goals, and product scope in a discovery session. We map out must-have features and success criteria before writing any code. Then, we break work into clear milestones with realistic dates. As a result, your team knows what to expect from day one.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0030', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0030', 'v1') ?></h2>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0031', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0031', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0032', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0032', 'v1') ?></p>
 
-                    <h3>2. Design and Architecture</h3>
-                    <p>Next, we design user flows and screen layouts that match how your users think. We also plan the technical architecture, including data models, API structure, and hosting setup. So the web application is built on a solid foundation from the start. This approach reduces rebuild risk later in the project.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0033', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0033', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0034', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0034', 'v1') ?></p>
 
-                    <h3>3. Build and Integration</h3>
-                    <p>Then, we develop in short sprints and show you working features each cycle. You review progress in real demos, not only written reports. We write clean code, connect all integrations, and handle edge cases early. Therefore, delivery stays stable and aligned with your goals throughout the build.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0035', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0035', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0036', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0036', 'v1') ?></p>
 
-                    <h3>4. Testing and Launch</h3>
-                    <p>After building each section, we test across browsers, devices, and user roles. We also check load speed, API reliability, and login security. In addition, we verify each user path works under real conditions. Finally, we prepare launch steps and go live with a rollback plan in place.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0037', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0037', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0038', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0038', 'v1') ?></p>
 
-                    <h3>5. Support and Growth</h3>
-                    <p>After launch, we monitor performance and fix issues fast. We also plan the next release from live user feedback. Likewise, we support your internal team with clear documentation and handover notes. So your web application keeps improving well after the first release.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0039', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0039', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0040', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0040', 'v1') ?></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>Why Choose Our Web App Development Agency</h2>
-                    <p>We work as one web app development agency team, not a set of disconnected specialists. You get strategy, design, coding, QA, and launch support in one workflow. Also, we give you clear weekly updates tied to real progress. So you always know what shipped, what changed, and what comes next.</p>
-                    <p>Moreover, we focus on practical delivery over theoretical plans. We use agile methods, short feedback loops, and honest communication. Therefore, you get working software faster and with fewer surprises. We also avoid scope creep by agreeing on changes in writing before building them.</p>
-                    <p>In addition, our web app development process includes security checks at every stage. We review permissions, input handling, and API access before each release. So your web application is safe for real users from day one.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0041', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0041', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0042', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0042', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0043', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0043', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0044', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0044', 'v1') ?></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>Dashboards, SaaS Platforms, and Internal Tools</h2>
-                    <p>Web app development covers a wide range of product types. For example, dashboards show live data in a clear visual format for operations or finance teams. SaaS platforms let you sell software access to many users with flexible billing and account management. Internal tools help teams manage inventory, approvals, or workflows without off-the-shelf software.</p>
-                    <p>Each type has different architecture needs. Therefore, we review your use case before choosing the right technical approach. We do not apply a one-size-fits-all stack. Instead, we match the tools, structure, and hosting to your actual scale and budget.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0045', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0045', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0046', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0046', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0047', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0047', 'v1') ?></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>Tech Stack for Web Application Development</h2>
-                    <p>We use modern, well-supported tools for web application development. On the frontend, we work with React, Next.js, and Vue, depending on your product needs. For the backend, we use Node.js, PHP, or Python-based APIs. We also use PostgreSQL, MySQL, and cloud storage for reliable data management.</p>
-                    <p>In addition, we deploy on secure cloud infrastructure with CI/CD pipelines for fast, safe releases. We can also integrate with tools like Stripe, Twilio, and HubSpot. However, the exact stack depends on your goals. First, we review your requirements. Then, we recommend the option that fits your timeline and long-term plans.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0048', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0048', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0049', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0049', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0050', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0050', 'v1') ?></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>Related Services and Team Integration</h2>
-                    <p>Web app development works best when aligned with your wider delivery plan. We can extend projects with our <a href="/services/react-native-app-development/">React Native app development</a> service for mobile builds. We also offer <a href="/services/ai-workflow-automation/">AI workflow automation</a> to connect your web application with business processes. If you need broader product work, see our <a href="/services/custom-software-development/">custom software development</a> service.</p>
-                    <p>If you need mobile and web under one plan, we can manage both in parallel sprints. So your team works with one contact, one roadmap, and one delivery standard. Therefore, product, tech, and operations stay in sync throughout the project.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0051', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0051', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0052', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0052', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0053', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0053', 'v1') ?></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>Cost, Timeline, and Next Steps</h2>
-                    <p>Web app development cost depends on scope, integrations, and release goals. A focused MVP can launch in eight to twelve weeks. Larger products need phased delivery across multiple sprints. We always share a clear estimate before build starts, with scope limits and milestone dates.</p>
-                    <p>If you are comparing web app development companies, start with our <a href="/services/ecommerce-development/">ecommerce development</a> and <a href="/services/cross-platform-app-development/">cross-platform app development</a> pages to see how we approach similar projects. Then, request a tailored plan via <a href="/get-a-quote/">Get a Quote</a> or speak with us on the <a href="/contacts/">contact page</a>. We can also review an existing application and provide a low-risk improvement plan.</p>
-                    <p>Before each sprint, we confirm goals, budget limits, and release scope in writing. So there is no confusion about what is in or out. We also track risks and blockers in a shared view your team can check at any time. This keeps web app development clear for founders, product leads, and operations managers alike.</p>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0054', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0054', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0055', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0055', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0056', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0056', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0057', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0057', 'v1') ?></p>
                 </article>
 
                 <article class="service-section">
-                    <h2>FAQ: Web App Development</h2>
+                    <h2<?= tc_cms_attrs('services.web-app-development.f0058', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0058', 'v1') ?></h2>
 
-                    <h3>How long does web app development take?</h3>
-                    <p>Most MVP projects take eight to twelve weeks. Larger products need more sprints based on integrations and user roles. We set clear milestones early and update the plan each sprint. So your timeline stays realistic and visible throughout the project.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0059', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0059', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0060', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0060', 'v1') ?></p>
 
-                    <h3>Can you improve an existing web application?</h3>
-                    <p>Yes. We can audit your current application, find slow areas, and fix known issues. Then, we plan improvements in small releases to protect active users. This keeps your product stable while we raise code quality.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0061', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0061', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0062', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0062', 'v1') ?></p>
 
-                    <h3>Do you handle both frontend and backend development?</h3>
-                    <p>Yes. We manage frontend design, backend logic, database setup, and API integration in one workflow. You get one team for the full web application, not separate frontend and backend contractors.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0063', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0063', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0064', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0064', 'v1') ?></p>
 
-                    <h3>Can your team work with our in-house engineers?</h3>
-                    <p>Yes. We can join your sprint rhythm, tools, and code review process from the first week. In addition, we keep documentation clear, so handover is smooth at any stage. Therefore, your internal team stays informed and in control throughout the project.</p>
+                    <h3<?= tc_cms_attrs('services.web-app-development.f0065', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0065', 'v1') ?></h3>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0066', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0066', 'v1') ?></p>
                 </article>
 
                 <section class="service-cta" aria-label="Service call to action">
-                    <p>Ready to start your web app development project? We can scope your goals, plan clear milestones, and deliver with confidence.</p>
-                    <a class="btn focus-ring" href="/get-a-quote/">Get a Quote</a>
-                    <a class="btn secondary focus-ring" href="/contacts/">Contact Us</a>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0067', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0067', 'v1') ?></p>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0068') ?>"<?= tc_cms_attrs('services.web-app-development.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0068']) ?>><?= tc_cms_content('services.web-app-development.f0069', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0070') ?>"<?= tc_cms_attrs('services.web-app-development.f0071', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0070']) ?>><?= tc_cms_content('services.web-app-development.f0071', 'v1') ?></a>
                 </section>
             </section>
         </main>
@@ -174,7 +175,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2"></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1"></script>
 </body>
 
 </html>

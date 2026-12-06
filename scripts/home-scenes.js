@@ -1,6 +1,8 @@
 /* Current homepage layout and controls. No legacy carousel or scene handoff. */
 (() => {
     'use strict';
+    const editorQuery = new URLSearchParams(location.search);
+    if (editorQuery.get('edit') === '1' && editorQuery.get('preview') !== '1') return;
     const root = document.documentElement;
     const phone = matchMedia('(max-width: 1024px)');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');

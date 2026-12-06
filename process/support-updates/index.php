@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('process.support-updates'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head><meta charset="UTF-8" />
@@ -6,21 +7,21 @@
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <title>Support &amp; Updates — Terra Connect | Ongoing Software Maintenance London</title>
-    <meta name="description" content="Reliable ongoing software maintenance and support services in London. We provide continuous updates, performance monitoring, and technical support to keep your applications running smoothly." />
+    <title<?= tc_cms_attrs('process.support-updates.f0001', 'v1') ?>><?= tc_cms_content('process.support-updates.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('process.support-updates.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0002']) ?>/>
     <meta name="keywords" content="software maintenance London, ongoing IT support UK, website maintenance services, application support and updates, managed IT services London, software update services, technical support agency UK, post-launch support London" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/support-updates/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Support &amp; Updates — Terra Connect | Ongoing Software Maintenance London" />
-    <meta property="og:description" content="Reliable ongoing software maintenance and support services in London. We provide continuous updates, performance monitoring, and technical support to keep your applications running smoothly." />
+    <meta property="og:title" content="<?= tc_cms_attribute('process.support-updates.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('process.support-updates.f0004') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0004']) ?>/>
     <meta property="og:url" content="https://terraconnect.co.uk/process/support-updates/" />
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Support &amp; Updates — Terra Connect | Ongoing Software Maintenance London" />
-    <meta name="twitter:description" content="Reliable ongoing software maintenance and support services in London. We provide continuous updates, performance monitoring, and technical support to keep your applications running smoothly." />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('process.support-updates.f0005') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0005']) ?>/>
+    <meta name="twitter:description" content="<?= tc_cms_attribute('process.support-updates.f0006') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0006']) ?>/>
     <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
 
     <meta name="theme-color" content="#4657ed" />
@@ -28,13 +29,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261206-editor-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-support-updates.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/process-support-updates.min.css?v=20261206-editor-1" />
 
     <script type="application/ld+json">
     {
@@ -71,30 +72,30 @@
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('process.support-updates.f0007') ?>"<?= tc_cms_attrs('process.support-updates.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'process.support-updates.f0007']) ?>><?= tc_cms_content('process.support-updates.f0008', 'v1') ?></a>
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main">
             <section class="hero">
                 <div class="hero-text">
-                    <h1 class="hero-h1">Support and Updates</h1>
-                    <p class="hero-p">Your software launch is just the beginning.<br>We provide ongoing maintenance, security updates, performance optimisation, and feature enhancements<br>to keep your application running at peak performance for years to come.</p>
+                    <h1 class="hero-h1"<?= tc_cms_attrs('process.support-updates.f0009', 'v1') ?>><?= tc_cms_content('process.support-updates.f0009', 'v1') ?></h1>
+                    <p class="hero-p"<?= tc_cms_attrs('process.support-updates.f0010', 'v1') ?>><?= tc_cms_content('process.support-updates.f0010', 'v1') ?></p>
                 </div>
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/contacts/">Explore Support Plans</a>
-                    <a class="btn secondary focus-ring" href="/process/initial-consultation/">Back to Step 1</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('process.support-updates.f0011') ?>"<?= tc_cms_attrs('process.support-updates.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'process.support-updates.f0011']) ?>><?= tc_cms_content('process.support-updates.f0012', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.support-updates.f0013') ?>"<?= tc_cms_attrs('process.support-updates.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.support-updates.f0013']) ?>><?= tc_cms_content('process.support-updates.f0014', 'v1') ?></a>
                 </div>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
-                        <li class="process-roadmap-step"><a href="/process/initial-consultation/"><span class="process-roadmap-dot">1</span><span class="process-roadmap-label">Consultation</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/optimal-solutions/"><span class="process-roadmap-dot">2</span><span class="process-roadmap-label">Solutions</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/design-user-interface/"><span class="process-roadmap-dot">3</span><span class="process-roadmap-label">UI Design</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/working-prototype/"><span class="process-roadmap-dot">4</span><span class="process-roadmap-label">Prototype</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/agile-development/"><span class="process-roadmap-dot">5</span><span class="process-roadmap-label">Agile Dev</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/quality-assurance/"><span class="process-roadmap-dot">6</span><span class="process-roadmap-label">QA Testing</span></a></li>
-                        <li class="process-roadmap-step"><a href="/process/launch-product/"><span class="process-roadmap-dot">7</span><span class="process-roadmap-label">Launch</span></a></li>
-                        <li class="process-roadmap-step is-current"><a href="/process/support-updates/" aria-current="page"><span class="process-roadmap-dot">8</span><span class="process-roadmap-label">Support</span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0015') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0015']) ?>><span class="process-roadmap-dot">1</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0016', 'v1') ?>><?= tc_cms_content('process.support-updates.f0016', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0017') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0017']) ?>><span class="process-roadmap-dot">2</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0018', 'v1') ?>><?= tc_cms_content('process.support-updates.f0018', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0019') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0019']) ?>><span class="process-roadmap-dot">3</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0020', 'v1') ?>><?= tc_cms_content('process.support-updates.f0020', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0021') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0021']) ?>><span class="process-roadmap-dot">4</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0022', 'v1') ?>><?= tc_cms_content('process.support-updates.f0022', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0023') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0023']) ?>><span class="process-roadmap-dot">5</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0024', 'v1') ?>><?= tc_cms_content('process.support-updates.f0024', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0025') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0025']) ?>><span class="process-roadmap-dot">6</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0026', 'v1') ?>><?= tc_cms_content('process.support-updates.f0026', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.support-updates.f0027') ?>"<?= tc_cms_bindings(['href' => 'process.support-updates.f0027']) ?>><span class="process-roadmap-dot">7</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0028', 'v1') ?>><?= tc_cms_content('process.support-updates.f0028', 'v1') ?></span></a></li>
+                        <li class="process-roadmap-step is-current"><a href="<?= tc_cms_attribute('process.support-updates.f0029') ?>" aria-current="page"<?= tc_cms_bindings(['href' => 'process.support-updates.f0029']) ?>><span class="process-roadmap-dot">8</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.support-updates.f0030', 'v1') ?>><?= tc_cms_content('process.support-updates.f0030', 'v1') ?></span></a></li>
                     </ol>
                 </div>
             </section>
@@ -102,150 +103,150 @@
             <div class="content-container">
 
                 <section class="content-section">
-                    <h2 class="section-title">Our Support and Maintenance Packages</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0031', 'v1') ?>><?= tc_cms_content('process.support-updates.f0031', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Software is a living product that requires ongoing care, attention, and investment to remain secure, performant, and relevant. At Terra Connect, our <strong>software maintenance services in London</strong> ensure your application continues to deliver value long after its initial launch. We offer flexible support packages tailored to the specific needs and scale of your business.</p>
-                        <p>Whether you need basic monitoring and security patching or comprehensive managed services with dedicated engineering hours, we have a <strong>support plan</strong> that fits. Our packages are designed to grow with your business — you can start with essential coverage and scale up as your application's complexity and user base increase.</p>
-                        <p>Every support package includes access to our ticketing system where you can report issues, request changes, and track the status of ongoing work. Our response times are guaranteed by service level agreements (SLAs), and critical issues are escalated immediately to our senior engineering team for rapid resolution.</p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0032', 'v1') ?>><?= tc_cms_content('process.support-updates.f0032', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0033', 'v1') ?>><?= tc_cms_content('process.support-updates.f0033', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0034', 'v1') ?>><?= tc_cms_content('process.support-updates.f0034', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Essential Plan</h3>
-                            <p class="step-description">Security updates, dependency patching, uptime monitoring, and monthly health reports. Ideal for stable applications with minimal change requirements.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0035', 'v1') ?>><?= tc_cms_content('process.support-updates.f0035', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0036', 'v1') ?>><?= tc_cms_content('process.support-updates.f0036', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-cogs" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Professional Plan</h3>
-                            <p class="step-description">Everything in Essential plus dedicated development hours for feature enhancements, performance optimisation, and priority support with faster response times.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0037', 'v1') ?>><?= tc_cms_content('process.support-updates.f0037', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0038', 'v1') ?>><?= tc_cms_content('process.support-updates.f0038', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-rocket" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Enterprise Plan</h3>
-                            <p class="step-description">Fully managed services with a dedicated engineering team, 24/7 monitoring, guaranteed uptime SLAs, and continuous feature development and roadmap planning.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0039', 'v1') ?>><?= tc_cms_content('process.support-updates.f0039', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0040', 'v1') ?>><?= tc_cms_content('process.support-updates.f0040', 'v1') ?></p>
                         </div>
                     </div>
                     <div class="highlight-box">
-                        <h3>Flexible and Scalable Support</h3>
-                        <p>Our support packages are month-to-month with no long-term lock-in. Scale up during busy periods, scale down during quiet ones — we adapt to your business rhythm.</p>
+                        <h3<?= tc_cms_attrs('process.support-updates.f0041', 'v1') ?>><?= tc_cms_content('process.support-updates.f0041', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.support-updates.f0042', 'v1') ?>><?= tc_cms_content('process.support-updates.f0042', 'v1') ?></p>
                     </div>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Security Updates and Patching</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0043', 'v1') ?>><?= tc_cms_content('process.support-updates.f0043', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>The security landscape evolves constantly, with new vulnerabilities discovered in frameworks, libraries, and operating systems every week. Our <strong>ongoing IT support in the UK</strong> includes proactive security monitoring and patching to keep your application protected against emerging threats.</p>
-                        <p>We monitor security advisories from sources including the National Vulnerability Database (NVD), GitHub Security Advisories, and framework-specific channels. When a vulnerability affecting your technology stack is disclosed, we assess its severity, determine its applicability to your application, and apply the appropriate patch — often before you are even aware of the issue.</p>
-                        <p>Beyond reactive patching, we conduct regular <strong>security audits</strong> that review your application's configuration, dependencies, access controls, and data handling practices. These proactive reviews identify potential weaknesses before they can be exploited, ensuring your application maintains a strong security posture throughout its lifetime.</p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0044', 'v1') ?>><?= tc_cms_content('process.support-updates.f0044', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0045', 'v1') ?>><?= tc_cms_content('process.support-updates.f0045', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0046', 'v1') ?>><?= tc_cms_content('process.support-updates.f0046', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Dependency Monitoring</strong> — automated scanning of all third-party libraries and frameworks for known vulnerabilities, with alerts and patches applied promptly.</li>
-                        <li><strong>Framework Updates</strong> — major and minor framework version upgrades managed carefully with thorough testing to ensure compatibility and stability.</li>
-                        <li><strong>SSL Certificate Management</strong> — certificate renewal monitoring and automated renewal to prevent expiration-related outages and security warnings.</li>
-                        <li><strong>Access Control Reviews</strong> — periodic audits of user permissions, API keys, and service credentials to ensure the principle of least privilege is maintained.</li>
-                        <li><strong>Compliance Monitoring</strong> — ongoing verification that your application continues to meet GDPR, PCI DSS, or other regulatory requirements relevant to your industry.</li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0047', 'v1') ?>><?= tc_cms_content('process.support-updates.f0047', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0048', 'v1') ?>><?= tc_cms_content('process.support-updates.f0048', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0049', 'v1') ?>><?= tc_cms_content('process.support-updates.f0049', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0050', 'v1') ?>><?= tc_cms_content('process.support-updates.f0050', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0051', 'v1') ?>><?= tc_cms_content('process.support-updates.f0051', 'v1') ?></li>
                     </ul>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Performance Monitoring and Optimisation</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0052', 'v1') ?>><?= tc_cms_content('process.support-updates.f0052', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Application performance directly impacts user satisfaction, conversion rates, and search engine rankings. Our <strong>performance monitoring services</strong> track your application's speed, responsiveness, and resource utilisation around the clock, identifying bottlenecks and degradation before they affect your users.</p>
-                        <p>We implement comprehensive <strong>application performance monitoring (APM)</strong> that tracks server response times, database query performance, API latency, front-end rendering speed, and Core Web Vitals. Custom dashboards give you clear visibility into how your application is performing, while automated alerts ensure our team is notified immediately if performance drops below acceptable thresholds.</p>
-                        <p>Performance optimisation is an ongoing process, not a one-time activity. As your user base grows and your application evolves, new bottlenecks can emerge. Our engineers conduct regular performance reviews, analysing slow queries, identifying memory leaks, optimising asset delivery, and fine-tuning caching strategies to keep your application fast and responsive.</p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0053', 'v1') ?>><?= tc_cms_content('process.support-updates.f0053', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0054', 'v1') ?>><?= tc_cms_content('process.support-updates.f0054', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0055', 'v1') ?>><?= tc_cms_content('process.support-updates.f0055', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-tachometer-alt" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Real-Time Monitoring</h3>
-                            <p class="step-description">24/7 monitoring of response times, error rates, throughput, and resource utilisation with instant alerting when metrics deviate from healthy baselines.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0056', 'v1') ?>><?= tc_cms_content('process.support-updates.f0056', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0057', 'v1') ?>><?= tc_cms_content('process.support-updates.f0057', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-database" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Database Optimisation</h3>
-                            <p class="step-description">Regular query analysis, index optimisation, and schema tuning to maintain fast data retrieval as your dataset grows over time.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0058', 'v1') ?>><?= tc_cms_content('process.support-updates.f0058', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0059', 'v1') ?>><?= tc_cms_content('process.support-updates.f0059', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-bolt" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Front-End Performance</h3>
-                            <p class="step-description">Core Web Vitals monitoring and optimisation — including Largest Contentful Paint, First Input Delay, and Cumulative Layout Shift — to maintain excellent user experience.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0060', 'v1') ?>><?= tc_cms_content('process.support-updates.f0060', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0061', 'v1') ?>><?= tc_cms_content('process.support-updates.f0061', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number"><i class="fas fa-server" aria-hidden="true"></i></div>
-                            <h3 class="step-title">Infrastructure Scaling</h3>
-                            <p class="step-description">Proactive capacity planning and auto-scaling configuration to ensure your infrastructure handles traffic growth without performance degradation.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0062', 'v1') ?>><?= tc_cms_content('process.support-updates.f0062', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0063', 'v1') ?>><?= tc_cms_content('process.support-updates.f0063', 'v1') ?></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Feature Enhancements and Iterative Improvements</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0064', 'v1') ?>><?= tc_cms_content('process.support-updates.f0064', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Your application should evolve alongside your business. Our <strong>application support and update services</strong> include dedicated development capacity for building new features, improving existing functionality, and responding to user feedback with meaningful enhancements.</p>
-                        <p>We maintain a feature backlog for your application, prioritised based on business value, user demand, and technical feasibility. During regular roadmap reviews, we discuss upcoming priorities with your team and plan development work into monthly or quarterly release cycles. This structured approach ensures continuous improvement without the overhead of managing a full-time development team.</p>
-                        <p>Each enhancement follows the same rigorous development process as the initial build — including code review, automated testing, staging deployment, and QA verification — ensuring that new features meet the same quality standards as the original application. We never compromise on quality, regardless of whether we are building a new module or making a minor UI adjustment.</p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0065', 'v1') ?>><?= tc_cms_content('process.support-updates.f0065', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0066', 'v1') ?>><?= tc_cms_content('process.support-updates.f0066', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0067', 'v1') ?>><?= tc_cms_content('process.support-updates.f0067', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Feature Development</strong> — new functionality built and deployed using the same agile methodology and quality standards as the original project.</li>
-                        <li><strong>UX Improvements</strong> — data-driven interface refinements based on user analytics, heatmaps, and direct feedback to improve usability and conversion rates.</li>
-                        <li><strong>API Integrations</strong> — connecting your application with new third-party services, payment providers, CRMs, or other business tools as your needs evolve.</li>
-                        <li><strong>Technology Upgrades</strong> — migrating to newer framework versions, adopting improved libraries, and modernising your codebase to maintain long-term maintainability.</li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0068', 'v1') ?>><?= tc_cms_content('process.support-updates.f0068', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0069', 'v1') ?>><?= tc_cms_content('process.support-updates.f0069', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0070', 'v1') ?>><?= tc_cms_content('process.support-updates.f0070', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0071', 'v1') ?>><?= tc_cms_content('process.support-updates.f0071', 'v1') ?></li>
                     </ul>
                     <div class="highlight-box">
-                        <h3>Your Application Grows with Your Business</h3>
-                        <p>We treat your software as a product, not a project. Continuous improvements driven by real user data and business needs ensure your application stays competitive and valuable.</p>
+                        <h3<?= tc_cms_attrs('process.support-updates.f0072', 'v1') ?>><?= tc_cms_content('process.support-updates.f0072', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.support-updates.f0073', 'v1') ?>><?= tc_cms_content('process.support-updates.f0073', 'v1') ?></p>
                     </div>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Uptime Monitoring and Incident Response</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0074', 'v1') ?>><?= tc_cms_content('process.support-updates.f0074', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Downtime costs money, damages trust, and hurts your search engine rankings. Our <strong>uptime monitoring</strong> checks your application's availability from multiple global locations every minute, detecting outages within seconds and triggering our incident response procedures immediately.</p>
-                        <p>When an issue is detected, our automated monitoring system creates an incident ticket, notifies the on-call engineer, and begins diagnostic data collection. Our engineers follow structured <strong>incident response procedures</strong> to identify the root cause, implement a fix or workaround, and restore service as quickly as possible. Throughout the process, you receive regular status updates so you always know what is happening and when resolution is expected.</p>
-                        <p>After every incident, we conduct a thorough <strong>post-incident review</strong> that documents what happened, why it happened, how it was resolved, and what changes we are making to prevent recurrence. These reviews drive continuous improvement in our operational processes and your application's resilience.</p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0075', 'v1') ?>><?= tc_cms_content('process.support-updates.f0075', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0076', 'v1') ?>><?= tc_cms_content('process.support-updates.f0076', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0077', 'v1') ?>><?= tc_cms_content('process.support-updates.f0077', 'v1') ?></p>
                     </div>
                     <div class="process-grid">
                         <div class="process-step">
                             <div class="step-number">1</div>
-                            <h3 class="step-title">Detect</h3>
-                            <p class="step-description">Automated monitoring detects anomalies within seconds and triggers alerts to our on-call engineering team for immediate investigation.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0078', 'v1') ?>><?= tc_cms_content('process.support-updates.f0078', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0079', 'v1') ?>><?= tc_cms_content('process.support-updates.f0079', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">2</div>
-                            <h3 class="step-title">Respond</h3>
-                            <p class="step-description">Engineers diagnose the root cause, implement a fix or workaround, and restore service availability while keeping you informed throughout.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0080', 'v1') ?>><?= tc_cms_content('process.support-updates.f0080', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0081', 'v1') ?>><?= tc_cms_content('process.support-updates.f0081', 'v1') ?></p>
                         </div>
                         <div class="process-step">
                             <div class="step-number">3</div>
-                            <h3 class="step-title">Review</h3>
-                            <p class="step-description">Post-incident analysis documents lessons learned and produces actionable improvements to prevent similar issues from occurring again.</p>
+                            <h3 class="step-title"<?= tc_cms_attrs('process.support-updates.f0082', 'v1') ?>><?= tc_cms_content('process.support-updates.f0082', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('process.support-updates.f0083', 'v1') ?>><?= tc_cms_content('process.support-updates.f0083', 'v1') ?></p>
                         </div>
                     </div>
                 </section>
 
                 <section class="content-section">
-                    <h2 class="section-title">Analytics, Reporting, and Long-Term Partnership</h2>
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0084', 'v1') ?>><?= tc_cms_content('process.support-updates.f0084', 'v1') ?></h2>
                     <div class="section-content">
-                        <p>Data-driven decisions lead to better outcomes. Our support packages include regular <strong>analytics and performance reports</strong> that give you clear insights into how your application is being used, where users encounter friction, and which features deliver the most value. These reports inform our recommendations for future improvements and help you measure the return on your technology investment.</p>
-                        <p>We provide monthly reports covering uptime statistics, performance trends, security patch status, support ticket summaries, and development activity. Quarterly business reviews dive deeper into usage analytics, user behaviour trends, and strategic recommendations for your technology roadmap.</p>
-                        <p>At Terra Connect, we view our client relationships as <strong>long-term technology partnerships</strong>. We are not just a vendor who fixes bugs and walks away — we are a strategic partner invested in your success. Our team stays current with the latest technologies, frameworks, and best practices, proactively recommending improvements that keep your application competitive and your business growing.</p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0085', 'v1') ?>><?= tc_cms_content('process.support-updates.f0085', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0086', 'v1') ?>><?= tc_cms_content('process.support-updates.f0086', 'v1') ?></p>
+                        <p<?= tc_cms_attrs('process.support-updates.f0087', 'v1') ?>><?= tc_cms_content('process.support-updates.f0087', 'v1') ?></p>
                     </div>
                     <ul class="feature-list">
-                        <li><strong>Monthly Performance Reports</strong> — comprehensive summaries of uptime, response times, error rates, and user traffic patterns delivered to your inbox.</li>
-                        <li><strong>User Analytics Insights</strong> — analysis of user behaviour, popular features, drop-off points, and conversion funnels to guide product decisions.</li>
-                        <li><strong>Quarterly Business Reviews</strong> — strategic sessions where we review progress, discuss priorities, and plan the technology roadmap for the coming quarter.</li>
-                        <li><strong>Technology Roadmap Planning</strong> — proactive recommendations for framework upgrades, architecture improvements, and new capabilities aligned with your goals.</li>
-                        <li><strong>Dedicated Account Management</strong> — a consistent point of contact who understands your business deeply and ensures your needs are always met.</li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0088', 'v1') ?>><?= tc_cms_content('process.support-updates.f0088', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0089', 'v1') ?>><?= tc_cms_content('process.support-updates.f0089', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0090', 'v1') ?>><?= tc_cms_content('process.support-updates.f0090', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0091', 'v1') ?>><?= tc_cms_content('process.support-updates.f0091', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0092', 'v1') ?>><?= tc_cms_content('process.support-updates.f0092', 'v1') ?></li>
                     </ul>
                     <div class="highlight-box">
-                        <h3>A Partnership Built to Last</h3>
-                        <p>We invest in understanding your business as deeply as we understand your code. Our long-term clients benefit from a team that knows their application inside and out, delivering faster resolutions and smarter recommendations year after year.</p>
+                        <h3<?= tc_cms_attrs('process.support-updates.f0093', 'v1') ?>><?= tc_cms_content('process.support-updates.f0093', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('process.support-updates.f0094', 'v1') ?>><?= tc_cms_content('process.support-updates.f0094', 'v1') ?></p>
                     </div>
                 </section>
 
                 <section class="content-section cta-section inline-style-1">
-                    <h2>Keep Your Software at Its Best</h2>
-                    <p>Partner with Terra Connect for ongoing software maintenance and support that keeps your application secure, fast, and evolving. Let us handle the technology so you can focus on growing your business.</p>
+                    <h2<?= tc_cms_attrs('process.support-updates.f0095', 'v1') ?>><?= tc_cms_content('process.support-updates.f0095', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('process.support-updates.f0096', 'v1') ?>><?= tc_cms_content('process.support-updates.f0096', 'v1') ?></p>
                     
                 </section>
 
@@ -254,6 +255,6 @@
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

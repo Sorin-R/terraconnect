@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('cookie-policy'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -11,9 +12,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
-    <title>Cookie Policy — Terra Connect Ltd</title>
+    <title<?= tc_cms_attrs('cookie-policy.f0001', 'v1') ?>><?= tc_cms_content('cookie-policy.f0001', 'v1') ?></title>
     <meta name="description"
-        content="Cookie Policy for Terra Connect Ltd. Learn about the cookies we use, their purpose, and how to manage your cookie preferences under PECR and UK GDPR." />
+        content="<?= tc_cms_attribute('cookie-policy.f0002') ?>" <?= tc_cms_bindings(['content' => 'cookie-policy.f0002']) ?>/>
 
     <!-- Canonical / Hreflang -->
     <link rel="canonical" href="https://terraconnect.co.uk/cookie-policy/" />
@@ -23,12 +24,12 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/cookie-policy/" />
-    <meta property="og:title" content="Cookie Policy — Terra Connect Ltd" />
-    <meta property="og:description" content="Cookie Policy for Terra Connect Ltd." />
+    <meta property="og:title" content="<?= tc_cms_attribute('cookie-policy.f0003') ?>" <?= tc_cms_bindings(['content' => 'cookie-policy.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('cookie-policy.f0004') ?>" <?= tc_cms_bindings(['content' => 'cookie-policy.f0004']) ?>/>
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Cookie Policy — Terra Connect Ltd" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('cookie-policy.f0005') ?>" <?= tc_cms_bindings(['content' => 'cookie-policy.f0005']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -41,10 +42,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/cookie-policy.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/cookie-policy.min.css?v=20261206-editor-1" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -58,134 +59,133 @@ media="print" onload="this.media='all'" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('cookie-policy.f0006') ?>"<?= tc_cms_attrs('cookie-policy.f0007', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0006']) ?>><?= tc_cms_content('cookie-policy.f0007', 'v1') ?></a>
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
     <main id="main">
         <div class="content-section inline-style-1">
-            <h1 class="inline-style-2">Cookie Policy</h1>
-            <p class="inline-style-3"><strong>Last Updated:</strong> April 2026</p>
+            <h1 class="inline-style-2"<?= tc_cms_attrs('cookie-policy.f0008', 'v1') ?>><?= tc_cms_content('cookie-policy.f0008', 'v1') ?></h1>
+            <p class="inline-style-3"<?= tc_cms_attrs('cookie-policy.f0009', 'v1') ?>><?= tc_cms_content('cookie-policy.f0009', 'v1') ?></p>
 
             <!-- 1. About This Policy -->
-            <h2 class="inline-style-4">1. About This Policy</h2>
-            <p>This Cookie Policy explains how Terra Connect Ltd (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) uses cookies and similar technologies on <a href="https://terraconnect.co.uk" class="inline-style-5">terraconnect.co.uk</a>. It should be read alongside our <a href="/privacy-policy/" class="inline-style-5">Privacy Policy</a>.</p>
-            <p class="inline-style-6">This policy complies with the <strong>Privacy and Electronic Communications Regulations 2003 (PECR)</strong> and the <strong>UK General Data Protection Regulation (UK GDPR)</strong>.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0010', 'v1') ?>><?= tc_cms_content('cookie-policy.f0010', 'v1') ?></h2>
+            <p><span<?= tc_cms_attrs('cookie-policy.f0011', 'v1') ?>><?= tc_cms_content('cookie-policy.f0011', 'v1') ?></span><a href="<?= tc_cms_attribute('cookie-policy.f0012') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0013', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0012']) ?>><?= tc_cms_content('cookie-policy.f0013', 'v1') ?></a><span<?= tc_cms_attrs('cookie-policy.f0014', 'v1') ?>><?= tc_cms_content('cookie-policy.f0014', 'v1') ?></span><a href="<?= tc_cms_attribute('cookie-policy.f0015') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0016', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0015']) ?>><?= tc_cms_content('cookie-policy.f0016', 'v1') ?></a>.</p>
+            <p class="inline-style-6"<?= tc_cms_attrs('cookie-policy.f0017', 'v1') ?>><?= tc_cms_content('cookie-policy.f0017', 'v1') ?></p>
 
             <!-- 2. What Are Cookies -->
-            <h2 class="inline-style-4">2. What Are Cookies?</h2>
-            <p>Cookies are small text files placed on your browser or device when you visit a website. They help websites remember information about your visit, such as your preferences and consent choices. Cookies may be set by the website you are visiting (&ldquo;first-party cookies&rdquo;) or by third-party services operating on that website (&ldquo;third-party cookies&rdquo;).</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0018', 'v1') ?>><?= tc_cms_content('cookie-policy.f0018', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0019', 'v1') ?>><?= tc_cms_content('cookie-policy.f0019', 'v1') ?></p>
 
             <!-- 3. How We Use Cookies -->
-            <h2 class="inline-style-4">3. How We Use Cookies</h2>
-            <p>We categorise cookies into two groups:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0020', 'v1') ?>><?= tc_cms_content('cookie-policy.f0020', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0021', 'v1') ?>><?= tc_cms_content('cookie-policy.f0021', 'v1') ?></p>
 
-            <h3 class="inline-style-7">a) Strictly Necessary (Essential) Cookies</h3>
-            <p>These cookies are required for our website to function. They are exempt from consent under PECR Regulation 6(4) because they are strictly necessary for a service you have requested. <strong>They cannot be switched off.</strong></p>
+            <h3 class="inline-style-7"<?= tc_cms_attrs('cookie-policy.f0022', 'v1') ?>><?= tc_cms_content('cookie-policy.f0022', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('cookie-policy.f0023', 'v1') ?>><?= tc_cms_content('cookie-policy.f0023', 'v1') ?></p>
             <table class="cookie-table">
                 <thead>
-                    <tr><th>Cookie Name</th><th>Provider</th><th>Purpose</th><th>Type</th><th>Duration</th></tr>
+                    <tr><th<?= tc_cms_attrs('cookie-policy.f0024', 'v1') ?>><?= tc_cms_content('cookie-policy.f0024', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0025', 'v1') ?>><?= tc_cms_content('cookie-policy.f0025', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0026', 'v1') ?>><?= tc_cms_content('cookie-policy.f0026', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0027', 'v1') ?>><?= tc_cms_content('cookie-policy.f0027', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0028', 'v1') ?>><?= tc_cms_content('cookie-policy.f0028', 'v1') ?></th></tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>tc_cookie_consent</td>
-                        <td>Terra Connect (first-party)</td>
-                        <td>Records whether you have accepted or declined non-essential cookies, so the consent banner is not shown again</td>
-                        <td>HTTP cookie</td>
-                        <td>1 year</td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0029', 'v1') ?>><?= tc_cms_content('cookie-policy.f0029', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0030', 'v1') ?>><?= tc_cms_content('cookie-policy.f0030', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0031', 'v1') ?>><?= tc_cms_content('cookie-policy.f0031', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0032', 'v1') ?>><?= tc_cms_content('cookie-policy.f0032', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0033', 'v1') ?>><?= tc_cms_content('cookie-policy.f0033', 'v1') ?></td>
                     </tr>
                 </tbody>
             </table>
 
-            <h3 class="inline-style-7">b) Analytics Cookies (Non-Essential &mdash; Consent Required)</h3>
-            <p>These cookies help us understand how visitors interact with our website by collecting aggregated, anonymised data. <strong>They are blocked by default and only activated after you click &ldquo;Accept&rdquo; on our cookie consent banner.</strong> If you decline, these cookies are never set and any previously stored analytics data is deleted from your browser.</p>
+            <h3 class="inline-style-7"<?= tc_cms_attrs('cookie-policy.f0034', 'v1') ?>><?= tc_cms_content('cookie-policy.f0034', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('cookie-policy.f0035', 'v1') ?>><?= tc_cms_content('cookie-policy.f0035', 'v1') ?></p>
             <table class="cookie-table">
                 <thead>
-                    <tr><th>Cookie Name</th><th>Provider</th><th>Purpose</th><th>Type</th><th>Duration</th></tr>
+                    <tr><th<?= tc_cms_attrs('cookie-policy.f0036', 'v1') ?>><?= tc_cms_content('cookie-policy.f0036', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0037', 'v1') ?>><?= tc_cms_content('cookie-policy.f0037', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0038', 'v1') ?>><?= tc_cms_content('cookie-policy.f0038', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0039', 'v1') ?>><?= tc_cms_content('cookie-policy.f0039', 'v1') ?></th><th<?= tc_cms_attrs('cookie-policy.f0040', 'v1') ?>><?= tc_cms_content('cookie-policy.f0040', 'v1') ?></th></tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>_ga</td>
-                        <td>Google Analytics (third-party)</td>
-                        <td>Assigns a randomly generated unique identifier to distinguish individual visitors. IP addresses are anonymised (<code>anonymize_ip: true</code>). Ad-personalisation signals are disabled.</td>
-                        <td>HTTP cookie</td>
-                        <td>2 years</td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0041', 'v1') ?>><?= tc_cms_content('cookie-policy.f0041', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0042', 'v1') ?>><?= tc_cms_content('cookie-policy.f0042', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0043', 'v1') ?>><?= tc_cms_content('cookie-policy.f0043', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0044', 'v1') ?>><?= tc_cms_content('cookie-policy.f0044', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0045', 'v1') ?>><?= tc_cms_content('cookie-policy.f0045', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td>_ga_G-2REQR762M8</td>
-                        <td>Google Analytics (third-party)</td>
-                        <td>Maintains session state so we can understand which pages were viewed in a single visit</td>
-                        <td>HTTP cookie</td>
-                        <td>2 years</td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0046', 'v1') ?>><?= tc_cms_content('cookie-policy.f0046', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0047', 'v1') ?>><?= tc_cms_content('cookie-policy.f0047', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0048', 'v1') ?>><?= tc_cms_content('cookie-policy.f0048', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0049', 'v1') ?>><?= tc_cms_content('cookie-policy.f0049', 'v1') ?></td>
+                        <td<?= tc_cms_attrs('cookie-policy.f0050', 'v1') ?>><?= tc_cms_content('cookie-policy.f0050', 'v1') ?></td>
                     </tr>
                 </tbody>
             </table>
-            <p class="inline-style-6"><strong>We do not use</strong> any marketing cookies, social-media tracking cookies, or advertising cookies on this website.</p>
+            <p class="inline-style-6"<?= tc_cms_attrs('cookie-policy.f0051', 'v1') ?>><?= tc_cms_content('cookie-policy.f0051', 'v1') ?></p>
 
             <!-- 4. Consent Mechanism -->
-            <h2 class="inline-style-4">4. How We Obtain Your Consent</h2>
-            <p>In compliance with <strong>PECR Regulation 6</strong> and <strong>UK GDPR Article 6(1)(a)</strong>, we operate the following consent mechanism:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0052', 'v1') ?>><?= tc_cms_content('cookie-policy.f0052', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0053', 'v1') ?>><?= tc_cms_content('cookie-policy.f0053', 'v1') ?></p>
             <ol class="inline-style-8">
-                <li class="inline-style-9"><strong>Default state:</strong> When you first visit our website, all non-essential (analytics) cookies are <strong>blocked</strong>. The Google Analytics script is not loaded until you consent.</li>
-                <li class="inline-style-9"><strong>Cookie banner:</strong> A clearly visible banner is displayed, explaining our use of cookies and providing two equal options: <strong>&ldquo;Accept&rdquo;</strong> and <strong>&ldquo;Decline&rdquo;</strong>.</li>
-                <li class="inline-style-9"><strong>Accept:</strong> If you click Accept, analytics cookies are activated and the Google Analytics script is loaded. Your consent choice is stored in the <code>tc_cookie_consent</code> cookie for 1 year.</li>
-                <li class="inline-style-9"><strong>Decline:</strong> If you click Decline, no analytics cookies are set, any existing analytics cookies and related local/session storage entries are actively deleted, and the Google Analytics tracking ID is disabled. Your decline choice is stored in the <code>tc_cookie_consent</code> cookie.</li>
-                <li class="inline-style-9"><strong>No action:</strong> If you do not interact with the banner, no non-essential cookies are set. The banner remains visible on subsequent page loads.</li>
+                <li class="inline-style-9"<?= tc_cms_attrs('cookie-policy.f0054', 'v1') ?>><?= tc_cms_content('cookie-policy.f0054', 'v1') ?></li>
+                <li class="inline-style-9"<?= tc_cms_attrs('cookie-policy.f0055', 'v1') ?>><?= tc_cms_content('cookie-policy.f0055', 'v1') ?></li>
+                <li class="inline-style-9"<?= tc_cms_attrs('cookie-policy.f0056', 'v1') ?>><?= tc_cms_content('cookie-policy.f0056', 'v1') ?></li>
+                <li class="inline-style-9"<?= tc_cms_attrs('cookie-policy.f0057', 'v1') ?>><?= tc_cms_content('cookie-policy.f0057', 'v1') ?></li>
+                <li class="inline-style-9"<?= tc_cms_attrs('cookie-policy.f0058', 'v1') ?>><?= tc_cms_content('cookie-policy.f0058', 'v1') ?></li>
             </ol>
-            <p>This approach ensures consent is <strong>freely given, specific, informed, and unambiguous</strong>, as required by UK GDPR Recital 32.</p>
+            <p<?= tc_cms_attrs('cookie-policy.f0059', 'v1') ?>><?= tc_cms_content('cookie-policy.f0059', 'v1') ?></p>
 
             <!-- 5. Withdrawing Consent -->
-            <h2 class="inline-style-4">5. Withdrawing Your Consent</h2>
-            <p>Under UK GDPR, withdrawing consent must be <strong>as easy as giving it</strong>. You can change your cookie preferences at any time using any of these methods:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0060', 'v1') ?>><?= tc_cms_content('cookie-policy.f0060', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0061', 'v1') ?>><?= tc_cms_content('cookie-policy.f0061', 'v1') ?></p>
             <ul>
-                <li><strong>Clear your cookies:</strong> Delete the <code>tc_cookie_consent</code> cookie from your browser (see Section 6 below). When you next visit our site, the consent banner will reappear and analytics will be blocked until you make a new choice.</li>
-                <li><strong>Use your browser settings:</strong> Block third-party cookies or all cookies in your browser preferences.</li>
-                <li><strong>Contact us:</strong> Email <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-5">privacy@terraconnect.co.uk</a> and we will guide you through the process.</li>
+                <li<?= tc_cms_attrs('cookie-policy.f0062', 'v1') ?>><?= tc_cms_content('cookie-policy.f0062', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0063', 'v1') ?>><?= tc_cms_content('cookie-policy.f0063', 'v1') ?></li>
+                <li><strong<?= tc_cms_attrs('cookie-policy.f0064', 'v1') ?>><?= tc_cms_content('cookie-policy.f0064', 'v1') ?></strong><span<?= tc_cms_attrs('cookie-policy.f0065', 'v1') ?>><?= tc_cms_content('cookie-policy.f0065', 'v1') ?></span><a href="<?= tc_cms_attribute('cookie-policy.f0066') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0067', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0066']) ?>><?= tc_cms_content('cookie-policy.f0067', 'v1') ?></a><span<?= tc_cms_attrs('cookie-policy.f0068', 'v1') ?>><?= tc_cms_content('cookie-policy.f0068', 'v1') ?></span></li>
             </ul>
-            <p class="inline-style-6">When consent is withdrawn, we immediately stop collecting analytics data from your browser. Previously collected anonymised, aggregated data cannot be linked back to you and is retained as described in our <a href="/privacy-policy/" class="inline-style-5">Privacy Policy</a>.</p>
+            <p class="inline-style-6"><span<?= tc_cms_attrs('cookie-policy.f0069', 'v1') ?>><?= tc_cms_content('cookie-policy.f0069', 'v1') ?></span><a href="<?= tc_cms_attribute('cookie-policy.f0070') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0071', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0070']) ?>><?= tc_cms_content('cookie-policy.f0071', 'v1') ?></a>.</p>
 
             <!-- 6. Managing Cookies in Your Browser -->
-            <h2 class="inline-style-4">6. Managing Cookies in Your Browser</h2>
-            <p>Most browsers allow you to view, manage, and delete cookies. Here are instructions for the most common browsers:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0072', 'v1') ?>><?= tc_cms_content('cookie-policy.f0072', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0073', 'v1') ?>><?= tc_cms_content('cookie-policy.f0073', 'v1') ?></p>
             <ul>
-                <li><strong>Google Chrome:</strong> Settings &rarr; Privacy and Security &rarr; Cookies and other site data</li>
-                <li><strong>Mozilla Firefox:</strong> Preferences &rarr; Privacy &amp; Security &rarr; Cookies and Site Data</li>
-                <li><strong>Apple Safari:</strong> Preferences &rarr; Privacy &rarr; Manage Website Data</li>
-                <li><strong>Microsoft Edge:</strong> Settings &rarr; Privacy, search, and services &rarr; Clear browsing data</li>
+                <li<?= tc_cms_attrs('cookie-policy.f0074', 'v1') ?>><?= tc_cms_content('cookie-policy.f0074', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0075', 'v1') ?>><?= tc_cms_content('cookie-policy.f0075', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0076', 'v1') ?>><?= tc_cms_content('cookie-policy.f0076', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0077', 'v1') ?>><?= tc_cms_content('cookie-policy.f0077', 'v1') ?></li>
             </ul>
-            <p class="inline-style-10">Blocking all cookies (including essential ones) may affect the functionality of our website. We recommend only blocking non-essential cookies if you wish to limit tracking.</p>
+            <p class="inline-style-10"<?= tc_cms_attrs('cookie-policy.f0078', 'v1') ?>><?= tc_cms_content('cookie-policy.f0078', 'v1') ?></p>
 
             <!-- 7. Google Analytics Safeguards -->
-            <h2 class="inline-style-4">7. Google Analytics &mdash; Data Protection Safeguards</h2>
-            <p>Where you consent to analytics cookies, we apply the following safeguards:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0079', 'v1') ?>><?= tc_cms_content('cookie-policy.f0079', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0080', 'v1') ?>><?= tc_cms_content('cookie-policy.f0080', 'v1') ?></p>
             <ul>
-                <li><strong>IP Anonymisation:</strong> Your IP address is truncated before any data is stored or processed by Google (<code>anonymize_ip: true</code>)</li>
-                <li><strong>No Ad Personalisation:</strong> We have disabled Google Signals and ad-personalisation so your data is never used for advertising profiles (<code>allow_google_signals: false</code>, <code>allow_ad_personalization_signals: false</code>)</li>
-                <li><strong>Data Retention:</strong> Analytics data retention in our Google Analytics property is set to 14 months</li>
-                <li><strong>Data Processing Agreement:</strong> We operate under Google&rsquo;s Data Processing Amendment, which includes Standard Contractual Clauses and the UK International Data Transfer Addendum for transfers to Google servers outside the UK</li>
-                <li><strong>No Data Sharing:</strong> We do not share analytics data with any other party. We use it solely to understand website usage patterns in aggregate</li>
+                <li<?= tc_cms_attrs('cookie-policy.f0081', 'v1') ?>><?= tc_cms_content('cookie-policy.f0081', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0082', 'v1') ?>><?= tc_cms_content('cookie-policy.f0082', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0083', 'v1') ?>><?= tc_cms_content('cookie-policy.f0083', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0084', 'v1') ?>><?= tc_cms_content('cookie-policy.f0084', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cookie-policy.f0085', 'v1') ?>><?= tc_cms_content('cookie-policy.f0085', 'v1') ?></li>
             </ul>
 
             <!-- 8. Local & Session Storage -->
-            <h2 class="inline-style-4">8. Local Storage &amp; Session Storage</h2>
-            <p>In addition to cookies, web browsers provide &ldquo;local storage&rdquo; and &ldquo;session storage&rdquo; mechanisms. We use local storage only to store a backup of your cookie consent preference (key: <code>tc_cookie_consent</code>). If you decline analytics cookies, we actively clear all non-essential local storage and session storage entries.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0086', 'v1') ?>><?= tc_cms_content('cookie-policy.f0086', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0087', 'v1') ?>><?= tc_cms_content('cookie-policy.f0087', 'v1') ?></p>
 
             <!-- 9. Changes -->
-            <h2 class="inline-style-4">9. Changes to This Policy</h2>
-            <p>We may update this Cookie Policy from time to time. Changes will be posted on this page with an updated &ldquo;Last Updated&rdquo; date. If we introduce new categories of cookies or change how we use existing cookies, we will re-prompt for consent where required.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0088', 'v1') ?>><?= tc_cms_content('cookie-policy.f0088', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0089', 'v1') ?>><?= tc_cms_content('cookie-policy.f0089', 'v1') ?></p>
 
             <!-- 10. Contact -->
-            <h2 class="inline-style-4">10. Contact Us</h2>
-            <p>If you have questions about our use of cookies or wish to exercise your data rights, please contact us:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cookie-policy.f0090', 'v1') ?>><?= tc_cms_content('cookie-policy.f0090', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cookie-policy.f0091', 'v1') ?>><?= tc_cms_content('cookie-policy.f0091', 'v1') ?></p>
             <p class="inline-style-6">
-                <strong>Data Protection Contact:</strong> <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-5">privacy@terraconnect.co.uk</a><br />
-                <strong>General Enquiries:</strong> <a href="mailto:hello@terraconnect.co.uk" class="inline-style-5">hello@terraconnect.co.uk</a><br />
-                <strong>Website:</strong> <a href="/contacts/" class="inline-style-5">terraconnect.co.uk/contacts</a><br />
-                <strong>Company:</strong> Terra Connect Ltd (Company No. 12492304)<br />
-                <strong>Address:</strong> 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom
-            </p>
+                <strong<?= tc_cms_attrs('cookie-policy.f0092', 'v1') ?>><?= tc_cms_content('cookie-policy.f0092', 'v1') ?></strong> <a href="<?= tc_cms_attribute('cookie-policy.f0093') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0094', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0093']) ?>><?= tc_cms_content('cookie-policy.f0094', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('cookie-policy.f0095', 'v1') ?>><?= tc_cms_content('cookie-policy.f0095', 'v1') ?></strong> <a href="<?= tc_cms_attribute('cookie-policy.f0096') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0097', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0096']) ?>><?= tc_cms_content('cookie-policy.f0097', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('cookie-policy.f0098', 'v1') ?>><?= tc_cms_content('cookie-policy.f0098', 'v1') ?></strong> <a href="<?= tc_cms_attribute('cookie-policy.f0099') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0100', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0099']) ?>><?= tc_cms_content('cookie-policy.f0100', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('cookie-policy.f0101', 'v1') ?>><?= tc_cms_content('cookie-policy.f0101', 'v1') ?></strong><span<?= tc_cms_attrs('cookie-policy.f0102', 'v1') ?>><?= tc_cms_content('cookie-policy.f0102', 'v1') ?></span><br />
+                <strong<?= tc_cms_attrs('cookie-policy.f0103', 'v1') ?>><?= tc_cms_content('cookie-policy.f0103', 'v1') ?></strong><span<?= tc_cms_attrs('cookie-policy.f0104', 'v1') ?>><?= tc_cms_content('cookie-policy.f0104', 'v1') ?></span></p>
 
-            <p class="inline-style-11">For more information about your data rights, please see our <a href="/privacy-policy/" class="inline-style-5">Privacy Policy</a>. If you are unhappy with how we handle cookies, you may complain to the <a href="https://ico.org.uk/" rel="noopener noreferrer" target="_blank" class="inline-style-5">Information Commissioner&rsquo;s Office (ICO)</a>.</p>
+            <p class="inline-style-11"><span<?= tc_cms_attrs('cookie-policy.f0105', 'v1') ?>><?= tc_cms_content('cookie-policy.f0105', 'v1') ?></span><a href="<?= tc_cms_attribute('cookie-policy.f0106') ?>" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0107', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0106']) ?>><?= tc_cms_content('cookie-policy.f0107', 'v1') ?></a><span<?= tc_cms_attrs('cookie-policy.f0108', 'v1') ?>><?= tc_cms_content('cookie-policy.f0108', 'v1') ?></span><a href="<?= tc_cms_attribute('cookie-policy.f0109') ?>" rel="noopener noreferrer" target="_blank" class="inline-style-5"<?= tc_cms_attrs('cookie-policy.f0110', 'v1') ?><?= tc_cms_bindings(['href' => 'cookie-policy.f0109']) ?>><?= tc_cms_content('cookie-policy.f0110', 'v1') ?></a>.</p>
         </div>
     </main>
 
@@ -193,7 +193,7 @@ media="print" onload="this.media='all'" />
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 
 </html>

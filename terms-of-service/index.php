@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('terms-of-service'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -11,9 +12,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
-    <title>Terms of Service — Terra Connect Ltd</title>
+    <title<?= tc_cms_attrs('terms-of-service.f0001', 'v1') ?>><?= tc_cms_content('terms-of-service.f0001', 'v1') ?></title>
     <meta name="description"
-        content="Terms of Service for Terra Connect Ltd. Read the terms and conditions governing your use of our website and services, including data protection provisions." />
+        content="<?= tc_cms_attribute('terms-of-service.f0002') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0002']) ?>/>
 
     <!-- Canonical / Hreflang -->
     <link rel="canonical" href="https://terraconnect.co.uk/terms-of-service/" />
@@ -23,12 +24,12 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/terms-of-service/" />
-    <meta property="og:title" content="Terms of Service — Terra Connect Ltd" />
-    <meta property="og:description" content="Terms of Service for Terra Connect Ltd." />
+    <meta property="og:title" content="<?= tc_cms_attribute('terms-of-service.f0003') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('terms-of-service.f0004') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0004']) ?>/>
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Terms of Service — Terra Connect Ltd" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('terms-of-service.f0005') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0005']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -41,10 +42,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/terms-of-service.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/pages/terms-of-service.min.css?v=20261206-editor-1" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -58,132 +59,131 @@ media="print" onload="this.media='all'" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('terms-of-service.f0006') ?>"<?= tc_cms_attrs('terms-of-service.f0007', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0006']) ?>><?= tc_cms_content('terms-of-service.f0007', 'v1') ?></a>
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
     <main id="main">
         <div class="content-section inline-style-1">
-            <h1 class="inline-style-2">Terms of Service</h1>
-            <p class="inline-style-3"><strong>Effective Date:</strong> April 2026</p>
+            <h1 class="inline-style-2"<?= tc_cms_attrs('terms-of-service.f0008', 'v1') ?>><?= tc_cms_content('terms-of-service.f0008', 'v1') ?></h1>
+            <p class="inline-style-3"<?= tc_cms_attrs('terms-of-service.f0009', 'v1') ?>><?= tc_cms_content('terms-of-service.f0009', 'v1') ?></p>
 
             <!-- 1. Agreement to Terms -->
-            <h2 class="inline-style-4">1. Agreement to Terms</h2>
-            <p>By accessing and using the Terra Connect Ltd website (<a href="https://terraconnect.co.uk" class="inline-style-5">terraconnect.co.uk</a>), you accept and agree to be bound by these Terms of Service, our <a href="/privacy-policy/" class="inline-style-5">Privacy Policy</a>, and our <a href="/cookie-policy/" class="inline-style-5">Cookie Policy</a> (together, the &ldquo;Terms&rdquo;). If you do not agree to these Terms, please do not use our website.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0010', 'v1') ?>><?= tc_cms_content('terms-of-service.f0010', 'v1') ?></h2>
+            <p><span<?= tc_cms_attrs('terms-of-service.f0011', 'v1') ?>><?= tc_cms_content('terms-of-service.f0011', 'v1') ?></span><a href="<?= tc_cms_attribute('terms-of-service.f0012') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0013', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0012']) ?>><?= tc_cms_content('terms-of-service.f0013', 'v1') ?></a><span<?= tc_cms_attrs('terms-of-service.f0014', 'v1') ?>><?= tc_cms_content('terms-of-service.f0014', 'v1') ?></span><a href="<?= tc_cms_attribute('terms-of-service.f0015') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0016', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0015']) ?>><?= tc_cms_content('terms-of-service.f0016', 'v1') ?></a><span<?= tc_cms_attrs('terms-of-service.f0017', 'v1') ?>><?= tc_cms_content('terms-of-service.f0017', 'v1') ?></span><a href="<?= tc_cms_attribute('terms-of-service.f0018') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0019', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0018']) ?>><?= tc_cms_content('terms-of-service.f0019', 'v1') ?></a><span<?= tc_cms_attrs('terms-of-service.f0020', 'v1') ?>><?= tc_cms_content('terms-of-service.f0020', 'v1') ?></span></p>
 
             <!-- 2. About Us -->
-            <h2 class="inline-style-4">2. About Us</h2>
-            <p>Terra Connect Ltd is a company registered in England &amp; Wales (Company No. 12492304). Our registered office is at 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom. References to &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo; in these Terms refer to Terra Connect Ltd.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0021', 'v1') ?>><?= tc_cms_content('terms-of-service.f0021', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0022', 'v1') ?>><?= tc_cms_content('terms-of-service.f0022', 'v1') ?></p>
 
             <!-- 3. Use Licence -->
-            <h2 class="inline-style-4">3. Use Licence</h2>
-            <p>Permission is granted to temporarily view the materials on this website for personal, non-commercial use only. Under this licence you may not:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0023', 'v1') ?>><?= tc_cms_content('terms-of-service.f0023', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0024', 'v1') ?>><?= tc_cms_content('terms-of-service.f0024', 'v1') ?></p>
             <ul>
-                <li>Modify or copy the materials for commercial purposes</li>
-                <li>Attempt to decompile or reverse engineer any software on the website</li>
-                <li>Remove any copyright or proprietary notations from the materials</li>
-                <li>Transfer the materials to another person or mirror them on any other server</li>
-                <li>Use the website in any way that is unlawful, fraudulent, or harmful</li>
-                <li>Use automated systems (scrapers, bots) to access the website without our written permission</li>
+                <li<?= tc_cms_attrs('terms-of-service.f0025', 'v1') ?>><?= tc_cms_content('terms-of-service.f0025', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0026', 'v1') ?>><?= tc_cms_content('terms-of-service.f0026', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0027', 'v1') ?>><?= tc_cms_content('terms-of-service.f0027', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0028', 'v1') ?>><?= tc_cms_content('terms-of-service.f0028', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0029', 'v1') ?>><?= tc_cms_content('terms-of-service.f0029', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0030', 'v1') ?>><?= tc_cms_content('terms-of-service.f0030', 'v1') ?></li>
             </ul>
-            <p class="inline-style-6">This licence terminates automatically if you violate any of these restrictions. Upon termination, you must destroy any downloaded materials in your possession.</p>
+            <p class="inline-style-6"<?= tc_cms_attrs('terms-of-service.f0031', 'v1') ?>><?= tc_cms_content('terms-of-service.f0031', 'v1') ?></p>
 
             <!-- 4. Services -->
-            <h2 class="inline-style-4">4. Services</h2>
-            <p>Terra Connect Ltd provides web development, mobile application development, AI automation, and related digital services. All service engagements are subject to separate written agreements or statements of work. The information on this website does not constitute a binding offer or contractual commitment.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0032', 'v1') ?>><?= tc_cms_content('terms-of-service.f0032', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0033', 'v1') ?>><?= tc_cms_content('terms-of-service.f0033', 'v1') ?></p>
 
             <!-- 5. Data Protection & Privacy -->
-            <h2 class="inline-style-4">5. Data Protection &amp; Privacy</h2>
-            <p>We take the protection of personal data seriously. Our processing of your personal data is governed by our <a href="/privacy-policy/" class="inline-style-5">Privacy Policy</a>, which forms part of these Terms and complies with:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0034', 'v1') ?>><?= tc_cms_content('terms-of-service.f0034', 'v1') ?></h2>
+            <p><span<?= tc_cms_attrs('terms-of-service.f0035', 'v1') ?>><?= tc_cms_content('terms-of-service.f0035', 'v1') ?></span><a href="<?= tc_cms_attribute('terms-of-service.f0036') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0037', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0036']) ?>><?= tc_cms_content('terms-of-service.f0037', 'v1') ?></a><span<?= tc_cms_attrs('terms-of-service.f0038', 'v1') ?>><?= tc_cms_content('terms-of-service.f0038', 'v1') ?></span></p>
             <ul>
-                <li>The <strong>UK General Data Protection Regulation (UK GDPR)</strong></li>
-                <li>The <strong>Data Protection Act 2018</strong></li>
-                <li>The <strong>Privacy and Electronic Communications Regulations 2003 (PECR)</strong></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0039', 'v1') ?>><?= tc_cms_content('terms-of-service.f0039', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0040', 'v1') ?>><?= tc_cms_content('terms-of-service.f0040', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0041', 'v1') ?>><?= tc_cms_content('terms-of-service.f0041', 'v1') ?></li>
             </ul>
-            <p class="inline-style-6">By using this website, you acknowledge that you have read and understood our Privacy Policy and Cookie Policy.</p>
+            <p class="inline-style-6"<?= tc_cms_attrs('terms-of-service.f0042', 'v1') ?>><?= tc_cms_content('terms-of-service.f0042', 'v1') ?></p>
 
-            <h3 class="inline-style-7">Service Client Data</h3>
-            <p>Where you engage Terra Connect Ltd for professional services (e.g. web development, app development, AI automation), any client data you provide will be handled in accordance with:</p>
+            <h3 class="inline-style-7"<?= tc_cms_attrs('terms-of-service.f0043', 'v1') ?>><?= tc_cms_content('terms-of-service.f0043', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('terms-of-service.f0044', 'v1') ?>><?= tc_cms_content('terms-of-service.f0044', 'v1') ?></p>
             <ul>
-                <li>A separate <strong>Data Processing Agreement (DPA)</strong> executed before work begins, as required by UK GDPR Article 28</li>
-                <li>Our role as a <strong>data processor</strong> acting on your instructions as the data controller</li>
-                <li>Strict confidentiality obligations, including access controls and encryption</li>
-                <li>Secure deletion or return of all client data upon project completion or contract termination, unless otherwise agreed in writing</li>
+                <li<?= tc_cms_attrs('terms-of-service.f0045', 'v1') ?>><?= tc_cms_content('terms-of-service.f0045', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0046', 'v1') ?>><?= tc_cms_content('terms-of-service.f0046', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0047', 'v1') ?>><?= tc_cms_content('terms-of-service.f0047', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0048', 'v1') ?>><?= tc_cms_content('terms-of-service.f0048', 'v1') ?></li>
             </ul>
 
             <!-- 6. Confidentiality -->
-            <h2 class="inline-style-4">6. Confidentiality</h2>
-            <p>Any non-public information shared by either party during the course of a service engagement shall be treated as confidential. Neither party shall disclose such information to third parties without the other party&rsquo;s prior written consent, except where required by law or court order.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0049', 'v1') ?>><?= tc_cms_content('terms-of-service.f0049', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0050', 'v1') ?>><?= tc_cms_content('terms-of-service.f0050', 'v1') ?></p>
 
             <!-- 7. Data Breach Notification -->
-            <h2 class="inline-style-4">7. Data Breach Notification</h2>
-            <p>In the event of a personal data breach affecting your data, we will:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0051', 'v1') ?>><?= tc_cms_content('terms-of-service.f0051', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0052', 'v1') ?>><?= tc_cms_content('terms-of-service.f0052', 'v1') ?></p>
             <ul>
-                <li>Notify the <strong>Information Commissioner&rsquo;s Office (ICO)</strong> within 72 hours where the breach poses a risk to individuals&rsquo; rights and freedoms (UK GDPR Article 33)</li>
-                <li>Notify affected individuals without undue delay where the breach is likely to result in a high risk to their rights and freedoms (UK GDPR Article 34)</li>
-                <li>For service clients: notify you as data controller without undue delay upon becoming aware of the breach, as specified in our Data Processing Agreement</li>
-                <li>Document all breaches and the remedial actions taken</li>
+                <li<?= tc_cms_attrs('terms-of-service.f0053', 'v1') ?>><?= tc_cms_content('terms-of-service.f0053', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0054', 'v1') ?>><?= tc_cms_content('terms-of-service.f0054', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0055', 'v1') ?>><?= tc_cms_content('terms-of-service.f0055', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0056', 'v1') ?>><?= tc_cms_content('terms-of-service.f0056', 'v1') ?></li>
             </ul>
 
             <!-- 8. Intellectual Property -->
-            <h2 class="inline-style-4">8. Intellectual Property</h2>
-            <p>All content, trademarks, logos, designs, and intellectual property displayed on this website are the property of Terra Connect Ltd unless otherwise stated. Unauthorised use of any content may violate copyright, trademark, and other applicable laws.</p>
-            <p class="inline-style-6">For service engagements, intellectual property ownership and licensing terms are defined in the separate service agreement or statement of work.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0057', 'v1') ?>><?= tc_cms_content('terms-of-service.f0057', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0058', 'v1') ?>><?= tc_cms_content('terms-of-service.f0058', 'v1') ?></p>
+            <p class="inline-style-6"<?= tc_cms_attrs('terms-of-service.f0059', 'v1') ?>><?= tc_cms_content('terms-of-service.f0059', 'v1') ?></p>
 
             <!-- 9. Disclaimer -->
-            <h2 class="inline-style-4">9. Disclaimer</h2>
-            <p>The materials on this website are provided on an &lsquo;as is&rsquo; basis. Terra Connect Ltd makes no warranties, expressed or implied, and hereby disclaims all other warranties including, without limitation, implied warranties of merchantability, fitness for a particular purpose, or non-infringement of intellectual property.</p>
-            <p class="inline-style-6">Nothing in these Terms excludes or limits our liability for death or personal injury caused by our negligence, fraud or fraudulent misrepresentation, or any other liability that cannot be excluded or limited under English law.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0060', 'v1') ?>><?= tc_cms_content('terms-of-service.f0060', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0061', 'v1') ?>><?= tc_cms_content('terms-of-service.f0061', 'v1') ?></p>
+            <p class="inline-style-6"<?= tc_cms_attrs('terms-of-service.f0062', 'v1') ?>><?= tc_cms_content('terms-of-service.f0062', 'v1') ?></p>
 
             <!-- 10. Limitations of Liability -->
-            <h2 class="inline-style-4">10. Limitations of Liability</h2>
-            <p>To the fullest extent permitted by law, Terra Connect Ltd shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits, revenue, data, or business opportunity arising out of or in connection with your use of this website.</p>
-            <p class="inline-style-6">This limitation does not apply to:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0063', 'v1') ?>><?= tc_cms_content('terms-of-service.f0063', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0064', 'v1') ?>><?= tc_cms_content('terms-of-service.f0064', 'v1') ?></p>
+            <p class="inline-style-6"<?= tc_cms_attrs('terms-of-service.f0065', 'v1') ?>><?= tc_cms_content('terms-of-service.f0065', 'v1') ?></p>
             <ul>
-                <li>Liability for death or personal injury caused by negligence</li>
-                <li>Liability for fraud or fraudulent misrepresentation</li>
-                <li>Any other liability that cannot be excluded or limited under the laws of England and Wales</li>
+                <li<?= tc_cms_attrs('terms-of-service.f0066', 'v1') ?>><?= tc_cms_content('terms-of-service.f0066', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0067', 'v1') ?>><?= tc_cms_content('terms-of-service.f0067', 'v1') ?></li>
+                <li<?= tc_cms_attrs('terms-of-service.f0068', 'v1') ?>><?= tc_cms_content('terms-of-service.f0068', 'v1') ?></li>
             </ul>
 
             <!-- 11. Accuracy of Materials -->
-            <h2 class="inline-style-4">11. Accuracy of Materials</h2>
-            <p>The materials on this website may include technical, typographical, or photographic errors. Terra Connect Ltd does not warrant that the materials are accurate, complete, or current. We may update materials at any time without notice.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0069', 'v1') ?>><?= tc_cms_content('terms-of-service.f0069', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0070', 'v1') ?>><?= tc_cms_content('terms-of-service.f0070', 'v1') ?></p>
 
             <!-- 12. External Links -->
-            <h2 class="inline-style-4">12. External Links</h2>
-            <p>Our website may contain links to third-party websites. We have not reviewed all linked sites and are not responsible for the content, privacy practices, or data protection policies of any external site. The inclusion of a link does not imply endorsement. Use of any linked website is at your own risk.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0071', 'v1') ?>><?= tc_cms_content('terms-of-service.f0071', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0072', 'v1') ?>><?= tc_cms_content('terms-of-service.f0072', 'v1') ?></p>
 
             <!-- 13. Indemnification -->
-            <h2 class="inline-style-4">13. Indemnification</h2>
-            <p>You agree to indemnify and hold harmless Terra Connect Ltd, its directors, employees, and agents from and against any claims, liabilities, damages, losses, or expenses arising out of your breach of these Terms or your misuse of our website.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0073', 'v1') ?>><?= tc_cms_content('terms-of-service.f0073', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0074', 'v1') ?>><?= tc_cms_content('terms-of-service.f0074', 'v1') ?></p>
 
             <!-- 14. Modifications -->
-            <h2 class="inline-style-4">14. Modifications</h2>
-            <p>Terra Connect Ltd may revise these Terms of Service at any time. When we make material changes, we will update the &ldquo;Effective Date&rdquo; at the top of this page. Continued use of the website after changes are posted constitutes acceptance of the revised Terms. We encourage you to review this page periodically.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0075', 'v1') ?>><?= tc_cms_content('terms-of-service.f0075', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0076', 'v1') ?>><?= tc_cms_content('terms-of-service.f0076', 'v1') ?></p>
 
             <!-- 15. Severability -->
-            <h2 class="inline-style-4">15. Severability</h2>
-            <p>If any provision of these Terms is found to be unlawful, void, or unenforceable, that provision shall be deemed severable and shall not affect the validity and enforceability of the remaining provisions.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0077', 'v1') ?>><?= tc_cms_content('terms-of-service.f0077', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0078', 'v1') ?>><?= tc_cms_content('terms-of-service.f0078', 'v1') ?></p>
 
             <!-- 16. Entire Agreement -->
-            <h2 class="inline-style-4">16. Entire Agreement</h2>
-            <p>These Terms, together with our Privacy Policy and Cookie Policy, constitute the entire agreement between you and Terra Connect Ltd regarding your use of this website. For service engagements, separate service agreements shall prevail to the extent of any conflict with these Terms.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0079', 'v1') ?>><?= tc_cms_content('terms-of-service.f0079', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0080', 'v1') ?>><?= tc_cms_content('terms-of-service.f0080', 'v1') ?></p>
 
             <!-- 17. Governing Law & Jurisdiction -->
-            <h2 class="inline-style-4">17. Governing Law &amp; Jurisdiction</h2>
-            <p>These Terms are governed by and construed in accordance with the laws of England and Wales. You irrevocably submit to the exclusive jurisdiction of the courts of England and Wales for any dispute arising out of or in connection with these Terms.</p>
-            <p class="inline-style-6">If you are a consumer, this clause does not affect any mandatory consumer protection rights you may have under your local law.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0081', 'v1') ?>><?= tc_cms_content('terms-of-service.f0081', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0082', 'v1') ?>><?= tc_cms_content('terms-of-service.f0082', 'v1') ?></p>
+            <p class="inline-style-6"<?= tc_cms_attrs('terms-of-service.f0083', 'v1') ?>><?= tc_cms_content('terms-of-service.f0083', 'v1') ?></p>
 
             <!-- 18. Contact -->
-            <h2 class="inline-style-4">18. Contact Us</h2>
-            <p>If you have any questions about these Terms of Service, please contact us:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('terms-of-service.f0084', 'v1') ?>><?= tc_cms_content('terms-of-service.f0084', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('terms-of-service.f0085', 'v1') ?>><?= tc_cms_content('terms-of-service.f0085', 'v1') ?></p>
             <p class="inline-style-6">
-                <strong>Email:</strong> <a href="mailto:hello@terraconnect.co.uk" class="inline-style-5">hello@terraconnect.co.uk</a><br />
-                <strong>Data Protection:</strong> <a href="mailto:privacy@terraconnect.co.uk" class="inline-style-5">privacy@terraconnect.co.uk</a><br />
-                <strong>Website:</strong> <a href="/contacts/" class="inline-style-5">terraconnect.co.uk/contacts</a><br />
-                <strong>Company:</strong> Terra Connect Ltd (Company No. 12492304)<br />
-                <strong>Address:</strong> 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom
-            </p>
+                <strong<?= tc_cms_attrs('terms-of-service.f0086', 'v1') ?>><?= tc_cms_content('terms-of-service.f0086', 'v1') ?></strong> <a href="<?= tc_cms_attribute('terms-of-service.f0087') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0088', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0087']) ?>><?= tc_cms_content('terms-of-service.f0088', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('terms-of-service.f0089', 'v1') ?>><?= tc_cms_content('terms-of-service.f0089', 'v1') ?></strong> <a href="<?= tc_cms_attribute('terms-of-service.f0090') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0091', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0090']) ?>><?= tc_cms_content('terms-of-service.f0091', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('terms-of-service.f0092', 'v1') ?>><?= tc_cms_content('terms-of-service.f0092', 'v1') ?></strong> <a href="<?= tc_cms_attribute('terms-of-service.f0093') ?>" class="inline-style-5"<?= tc_cms_attrs('terms-of-service.f0094', 'v1') ?><?= tc_cms_bindings(['href' => 'terms-of-service.f0093']) ?>><?= tc_cms_content('terms-of-service.f0094', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('terms-of-service.f0095', 'v1') ?>><?= tc_cms_content('terms-of-service.f0095', 'v1') ?></strong><span<?= tc_cms_attrs('terms-of-service.f0096', 'v1') ?>><?= tc_cms_content('terms-of-service.f0096', 'v1') ?></span><br />
+                <strong<?= tc_cms_attrs('terms-of-service.f0097', 'v1') ?>><?= tc_cms_content('terms-of-service.f0097', 'v1') ?></strong><span<?= tc_cms_attrs('terms-of-service.f0098', 'v1') ?>><?= tc_cms_content('terms-of-service.f0098', 'v1') ?></span></p>
         </div>
     </main>
 
@@ -191,7 +191,7 @@ media="print" onload="this.media='all'" />
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 
 </html>

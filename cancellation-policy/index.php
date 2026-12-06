@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('cancellation-policy'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -6,15 +7,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <title>Cancellation &amp; Right to Withdraw Policy — Terra Connect Ltd</title>
-    <meta name="description" content="Cancellation and Right to Withdraw Policy for Terra Connect Ltd. Learn about your 14-day cancellation rights under the Consumer Contracts Regulations 2013." />
+    <title<?= tc_cms_attrs('cancellation-policy.f0001', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0001', 'v1') ?></title>
+    <meta name="description" content="<?= tc_cms_attribute('cancellation-policy.f0002') ?>" <?= tc_cms_bindings(['content' => 'cancellation-policy.f0002']) ?>/>
     <link rel="canonical" href="https://terraconnect.co.uk/cancellation-policy/" />
     <link rel="alternate" hreflang="en-gb" href="https://terraconnect.co.uk/cancellation-policy/" />
     <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/cancellation-policy/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/cancellation-policy/" />
-    <meta property="og:title" content="Cancellation Policy — Terra Connect Ltd" />
-    <meta property="og:description" content="Cancellation and Right to Withdraw Policy for Terra Connect Ltd." />
+    <meta property="og:title" content="<?= tc_cms_attribute('cancellation-policy.f0003') ?>" <?= tc_cms_bindings(['content' => 'cancellation-policy.f0003']) ?>/>
+    <meta property="og:description" content="<?= tc_cms_attribute('cancellation-policy.f0004') ?>" <?= tc_cms_bindings(['content' => 'cancellation-policy.f0004']) ?>/>
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
@@ -22,111 +23,110 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261206-server-scenes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-server-scenes-2" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/cancellation-policy.min.css?v=20261206-server-scenes-2" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261206-editor-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/cancellation-policy.min.css?v=20261206-editor-1" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.chatwoot.com https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://app.chatwoot.com wss://app.chatwoot.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src https://app.chatwoot.com;" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('cancellation-policy.f0005') ?>"<?= tc_cms_attrs('cancellation-policy.f0006', 'v1') ?><?= tc_cms_bindings(['href' => 'cancellation-policy.f0005']) ?>><?= tc_cms_content('cancellation-policy.f0006', 'v1') ?></a>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
     <main id="main">
         <div class="content-section inline-style-1">
-            <h1 class="inline-style-2">Cancellation &amp; Right to Withdraw</h1>
-            <p class="inline-style-3"><strong>Last Updated:</strong> April 2026</p>
+            <h1 class="inline-style-2"<?= tc_cms_attrs('cancellation-policy.f0007', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0007', 'v1') ?></h1>
+            <p class="inline-style-3"<?= tc_cms_attrs('cancellation-policy.f0008', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0008', 'v1') ?></p>
 
-            <h2 class="inline-style-4">1. Overview</h2>
-            <p>This policy sets out your rights to cancel a service agreement with Terra Connect Ltd and the process for doing so. It applies to both <strong>consumer clients</strong> (individuals contracting outside a business context) and <strong>business clients</strong>. Statutory rights may differ between these groups as outlined below.</p>
-            <p class="inline-style-5">This policy is issued in compliance with the <strong>Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013</strong> and the <strong>Consumer Rights Act 2015</strong>.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cancellation-policy.f0009', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0009', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cancellation-policy.f0010', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0010', 'v1') ?></p>
+            <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0011', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0011', 'v1') ?></p>
 
-            <h2 class="inline-style-4">2. Consumer Clients &mdash; Statutory Right to Cancel</h2>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cancellation-policy.f0012', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0012', 'v1') ?></h2>
             <div class="highlight-box">
-                <p><strong>If you are a consumer</strong> (an individual acting outside the course of a business), you have a statutory right to cancel your contract with us within <strong>14 calendar days</strong> of the date the contract is formed, without giving any reason.</p>
+                <p<?= tc_cms_attrs('cancellation-policy.f0013', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0013', 'v1') ?></p>
             </div>
 
-            <h3 class="inline-style-6">a) How to Cancel</h3>
-            <p>To exercise your right to cancel, you must inform us of your decision before the 14-day period expires by:</p>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('cancellation-policy.f0014', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0014', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('cancellation-policy.f0015', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0015', 'v1') ?></p>
             <ul>
-                <li><strong>Email:</strong> <a href="mailto:hello@terraconnect.co.uk" class="inline-style-7">hello@terraconnect.co.uk</a> with the subject line &ldquo;Notice of Cancellation&rdquo;</li>
-                <li><strong>Post:</strong> Terra Connect Ltd, 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom</li>
-                <li><strong>Online:</strong> Via our <a href="/contacts/" class="inline-style-7">contact form</a></li>
+                <li><strong<?= tc_cms_attrs('cancellation-policy.f0016', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0016', 'v1') ?></strong> <a href="<?= tc_cms_attribute('cancellation-policy.f0017') ?>" class="inline-style-7"<?= tc_cms_attrs('cancellation-policy.f0018', 'v1') ?><?= tc_cms_bindings(['href' => 'cancellation-policy.f0017']) ?>><?= tc_cms_content('cancellation-policy.f0018', 'v1') ?></a><span<?= tc_cms_attrs('cancellation-policy.f0019', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0019', 'v1') ?></span></li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0020', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0020', 'v1') ?></li>
+                <li><strong<?= tc_cms_attrs('cancellation-policy.f0021', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0021', 'v1') ?></strong><span<?= tc_cms_attrs('cancellation-policy.f0022', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0022', 'v1') ?></span><a href="<?= tc_cms_attribute('cancellation-policy.f0023') ?>" class="inline-style-7"<?= tc_cms_attrs('cancellation-policy.f0024', 'v1') ?><?= tc_cms_bindings(['href' => 'cancellation-policy.f0023']) ?>><?= tc_cms_content('cancellation-policy.f0024', 'v1') ?></a></li>
             </ul>
-            <p class="inline-style-5">You may use the model cancellation form below, but this is not obligatory.</p>
+            <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0025', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0025', 'v1') ?></p>
 
-            <h3 class="inline-style-6">b) Model Cancellation Form</h3>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('cancellation-policy.f0026', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0026', 'v1') ?></h3>
             <div class="inline-style-8">
-                <p><em>To Terra Connect Ltd, 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom &mdash; hello@terraconnect.co.uk</em></p>
-                <p class="inline-style-5"><em>I/We [*] hereby give notice that I/We [*] cancel my/our [*] contract for the supply of the following service [*]:</em></p>
-                <p class="inline-style-5"><em>Ordered on [*]:</em></p>
-                <p class="inline-style-5"><em>Name of consumer(s):</em></p>
-                <p class="inline-style-5"><em>Address of consumer(s):</em></p>
-                <p class="inline-style-5"><em>Signature (if on paper):</em></p>
-                <p class="inline-style-5"><em>Date:</em></p>
-                <p class="inline-style-5"><em>[*] Delete as appropriate.</em></p>
+                <p<?= tc_cms_attrs('cancellation-policy.f0027', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0027', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0028', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0028', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0029', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0029', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0030', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0030', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0031', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0031', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0032', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0032', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0033', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0033', 'v1') ?></p>
+                <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0034', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0034', 'v1') ?></p>
             </div>
 
-            <h3 class="inline-style-6">c) Effect of Cancellation</h3>
-            <p>If you cancel within the 14-day period:</p>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('cancellation-policy.f0035', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0035', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('cancellation-policy.f0036', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0036', 'v1') ?></p>
             <ul>
-                <li>We will reimburse all payments received from you as soon as possible, and no later than <strong>14 days</strong> after the day we receive your cancellation notice</li>
-                <li>Reimbursement will be made using the same means of payment used for the initial transaction, unless you have expressly agreed otherwise</li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0037', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0037', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0038', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0038', 'v1') ?></li>
             </ul>
 
-            <h3 class="inline-style-6">d) Exceptions to the Right to Cancel</h3>
-            <p>The 14-day cancellation right does <strong>not apply</strong> where:</p>
+            <h3 class="inline-style-6"<?= tc_cms_attrs('cancellation-policy.f0039', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0039', 'v1') ?></h3>
+            <p<?= tc_cms_attrs('cancellation-policy.f0040', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0040', 'v1') ?></p>
             <ul>
-                <li>You have <strong>expressly requested</strong> that we begin providing the service within the 14-day cancellation period <strong>and</strong> the service has been fully performed &mdash; in this case, you lose the right to cancel once the service is complete</li>
-                <li>The service is <strong>fully bespoke</strong> (custom-built to your specifications) and work has commenced with your consent</li>
-                <li>You are contracting in the course of a business (business-to-business contracts are governed by Section 3 below)</li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0041', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0041', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0042', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0042', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0043', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0043', 'v1') ?></li>
             </ul>
-            <p class="inline-style-5">Where we begin work at your request during the cancellation period, you agree to pay a proportionate amount for work completed up to the point of cancellation.</p>
+            <p class="inline-style-5"<?= tc_cms_attrs('cancellation-policy.f0044', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0044', 'v1') ?></p>
 
-            <h2 class="inline-style-4">3. Business Clients &mdash; Contractual Cancellation</h2>
-            <p>Business clients do not benefit from the statutory 14-day cancellation right. Cancellation rights for business clients are governed by the terms of the individual service agreement or statement of work. The following general terms apply in the absence of a specific agreement:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cancellation-policy.f0045', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0045', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cancellation-policy.f0046', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0046', 'v1') ?></p>
             <table class="inline-style-9">
                 <thead>
                     <tr>
-                        <th class="inline-style-10">Notice Period</th>
-                        <th class="inline-style-10">Effect</th>
+                        <th class="inline-style-10"<?= tc_cms_attrs('cancellation-policy.f0047', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0047', 'v1') ?></th>
+                        <th class="inline-style-10"<?= tc_cms_attrs('cancellation-policy.f0048', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0048', 'v1') ?></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="inline-style-11">Before work commences</td>
-                        <td class="inline-style-11">Full refund of any deposit paid, minus reasonable administration costs</td>
+                        <td class="inline-style-11"<?= tc_cms_attrs('cancellation-policy.f0049', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0049', 'v1') ?></td>
+                        <td class="inline-style-11"<?= tc_cms_attrs('cancellation-policy.f0050', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0050', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td class="inline-style-11">After work commences (14+ days notice)</td>
-                        <td class="inline-style-11">Payment due for all work completed to date; unused balance refunded</td>
+                        <td class="inline-style-11"<?= tc_cms_attrs('cancellation-policy.f0051', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0051', 'v1') ?></td>
+                        <td class="inline-style-11"<?= tc_cms_attrs('cancellation-policy.f0052', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0052', 'v1') ?></td>
                     </tr>
                     <tr>
-                        <td class="inline-style-11">Immediate termination (for cause)</td>
-                        <td class="inline-style-11">Payment due for all work completed; no further liability to either party</td>
+                        <td class="inline-style-11"<?= tc_cms_attrs('cancellation-policy.f0053', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0053', 'v1') ?></td>
+                        <td class="inline-style-11"<?= tc_cms_attrs('cancellation-policy.f0054', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0054', 'v1') ?></td>
                     </tr>
                 </tbody>
             </table>
 
-            <h2 class="inline-style-4">4. Ongoing Subscriptions &amp; Retainers</h2>
-            <p>For ongoing maintenance, retainer, or subscription services:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cancellation-policy.f0055', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0055', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cancellation-policy.f0056', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0056', 'v1') ?></p>
             <ul>
-                <li>Either party may terminate with <strong>30 days&rsquo; written notice</strong> unless otherwise stated in the service agreement</li>
-                <li>Payments already made for a current billing period are non-refundable unless we are in material breach of contract</li>
-                <li>Any work in progress at the date of termination will be delivered to you in its current state</li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0057', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0057', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0058', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0058', 'v1') ?></li>
+                <li<?= tc_cms_attrs('cancellation-policy.f0059', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0059', 'v1') ?></li>
             </ul>
 
-            <h2 class="inline-style-4">5. Refund Process</h2>
-            <p>Approved refunds will be processed within <strong>14 calendar days</strong> of the cancellation being agreed. Refunds are issued via the original payment method. We reserve the right to deduct amounts owed for work already performed, materials purchased, or third-party costs incurred on your behalf.</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cancellation-policy.f0060', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0060', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cancellation-policy.f0061', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0061', 'v1') ?></p>
 
-            <h2 class="inline-style-4">6. Contact Us</h2>
-            <p>To cancel a service or for any questions about this policy, please contact us:</p>
+            <h2 class="inline-style-4"<?= tc_cms_attrs('cancellation-policy.f0062', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0062', 'v1') ?></h2>
+            <p<?= tc_cms_attrs('cancellation-policy.f0063', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0063', 'v1') ?></p>
             <p class="inline-style-5">
-                <strong>Email:</strong> <a href="mailto:hello@terraconnect.co.uk" class="inline-style-7">hello@terraconnect.co.uk</a><br />
-                <strong>Website:</strong> <a href="/contacts/" class="inline-style-7">terraconnect.co.uk/contacts</a><br />
-                <strong>Company:</strong> Terra Connect Ltd (Company No. 12492304)<br />
-                <strong>Address:</strong> 57 Tonbridge Drive, Basildon, SS15 6ND, United Kingdom
-            </p>
+                <strong<?= tc_cms_attrs('cancellation-policy.f0064', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0064', 'v1') ?></strong> <a href="<?= tc_cms_attribute('cancellation-policy.f0065') ?>" class="inline-style-7"<?= tc_cms_attrs('cancellation-policy.f0066', 'v1') ?><?= tc_cms_bindings(['href' => 'cancellation-policy.f0065']) ?>><?= tc_cms_content('cancellation-policy.f0066', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('cancellation-policy.f0067', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0067', 'v1') ?></strong> <a href="<?= tc_cms_attribute('cancellation-policy.f0068') ?>" class="inline-style-7"<?= tc_cms_attrs('cancellation-policy.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'cancellation-policy.f0068']) ?>><?= tc_cms_content('cancellation-policy.f0069', 'v1') ?></a><br />
+                <strong<?= tc_cms_attrs('cancellation-policy.f0070', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0070', 'v1') ?></strong><span<?= tc_cms_attrs('cancellation-policy.f0071', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0071', 'v1') ?></span><br />
+                <strong<?= tc_cms_attrs('cancellation-policy.f0072', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0072', 'v1') ?></strong><span<?= tc_cms_attrs('cancellation-policy.f0073', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0073', 'v1') ?></span></p>
         </div>
     </main>
 
@@ -134,6 +134,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
 </body>
 </html>

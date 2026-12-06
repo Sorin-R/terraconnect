@@ -1,3 +1,4 @@
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('home'); ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -10,9 +11,9 @@
     <!-- Preconnect / DNS Prefetch -->
 
     <!-- Primary SEO -->
-    <title>AI Agency — Web & App Development in London | Terra Connect</title>
+    <title<?= tc_cms_attrs('home.f0001', 'v1') ?>><?= tc_cms_content('home.f0001', 'v1') ?></title>
     <meta name="description"
-        content="London AI Agency: web & app development. We build fast, accessible AI chatbots, websites, apps, and backend systems for startups and growing UK businesses." />
+        content="<?= tc_cms_attribute('home.f0002') ?>" <?= tc_cms_bindings(['content' => 'home.f0002']) ?>/>
     <meta name="keywords"
         content="AI agency London, web development London, app development UK, AI chatbots, backend systems, London tech company, UK software development" />
 
@@ -24,18 +25,18 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/" />
-    <meta property="og:title" content="AI Agency — Web & App Development in London | Terra Connect" />
+    <meta property="og:title" content="<?= tc_cms_attribute('home.f0003') ?>" <?= tc_cms_bindings(['content' => 'home.f0003']) ?>/>
     <meta property="og:description"
-        content="London AI Agency: web & app development. We build fast, accessible AI chatbots, websites, apps, and backend systems for UK businesses." />
+        content="<?= tc_cms_attribute('home.f0004') ?>" <?= tc_cms_bindings(['content' => 'home.f0004']) ?>/>
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@terraconnect" />
     <meta name="twitter:creator" content="@terraconnect" />
-    <meta name="twitter:title" content="AI Agency — Web & App Development in London | Terra Connect" />
+    <meta name="twitter:title" content="<?= tc_cms_attribute('home.f0005') ?>" <?= tc_cms_bindings(['content' => 'home.f0005']) ?>/>
     <meta name="twitter:description"
-        content="London AI Agency: web & app development. We build fast, accessible AI chatbots, websites, apps, and backend systems for UK businesses." />
+        content="<?= tc_cms_attribute('home.f0006') ?>" <?= tc_cms_bindings(['content' => 'home.f0006']) ?>/>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />
@@ -46,13 +47,13 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/homepage.min.css?v=20261206-server-scenes-2" as="style" />
+    <link rel="preload" href="/styles/homepage.min.css?v=20261206-editor-1" as="style" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
     <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
 
-    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261206-server-scenes-2" as="script" />
+    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261206-editor-1" as="script" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
@@ -92,7 +93,7 @@
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-server-scenes-2" />
+    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-editor-1" />
 
     <noscript><style>
         .hero-h1,.hero-p{opacity:1!important;transform:none!important}
@@ -276,7 +277,7 @@
 
 <body>
     <!-- Skip link -->
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="<?= tc_cms_attribute('home.f0007') ?>"<?= tc_cms_attrs('home.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0007']) ?>><?= tc_cms_content('home.f0008', 'v1') ?></a>
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
@@ -288,21 +289,17 @@
                 <div class="hero-content">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1">
-                        <span class="home3d-hero-title-line">Ai Agency &amp; Digital </span><span class="home3d-hero-title-line">Solutions that </span><br /><span class="home3d-hero-title-line">Drive Growth for </span><br /><span class="home3d-hero-title-line">Startups &amp; Businesses</span>
+                        <span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0009', 'v1') ?>><?= tc_cms_content('home.f0009', 'v1') ?></span><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0010', 'v1') ?>><?= tc_cms_content('home.f0010', 'v1') ?></span><br /><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0011', 'v1') ?>><?= tc_cms_content('home.f0011', 'v1') ?></span><br /><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0012', 'v1') ?>><?= tc_cms_content('home.f0012', 'v1') ?></span>
                     </h1>
                     <div class="hero-p-background">
-                        <p class="hero-p">
-                            “We design and develop AI agents, chatbots, and websites<br>
-                            plus mobile apps and backend systems<br>
-                            that help your business grow and scale.”
-                        </p>
+                        <p class="hero-p"<?= tc_cms_attrs('home.f0013', 'v1') ?>><?= tc_cms_content('home.f0013', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="hero-cta">
-                    <a class="btn focus-ring" href="/get-a-quote/">GET A QUOTE</a>
-                    <a class="btn secondary focus-ring hero-know-more" href="/about-us/">KNOW MORE</a>
-                    <a class="btn secondary focus-ring hero-explore-3d" href="/metaverse/#/">Explore in 3D</a>
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0014') ?>"<?= tc_cms_attrs('home.f0015', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0014']) ?>><?= tc_cms_content('home.f0015', 'v1') ?></a>
+                    <a class="btn secondary focus-ring hero-know-more" href="<?= tc_cms_attribute('home.f0016') ?>"<?= tc_cms_attrs('home.f0017', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0016']) ?>><?= tc_cms_content('home.f0017', 'v1') ?></a>
+                    <a class="btn secondary focus-ring hero-explore-3d" href="<?= tc_cms_attribute('home.f0018') ?>"<?= tc_cms_attrs('home.f0019', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0018']) ?>><?= tc_cms_content('home.f0019', 'v1') ?></a>
                 </div>
                 </div>
             </section>
@@ -312,58 +309,58 @@
 
             <!-- Progress section (desktop) -->
             <section class="progress-section home3d-particle-process" aria-labelledby="process-heading">
-                <h2 id="process-heading">How we work</h2>
+                <h2 id="process-heading"<?= tc_cms_attrs('home.f0020', 'v1') ?>><?= tc_cms_content('home.f0020', 'v1') ?></h2>
 
                 <div class="align-blocks" aria-label="Project process">
                     <aside class="top-block visible">
                         <div class="top-block-row a-1 home3d-tile">
                             <h3>2</h3>
-                            <p>Identify Optimal Solutions</p>
-                            <a class="tile-link" href="/process/optimal-solutions/"
-                                aria-label="Identify Optimal Solutions"></a>
+                            <p<?= tc_cms_attrs('home.process.step-2.title', 'v1') ?>><?= tc_cms_content('home.process.step-2.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0021') ?>"
+                                aria-label="<?= tc_cms_attribute('home.process.step-2.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0021', 'aria-label' => 'home.process.step-2.title']) ?>></a>
                         </div>
                         <div class="top-block-row a-2 home3d-tile">
                             <h3>4</h3>
-                            <p>Create a Working Prototype</p>
-                            <a class="tile-link" href="/process/working-prototype/"
-                                aria-label="Create a Working Prototype"></a>
+                            <p<?= tc_cms_attrs('home.process.step-4.title', 'v1') ?>><?= tc_cms_content('home.process.step-4.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0022') ?>"
+                                aria-label="<?= tc_cms_attribute('home.process.step-4.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0022', 'aria-label' => 'home.process.step-4.title']) ?>></a>
                         </div>
                         <div class="top-block-row a-3 home3d-tile">
                             <h3>6</h3>
-                            <p>Conduct Quality Assurance Testing</p>
-                            <a class="tile-link" href="/process/quality-assurance/"
-                                aria-label="Conduct Quality Assurance Testing"></a>
+                            <p<?= tc_cms_attrs('home.process.step-6.title', 'v1') ?>><?= tc_cms_content('home.process.step-6.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0023') ?>"
+                                aria-label="<?= tc_cms_attribute('home.process.step-6.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0023', 'aria-label' => 'home.process.step-6.title']) ?>></a>
                         </div>
                         <div class="top-block-row radius-right a-4 home3d-tile">
                             <h3>8</h3>
-                            <p>Support and Updates</p>
-                            <a class="tile-link" href="/process/support-updates/" aria-label="Support and Updates"></a>
+                            <p<?= tc_cms_attrs('home.process.step-8.title', 'v1') ?>><?= tc_cms_content('home.process.step-8.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0024') ?>" aria-label="<?= tc_cms_attribute('home.process.step-8.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0024', 'aria-label' => 'home.process.step-8.title']) ?>></a>
                         </div>
                     </aside>
 
                     <aside class="lower-block visible">
                         <div class="lower-block-row radius-left a-5 home3d-tile">
                             <h3>1</h3>
-                            <p>Initial Consultation &amp; Project Scoping</p>
-                            <a class="tile-link" href="/process/initial-consultation/"
-                                aria-label="Initial Consultation & Project Scoping"></a>
+                            <p<?= tc_cms_attrs('home.process.step-1.title', 'v1') ?>><?= tc_cms_content('home.process.step-1.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0025') ?>"
+                                aria-label="<?= tc_cms_attribute('home.process.step-1.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0025', 'aria-label' => 'home.process.step-1.title']) ?>></a>
                         </div>
                         <div class="lower-block-row a-6 home3d-tile">
                             <h3>3</h3>
-                            <p>Design User Interface</p>
-                            <a class="tile-link" href="/process/design-user-interface/"
-                                aria-label="Design User Interface"></a>
+                            <p<?= tc_cms_attrs('home.process.step-3.title', 'v1') ?>><?= tc_cms_content('home.process.step-3.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0026') ?>"
+                                aria-label="<?= tc_cms_attribute('home.process.step-3.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0026', 'aria-label' => 'home.process.step-3.title']) ?>></a>
                         </div>
                         <div class="lower-block-row a-7 home3d-tile">
                             <h3>5</h3>
-                            <p>Implement Agile Development</p>
-                            <a class="tile-link" href="/process/agile-development/"
-                                aria-label="Implement Agile Development"></a>
+                            <p<?= tc_cms_attrs('home.process.step-5.title', 'v1') ?>><?= tc_cms_content('home.process.step-5.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0027') ?>"
+                                aria-label="<?= tc_cms_attribute('home.process.step-5.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0027', 'aria-label' => 'home.process.step-5.title']) ?>></a>
                         </div>
                         <div class="lower-block-row a-8 home3d-tile">
                             <h3>7</h3>
-                            <p>Launch the Product</p>
-                            <a class="tile-link" href="/process/launch-product/" aria-label="Launch the Product"></a>
+                            <p<?= tc_cms_attrs('home.process.step-7.title', 'v1') ?>><?= tc_cms_content('home.process.step-7.title', 'v1') ?></p>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0028') ?>" aria-label="<?= tc_cms_attribute('home.process.step-7.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0028', 'aria-label' => 'home.process.step-7.title']) ?>></a>
                         </div>
                     </aside>
                 </div>
@@ -373,85 +370,85 @@
                 <div class="mobile-align-blocks" aria-label="Project process (mobile)">
                     <aside class="left-block">
                         <div class="left-block-row home3d-tile">
-                            <a href="/process/initial-consultation/" class="tile-link"
-                                aria-label="Initial Consultation & Project Scoping"></a>
+                            <a href="<?= tc_cms_attribute('home.f0029') ?>" class="tile-link"
+                                aria-label="Initial Consultation & Project Scoping"<?= tc_cms_bindings(['href' => 'home.f0029']) ?>></a>
                             <div class="content">
                                 <h3>1</h3>
-                                <p>Initial Consultation &amp; Project Scoping</p>
+                                <p<?= tc_cms_attrs('home.process.step-1.title', 'v2') ?>><?= tc_cms_content('home.process.step-1.title', 'v2') ?></p>
                             </div>
                         </div>
 
                         <div class="left-block-row home3d-tile">
-                            <a href="/process/agile-development/" class="tile-link"
-                                aria-label="Implement Agile Development"></a>
+                            <a href="<?= tc_cms_attribute('home.f0030') ?>" class="tile-link"
+                                aria-label="Implement Agile Development"<?= tc_cms_bindings(['href' => 'home.f0030']) ?>></a>
                             <div class="content">
                                 <h3>5</h3>
-                                <p>Implement Agile Development</p>
+                                <p<?= tc_cms_attrs('home.process.step-5.title', 'v2') ?>><?= tc_cms_content('home.process.step-5.title', 'v2') ?></p>
                             </div>
                         </div>
 
                         <div class="left-block-row midle-block-row-8 home3d-tile">
-                            <a href="/process/support-updates/" class="tile-link" aria-label="Support and Updates"></a>
+                            <a href="<?= tc_cms_attribute('home.f0031') ?>" class="tile-link" aria-label="Support and Updates"<?= tc_cms_bindings(['href' => 'home.f0031']) ?>></a>
                             <div class="content">
                                 <h3>8</h3>
-                                <p>Support and Updates</p>
+                                <p<?= tc_cms_attrs('home.process.step-8.title', 'v2') ?>><?= tc_cms_content('home.process.step-8.title', 'v2') ?></p>
                             </div>
                         </div>
                     </aside>
 
                     <aside class="midle-block">
                         <div class="midle-block-row midle-block-row-2 home3d-tile">
-                            <a href="/process/optimal-solutions/" class="tile-link"
-                                aria-label="Identify Optimal Solutions"></a>
+                            <a href="<?= tc_cms_attribute('home.f0032') ?>" class="tile-link"
+                                aria-label="Identify Optimal Solutions"<?= tc_cms_bindings(['href' => 'home.f0032']) ?>></a>
                             <div class="content">
                                 <h3>2</h3>
-                                <p>Identify Optimal Solutions</p>
+                                <p<?= tc_cms_attrs('home.process.step-2.title', 'v2') ?>><?= tc_cms_content('home.process.step-2.title', 'v2') ?></p>
                             </div>
                         </div>
 
                         <div class="midle-block-row home3d-tile">
-                            <a href="/process/working-prototype/" class="tile-link"
-                                aria-label="Create a Working Prototype"></a>
+                            <a href="<?= tc_cms_attribute('home.f0033') ?>" class="tile-link"
+                                aria-label="Create a Working Prototype"<?= tc_cms_bindings(['href' => 'home.f0033']) ?>></a>
                             <div class="content">
                                 <h3>4</h3>
-                                <p>Create a Working Prototype</p>
+                                <p<?= tc_cms_attrs('home.process.step-4.title', 'v2') ?>><?= tc_cms_content('home.process.step-4.title', 'v2') ?></p>
                             </div>
                         </div>
 
                         <div class="midle-block-row home3d-tile">
-                            <a href="/process/launch-product/" class="tile-link" aria-label="Launch the Product"></a>
+                            <a href="<?= tc_cms_attribute('home.f0034') ?>" class="tile-link" aria-label="Launch the Product"<?= tc_cms_bindings(['href' => 'home.f0034']) ?>></a>
                             <div class="content">
                                 <h3>7</h3>
-                                <p>Launch the Product</p>
+                                <p<?= tc_cms_attrs('home.process.step-7.title', 'v2') ?>><?= tc_cms_content('home.process.step-7.title', 'v2') ?></p>
                             </div>
                         </div>
                     </aside>
 
                     <aside class="right-block">
                         <div class="right-block-row home3d-tile">
-                            <a href="/process/design-user-interface/" class="tile-link"
-                                aria-label="Design User Interface"></a>
+                            <a href="<?= tc_cms_attribute('home.f0035') ?>" class="tile-link"
+                                aria-label="Design User Interface"<?= tc_cms_bindings(['href' => 'home.f0035']) ?>></a>
                             <div class="content">
                                 <h3>3</h3>
-                                <p>Design User <br> Interface</p>
+                                <p<?= tc_cms_attrs('home.process.step-3.title', 'v2') ?>><?= tc_cms_content('home.process.step-3.title', 'v2') ?></p>
                             </div>
                         </div>
 
                         <div class="right-block-row home3d-tile">
-                            <a href="/process/quality-assurance/" class="tile-link"
-                                aria-label="Conduct Quality Assurance Testing"></a>
+                            <a href="<?= tc_cms_attribute('home.f0036') ?>" class="tile-link"
+                                aria-label="Conduct Quality Assurance Testing"<?= tc_cms_bindings(['href' => 'home.f0036']) ?>></a>
                             <div class="content">
                                 <h3>6</h3>
-                                <p>Conduct Quality Assurance Testing</p>
+                                <p<?= tc_cms_attrs('home.process.step-6.title', 'v2') ?>><?= tc_cms_content('home.process.step-6.title', 'v2') ?></p>
                             </div>
                         </div>
 
                         <div class="right-block-row midle-block-row-9 home3d-tile">
-                            <a href="/process/support-updates/" class="tile-link"
-                                aria-label="Monitoring & Optimization"></a>
+                            <a href="<?= tc_cms_attribute('home.f0037') ?>" class="tile-link"
+                                aria-label="Monitoring & Optimization"<?= tc_cms_bindings(['href' => 'home.f0037']) ?>></a>
                             <div class="content">
                                 <h3>9</h3>
-                                <p>Monitoring &amp; Optimization</p>
+                                <p<?= tc_cms_attrs('home.process.step-9.title', 'v1') ?>><?= tc_cms_content('home.process.step-9.title', 'v1') ?></p>
                             </div>
                         </div>
                     </aside>
@@ -466,9 +463,9 @@
             <section class="home3d-catalog" id="catalog" role="region" aria-roledescription="carousel" aria-label="Our works">
                 <div class="home3d-catalog-stage">
                 <div class="holl">
-                    <h2>Unlock the Power of AI</h2>
+                    <h2<?= tc_cms_attrs('home.f0038', 'v1') ?>><?= tc_cms_content('home.f0038', 'v1') ?></h2>
                     <div class="hero-cta">
-                        <a class="btn focus-ring" href="/contacts/">CONTACT US</a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0039') ?>"<?= tc_cms_attrs('home.f0040', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0039']) ?>><?= tc_cms_content('home.f0040', 'v1') ?></a>
                         
                     </div>
                 </div>
@@ -478,100 +475,67 @@
 
                     <div class="caroucel-wrap" id="carouselWrap" tabindex="0">
 
-                        <a href="/mobile-applications/" class="caroucel-link is-current" style="--card-index:0">
+                        <a href="<?= tc_cms_attribute('home.f0041') ?>" class="caroucel-link is-current" style="--card-index:0"<?= tc_cms_bindings(['href' => 'home.f0041']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('native') ?>
-                                <h3 id="catalog-react-native-title">React Native</h3>
-                                <p>Need to create a React Native app that performs across devices? Our team delivers
-                                    react native development services for startups and growing businesses. We plan
-                                    architecture, build reusable components, and integrate APIs for stable releases.
-                                    From MVP scope to app store submission, we focus on speed, quality, and long-term
-                                    maintainability.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3 id="catalog-react-native-title"<?= tc_cms_attrs('home.f0042', 'v1') ?>><?= tc_cms_content('home.f0042', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0043', 'v1') ?>><?= tc_cms_content('home.f0043', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0044', 'v1') ?>><?= tc_cms_content('home.f0044', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/mobile-applications/" class="caroucel-link" style="--card-index:1">
+                        <a href="<?= tc_cms_attribute('home.f0045') ?>" class="caroucel-link" style="--card-index:1"<?= tc_cms_bindings(['href' => 'home.f0045']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('mobile') ?>
-                                <h3>Mobile App</h3>
-                                <p>Our mobile app development process covers product strategy, UI design, coding, and
-                                    launch support in one workflow. We deliver ios and android app development with
-                                    clear milestones, transparent communication, and production-ready builds. If you
-                                    need cross platform app development or native features, we align technology to
-                                    your business goals and timeline.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0046', 'v1') ?>><?= tc_cms_content('home.f0046', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0047', 'v1') ?>><?= tc_cms_content('home.f0047', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0048', 'v1') ?>><?= tc_cms_content('home.f0048', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/ai-workflow-automation/" class="caroucel-link" style="--card-index:2">
+                        <a href="<?= tc_cms_attribute('home.f0049') ?>" class="caroucel-link" style="--card-index:2"<?= tc_cms_bindings(['href' => 'home.f0049']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('workflow') ?>
-                                <h3>AI Workflow</h3>
-                                <p>Scale operations with ai workflow automation built for real business processes.
-                                    We connect CRM, email, forms, payments, and internal tools to remove repetitive
-                                    work and reduce manual errors. As an ai automation services partner, we design
-                                    smart triggers, approval paths, and monitoring so your team saves time and moves
-                                    faster with reliable automation.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0050', 'v1') ?>><?= tc_cms_content('home.f0050', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0051', 'v1') ?>><?= tc_cms_content('home.f0051', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0052', 'v1') ?>><?= tc_cms_content('home.f0052', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/marketing-automation-services/" class="caroucel-link" style="--card-index:3">
+                        <a href="<?= tc_cms_attribute('home.f0053') ?>" class="caroucel-link" style="--card-index:3"<?= tc_cms_bindings(['href' => 'home.f0053']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('marketing') ?>
-                                <h3>Marketing Automation</h3>
-                                <p>As your marketing automation consultant, we implement journeys that turn leads
-                                    into opportunities using practical data and segmentation. Our ai marketing
-                                    automation setup covers email flows, campaign triggers, scoring models, and
-                                    performance dashboards. You get consistent follow-up, better conversion rates,
-                                    and visibility into what channels, messages, and offers generate qualified
-                                    pipeline.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0054', 'v1') ?>><?= tc_cms_content('home.f0054', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0055', 'v1') ?>><?= tc_cms_content('home.f0055', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0056', 'v1') ?>><?= tc_cms_content('home.f0056', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/backend-development/" class="caroucel-link" style="--card-index:4">
+                        <a href="<?= tc_cms_attribute('home.f0057') ?>" class="caroucel-link" style="--card-index:4"<?= tc_cms_bindings(['href' => 'home.f0057']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('backend') ?>
-                                <h3>Backend Development</h3>
-                                <p>Our backend development services are designed for performance, security, and
-                                    stable scaling under growth. We build API-first systems, optimize database
-                                    structure, and manage integrations across your platform. Whether you need
-                                    backend web development for a new product or refactoring for an existing app, we
-                                    deliver reliable architecture and maintainable code standards.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0058', 'v1') ?>><?= tc_cms_content('home.f0058', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0059', 'v1') ?>><?= tc_cms_content('home.f0059', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0060', 'v1') ?>><?= tc_cms_content('home.f0060', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/frontend-development/" class="caroucel-link" style="--card-index:5">
+                        <a href="<?= tc_cms_attribute('home.f0061') ?>" class="caroucel-link" style="--card-index:5"<?= tc_cms_bindings(['href' => 'home.f0061']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('frontend') ?>
-                                <h3>Front End Development</h3>
-                                <p>We provide front end React development focused on speed, usability, and clean UI
-                                    architecture. If you need a react js developer or a react front end developer for
-                                    a business platform, we deliver responsive interfaces with accessible components,
-                                    optimized loading, and clear state management. The result is better user
-                                    engagement and smoother product experience.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0062', 'v1') ?>><?= tc_cms_content('home.f0062', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0063', 'v1') ?>><?= tc_cms_content('home.f0063', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0064', 'v1') ?>><?= tc_cms_content('home.f0064', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/our-services/" class="caroucel-link" style="--card-index:6">
+                        <a href="<?= tc_cms_attribute('home.f0065') ?>" class="caroucel-link" style="--card-index:6"<?= tc_cms_bindings(['href' => 'home.f0065']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('custom') ?>
-                                <h3>Custom Software</h3>
-                                <p>Looking for custom software development that fits your workflows and growth plans?
-                                    We deliver tailored products with modern architecture, secure integrations, and
-                                    practical release cycles. Our software development services include discovery,
-                                    planning, development, QA, and support. You get a focused team that turns complex
-                                    requirements into scalable, business-ready digital solutions.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0066', 'v1') ?>><?= tc_cms_content('home.f0066', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0067', 'v1') ?>><?= tc_cms_content('home.f0067', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0068', 'v1') ?>><?= tc_cms_content('home.f0068', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
-                        <a href="/our-services/" class="caroucel-link" style="--card-index:7">
+                        <a href="<?= tc_cms_attribute('home.f0069') ?>" class="caroucel-link" style="--card-index:7"<?= tc_cms_bindings(['href' => 'home.f0069']) ?>>
                             <div class="caroucel-item no-image"><?= tcHomeArtwork('webapp') ?>
-                                <h3>Web Application</h3>
-                                <p>We build web application development projects for teams that need speed, clarity,
-                                    and strong technical execution. From MVP products to enterprise portals, our
-                                    process aligns strategy, design, and engineering. As an application development
-                                    company in the UK, we create secure, responsive platforms that support your users,
-                                    operations, and long-term product roadmap.</p>
-                                <span class="caroucel-item-cta">Learn More</span>
+                                <h3<?= tc_cms_attrs('home.f0070', 'v1') ?>><?= tc_cms_content('home.f0070', 'v1') ?></h3>
+                                <p<?= tc_cms_attrs('home.f0071', 'v1') ?>><?= tc_cms_content('home.f0071', 'v1') ?></p>
+                                <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0072', 'v1') ?>><?= tc_cms_content('home.f0072', 'v1') ?></span>
                             </div>
                         <?= tcHomeCardEdge() ?></a>
 
@@ -582,134 +546,60 @@
             <div class="home3d-catalog-controls"><button class="nav-arrow prev-arrow focus-ring" id="prevBtn" aria-label="Previous slide">‹</button><button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button><div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators"><button type="button" class="carousel-dot active" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 4" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 5" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 6" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 7" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 8" aria-selected="false"></button></div><div class="home3d-camera-hint">Scroll to explore</div><span class="home3d-camera-count" role="status" aria-live="polite">1 / 8</span></div>
                 </div>
             </section>
-            <script src="/scripts/home-scenes.min.js?v=20261206-server-scenes-2"></script>
+            <script src="/scripts/home-scenes.min.js?v=20261206-editor-1"></script>
             <!-- End Portfolio Carousel -->
 
             <!-- Services -->
             <div class="services-home-background">
                 <section class="services-home home3d-services" aria-labelledby="services-heading">
-                    <h2 id="services-heading">Services we provide</h2>
+                    <h2 id="services-heading"<?= tc_cms_attrs('home.f0073', 'v1') ?>><?= tc_cms_content('home.f0073', 'v1') ?></h2>
 
                     <article class="service-block">
-                        <div class="home3d-service-header"><h3>Front-End Development</h3><?= tcHomeArtwork('frontend', true) ?></div>
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0074', 'v1') ?>><?= tc_cms_content('home.f0074', 'v1') ?></h3><?= tcHomeArtwork('frontend', true) ?></div>
                         <hr>
-                        <p class="home3d-service-intro">
-                            Looking for a web development company in London that can help your business grow?
-                            We build websites that are easy to use, fast, and designed to get results.
-
-                            </p>
-<details class="home3d-service-details"><summary>Full description</summary><p>As a trusted website development company in the UK, we work with startups, small
-                            businesses,
-                            and larger brands. Our goal is simple:
-                            to create websites that fit your needs and connect with your customers.
-
-                            <br><br>Our skilled web developers focus on making sites that are secure, responsive, and
-                            built
-                            to
-                            last. Whether you want an online shop, a business portfolio,
-                            or a custom platform, our professional website developers can bring your ideas to life.
-                        </p></details>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0075', 'v1') ?>><?= tc_cms_content('home.f0075', 'v1') ?></p>
+<details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0076', 'v1') ?>><?= tc_cms_content('home.f0076', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0077', 'v1') ?>><?= tc_cms_content('home.f0077', 'v1') ?></p></details>
                         <br>
-                        <a class="btn focus-ring" href="/frontend-development/">Read More...</a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0078') ?>"<?= tc_cms_attrs('home.f0079', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0078']) ?>><?= tc_cms_content('home.f0079', 'v1') ?></a>
                     </article>
                     <article class="service-block">
-                        <div class="home3d-service-header"><h3>Back-End Development</h3><?= tcHomeArtwork('backend', true) ?></div>
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0080', 'v1') ?>><?= tc_cms_content('home.f0080', 'v1') ?></h3><?= tcHomeArtwork('backend', true) ?></div>
                         <hr>
-                        <p class="home3d-service-intro">
-                            Looking for a London development team that handles the nitty-gritty work your website or app
-                            needs? We build back-end systems that actually work.
-
-                            </p>
-<details class="home3d-service-details"><summary>Full description</summary><p>We're a UK software development company that's worked with startups, small
-                            businesses,
-                            and larger companies. We sort out your data mess, speed things up, and secure everything
-                            properly. No fancy promises – just backend work that won't fall over.
-
-                            <br><br>Our backend developers are experts in databases and servers. Secure logins? Payment
-                            processing? Complete back-end from scratch? We've got you covered.
-
-                        </p></details>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0081', 'v1') ?>><?= tc_cms_content('home.f0081', 'v1') ?></p>
+<details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0082', 'v1') ?>><?= tc_cms_content('home.f0082', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0083', 'v1') ?>><?= tc_cms_content('home.f0083', 'v1') ?></p></details>
                         <br>
 
-                        <a class="btn focus-ring" href="/backend-development/">Read More...</a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0084') ?>"<?= tc_cms_attrs('home.f0085', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0084']) ?>><?= tc_cms_content('home.f0085', 'v1') ?></a>
                     </article>
                     <article class="service-block">
-                        <div class="home3d-service-header"><h3>AI Agency & Automation</h3><?= tcHomeArtwork('custom', true) ?></div>
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0086', 'v1') ?>><?= tc_cms_content('home.f0086', 'v1') ?></h3><?= tcHomeArtwork('custom', true) ?></div>
                         <hr>
-                        <p class="home3d-service-intro">
-                            Artificial intelligence (AI) has moved far beyond being just a trendy term—it’s now a core
-                            part of how businesses work, grow, and connect with their customers. From automating
-                            everyday tasks to running personalised marketing campaigns.
-                            </p>
-<details class="home3d-service-details"><summary>Full description</summary><p>
-                            Two of the standout technologies driving this change are the AI chatbot
-                            and the AI agent. They may sound similar, but each plays a distinct role, and together they
-                            can completely transform how your business runs.
-                            <br><br>
-                            The good news? You don’t need to be a developer or data expert to take advantage of them,
-                            and we can help you to integrate them into your business
-                            operations quickly and affordably.
-                        </p></details>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0087', 'v1') ?>><?= tc_cms_content('home.f0087', 'v1') ?></p>
+<details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0088', 'v1') ?>><?= tc_cms_content('home.f0088', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0089', 'v1') ?>><?= tc_cms_content('home.f0089', 'v1') ?></p></details>
 
-                        <a class="btn focus-ring" href="/ai-automation-agency/">Read More...</a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0090') ?>"<?= tc_cms_attrs('home.f0091', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0090']) ?>><?= tc_cms_content('home.f0091', 'v1') ?></a>
                     </article>
                     <article class="service-block">
-                        <div class="home3d-service-header"><h3>AI Workflow Automation</h3><?= tcHomeArtwork('workflow', true) ?></div>
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0092', 'v1') ?>><?= tc_cms_content('home.f0092', 'v1') ?></h3><?= tcHomeArtwork('workflow', true) ?></div>
                         <hr>
-                        <p class="home3d-service-intro">
-                            Manual tasks slow down growth and create bottlenecks across sales, operations, and support.
-                            We design AI-powered workflows that connect your tools, automate repetitive work, and keep
-                            data moving in real time.
-                            </p>
-<details class="home3d-service-details"><summary>Full description</summary><p>
-                            From lead routing and CRM updates to proposal generation, onboarding, and internal
-                            approvals,
-                            our workflow automations reduce errors and free your team for higher-value work.
-                            <br><br>
-                            We build on trusted platforms like Make, n8n, and API-based integrations to deliver reliable
-                            automations that scale with your business.
-                        </p></details>
-                        <a class="btn focus-ring" href="/ai-workflow-automation/">Read More...</a>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0093', 'v1') ?>><?= tc_cms_content('home.f0093', 'v1') ?></p>
+<details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0094', 'v1') ?>><?= tc_cms_content('home.f0094', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0095', 'v1') ?>><?= tc_cms_content('home.f0095', 'v1') ?></p></details>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0096') ?>"<?= tc_cms_attrs('home.f0097', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0096']) ?>><?= tc_cms_content('home.f0097', 'v1') ?></a>
                     </article>
                     <article class="service-block">
-                        <div class="home3d-service-header"><h3>Marketing Automation Services</h3><?= tcHomeArtwork('marketing', true) ?></div>
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0098', 'v1') ?>><?= tc_cms_content('home.f0098', 'v1') ?></h3><?= tcHomeArtwork('marketing', true) ?></div>
                         <hr>
-                        <p class="home3d-service-intro">
-                            We help you automate the full marketing funnel with smarter campaigns, better segmentation,
-                            and personalized messaging powered by AI.
-                            </p>
-<details class="home3d-service-details"><summary>Full description</summary><p>
-                            Our team sets up lead nurturing sequences, email automation, audience scoring, campaign
-                            triggers,
-                            and reporting dashboards so your marketing runs consistently without manual follow-up.
-                            <br><br>
-                            The result is faster pipeline growth, improved conversion rates, and clear visibility on
-                            what drives ROI.
-                        </p></details>
-                        <a class="btn focus-ring" href="/marketing-automation-services/">Read More...</a>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0099', 'v1') ?>><?= tc_cms_content('home.f0099', 'v1') ?></p>
+<details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0100', 'v1') ?>><?= tc_cms_content('home.f0100', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0101', 'v1') ?>><?= tc_cms_content('home.f0101', 'v1') ?></p></details>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0102') ?>"<?= tc_cms_attrs('home.f0103', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0102']) ?>><?= tc_cms_content('home.f0103', 'v1') ?></a>
                     </article>
                     <article class="service-block">
-                        <div class="home3d-service-header"><h3>Mobile Application Development</h3><?= tcHomeArtwork('mobile', true) ?></div>
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0104', 'v1') ?>><?= tc_cms_content('home.f0104', 'v1') ?></h3><?= tcHomeArtwork('mobile', true) ?></div>
                         <hr>
-                        <p class="home3d-service-intro">
-                            In today’s mobile-first world, having a dedicated mobile application is essential for
-                            business success.
-                            We develop custom iOS and Android apps that engage users, drive revenue, and build lasting
-                            customer relationships.
-                            </p>
-<details class="home3d-service-details"><summary>Full description</summary><p>
-                            Whether you need a native iOS app, a powerful Android application, or a cross-platform
-                            solution that reaches both markets,
-                            our experienced mobile development team delivers high-quality apps that exceed user
-                            expectations.
-                            <br><br>
-                            From initial concept and design through launch and ongoing support, we guide you through
-                            every step of the mobile app development process.
-                            Our apps achieve 3x higher conversion rates, generate significantly higher revenue, and
-                            improve customer retention by 42%.
-                        </p></details>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0105', 'v1') ?>><?= tc_cms_content('home.f0105', 'v1') ?></p>
+<details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0106', 'v1') ?>><?= tc_cms_content('home.f0106', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0107', 'v1') ?>><?= tc_cms_content('home.f0107', 'v1') ?></p></details>
                         <br>
-                        <a class="btn focus-ring" href="/mobile-applications/">Read More...</a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0108') ?>"<?= tc_cms_attrs('home.f0109', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0108']) ?>><?= tc_cms_content('home.f0109', 'v1') ?></a>
                     </article>
                     
                 </section>
@@ -721,41 +611,36 @@
 
             <!-- Testimonials -->
             <section class="testimonials-section home3d-ratings" aria-labelledby="testimonials-heading">
-                <h2 id="testimonials-heading">What Our Clients Say</h2>
+                <h2 id="testimonials-heading"<?= tc_cms_attrs('home.f0110', 'v1') ?>><?= tc_cms_content('home.f0110', 'v1') ?></h2>
                 <div class="testimonials-grid home3d-quotes">
                     <article class="testimonial-card"><?= tcHomeRatingStar(0) ?>
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
                         </div>
                         <blockquote>
-                            <p>&ldquo;Terra Connect transformed our online presence. Their AI chatbot integration
-                                increased customer engagement by 300%. Professional team with outstanding communication
-                                throughout the project.&rdquo;</p>
+                            <p<?= tc_cms_attrs('home.f0111', 'v1') ?>><?= tc_cms_content('home.f0111', 'v1') ?></p>
                         </blockquote>
-                        <footer><span class="home3d-rating-initials" aria-hidden="true">SJ</span><span class="home3d-rating-author"><strong>Sarah J.</strong>
-                            <span class="testimonial-role">CEO, Tech Startup</span></span></footer>
+                        <footer><span class="home3d-rating-initials" aria-hidden="true"<?= tc_cms_attrs('home.f0112', 'v1') ?>><?= tc_cms_content('home.f0112', 'v1') ?></span><span class="home3d-rating-author"><strong<?= tc_cms_attrs('home.f0113', 'v1') ?>><?= tc_cms_content('home.f0113', 'v1') ?></strong>
+                            <span class="testimonial-role"<?= tc_cms_attrs('home.f0114', 'v1') ?>><?= tc_cms_content('home.f0114', 'v1') ?></span></span></footer>
                     </article>
 
                     <article class="testimonial-card"><?= tcHomeRatingStar(1) ?>
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
                         </div>
                         <blockquote>
-                            <p>&ldquo;From concept to launch in 6 weeks. The team delivered exactly what we needed and
-                                communicated every step of the way. Our new website loads 40% faster and converts
-                                significantly better.&rdquo;</p>
+                            <p<?= tc_cms_attrs('home.f0115', 'v1') ?>><?= tc_cms_content('home.f0115', 'v1') ?></p>
                         </blockquote>
-                        <footer><span class="home3d-rating-initials" aria-hidden="true">MC</span><span class="home3d-rating-author"><strong>Michael C.</strong>
-                            <span class="testimonial-role">Founder, E-commerce Brand</span></span></footer>
+                        <footer><span class="home3d-rating-initials" aria-hidden="true"<?= tc_cms_attrs('home.f0116', 'v1') ?>><?= tc_cms_content('home.f0116', 'v1') ?></span><span class="home3d-rating-author"><strong<?= tc_cms_attrs('home.f0117', 'v1') ?>><?= tc_cms_content('home.f0117', 'v1') ?></strong>
+                            <span class="testimonial-role"<?= tc_cms_attrs('home.f0118', 'v1') ?>><?= tc_cms_content('home.f0118', 'v1') ?></span></span></footer>
                     </article>
 
                     <article class="testimonial-card"><?= tcHomeRatingStar(2) ?>
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
                         </div>
                         <blockquote>
-                            <p>&ldquo;Our mobile app now has 42% better retention rates. The development quality is
-                                exceptional and the ongoing support keeps everything running smoothly.&rdquo;</p>
+                            <p<?= tc_cms_attrs('home.f0119', 'v1') ?>><?= tc_cms_content('home.f0119', 'v1') ?></p>
                         </blockquote>
-                        <footer><span class="home3d-rating-initials" aria-hidden="true">ER</span><span class="home3d-rating-author"><strong>Emma R.</strong>
-                            <span class="testimonial-role">Product Manager, FinTech Company</span></span></footer>
+                        <footer><span class="home3d-rating-initials" aria-hidden="true"<?= tc_cms_attrs('home.f0120', 'v1') ?>><?= tc_cms_content('home.f0120', 'v1') ?></span><span class="home3d-rating-author"><strong<?= tc_cms_attrs('home.f0121', 'v1') ?>><?= tc_cms_content('home.f0121', 'v1') ?></strong>
+                            <span class="testimonial-role"<?= tc_cms_attrs('home.f0122', 'v1') ?>><?= tc_cms_content('home.f0122', 'v1') ?></span></span></footer>
                     </article>
                     <div class="home3d-quote-controls"><button type="button" class="home3d-quote-prev focus-ring" aria-label="Previous testimonial">‹</button><span class="home3d-quote-status" role="status" aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" class="home3d-quote-next focus-ring" aria-label="Next testimonial">›</button></div>
                 </div>
@@ -766,7 +651,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-server-scenes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
     <script>
         window.addEventListener('load', function () {
             window.setTimeout(function () {
@@ -774,10 +659,12 @@
                     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                     (navigator.connection && navigator.connection.saveData)) return;
                 function activateHome3d() {
+                    if (new URLSearchParams(location.search).get('edit') === '1' &&
+                        new URLSearchParams(location.search).get('preview') !== '1') return;
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261206-server-scenes-2';
+                    home3d.src = '/scripts/home3d.min.js?v=20261206-editor-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }
