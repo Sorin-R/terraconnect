@@ -28,6 +28,7 @@
 
     function start() {
         if (disabled()) { sheet.remove(); return; }
+        if (phone.matches) { startMobile(); return; }
         const nodes = [], photos = [], fields = [], listeners = [];
         let cleanupUI = () => {}, cleanupRest = () => {}, cleanupHero = () => {};
         let stopped = false, frame = 0, last = 0, lastPaint = 0, age = 0;
@@ -243,6 +244,18 @@
         cleanupUI = scheduleHomeUI();
         cleanupRest = scheduleRestUI();
         resume();
+    }
+
+    function startMobile() {
+        const ctx = restContext();
+        ctx.mark(root, 'has-3d');
+        ctx.cleanups.push(enhanceHero(document.querySelector('.hero')));
+        ctx.cleanups.push(scheduleHomeUI());
+        ctx.cleanups.push(scheduleRestUI());
+        ctx.cleanups.push(() => sheet.remove());
+        ctx.on(phone, 'change', () => { ctx.destroy(); if (!disabled()) startAgain(); });
+        ctx.on(motion, 'change', () => { if (disabled()) ctx.destroy(); });
+        if (connection) ctx.on(connection, 'change', () => { if (disabled()) ctx.destroy(); });
     }
 
     // Only the decorative smoke is drawn here. The photograph and every word
@@ -1515,8 +1528,25 @@
                 card.replaceChildren(...originalNodes);
             });
         });
-        solidServiceArtworks(artworks);
-        serviceDepthMotion(section, cards, ctx);
+        let depthReady = false;
+        const prepareDepth = () => {
+            if (ctx.closed || depthReady) return;
+            depthReady = true;
+            solidServiceArtworks(artworks);
+            serviceDepthMotion(section, cards, ctx);
+        };
+        // Layout is prepared immediately. Absolute-positioned depth slices can
+        // wait until nearby without changing the card/section dimensions.
+        if (phone.matches && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    observer.disconnect();
+                    prepareDepth();
+                }
+            }, { rootMargin: '700px 0px' });
+            observer.observe(section);
+            ctx.cleanups.push(() => observer.disconnect());
+        } else prepareDepth();
         settleSectionAnchor(section, '#services-heading', ctx);
         return () => ctx.destroy();
     }
