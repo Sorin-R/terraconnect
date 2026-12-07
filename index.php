@@ -47,13 +47,13 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/homepage.min.css?v=20261207-process-depth-1" as="style" />
+    <link rel="preload" href="/styles/homepage.min.css?v=20261207-ai-card-art-1" as="style" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
     <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
 
-    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261207-process-depth-1" as="script" />
+    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261207-ai-card-art-1" as="script" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
@@ -93,7 +93,7 @@
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261207-process-depth-1" />
+    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261207-ai-card-art-1" />
 
     <noscript><style>
         .hero-h1,.hero-p{opacity:1!important;transform:none!important}
@@ -476,7 +476,7 @@
                     <div class="caroucel-wrap" id="carouselWrap" tabindex="0">
 
                         <a href="<?= tc_cms_attribute('home.f0041') ?>" class="caroucel-link is-current" style="--card-index:0"<?= tc_cms_bindings(['href' => 'home.f0041']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('native') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('integration') ?>
                                 <h3 id="catalog-react-native-title"<?= tc_cms_attrs('home.f0042', 'v1') ?>><?= tc_cms_content('home.f0042', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0043', 'v1') ?>><?= tc_cms_content('home.f0043', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0044', 'v1') ?>><?= tc_cms_content('home.f0044', 'v1') ?></span>
@@ -484,7 +484,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0045') ?>" class="caroucel-link" style="--card-index:1"<?= tc_cms_bindings(['href' => 'home.f0045']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('mobile') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('agents') ?>
                                 <h3<?= tc_cms_attrs('home.f0046', 'v1') ?>><?= tc_cms_content('home.f0046', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0047', 'v1') ?>><?= tc_cms_content('home.f0047', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0048', 'v1') ?>><?= tc_cms_content('home.f0048', 'v1') ?></span>
@@ -492,7 +492,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0049') ?>" class="caroucel-link" style="--card-index:2"<?= tc_cms_bindings(['href' => 'home.f0049']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('workflow') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('operations') ?>
                                 <h3<?= tc_cms_attrs('home.f0050', 'v1') ?>><?= tc_cms_content('home.f0050', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0051', 'v1') ?>><?= tc_cms_content('home.f0051', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0052', 'v1') ?>><?= tc_cms_content('home.f0052', 'v1') ?></span>
@@ -500,7 +500,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0053') ?>" class="caroucel-link" style="--card-index:3"<?= tc_cms_bindings(['href' => 'home.f0053']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('marketing') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('outbound') ?>
                                 <h3<?= tc_cms_attrs('home.f0054', 'v1') ?>><?= tc_cms_content('home.f0054', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0055', 'v1') ?>><?= tc_cms_content('home.f0055', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0056', 'v1') ?>><?= tc_cms_content('home.f0056', 'v1') ?></span>
@@ -508,7 +508,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0057') ?>" class="caroucel-link" style="--card-index:4"<?= tc_cms_bindings(['href' => 'home.f0057']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('backend') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('support') ?>
                                 <h3<?= tc_cms_attrs('home.f0058', 'v1') ?>><?= tc_cms_content('home.f0058', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0059', 'v1') ?>><?= tc_cms_content('home.f0059', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0060', 'v1') ?>><?= tc_cms_content('home.f0060', 'v1') ?></span>
@@ -516,7 +516,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0061') ?>" class="caroucel-link" style="--card-index:5"<?= tc_cms_bindings(['href' => 'home.f0061']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('frontend') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('knowledge') ?>
                                 <h3<?= tc_cms_attrs('home.f0062', 'v1') ?>><?= tc_cms_content('home.f0062', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0063', 'v1') ?>><?= tc_cms_content('home.f0063', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0064', 'v1') ?>><?= tc_cms_content('home.f0064', 'v1') ?></span>
@@ -524,7 +524,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0065') ?>" class="caroucel-link" style="--card-index:6"<?= tc_cms_bindings(['href' => 'home.f0065']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('custom') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('audit') ?>
                                 <h3<?= tc_cms_attrs('home.f0066', 'v1') ?>><?= tc_cms_content('home.f0066', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0067', 'v1') ?>><?= tc_cms_content('home.f0067', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0068', 'v1') ?>><?= tc_cms_content('home.f0068', 'v1') ?></span>
@@ -532,7 +532,7 @@
                         <?= tcHomeCardEdge() ?></a>
 
                         <a href="<?= tc_cms_attribute('home.f0069') ?>" class="caroucel-link" style="--card-index:7"<?= tc_cms_bindings(['href' => 'home.f0069']) ?>>
-                            <div class="caroucel-item no-image"><?= tcHomeArtwork('webapp') ?>
+                            <div class="caroucel-item no-image"><?= tcHomeCatalogArtwork('crossapp') ?>
                                 <h3<?= tc_cms_attrs('home.f0070', 'v1') ?>><?= tc_cms_content('home.f0070', 'v1') ?></h3>
                                 <p<?= tc_cms_attrs('home.f0071', 'v1') ?>><?= tc_cms_content('home.f0071', 'v1') ?></p>
                                 <span class="caroucel-item-cta"<?= tc_cms_attrs('home.f0072', 'v1') ?>><?= tc_cms_content('home.f0072', 'v1') ?></span>
@@ -546,7 +546,7 @@
             <div class="home3d-catalog-controls"><button class="nav-arrow prev-arrow focus-ring" id="prevBtn" aria-label="Previous slide">‹</button><button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button><div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators"><button type="button" class="carousel-dot active" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 4" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 5" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 6" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 7" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 8" aria-selected="false"></button></div><div class="home3d-camera-hint">Scroll to explore</div><span class="home3d-camera-count" role="status" aria-live="polite">1 / 8</span></div>
                 </div>
             </section>
-            <script src="/scripts/home-scenes.min.js?v=20261207-process-depth-1"></script>
+            <script src="/scripts/home-scenes.min.js?v=20261207-ai-card-art-1"></script>
             <!-- End Portfolio Carousel -->
 
             <!-- Services -->
@@ -651,7 +651,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261207-process-depth-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261207-ai-card-art-1" defer></script>
     <script>
         window.addEventListener('load', function () {
             window.setTimeout(function () {
@@ -664,7 +664,7 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261207-process-depth-1';
+                    home3d.src = '/scripts/home3d.min.js?v=20261207-ai-card-art-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }
