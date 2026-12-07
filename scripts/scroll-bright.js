@@ -1,0 +1,134 @@
+/* Scroll-linked text brightening for pages where text sits on the photo.
+   Text starts dim and lights up word by word, left to right in reading
+   order, as each paragraph/heading scrolls up through the reading zone.
+   Also darkens <main>'s backdrop as the reader scrolls (--sb-shade).
+
+   Words are wrapped in spans only for visitors. When the CMS editor is
+   active (elements carry data-cms-id) the markup is left untouched and
+   whole elements brighten instead, so edits never save the extra spans. */
+(function () {
+    'use strict';
+
+    var DIM = [78, 84, 120];     /* #4e5478: faint until reached */
+    var LIT = [255, 255, 255];
+    var SKIP = '.hero, .ab-hero, .process-roadmap, .pp-toc, .pp-pager, .btn, .cta-section, .ab-cta';
+
+    function wrapWords(el) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        var n = 0;
+        nodes.forEach(function (node) {
+            var parts = node.nodeValue.split(/(\s+)/);
+            if (parts.length === 1 && !parts[0].trim()) return;
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                var s = document.createElement('span');
+                s.className = 'sb-w';
+                s.style.setProperty('--i', n++);
+                s.textContent = part;
+                frag.appendChild(s);
+            });
+            node.parentNode.replaceChild(frag, node);
+        });
+        el.style.setProperty('--n', n);
+        el.classList.add('sb-words');
+    }
+
+    function init() {
+        var main = document.querySelector('main');
+        if (!main) return;
+        main.classList.add('sb-js');
+
+        var editing = !!document.querySelector('[data-cms-id]');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var items = Array.prototype.filter.call(
+            main.querySelectorAll('p, li, h2, h3, blockquote, dd'),
+            function (el) {
+                if (el.closest(SKIP)) return false;
+                if (el.parentElement && el.parentElement.closest('p')) return false;
+                if (el.querySelector('p, li, h2, h3, blockquote')) return false;
+                return (el.textContent || '').trim().length > 0;
+            }
+        );
+        if (!editing && !reduce) items.forEach(wrapWords);
+
+        /* Each item's weight is its word count; offsets lay all words of the
+           page out in one reading-order sequence. */
+        var total = 0;
+        var meta = items.map(function (el) {
+            var n = parseInt(el.style.getPropertyValue('--n'), 10) ||
+                ((el.textContent || '').trim().split(/\s+/).length || 1);
+            var m = { el: el, n: n, off: total, t: -1 };
+            total += n;
+            return m;
+        });
+
+        function paintWhole(el, t) {
+            var c = DIM.map(function (d, i) { return Math.round(d + (LIT[i] - d) * t); });
+            el.style.setProperty('color', 'rgb(' + c.join(',') + ')', 'important');
+        }
+
+        /* target = how many words the scroll position says should be lit.
+           shown  = how many are lit now; it chases target in strict order,
+           so a paragraph never starts before the one above it finishes. */
+        var target = 0, shown = 0, last = 0, running = false;
+
+        function measure() {
+            main.style.setProperty('--sb-shade', Math.min(1, window.scrollY / 520).toFixed(3));
+            var doc = document.documentElement;
+            if (reduce || window.scrollY + window.innerHeight >= doc.scrollHeight - 4) { target = total; return; }
+            var vh = window.innerHeight, sum = 0;
+            for (var i = 0; i < meta.length; i++) {
+                var r = meta[i].el.getBoundingClientRect();
+                var start = vh * 0.9, end = vh * 0.55 - Math.min(r.height, vh * 0.3);
+                var t = (start - r.top) / (start - end);
+                sum += meta[i].n * (t < 0 ? 0 : t > 1 ? 1 : t);
+            }
+            target = sum;
+        }
+
+        function paint() {
+            for (var i = 0; i < meta.length; i++) {
+                var m = meta[i];
+                var t = (shown - m.off) / m.n;
+                t = t < 0 ? 0 : t > 1 ? 1 : Math.round(t * 1000) / 1000;
+                if (m.t === t) continue;
+                m.t = t;
+                if (m.el.classList.contains('sb-words')) m.el.style.setProperty('--t', t);
+                else paintWhole(m.el, t);
+            }
+        }
+
+        function frame(now) {
+            var dt = Math.min(0.25, (now - last) / 1000 || 0.016);
+            last = now;
+            var gap = target - shown;
+            /* About 70 words a second, faster when far behind (e.g. a jump link). */
+            var speed = Math.max(70, Math.abs(gap) * 2.5);
+            var step = speed * dt;
+            shown = Math.abs(gap) <= step ? target : shown + (gap > 0 ? step : -step);
+            paint();
+            if (shown !== target) requestAnimationFrame(frame);
+            else running = false;
+        }
+
+        function kick() {
+            measure();
+            if (!running && shown !== target) {
+                running = true;
+                last = performance.now();
+                requestAnimationFrame(frame);
+            }
+        }
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', kick);
+        measure();
+        if (reduce) { shown = target; paint(); } else { paint(); kick(); }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();

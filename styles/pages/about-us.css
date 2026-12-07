@@ -625,6 +625,28 @@ main.ab .ab-cta__title {
     line-height: 1.7;
 }
 
+/* ============ Brighter text while scrolling (scripts/scroll-bright.js) ============ */
+main.ab.sb-js {
+    --sb-shade: 0;
+    background: rgba(var(--tc-surface-rgb), calc(0.8 + var(--sb-shade) * 0.16)) !important;
+    transition: background-color 0.3s linear;
+}
+
+main.ab.sb-js :is(p, li) :is(strong, b) {
+    color: inherit !important;
+}
+
+/* Word-by-word sweep (scripts/scroll-bright.js sets --t per element, --i per word). */
+main.sb-js .sb-words { color: rgb(78, 84, 120) !important; }
+main.sb-js .sb-words .sb-w {
+    --k: clamp(0, (var(--t, 0) * (var(--n, 1) + 5) - var(--i, 0)) / 5, 1);
+    color: color-mix(in srgb, #ffffff calc(var(--k) * 100%), #4e5478);
+}
+
+main.ab :is(.ab-prose, .ab-hero__lede, .ab-statement, .ab-mission__note, .ab-index__text, .ab-crew__bio, .ab-checks__text, .ab-route__text, .ab-sec__intro, .ab-ledger__label) {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
 /* ======== Tablet (<= 1024px) ======== */
 @media (max-width: 1024px) {
     #navMenu.active {

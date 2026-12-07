@@ -110,6 +110,9 @@
         bar.appendChild(document.createElement('span'));
         document.body.appendChild(bar);
 
+        var main = document.querySelector('main');
+        if (main) main.classList.add('pp-js');
+        var allSections = container ? Array.prototype.slice.call(container.querySelectorAll(':scope > .content-section')) : [];
         var ticking = false;
         function onScroll() {
             if (ticking) return;
@@ -119,8 +122,15 @@
                 var doc = document.documentElement;
                 var max = doc.scrollHeight - window.innerHeight;
                 bar.style.setProperty('--pp-read', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
-                if (!links.length) return;
+                /* Darken the photo behind the text as the reader scrolls in,
+                   and brighten the section being read. */
+                if (main) main.style.setProperty('--pp-shade', Math.min(1, window.scrollY / 520).toFixed(3));
                 var line = window.innerHeight * 0.3;
+                var reading = null;
+                allSections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) reading = sec; });
+                if (!reading && allSections.length) reading = allSections[0];
+                allSections.forEach(function (sec) { sec.classList.toggle('is-reading', sec === reading); });
+                if (!links.length) return;
                 var active = links[0];
                 links.forEach(function (l) { if (l.sec.getBoundingClientRect().top <= line) active = l; });
                 links.forEach(function (l) {
