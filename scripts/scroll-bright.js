@@ -37,6 +37,18 @@
         el.classList.add('sb-words');
     }
 
+    /* Text inside its own card (any ancestor below <main> with a solid
+       background or a background image) is already readable: leave it alone. */
+    function onCard(el, main) {
+        for (var a = el; a && a !== main; a = a.parentElement) {
+            var cs = getComputedStyle(a);
+            if (cs.backgroundImage && cs.backgroundImage !== 'none') return true;
+            var m = cs.backgroundColor.match(/[\d.]+/g);
+            if (m && (m.length < 4 ? 1 : +m[3]) > 0.3) return true;
+        }
+        return false;
+    }
+
     function init() {
         var main = document.querySelector('main');
         if (!main) return;
@@ -48,6 +60,7 @@
             main.querySelectorAll('p, li, h2, h3, blockquote, dd'),
             function (el) {
                 if (el.closest(SKIP)) return false;
+                if (onCard(el, main)) return false;
                 if (el.parentElement && el.parentElement.closest('p')) return false;
                 if (el.querySelector('p, li, h2, h3, blockquote')) return false;
                 return (el.textContent || '').trim().length > 0;
