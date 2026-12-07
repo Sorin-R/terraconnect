@@ -1,9 +1,9 @@
 /* Scroll-linked text brightening for pages where text sits on the photo.
-   Text starts dim and lights up word by word, left to right in reading
+   Text starts dim and lights up letter by letter, left to right in reading
    order, as each paragraph/heading scrolls up through the reading zone.
    Also darkens <main>'s backdrop as the reader scrolls (--sb-shade).
 
-   Words are wrapped in spans only for visitors. When the CMS editor is
+   Letters are wrapped in spans only for visitors. When the CMS editor is
    active (elements carry data-cms-id) the markup is left untouched and
    whole elements brighten instead, so edits never save the extra spans. */
 (function () {
@@ -25,11 +25,18 @@
             parts.forEach(function (part) {
                 if (!part) return;
                 if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-                var s = document.createElement('span');
-                s.className = 'sb-w';
-                s.style.setProperty('--i', n++);
-                s.textContent = part;
-                frag.appendChild(s);
+                /* One span per word (keeps words from breaking across lines),
+                   one span per letter inside it for the sweep. */
+                var w = document.createElement('span');
+                w.className = 'sb-w';
+                Array.from(part).forEach(function (ch) {
+                    var c = document.createElement('span');
+                    c.className = 'sb-c';
+                    c.style.setProperty('--i', n++);
+                    c.textContent = ch;
+                    w.appendChild(c);
+                });
+                frag.appendChild(w);
             });
             node.parentNode.replaceChild(frag, node);
         });
@@ -68,12 +75,12 @@
         );
         if (!editing && !reduce) items.forEach(wrapWords);
 
-        /* Each item's weight is its word count; offsets lay all words of the
+        /* Each item's weight is its letter count; offsets lay all words of the
            page out in one reading-order sequence. */
         var total = 0;
         var meta = items.map(function (el) {
             var n = parseInt(el.style.getPropertyValue('--n'), 10) ||
-                ((el.textContent || '').trim().split(/\s+/).length || 1);
+                ((el.textContent || '').replace(/\s+/g, '').length || 1);
             var m = { el: el, n: n, off: total, t: -1 };
             total += n;
             return m;
@@ -84,7 +91,7 @@
             el.style.setProperty('color', 'rgb(' + c.join(',') + ')', 'important');
         }
 
-        /* target = how many words the scroll position says should be lit.
+        /* target = how many letters the scroll position says should be lit.
            shown  = how many are lit now; it chases target in strict order,
            so a paragraph never starts before the one above it finishes. */
         var target = 0, shown = 0, last = 0, running = false;
@@ -119,8 +126,8 @@
             var dt = Math.min(0.25, (now - last) / 1000 || 0.016);
             last = now;
             var gap = target - shown;
-            /* About 70 words a second, faster when far behind (e.g. a jump link). */
-            var speed = Math.max(70, Math.abs(gap) * 2.5);
+            /* About 380 letters a second, faster when far behind (e.g. a jump link). */
+            var speed = Math.max(380, Math.abs(gap) * 2.5);
             var step = speed * dt;
             shown = Math.abs(gap) <= step ? target : shown + (gap > 0 ? step : -step);
             paint();

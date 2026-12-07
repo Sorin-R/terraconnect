@@ -512,10 +512,11 @@ main .content-section :is(p, li, .step-description) {
 }
 /* Bold words follow the scroll brightening of their paragraph (scripts/scroll-bright.js). */
 main.sb-js :is(p, li) :is(strong, b) { color: inherit !important; }
-/* Word-by-word sweep (scripts/scroll-bright.js sets --t per element, --i per word). */
+/* Letter-by-letter sweep (scripts/scroll-bright.js sets --t per element, --i per letter). */
 main.sb-js .sb-words { color: rgb(78, 84, 120) !important; }
-main.sb-js .sb-words .sb-w {
-    --k: clamp(0, (var(--t, 0) * (var(--n, 1) + 5) - var(--i, 0)) / 5, 1);
+main.sb-js .sb-words .sb-w { white-space: nowrap; }
+main.sb-js .sb-words .sb-c {
+    --k: clamp(0, (var(--t, 0) * (var(--n, 1) + 10) - var(--i, 0)) / 10, 1);
     color: color-mix(in srgb, #ffffff calc(var(--k) * 100%), #4e5478);
 }
 
