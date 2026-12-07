@@ -2359,7 +2359,11 @@ h2.visible {
     --step-accent: rgba(var(--tc-accent-rgb), .65);
     background-color: var(--tc-surface);
     border: 1px solid var(--step-accent);
-    box-shadow: 0 14px 26px #15112f66;
+    box-shadow: 1px 1px 0 #48518a, 2px 2px 0 #3b447c,
+        3px 3px 0 #343d74, 4px 4px 0 #2d366c,
+        5px 5px 0 #262f62, 6px 6px 0 #202855,
+        7px 7px 0 #1a224a, 8px 8px 0 #141c40,
+        15px 20px 22px rgba(0, 0, 0, .48);
 }
 .service-block { --card-accent: var(--tc-yellow); border-top: 3px solid var(--card-accent); }
 .service-block:nth-of-type(4n+2) { --card-accent: var(--tc-orange); }

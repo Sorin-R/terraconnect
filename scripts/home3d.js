@@ -884,7 +884,8 @@
         const states=tiles.map(tile=>{
             const nodes=[...tile.childNodes],link=tile.querySelector('.tile-link'),css=getComputedStyle(tile);
             const face=document.createElement('div');face.className='home3d-diamond-face';
-            Object.assign(face.style,{background:css.background,border:css.border,borderRadius:css.borderRadius,boxShadow:'none'});
+            Object.assign(face.style,{background:css.background,border:css.border,borderRadius:css.borderRadius,
+                boxShadow:css.getPropertyValue('--home3d-tile-bevel')||'none'});
             nodes.forEach(node=>{if(node!==link)face.appendChild(node);});tile.replaceChildren(face,link);
             ctx.store(tile);ctx.mark(tile,'home3d-dissolve-ready');
             ctx.cleanups.push(()=>tile.replaceChildren(...nodes));
