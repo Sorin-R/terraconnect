@@ -46,6 +46,7 @@ media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-ai-card-art-1" media="(max-width: 1024px)" />
 
     <link rel="stylesheet" href="/styles/pages/marketing-automation-services.min.css?v=20261207-ai-card-art-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -81,7 +82,7 @@ media="print" onload="this.media='all'" />
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main">
+        <main id="main" class="sv" data-pp-step="6" data-pp-total="6" data-pp-prev="/ai-workflow-automation/|AI Workflow Automation">
             <section class="hero">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('marketing-automation-services.f0009', 'v1') ?>><?= tc_cms_content('marketing-automation-services.f0009', 'v1') ?></h1>
@@ -94,6 +95,10 @@ media="print" onload="this.media='all'" />
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('marketing-automation-services.f0011') ?>"<?= tc_cms_attrs('marketing-automation-services.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'marketing-automation-services.f0011']) ?>><?= tc_cms_content('marketing-automation-services.f0012', 'v1') ?></a>
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('marketing-automation-services.f0013') ?>"<?= tc_cms_attrs('marketing-automation-services.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'marketing-automation-services.f0013']) ?>><?= tc_cms_content('marketing-automation-services.f0014', 'v1') ?></a>
                 </div>
+                <figure class="pp-art">
+                    <img src="/images/img-webp/services/marketing-automation.webp" srcset="/images/img-webp/services/marketing-automation-720.webp 720w, /images/img-webp/services/marketing-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect marketer runs an AI-optimised funnel: lead capture, nurturing, lead scoring and conversion" fetchpriority="high" decoding="async" />
+                    <figcaption>Service 06 &middot; Marketing automation</figcaption>
+                </figure>
             </section>
 
             <div class="content-container">
@@ -252,6 +257,8 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="/scripts/scripts.min.js?v=20261207-ai-card-art-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
 
 </html>

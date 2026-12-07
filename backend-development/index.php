@@ -60,6 +60,7 @@ media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-ai-card-art-1" media="(max-width: 1024px)" />
 
     <link rel="stylesheet" href="/styles/pages/backend-development.min.css?v=20261207-ai-card-art-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <!-- Structured Data for Service Page -->
     <script type="application/ld+json">
@@ -105,7 +106,7 @@ media="print" onload="this.media='all'" />
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main">
+        <main id="main" class="sv" data-pp-step="2" data-pp-total="6" data-pp-prev="/frontend-development/|Front-End Development" data-pp-next="/mobile-applications/|Mobile Applications">
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-text">
@@ -117,6 +118,10 @@ media="print" onload="this.media='all'" />
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('backend-development.f0011') ?>"<?= tc_cms_attrs('backend-development.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'backend-development.f0011']) ?>><?= tc_cms_content('backend-development.f0012', 'v1') ?></a>
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('backend-development.f0013') ?>"<?= tc_cms_attrs('backend-development.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'backend-development.f0013']) ?>><?= tc_cms_content('backend-development.f0014', 'v1') ?></a>
                 </div>
+                <figure class="pp-art">
+                    <img src="/images/img-webp/services/backend-development.webp" srcset="/images/img-webp/services/backend-development-720.webp 720w, /images/img-webp/services/backend-development.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect developer builds secure, scalable backend systems with cloud, database and security layers" fetchpriority="high" decoding="async" />
+                    <figcaption>Service 02 &middot; Back-end development</figcaption>
+                </figure>
             </section>
 
             <div class="content-container">
@@ -335,6 +340,8 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="/scripts/scripts.min.js?v=20261207-ai-card-art-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 
 </body>
 

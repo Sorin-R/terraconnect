@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="/styles/index.min.css?v=20261207-ai-card-art-1" />
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-ai-card-art-1" />
     <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261207-ai-card-art-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 </head>
@@ -51,7 +52,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <!-- Main Content -->
-        <main id="main">
+        <main id="main" class="sv" data-pp-step="3" data-pp-total="6" data-pp-prev="/backend-development/|Back-End Development" data-pp-next="/ai-automation-agency/|AI &amp; Automation">
             <!-- Hero Section -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-text">
@@ -64,7 +65,12 @@
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('mobile-applications.f0009') ?>"<?= tc_cms_attrs('mobile-applications.f0010', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0009']) ?>><?= tc_cms_content('mobile-applications.f0010', 'v1') ?></a>
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('mobile-applications.f0011') ?>"<?= tc_cms_attrs('mobile-applications.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0011']) ?>><?= tc_cms_content('mobile-applications.f0012', 'v1') ?></a>
                 </div>
+                <figure class="pp-art">
+                    <img src="/images/img-webp/services/mobile-applications.webp" srcset="/images/img-webp/services/mobile-applications-720.webp 720w, /images/img-webp/services/mobile-applications.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect developer designs an iOS and Android app, from interface to end-to-end delivery" fetchpriority="high" decoding="async" />
+                    <figcaption>Service 03 &middot; Mobile applications</figcaption>
+                </figure>
             </section>
+            <div class="content-container">
 
             <!-- Introduction Section -->
             <section class="content-section">
@@ -523,6 +529,7 @@
                     </form>
                 </div>
             </section>
+            </div>
         </main>
 
         <!-- Footer -->
@@ -531,6 +538,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="/scripts/scripts.min.js?v=20261207-ai-card-art-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 
 </body>
 

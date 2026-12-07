@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-ai-card-art-1" media="(max-width: 1024px)" />
 
     <link rel="stylesheet" href="/styles/pages/ai-workflow-automation.min.css?v=20261207-ai-card-art-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -83,7 +84,7 @@
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main">
+        <main id="main" class="sv" data-pp-step="5" data-pp-total="6" data-pp-prev="/ai-automation-agency/|AI &amp; Automation" data-pp-next="/marketing-automation-services/|Marketing Automation Services">
             <section class="hero">
                 <div class="hero-text">
                     <h1 class="hero-h1"<?= tc_cms_attrs('ai-workflow-automation.f0009', 'v1') ?>><?= tc_cms_content('ai-workflow-automation.f0009', 'v1') ?></h1>
@@ -93,6 +94,10 @@
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('ai-workflow-automation.f0011') ?>"<?= tc_cms_attrs('ai-workflow-automation.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-workflow-automation.f0011']) ?>><?= tc_cms_content('ai-workflow-automation.f0012', 'v1') ?></a>
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('ai-workflow-automation.f0013') ?>"<?= tc_cms_attrs('ai-workflow-automation.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-workflow-automation.f0013']) ?>><?= tc_cms_content('ai-workflow-automation.f0014', 'v1') ?></a>
                 </div>
+                <figure class="pp-art">
+                    <img src="/images/img-webp/services/ai-automation.webp" srcset="/images/img-webp/services/ai-automation-720.webp 720w, /images/img-webp/services/ai-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect specialist connects CRM, email, Slack and financial systems through an AI workflow" fetchpriority="high" decoding="async" />
+                    <figcaption>Service 05 &middot; AI workflow automation</figcaption>
+                </figure>
             </section>
 
             <div class="content-container">
@@ -248,6 +253,8 @@
     </div>
 
     <script src="/scripts/scripts.min.js?v=20261207-ai-card-art-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
 
 </html>

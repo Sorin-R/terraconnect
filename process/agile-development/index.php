@@ -29,13 +29,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.min.css?v=20261207-process-redesign-4" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261207-process-images-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261207-process-redesign-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-process-redesign-4" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261207-process-images-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-process-images-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-agile-development.min.css?v=20261207-process-redesign-4" />
+    <link rel="stylesheet" href="/styles/pages/process-agile-development.min.css?v=20261207-process-images-1" />
 
     <script type="application/ld+json">
     {
@@ -86,6 +86,10 @@
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('process.agile-development.f0011') ?>"<?= tc_cms_attrs('process.agile-development.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'process.agile-development.f0011']) ?>><?= tc_cms_content('process.agile-development.f0012', 'v1') ?></a>
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.agile-development.f0013') ?>"<?= tc_cms_attrs('process.agile-development.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.agile-development.f0013']) ?>><?= tc_cms_content('process.agile-development.f0014', 'v1') ?></a>
                 </div>
+                <figure class="pp-art">
+                    <img src="/images/img-webp/process/agile-development.webp" srcset="/images/img-webp/process/agile-development-720.webp 720w, /images/img-webp/process/agile-development.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="The Terra Connect team plans sprints on an agile board with backlog, in progress, review and done columns" fetchpriority="high" decoding="async" />
+                    <figcaption>Step 05 &middot; Agile development</figcaption>
+                </figure>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
                         <li class="process-roadmap-step"><a href="<?= tc_cms_attribute('process.agile-development.f0015') ?>"<?= tc_cms_bindings(['href' => 'process.agile-development.f0015']) ?>><span class="process-roadmap-dot">1</span><span class="process-roadmap-label"<?= tc_cms_attrs('process.agile-development.f0016', 'v1') ?>><?= tc_cms_content('process.agile-development.f0016', 'v1') ?></span></a></li>
@@ -226,8 +230,8 @@
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
-    <script src="/scripts/scripts.min.js?v=20261207-process-redesign-4" defer></script>
-    <script src="/scripts/process-pages.min.js?v=20261207-process-redesign-4" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261207-process-redesign-4" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261207-process-images-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-process-images-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-process-images-1" defer></script>
 </body>
 </html>

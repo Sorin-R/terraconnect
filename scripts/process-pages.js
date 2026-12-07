@@ -1,4 +1,4 @@
-/* How We Work (process) pages: progressive enhancements.
+/* How We Work (process) and service pages: progressive enhancements.
    Adds the step kicker and numeral, roadmap progress, a contents rail
    with scroll-spy, a reading progress bar, previous/next step links
    and gentle scroll reveals. Without it the page stays fully readable. */
@@ -6,9 +6,10 @@
     'use strict';
 
     function init() {
+        var main = document.querySelector('main');
         var track = document.querySelector('.process-roadmap-track');
-        if (!track) return;
-        var steps = Array.prototype.slice.call(track.querySelectorAll('.process-roadmap-step'));
+        if (!track && !(main && main.hasAttribute('data-pp-step'))) return;
+        var steps = track ? Array.prototype.slice.call(track.querySelectorAll('.process-roadmap-step')) : [];
         var current = -1;
         steps.forEach(function (li, i) {
             if (li.classList.contains('is-current') || li.querySelector('a[aria-current="page"]')) current = i;
@@ -31,23 +32,44 @@
             }
         }
 
-        /* Hero: "Step 05 of 08" kicker and a large outlined numeral. */
+        /* Hero: "Step 05 of 08" kicker and a large outlined numeral.
+           Service pages give their place in data-pp-step / data-pp-total. */
         var heroText = document.querySelector('.hero .hero-text');
-        if (heroText && current >= 0) {
+        var stepNo = current + 1, stepTotal = steps.length, stepLabel = 'How we work &middot; Step ';
+        if (current < 0 && main) {
+            stepNo = parseInt(main.getAttribute('data-pp-step'), 10) || 0;
+            stepTotal = parseInt(main.getAttribute('data-pp-total'), 10) || 0;
+            stepLabel = 'Our services &middot; ';
+        }
+        if (heroText && stepNo > 0) {
             var kicker = document.createElement('p');
             kicker.className = 'pp-kicker';
-            kicker.innerHTML = 'How we work &middot; Step <b>' + pad(current + 1) + '</b> of ' + pad(steps.length);
+            kicker.innerHTML = '<span>' + stepLabel + '<b>' + pad(stepNo) + '</b> of ' + pad(stepTotal) + '</span>';
             heroText.insertBefore(kicker, heroText.firstChild);
             var ghost = document.createElement('span');
             ghost.className = 'pp-ghost';
             ghost.setAttribute('aria-hidden', 'true');
-            ghost.textContent = pad(current + 1);
-            heroText.parentNode.insertBefore(ghost, heroText);
+            ghost.textContent = pad(stepNo);
+            /* With an illustration the numeral is stamped on its corner. */
+            var art = heroText.parentNode.querySelector(':scope > .pp-art');
+            if (art) art.appendChild(ghost);
+            else heroText.parentNode.insertBefore(ghost, heroText);
         }
+
+        /* The hero intro has hard line breaks for a centred layout; in this
+           left-aligned one they leave ragged lines, so turn them into spaces
+           (not in CMS edit mode, where the markup must stay as stored). */
+        Array.prototype.forEach.call(document.querySelectorAll('.hero .hero-p, .hero .hero-h1'), function (el) {
+            if (el.hasAttribute('data-cms-id')) return;
+            Array.prototype.forEach.call(el.querySelectorAll('br'), function (br) {
+                br.parentNode.replaceChild(document.createTextNode(' '), br);
+            });
+        });
 
         /* Contents rail with scroll-spy. */
         var container = document.querySelector('.content-container');
-        var sections = container ? Array.prototype.slice.call(container.querySelectorAll(':scope > .content-section:not(.cta-section)')) : [];
+        var headOf = function (sec) { return sec.querySelector(':scope > h2, :scope > .notes-section > h2, :scope > .form-section > h2'); };
+        var sections = container ? Array.prototype.slice.call(container.querySelectorAll(':scope > .content-section:not(.cta-section), :scope > .benefits-section, :scope > .faq-section, :scope > .contact-section')).filter(headOf) : [];
         var links = [];
         if (container && sections.length > 2) {
             var nav = document.createElement('nav');
@@ -58,8 +80,7 @@
             title.textContent = 'On this page';
             var list = document.createElement('ol');
             sections.forEach(function (sec, i) {
-                var h = sec.querySelector('h2');
-                if (!h) return;
+                var h = headOf(sec);
                 if (!sec.id) sec.id = 'pp-section-' + (i + 1);
                 var li = document.createElement('li');
                 var a = document.createElement('a');
@@ -101,7 +122,38 @@
             if (current > 0) make(current - 1, 'pp-prev', '← Previous');
             if (current < steps.length - 1) make(current + 1, 'pp-next', 'Next →');
             if (pager.children.length) container.appendChild(pager);
+        } else if (container && main && (main.hasAttribute('data-pp-prev') || main.hasAttribute('data-pp-next'))) {
+            /* Service pages: "href|Title" in data-pp-prev / data-pp-next. */
+            var spager = document.createElement('nav');
+            spager.className = 'pp-pager';
+            spager.setAttribute('aria-label', 'Other services');
+            [['data-pp-prev', 'pp-prev', '← Previous service'], ['data-pp-next', 'pp-next', 'Next service →']].forEach(function (d) {
+                var v = main.getAttribute(d[0]);
+                if (!v) return;
+                var parts = v.split('|');
+                var link = document.createElement('a');
+                link.className = d[1];
+                link.href = parts[0];
+                var small = document.createElement('small');
+                small.textContent = d[2];
+                var strong = document.createElement('strong');
+                strong.textContent = parts[1] || parts[0];
+                link.appendChild(small);
+                link.appendChild(strong);
+                spager.appendChild(link);
+            });
+            if (spager.children.length) container.appendChild(spager);
         }
+
+        /* Content pictures that fail to load leave no empty frame behind. */
+        Array.prototype.forEach.call(document.querySelectorAll('main .content-section img'), function (img) {
+            var hide = function () {
+                var box = img.closest('figure, .image-container') || img;
+                box.classList.add('sv-img-missing');
+            };
+            if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) hide();
+            else img.addEventListener('error', hide);
+        });
 
         /* Reading progress bar. */
         var bar = document.createElement('div');
@@ -110,9 +162,8 @@
         bar.appendChild(document.createElement('span'));
         document.body.appendChild(bar);
 
-        var main = document.querySelector('main');
         if (main) main.classList.add('pp-js');
-        var allSections = container ? Array.prototype.slice.call(container.querySelectorAll(':scope > .content-section')) : [];
+        var allSections = sections;
         var ticking = false;
         function onScroll() {
             if (ticking) return;
@@ -151,15 +202,16 @@
                     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
                 });
             }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-            var groups = document.querySelectorAll('.process-grid, .feature-list');
+            var groups = document.querySelectorAll('.process-grid, .feature-list, .service-grid, .examples-grid, .benefits-grid, .analogy-grid, .why-choose-list, .backend-features, .faq-section');
             Array.prototype.forEach.call(groups, function (g) {
                 Array.prototype.forEach.call(g.children, function (el, i) {
+                    if (el.tagName === 'H2') return;
                     el.classList.add('pp-reveal');
                     el.style.setProperty('--pp-delay', Math.min(i, 6) * 0.07 + 's');
                     io.observe(el);
                 });
             });
-            Array.prototype.forEach.call(document.querySelectorAll('.highlight-box, .pp-pager'), function (el) {
+            Array.prototype.forEach.call(document.querySelectorAll('.highlight-box, .pp-pager, .analogy-box, .comparison-table, .section-figure'), function (el) {
                 el.classList.add('pp-reveal');
                 io.observe(el);
             });

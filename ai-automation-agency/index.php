@@ -59,6 +59,7 @@ media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261207-ai-card-art-1" media="(max-width: 1024px)" />
 
     <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261207-ai-card-art-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <!-- Structured Data for Article -->
     <script type="application/ld+json">
@@ -109,7 +110,7 @@ media="print" onload="this.media='all'" />
 
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
-        <main id="main">
+        <main id="main" class="sv" data-pp-step="4" data-pp-total="6" data-pp-prev="/mobile-applications/|Mobile Applications" data-pp-next="/ai-workflow-automation/|AI Workflow Automation">
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
                 <div class="hero-text">
@@ -123,7 +124,12 @@ media="print" onload="this.media='all'" />
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('ai-automation-agency.f0011') ?>"<?= tc_cms_attrs('ai-automation-agency.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0011']) ?>><?= tc_cms_content('ai-automation-agency.f0012', 'v1') ?></a>
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('ai-automation-agency.f0013') ?>"<?= tc_cms_attrs('ai-automation-agency.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0013']) ?>><?= tc_cms_content('ai-automation-agency.f0014', 'v1') ?></a>
                 </div>
+                <figure class="pp-art">
+                    <img src="/images/img-webp/services/ai-automation.webp" srcset="/images/img-webp/services/ai-automation-720.webp 720w, /images/img-webp/services/ai-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect specialist connects CRM, email, Slack and financial systems through an AI automation hub" fetchpriority="high" decoding="async" />
+                    <figcaption>Service 04 &middot; AI &amp; automation</figcaption>
+                </figure>
             </section>
+            <div class="content-container">
 
             <!-- Notes Section -->
             <section class="content-section">
@@ -639,6 +645,7 @@ media="print" onload="this.media='all'" />
                     </form>
                 </div>
             </section>
+            </div>
         </main>
 
         <!-- Footer -->
@@ -647,6 +654,8 @@ media="print" onload="this.media='all'" />
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="/scripts/scripts.min.js?v=20261207-ai-card-art-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 
 </body>
 

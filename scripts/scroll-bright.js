@@ -11,7 +11,7 @@
 
     var DIM = [78, 84, 120];     /* #4e5478: faint until reached */
     var LIT = [255, 255, 255];
-    var SKIP = '.hero, .ab-hero, .process-roadmap, .pp-toc, .pp-pager, .btn, .cta-section, .ab-cta';
+    var SKIP = '.hero, .ab-hero, .process-roadmap, .pp-toc, .pp-pager, .btn, .cta-section, .ab-cta, .faq-answer, .faq-question, .form-section, .comparison-table';
 
     function wrapWords(el) {
         var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
