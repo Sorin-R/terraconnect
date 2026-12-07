@@ -91,7 +91,7 @@ header {
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    background-color: rgba(var(--tc-surface-rgb), .94);
+    background-color: transparent;
     transition: background-color 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
     border-radius: 20px;
 }
@@ -203,13 +203,16 @@ header.scrolled {
 }
 
 
-/* Shared header surface keeps navigation readable above the page artwork. */
+/* Keep the hero open; add a readable header surface after scrolling. */
 #site-header, #site-header.scrolled {
-    background: rgba(var(--tc-surface-rgb), .94) !important;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .18), inset 0 -1px 0 rgba(var(--tc-lavender-rgb), .18) !important;
+    background: transparent !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
 }
-#site-header.scrolled { background: rgba(var(--tc-surface-rgb), .98) !important; }
+#site-header.scrolled {
+    background: rgba(var(--tc-surface-rgb), .98) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18), inset 0 -1px 0 rgba(var(--tc-lavender-rgb), .18) !important;
+}
 .header-actions { position: relative; z-index: 1112; display: flex; align-items: center; gap: 18px; }
 body.nav-open #site-header .logo-link { position: relative; z-index: 1112; }
 .header-explore-3d {
