@@ -91,14 +91,14 @@ header {
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    background-color: transparent;
+    background-color: rgba(var(--tc-surface-rgb), .94);
     transition: background-color 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
     border-radius: 20px;
 }
 
 header.scrolled {
-    background-color: transparent;
-    box-shadow: none;
+    background-color: rgba(var(--tc-surface-rgb), .98);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .2);
 }
 
 #navMenu {
@@ -203,12 +203,13 @@ header.scrolled {
 }
 
 
-/* Shared burger controls; the header itself stays transparent while scrolling. */
+/* Shared header surface keeps navigation readable above the page artwork. */
 #site-header, #site-header.scrolled {
-    background: transparent !important;
-    box-shadow: none !important;
+    background: rgba(var(--tc-surface-rgb), .94) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .18), inset 0 -1px 0 rgba(var(--tc-lavender-rgb), .18) !important;
     backdrop-filter: none !important;
 }
+#site-header.scrolled { background: rgba(var(--tc-surface-rgb), .98) !important; }
 .header-actions { position: relative; z-index: 1112; display: flex; align-items: center; gap: 18px; }
 body.nav-open #site-header .logo-link { position: relative; z-index: 1112; }
 .header-explore-3d {
@@ -2310,7 +2311,6 @@ h2.visible {
 }
 #navMenu ul li a.nav-3d { background: transparent; border-color: var(--tc-border); box-shadow: none; }
 #navMenu ul li a.nav-3d:hover { border-color: var(--tc-accent); color: var(--tc-accent); box-shadow: none; }
-header.scrolled { background: transparent; box-shadow: none; }
 
 #catalog { box-shadow: 0 0 100px var(--tc-blue); border: 0; }
 .footer-background > footer {

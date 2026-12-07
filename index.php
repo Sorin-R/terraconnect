@@ -47,13 +47,13 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/homepage.min.css?v=20261206-editor-1" as="style" />
+    <link rel="preload" href="/styles/homepage.min.css?v=20261207-header-background-1" as="style" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
     <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
 
-    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261206-editor-1" as="script" />
+    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261207-header-background-1" as="script" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
@@ -93,7 +93,7 @@
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261206-editor-1" />
+    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261207-header-background-1" />
 
     <noscript><style>
         .hero-h1,.hero-p{opacity:1!important;transform:none!important}
@@ -546,7 +546,7 @@
             <div class="home3d-catalog-controls"><button class="nav-arrow prev-arrow focus-ring" id="prevBtn" aria-label="Previous slide">‹</button><button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button><div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators"><button type="button" class="carousel-dot active" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 4" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 5" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 6" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 7" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 8" aria-selected="false"></button></div><div class="home3d-camera-hint">Scroll to explore</div><span class="home3d-camera-count" role="status" aria-live="polite">1 / 8</span></div>
                 </div>
             </section>
-            <script src="/scripts/home-scenes.min.js?v=20261206-editor-1"></script>
+            <script src="/scripts/home-scenes.min.js?v=20261207-header-background-1"></script>
             <!-- End Portfolio Carousel -->
 
             <!-- Services -->
@@ -651,7 +651,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261206-editor-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261207-header-background-1" defer></script>
     <script>
         window.addEventListener('load', function () {
             window.setTimeout(function () {
@@ -664,7 +664,7 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261206-editor-1';
+                    home3d.src = '/scripts/home3d.min.js?v=20261207-header-background-1';
                     home3d.async = true;
                     document.body.appendChild(home3d);
                 }

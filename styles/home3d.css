@@ -793,17 +793,6 @@ html.home3d-paused .home3d-service-orbit { animation-play-state: paused; }
     min-height: var(--tc-viewport-height, 100vh);
     touch-action: pan-y pinch-zoom;
 }
-html.home3d-atmosphere #site-header:not(.scrolled) {
-    background: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    border-color: transparent !important;
-}
-html.home3d-atmosphere #site-header.scrolled {
-    background: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-}
 html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 0.3); }
 .home3d-hero-smog {
     position: absolute;

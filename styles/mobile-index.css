@@ -29,13 +29,11 @@
         width: 100% !important;
         margin: 0 !important;
         box-sizing: border-box;
-        background-color: transparent !important;
         border-radius: 0 !important;
         min-height: 60px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        box-shadow: none !important;
         transition: none !important;
         animation: none !important;
     }
@@ -46,8 +44,6 @@
         right: 0 !important;
         width: 100% !important;
         margin: 0 !important;
-        background-color: transparent !important;
-        box-shadow: none !important;
         border-radius: 0 !important;
     }
 
@@ -81,8 +77,6 @@
         right: 0 !important;
         width: 100% !important;
         margin: 0 !important;
-        background-color: transparent !important;
-        box-shadow: none !important;
         border-radius: 0 !important;
         transition: none !important;
         animation: none !important;
