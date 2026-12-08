@@ -1,4 +1,4 @@
-<?php ?>
+<?php include __DIR__ . '/page-loader.php'; ?>
 <!-- Favicons / Manifest -->
 <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg" />
