@@ -2140,7 +2140,8 @@ h2.visible {
     right: 0;
     background: var(--tc-surface);
     border-top: 1px solid rgba(var(--tc-lavender-rgb), 0.4);
-    padding: 20px 40px;
+    /* Right padding keeps the buttons clear of the live chat button (bottom-right). */
+    padding: 20px 110px 20px 40px;
     z-index: 5000;
     display: flex;
     justify-content: center;

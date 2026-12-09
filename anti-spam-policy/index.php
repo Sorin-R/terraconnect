@@ -23,9 +23,9 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261208-slider-nav-centre-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261208-slider-nav-centre-1" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/anti-spam-policy.min.css?v=20261208-slider-nav-centre-1" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261209-chat-widget-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261209-chat-widget-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/anti-spam-policy.min.css?v=20261209-chat-widget-1" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://chat.terraconnect.co.uk https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src 'none';" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
@@ -109,6 +109,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261208-slider-nav-centre-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261209-chat-widget-1" defer></script>
 </body>
 </html>

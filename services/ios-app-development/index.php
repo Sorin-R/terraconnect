@@ -35,13 +35,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261208-slider-nav-centre-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261209-chat-widget-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261208-slider-nav-centre-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261208-slider-nav-centre-1" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261209-chat-widget-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261209-chat-widget-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/services-ios-app-development.min.css?v=20261208-slider-nav-centre-1" />
+    <link rel="stylesheet" href="/styles/pages/services-ios-app-development.min.css?v=20261209-chat-widget-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -156,7 +156,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261208-slider-nav-centre-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261209-chat-widget-1"></script>
 </body>
 
 </html>
