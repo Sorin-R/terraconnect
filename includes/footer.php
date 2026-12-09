@@ -80,12 +80,6 @@
     </footer>
 </div>
 
-<button class="chatwoot-custom-launcher focus-ring" id="chatwootCustomLauncher" type="button"
-    aria-label="Open live chat">
-    <svg class="footer-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M256 448c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9c-5.5 9.2-11.1 16.6-15.2 21.6c-2.1 2.5-3.7 4.4-4.9 5.7c-.6 .6-1 1.1-1.3 1.4l-.3 .3c0 0 0 0 0 0c0 0 0 0 0 0s0 0 0 0s0 0 0 0c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c28.7 0 57.6-8.9 81.6-19.3c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>
-    <span class="sr-only"<?= tc_cms_attrs('global.footer.f0066', 'v1') ?>><?= tc_cms_content('global.footer.f0066', 'v1') ?></span>
-</button>
-
 <!-- Initial consent markup is available before the deferred site script.
      Keep the copy aligned with buildCookieBanner's standalone-page fallback. -->
 <div id="cookieConsent" class="cookie-consent" role="dialog" aria-label="Cookie consent" style="display: none">
@@ -108,63 +102,6 @@
     }
     if (!stored) document.getElementById('cookieConsent').style.display = 'flex';
 })();
-window.chatwootSettings = {
-    position: 'right',
-    launcherTitle: 'Talk to Human',
-    hideMessageBubble: true,
-};
-
-(function(documentRef, tagName) {
-    var baseUrl = 'https://app.chatwoot.com';
-    var websiteToken = 'vwcDkik1GySLH9ue1GZStfXC';
-    var launcher = documentRef.getElementById('chatwootCustomLauncher');
-
-    if (!websiteToken || websiteToken === 'YOUR_CHATWOOT_WEBSITE_TOKEN') {
-        console.warn('Chatwoot website token is not configured.');
-        if (launcher) {
-            launcher.hidden = true;
-        }
-        return;
-    }
-
-    var loading = false;
-    var openRequested = false;
-    function loadChat() {
-        if (loading || window.$chatwoot) return;
-        loading = true;
-        var script = documentRef.createElement(tagName);
-        script.src = baseUrl + '/packs/js/sdk.js';
-        script.async = true;
-        script.onload = function() {
-            window.chatwootSDK.run({ websiteToken: websiteToken, baseUrl: baseUrl });
-        };
-        script.onerror = function() {
-            loading = false;
-            script.remove();
-            launcher.disabled = false;
-            launcher.removeAttribute('aria-busy');
-            launcher.title = 'Live chat could not load. Please try again.';
-        };
-        documentRef.head.appendChild(script);
-    }
-    if (launcher) {
-        launcher.addEventListener('click', function() {
-            openRequested = true;
-            if (window.$chatwoot && typeof window.$chatwoot.toggle === 'function') {
-                window.$chatwoot.toggle('open');
-            } else {
-                launcher.setAttribute('aria-busy', 'true');
-                launcher.disabled = true;
-                loadChat();
-            }
-        });
-        launcher.addEventListener('pointerenter', loadChat, { once: true });
-        launcher.addEventListener('focus', loadChat, { once: true });
-        window.addEventListener('chatwoot:ready', function() {
-            launcher.disabled = false;
-            launcher.removeAttribute('aria-busy');
-            if (openRequested) window.$chatwoot.toggle('open');
-        });
-    }
-})(document, 'script');
 </script>
+<!-- Live chat: Terraconnect Chat (chat.terraconnect.co.uk), replaces Chatwoot -->
+<script src="https://chat.terraconnect.co.uk/widget.js" data-site="tc_4H0LRYjDY-n4a6nv" async></script>
