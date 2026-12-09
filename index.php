@@ -123,6 +123,16 @@
             "height": 60
         },
         "description": "Professional web & app development company in London, UK. We provide front-end, back-end and full-stack development for startups and businesses.",
+        "telephone": "+44 7537 988738",
+        "email": "hello@terraconnect.co.uk",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+44 7537 988738",
+            "email": "hello@terraconnect.co.uk",
+            "contactType": "customer service",
+            "areaServed": "GB",
+            "availableLanguage": "English"
+        },
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "London",
@@ -150,6 +160,7 @@
             "addressRegion": "England",
             "addressCountry": "GB"
         },
+        "telephone": "+44 7537 988738",
         "email": "hello@terraconnect.co.uk",
         "url": "https://terraconnect.co.uk/",
         "openingHoursSpecification": {

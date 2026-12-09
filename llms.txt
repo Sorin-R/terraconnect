@@ -1,0 +1,68 @@
+# Terra Connect
+
+> Terra Connect Ltd is an AI agency and software studio in London, UK. We build websites, web apps, mobile apps, AI chatbots and workflow automation for startups and businesses across the UK.
+
+- Email: hello@terraconnect.co.uk
+- Telephone: +44 7537 988738
+- Location: London, England, UK
+- Hours: Monday to Friday, 09:00 to 18:00 UK time
+- Every page below is also available as Markdown: request it with the header `Accept: text/markdown`.
+- MCP server (read-only, no auth): https://terraconnect.co.uk/mcp ([server card](https://terraconnect.co.uk/.well-known/mcp/server-card.json))
+
+## Company
+
+- [Home](https://terraconnect.co.uk/): AI agency for web and app development in London
+- [About us](https://terraconnect.co.uk/about-us/): who we are, mission, values and team
+- [Our services](https://terraconnect.co.uk/our-services/): overview of everything we offer
+- [Portfolio](https://terraconnect.co.uk/portfolio/): selected client projects
+- [Contact us](https://terraconnect.co.uk/contacts/): email, contact form and office details
+- [Get a quote](https://terraconnect.co.uk/get-a-quote/): request a project estimate
+
+## AI and automation
+
+- [AI consulting and strategy](https://terraconnect.co.uk/services/ai-consulting-strategy/): AI roadmaps, use-case discovery and adoption
+- [AI automation agency](https://terraconnect.co.uk/ai-automation-agency/): AI chatbots and agents for marketing and customer service
+- [AI workflow automation](https://terraconnect.co.uk/ai-workflow-automation/): automating business processes with AI
+- [Marketing automation](https://terraconnect.co.uk/marketing-automation-services/): CRM, email and campaign automation
+
+## Web and software development
+
+- [Front-end development](https://terraconnect.co.uk/frontend-development/): fast, accessible websites and interfaces
+- [Back-end development](https://terraconnect.co.uk/backend-development/): APIs, databases and server systems
+- [Web app development](https://terraconnect.co.uk/services/web-app-development/): custom web applications
+- [Custom software development](https://terraconnect.co.uk/services/custom-software-development/): bespoke business software
+- [Ecommerce development](https://terraconnect.co.uk/services/ecommerce-development/): online shops and checkout systems
+
+## Mobile apps
+
+- [Mobile applications](https://terraconnect.co.uk/mobile-applications/): iOS and Android app development
+- [iOS app development](https://terraconnect.co.uk/services/ios-app-development/)
+- [Android app development](https://terraconnect.co.uk/services/android-app-development/)
+- [React Native app development](https://terraconnect.co.uk/services/react-native-app-development/)
+- [Cross-platform app development](https://terraconnect.co.uk/services/cross-platform-app-development/)
+
+## How we work
+
+- [Initial consultation](https://terraconnect.co.uk/process/initial-consultation/): project scoping
+- [Identify optimal solutions](https://terraconnect.co.uk/process/optimal-solutions/): technology choices
+- [Design user interface](https://terraconnect.co.uk/process/design-user-interface/): UI and UX design
+- [Create a working prototype](https://terraconnect.co.uk/process/working-prototype/): MVP development
+- [Agile development](https://terraconnect.co.uk/process/agile-development/): sprints and delivery
+- [Quality assurance](https://terraconnect.co.uk/process/quality-assurance/): testing
+- [Launch the product](https://terraconnect.co.uk/process/launch-product/): deployment
+- [Support and updates](https://terraconnect.co.uk/process/support-updates/): ongoing maintenance
+
+## Optional
+
+- [Terms of service](https://terraconnect.co.uk/terms-of-service/)
+- [Service level agreement](https://terraconnect.co.uk/service-level-agreement/)
+- [Privacy policy](https://terraconnect.co.uk/privacy-policy/)
+- [Cookie policy](https://terraconnect.co.uk/cookie-policy/)
+- [Data processing agreement](https://terraconnect.co.uk/data-processing-agreement/)
+- [Sub-processor list](https://terraconnect.co.uk/subprocessor-list/)
+- [Security policy](https://terraconnect.co.uk/security-policy/)
+- [Accessibility statement](https://terraconnect.co.uk/accessibility-statement/)
+- [Cancellation policy](https://terraconnect.co.uk/cancellation-policy/)
+- [Complaints policy](https://terraconnect.co.uk/complaints-policy/)
+- [Intellectual property policy](https://terraconnect.co.uk/intellectual-property-policy/)
+- [Anti-spam policy](https://terraconnect.co.uk/anti-spam-policy/)

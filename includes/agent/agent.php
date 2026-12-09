@@ -1,0 +1,186 @@
+<?php
+/*
+ * Agent-readiness helpers: Markdown rendering of public pages, discovery
+ * Link headers, and the shared company facts used by llms.txt, the MCP
+ * server and WebMCP. Public, read-only data only.
+ */
+declare(strict_types=1);
+
+const TC_AGENT_ORIGIN = 'https://terraconnect.co.uk';
+
+function tc_agent_catalog(): array {
+    static $pages = null;
+    if ($pages === null) {
+        $root = dirname(__DIR__, 2);
+        $catalog = json_decode((string)file_get_contents($root . '/content/catalog.json'), true) ?: [];
+        $pages = [];
+        foreach (($catalog['pages'] ?? []) as $id => $page) {
+            $file = $root . rtrim($page['path'], '/') . '/index.php';
+            if (!is_file($file)) continue;
+            $pages[$page['path']] = ['id' => $id, 'path' => $page['path'], 'title' => $page['title'], 'file' => $file];
+        }
+    }
+    return $pages;
+}
+
+/** Pages that are published in the sitemap (duplicate service URLs excluded). */
+function tc_agent_public_paths(): array {
+    $skip = ['/services/ai-workflow-automation/', '/services/marketing-automation-services/'];
+    return array_values(array_diff(array_keys(tc_agent_catalog()), $skip));
+}
+
+function tc_agent_company(): array {
+    return [
+        'name' => 'Terra Connect Ltd',
+        'website' => TC_AGENT_ORIGIN . '/',
+        'summary' => 'London AI agency and software studio building websites, web apps, mobile apps, AI chatbots and workflow automation for startups and businesses across the UK.',
+        'email' => 'hello@terraconnect.co.uk',
+        'telephone' => '+44 7537 988738',
+        'location' => 'London, England, United Kingdom',
+        'openingHours' => 'Monday to Friday, 09:00 to 18:00 (UK time)',
+        'contactPage' => TC_AGENT_ORIGIN . '/contacts/',
+        'quotePage' => TC_AGENT_ORIGIN . '/get-a-quote/',
+        'services' => [
+            ['name' => 'AI consulting and strategy', 'url' => TC_AGENT_ORIGIN . '/services/ai-consulting-strategy/'],
+            ['name' => 'AI automation agency and chatbots', 'url' => TC_AGENT_ORIGIN . '/ai-automation-agency/'],
+            ['name' => 'AI workflow automation', 'url' => TC_AGENT_ORIGIN . '/ai-workflow-automation/'],
+            ['name' => 'Marketing automation', 'url' => TC_AGENT_ORIGIN . '/marketing-automation-services/'],
+            ['name' => 'Front-end development', 'url' => TC_AGENT_ORIGIN . '/frontend-development/'],
+            ['name' => 'Back-end development', 'url' => TC_AGENT_ORIGIN . '/backend-development/'],
+            ['name' => 'Web app development', 'url' => TC_AGENT_ORIGIN . '/services/web-app-development/'],
+            ['name' => 'Custom software development', 'url' => TC_AGENT_ORIGIN . '/services/custom-software-development/'],
+            ['name' => 'Ecommerce development', 'url' => TC_AGENT_ORIGIN . '/services/ecommerce-development/'],
+            ['name' => 'Mobile applications (iOS and Android)', 'url' => TC_AGENT_ORIGIN . '/mobile-applications/'],
+            ['name' => 'iOS app development', 'url' => TC_AGENT_ORIGIN . '/services/ios-app-development/'],
+            ['name' => 'Android app development', 'url' => TC_AGENT_ORIGIN . '/services/android-app-development/'],
+            ['name' => 'React Native app development', 'url' => TC_AGENT_ORIGIN . '/services/react-native-app-development/'],
+            ['name' => 'Cross-platform app development', 'url' => TC_AGENT_ORIGIN . '/services/cross-platform-app-development/'],
+        ],
+    ];
+}
+
+/** Discovery headers for HTML pages (RFC 8288 Link + Vary for content negotiation). */
+function tc_agent_html_headers(string $path): void {
+    if (headers_sent() || defined('TC_AGENT_MARKDOWN')) return;
+    header('Vary: Accept', false);
+    header('Link: <' . TC_AGENT_ORIGIN . $path . '>; rel="alternate"; type="text/markdown"', false);
+    header('Link: </llms.txt>; rel="describedby"; type="text/plain"', false);
+    header('Link: </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"', false);
+}
+
+/** Render a public page to ['title','description','markdown'] or null if unknown. */
+function tc_agent_render(string $path): ?array {
+    $page = tc_agent_catalog()[$path] ?? null;
+    if (!$page) return null;
+    if (!defined('TC_AGENT_MARKDOWN')) define('TC_AGENT_MARKDOWN', true);
+    $html = (static function (string $__file): string {
+        ob_start();
+        try { include $__file; } finally { $out = (string)ob_get_clean(); }
+        return $out;
+    })($page['file']);
+    return tc_agent_html_to_markdown($html, TC_AGENT_ORIGIN . $path);
+}
+
+function tc_agent_html_to_markdown(string $html, string $url): array {
+    $dom = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+    libxml_clear_errors();
+    $xp = new DOMXPath($dom);
+    $title = trim((string)$xp->evaluate('string(//title)'));
+    $description = trim((string)$xp->evaluate('string(//meta[@name="description"]/@content)'));
+
+    foreach (['//script', '//style', '//noscript', '//svg', '//template', '//iframe', '//form', '//header', '//nav', '//footer',
+              '//*[@aria-hidden="true"]', '//*[@hidden]', '//button'] as $query) {
+        foreach (iterator_to_array($xp->query($query)) as $node) $node->parentNode?->removeChild($node);
+    }
+    $root = $xp->query('//main')->item(0) ?? $xp->query('//body')->item(0);
+    $body = $root ? tc_agent_md_children($root) : '';
+    $body = preg_replace(["/[ \t]+\n/", "/^[ \t]+/m", "/ {2,}/"], ["\n", "", " "], $body);
+    $body = trim(preg_replace("/\n{3,}/", "\n\n", $body));
+
+    $md = '# ' . ($title ?: 'Terra Connect') . "\n\n";
+    if ($description !== '') $md .= '> ' . $description . "\n\n";
+    $md .= 'Source: ' . $url . "\n\n" . $body . "\n";
+    return ['title' => $title, 'description' => $description, 'url' => $url, 'markdown' => $md];
+}
+
+function tc_agent_md_children(DOMNode $node): string {
+    $out = '';
+    foreach ($node->childNodes as $child) $out .= tc_agent_md_node($child);
+    return $out;
+}
+
+function tc_agent_md_inline(string $text): string {
+    return trim(preg_replace('/\s+/u', ' ', $text));
+}
+
+function tc_agent_md_node(DOMNode $node): string {
+    if ($node instanceof DOMText) return preg_replace('/\s+/u', ' ', $node->wholeText);
+    if (!$node instanceof DOMElement) return '';
+    $tag = strtolower($node->tagName);
+    switch ($tag) {
+        case 'h1': case 'h2': case 'h3': case 'h4': case 'h5': case 'h6':
+            $text = tc_agent_md_inline(tc_agent_md_children($node));
+            if ($text === '') return '';
+            $level = max(2, (int)$tag[1]);
+            return "\n\n" . str_repeat('#', $level) . ' ' . $text . "\n\n";
+        case 'p': case 'blockquote': case 'figcaption': case 'address':
+            $text = tc_agent_md_inline(tc_agent_md_children($node));
+            if ($text === '') return '';
+            return "\n\n" . ($tag === 'blockquote' ? '> ' : '') . $text . "\n\n";
+        case 'br':
+            return "\n";
+        case 'strong': case 'b':
+            $text = tc_agent_md_inline(tc_agent_md_children($node));
+            return $text === '' ? '' : ' **' . $text . '** ';
+        case 'em': case 'i':
+            $text = tc_agent_md_inline(tc_agent_md_children($node));
+            return $text === '' ? '' : ' *' . $text . '* ';
+        case 'a':
+            $href = trim($node->getAttribute('href'));
+            if ($href !== '' && $href[0] === '/') $href = TC_AGENT_ORIGIN . $href;
+            $blocks = (new DOMXPath($node->ownerDocument))->query('.//h1|.//h2|.//h3|.//h4|.//h5|.//h6|.//p|.//div|.//ul', $node);
+            if ($blocks->length > 0) {
+                // A card wrapped in a link: keep its structure, then add the link.
+                $heading = (new DOMXPath($node->ownerDocument))->query('.//h1|.//h2|.//h3|.//h4|.//h5|.//h6', $node)->item(0);
+                $label = $heading ? tc_agent_md_inline($heading->textContent) : 'Learn more';
+                $inner = tc_agent_md_children($node);
+                if ($href === '' || $href[0] === '#') return "\n" . $inner . "\n";
+                return "\n" . $inner . "\n\n[" . ($label ?: 'Learn more') . '](' . $href . ")\n\n";
+            }
+            $text = tc_agent_md_inline(tc_agent_md_children($node));
+            if ($text === '') $text = tc_agent_md_inline($node->getAttribute('aria-label'));
+            if ($text === '') return '';
+            if ($href === '' || $href[0] === '#' || str_starts_with($href, 'javascript:')) return ' ' . $text . ' ';
+            return ' [' . $text . '](' . $href . ') ';
+        case 'img':
+            $alt = tc_agent_md_inline($node->getAttribute('alt'));
+            return $alt === '' ? '' : ' ' . $alt . ' ';
+        case 'ul': case 'ol':
+            $items = '';
+            $n = 1;
+            foreach ($node->childNodes as $child) {
+                if (!$child instanceof DOMElement || strtolower($child->tagName) !== 'li') continue;
+                $text = tc_agent_md_inline(tc_agent_md_children($child));
+                if ($text === '') continue;
+                $items .= ($tag === 'ol' ? ($n++) . '. ' : '- ') . $text . "\n";
+            }
+            return $items === '' ? '' : "\n\n" . $items . "\n";
+        case 'tr':
+            $cells = [];
+            foreach ($node->childNodes as $child) {
+                if ($child instanceof DOMElement && in_array(strtolower($child->tagName), ['td', 'th'], true)) {
+                    $cells[] = str_replace('|', '\|', tc_agent_md_inline(tc_agent_md_children($child)));
+                }
+            }
+            return $cells ? '| ' . implode(' | ', $cells) . " |\n" : '';
+        case 'table':
+            return "\n\n" . tc_agent_md_children($node) . "\n";
+        case 'div': case 'section': case 'article': case 'aside': case 'li': case 'dl': case 'dd': case 'dt': case 'figure': case 'main':
+            $inner = tc_agent_md_children($node);
+            return trim($inner) === '' ? '' : "\n" . $inner . "\n";
+        default:
+            return tc_agent_md_children($node);
+    }
+}

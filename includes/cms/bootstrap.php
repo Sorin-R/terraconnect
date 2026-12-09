@@ -5,9 +5,11 @@ if (!defined('TC_CMS_ROOT')) define('TC_CMS_ROOT', dirname(__DIR__, 2));
 require_once __DIR__ . '/store.php';
 require_once __DIR__ . '/sanitize.php';
 require_once __DIR__ . '/security.php';
+require_once dirname(__DIR__) . '/agent/agent.php';
 
 function tc_cms_boot(string $page): void {
     $GLOBALS['tc_cms_page'] = $page;
+    tc_agent_html_headers(tc_cms_catalog()['pages'][$page]['path'] ?? '/');
     if (isset($_COOKIE['TC_CMS_SESSION']) || isset($_GET['edit'])) {
         tc_cms_private_headers();
         if (isset($_GET['edit']) && $_GET['edit'] === '1' && !tc_cms_user()) {
