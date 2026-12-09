@@ -1,0 +1,29 @@
+<?php
+/*
+ * Markdown representation of a public page. Reached through an internal
+ * rewrite in .htaccess when a client sends "Accept: text/markdown", or
+ * directly as /agent/markdown.php?path=/about-us/.
+ */
+declare(strict_types=1);
+require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/agent/agent.php';
+
+$path = isset($_GET['path']) ? (string)$_GET['path'] : (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+if ($path === '' || $path[0] !== '/') $path = '/' . $path;
+if (substr($path, -1) !== '/') $path .= '/';
+
+$page = in_array($path, array_keys(tc_agent_catalog()), true) ? tc_agent_render($path) : null;
+if (!headers_sent()) header_remove('Link');
+header('Vary: Accept');
+header('X-Robots-Tag: noindex');
+if (!$page) {
+    http_response_code(404);
+    header('Content-Type: text/markdown; charset=utf-8');
+    echo "# Not found\n\nNo page at " . TC_AGENT_ORIGIN . htmlspecialchars($path) . ". See " . TC_AGENT_ORIGIN . "/llms.txt for the list of pages.\n";
+    exit;
+}
+header('Content-Type: text/markdown; charset=utf-8');
+header('Cache-Control: no-cache, max-age=0, must-revalidate');
+header('Link: <' . $page['url'] . '>; rel="canonical"; type="text/html"');
+header('Link: </llms.txt>; rel="describedby"; type="text/plain"', false);
+header('X-Markdown-Tokens: ' . (int)ceil(strlen($page['markdown']) / 4));
+echo $page['markdown'];

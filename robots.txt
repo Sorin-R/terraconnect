@@ -1,6 +1,11 @@
 # robots.txt for https://terraconnect.co.uk/
 User-agent: *
 
+# Content Signals (https://contentsignals.org): how our content may be used.
+# search: search indexes and links. ai-input: live AI answers that cite us.
+# ai-train: training or fine-tuning AI models.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 # Allow public site
 Allow: /
 
@@ -28,6 +33,8 @@ Allow: /styles/
 Allow: /scripts/
 Allow: /images/
 Allow: /icon/
+
+# Agent resources: https://terraconnect.co.uk/llms.txt
 
 # Sitemap
 Sitemap: https://terraconnect.co.uk/sitemap_index.xml

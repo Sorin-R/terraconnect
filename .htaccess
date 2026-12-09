@@ -23,6 +23,21 @@ RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
 RewriteRule ^(.*/)?index\.php$ /$1 [L,R=301]
 
+# ----------------------------------------------------------------------
+# Agent readiness: generated sitemaps, MCP endpoint, Markdown for agents
+# ----------------------------------------------------------------------
+RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^sitemap_index\.xml$ /sitemap.php?index=1 [L]
+RewriteRule ^mcp/?$ /agent/mcp.php [L]
+RewriteRule ^mcp/server-card/?$ /.well-known/mcp/server-card.json [L]
+
+# Serve a Markdown version of any page when the client asks for it.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{QUERY_STRING} !(^|&)edit=1(&|$)
+RewriteCond %{REQUEST_URI} !^/(admin|agent|includes)(/|$)
+RewriteRule ^(.*/)?$ /agent/markdown.php [L]
+
 
 # ----------------------------------------------------------------------
 # Content Security Policy (CSP)
@@ -131,3 +146,18 @@ AddType image/webp .webp
 AddType image/svg+xml .svg
 AddType application/xml .xml
 AddType application/octet-stream .webmanifest
+
+# ----------------------------------------------------------------------
+# Agent discovery files
+# ----------------------------------------------------------------------
+AddCharset utf-8 .txt .md .json
+<IfModule mod_headers.c>
+  <Files "llms.txt">
+    Header set Cache-Control "max-age=3600, public"
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+  <Files "server-card.json">
+    Header set Cache-Control "max-age=3600, public"
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+</IfModule>

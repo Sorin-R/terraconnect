@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "uk.co.terraconnect/website",
+  "title": "Terra Connect",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for Terra Connect Ltd, a London AI agency and software studio. Gives agents the company's contact details, services and website pages as Markdown.",
+  "websiteUrl": "https://terraconnect.co.uk/",
+  "icons": [
+    { "src": "https://terraconnect.co.uk/icon/favicon-96x96.png", "mimeType": "image/png", "sizes": ["96x96"] }
+  ],
+  "serverInfo": {
+    "name": "terraconnect",
+    "title": "Terra Connect",
+    "version": "1.0.0"
+  },
+  "endpoint": "https://terraconnect.co.uk/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://terraconnect.co.uk/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://terraconnect.co.uk/mcp",
+      "supportedProtocolVersions": ["2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ],
+  "capabilities": {
+    "tools": { "listChanged": false },
+    "resources": { "listChanged": false }
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    { "name": "get_company_info", "description": "Contact details, location, opening hours and services of Terra Connect Ltd." },
+    { "name": "list_pages", "description": "List every public page on terraconnect.co.uk." },
+    { "name": "get_page", "description": "Read one website page as Markdown." }
+  ]
+}
