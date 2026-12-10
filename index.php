@@ -123,6 +123,12 @@
             "width": 200,
             "height": 60
         },
+        "legalName": "Terra Connect Ltd",
+        "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "Companies House company number",
+            "value": "12492304"
+        },
         "description": "Professional web & app development company in London, UK. We provide front-end, back-end and full-stack development for startups and businesses.",
         "telephone": "+44 7537 988738",
         "email": "hello@terraconnect.co.uk",
@@ -164,12 +170,24 @@
         "telephone": "+44 7537 988738",
         "email": "hello@terraconnect.co.uk",
         "url": "https://terraconnect.co.uk/",
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "09:00",
-            "closes": "18:00"
-        },
+        "areaServed": [
+            {"@type": "City", "name": "London"},
+            {"@type": "Country", "name": "United Kingdom"}
+        ],
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "09:00",
+                "closes": "18:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "10:00",
+                "closes": "16:00"
+            }
+        ],
         "sameAs": [
             "https://www.facebook.com/TerraConnectLtd",
             "https://www.linkedin.com/in/sorin-rotaru-terraconnect/",

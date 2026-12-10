@@ -16,7 +16,7 @@
     <meta name="description"
         content="<?= tc_cms_attribute('contacts.f0002') ?>" <?= tc_cms_bindings(['content' => 'contacts.f0002']) ?>/>
     <meta name="keywords"
-        content="contact AI agency London, web development contact, app development UK, get a quote, London tech company, Basildon web development" />
+        content="contact AI agency London, web development contact, app development UK, get a quote, London tech company" />
 
     <!-- Canonical / Hreflang - CORRECTED -->
     <link rel="canonical" href="https://terraconnect.co.uk/contacts/" />
@@ -286,10 +286,10 @@ media="print" onload="this.media='all'" />
                     <div class="map-section">
                         <div class="map-container">
                             <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d39728.89279988514!2d0.4283156!3d51.5702464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a6e4a6e4a6e5%3A0x6e4a6e4a6e4a6e4!2sBasildon%2C%20SS15%206ND%2C%20UK!5e0!3m2!1sen!2sus!4v1699000000000!5m2!1sen!2sus"
+                                src="https://www.google.com/maps?q=London,+United+Kingdom&amp;output=embed"
                                 width="600" height="400" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
-                                title="Terra Connect Location - Basildon, Essex SS15 6ND" class="inline-style-1">
+                                title="Map of London, where Terra Connect is based" class="inline-style-1">
                             </iframe>
                         </div>
                     </div>
