@@ -37,14 +37,14 @@
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261210-free-tools-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261210-blog-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261210-free-tools-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-free-tools-1" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261210-blog-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-blog-1" media="(max-width: 1024px)" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
-    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261210-free-tools-1" />
-    <link rel="stylesheet" href="/styles/pages/free-tools.min.css?v=20261210-free-tools-1" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261210-blog-1" />
+    <link rel="stylesheet" href="/styles/pages/free-tools.min.css?v=20261210-blog-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -57,29 +57,28 @@
         " />
 
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://terraconnect.co.uk/"},
-                    {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://terraconnect.co.uk/free-tools/"}
-                ]
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "SoftwareApplication",
+            "name": "Terraconnect Chat",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Live chat and AI customer support",
+            "operatingSystem": "Linux server (Ubuntu 22.04 or 24.04, Debian 12)",
+            "description": "Free, self-hosted live chat for websites with an AI assistant that answers from your own knowledge base and hands over to a person when needed.",
+            "url": "https://terraconnect.co.uk/free-tools/",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "GBP"
             },
-            {
-                "@type": "SoftwareApplication",
-                "name": "Terraconnect Chat",
-                "applicationCategory": "BusinessApplication",
-                "applicationSubCategory": "Live chat and AI customer support",
-                "operatingSystem": "Linux server (Ubuntu 22.04 or 24.04, Debian 12)",
-                "description": "Free, self-hosted live chat for websites with an AI assistant that answers from your own knowledge base and hands over to a person when needed.",
-                "url": "https://terraconnect.co.uk/free-tools/",
-                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
-                "publisher": {"@id": "https://terraconnect.co.uk/#organization"}
+            "publisher": {
+                "@id": "https://terraconnect.co.uk/#organization"
             }
-        ]
-    }
+        }
+    ]
+}
     </script></head>
 
 <body>
@@ -185,6 +184,7 @@
                         <li<?= tc_cms_attrs('free-tools.f0067', 'v1') ?>><?= tc_cms_content('free-tools.f0067', 'v1') ?></li>
                     </ul>
                     <p<?= tc_cms_attrs('free-tools.f0068', 'v1') ?>><?= tc_cms_content('free-tools.f0068', 'v1') ?></p>
+                    <p>New to self-hosting? Read our guide: <a href="/blog/how-to-add-a-free-ai-chat-to-your-website/">How to add a free AI chat to your website</a>.</p>
                 </section>
 
                 <section class="content-section" id="faq">
@@ -293,7 +293,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261210-free-tools-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-blog-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
 </html>

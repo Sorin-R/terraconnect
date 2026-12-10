@@ -46,6 +46,7 @@
                     <a href="<?= tc_cms_attribute('global.footer.f0035') ?>"<?= tc_cms_attrs('global.footer.f0036', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0035']) ?>><?= tc_cms_content('global.footer.f0036', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0037') ?>"<?= tc_cms_attrs('global.footer.f0038', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0037']) ?>><?= tc_cms_content('global.footer.f0038', 'v1') ?></a>
                     <a href="/free-tools/">Free tools</a>
+                    <a href="/blog/">Blog</a>
                 </nav>
             </div>
 

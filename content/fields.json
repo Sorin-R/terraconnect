@@ -215,6 +215,16 @@
       "id": "free-tools",
       "path": "/free-tools/",
       "title": "Free AI Chat for Your Website, Self-Hosted | Terra Connect"
+    },
+    "blog": {
+      "id": "blog",
+      "path": "/blog/",
+      "title": "Blog: Practical Guides to AI, Apps and Websites | Terra Connect"
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website": {
+      "id": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "path": "/blog/how-to-add-a-free-ai-chat-to-your-website/",
+      "title": "How to Add a Free AI Chat to Your Website: Step-by-Step Guide | Terra Connect"
     }
   },
   "fields": {
@@ -61340,6 +61350,1806 @@
       "attribute": "",
       "variants": {
         "v1": "Get a free quote"
+      }
+    },
+    "blog.f0001": {
+      "scope": "blog",
+      "tag": "title",
+      "kind": "text",
+      "seed": "Blog: Practical Guides to AI, Apps and Websites | Terra Connect",
+      "label": "TITLE: Blog: Practical Guides to AI, Apps and Websites | Terra Connect",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Blog: Practical Guides to AI, Apps and Websites | Terra Connect"
+      }
+    },
+    "blog.f0002": {
+      "scope": "blog",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Practical, plain-English guides from Terra Connect in London on AI chat, automation, apps and websites for small and growing UK businesses.",
+      "label": "description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Practical, plain-English guides from Terra Connect in London on AI chat, automation, apps and websites for small and growing UK businesses."
+      }
+    },
+    "blog.f0003": {
+      "scope": "blog",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Terra Connect blog",
+      "label": "og:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Terra Connect blog"
+      }
+    },
+    "blog.f0004": {
+      "scope": "blog",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Practical guides to AI, apps and websites for UK businesses.",
+      "label": "og:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Practical guides to AI, apps and websites for UK businesses."
+      }
+    },
+    "blog.f0005": {
+      "scope": "blog",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Terra Connect blog",
+      "label": "twitter:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Terra Connect blog"
+      }
+    },
+    "blog.f0006": {
+      "scope": "blog",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Practical guides to AI, apps and websites for UK businesses.",
+      "label": "twitter:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Practical guides to AI, apps and websites for UK businesses."
+      }
+    },
+    "blog.f0007": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#main",
+      "label": "Link URL: #main",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#main"
+      }
+    },
+    "blog.f0008": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Skip to main content",
+      "label": "A: Skip to main content",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Skip to main content"
+      }
+    },
+    "blog.f0009": {
+      "scope": "blog",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Blog",
+      "label": "SPAN: Blog",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Blog"
+      }
+    },
+    "blog.f0010": {
+      "scope": "blog",
+      "tag": "h1",
+      "kind": "text",
+      "seed": "Practical Guides to AI, Apps and Websites",
+      "label": "H1: Practical Guides to AI, Apps and Websites",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Practical Guides to AI, Apps and Websites"
+      }
+    },
+    "blog.f0011": {
+      "scope": "blog",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Plain-English guides for small and growing UK businesses, written by the team that builds this work every day. No hype, just what to do and what it costs.",
+      "label": "P: Plain-English guides for small and growing UK businesses, written by the team th",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Plain-English guides for small and growing UK businesses, written by the team that builds this work every day. No hype, just what to do and what it costs."
+      }
+    },
+    "blog.f0012": {
+      "scope": "blog",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Latest articles",
+      "label": "H2: Latest articles",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Latest articles"
+      }
+    },
+    "blog.f0013": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/blog/how-to-add-a-free-ai-chat-to-your-website/",
+      "label": "Link URL: /blog/how-to-add-a-free-ai-chat-to-your-website/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/blog/how-to-add-a-free-ai-chat-to-your-website/"
+      }
+    },
+    "blog.f0014": {
+      "scope": "blog",
+      "tag": "time",
+      "kind": "text",
+      "seed": "10 December 2026",
+      "label": "TIME: 10 December 2026",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "10 December 2026"
+      }
+    },
+    "blog.f0015": {
+      "scope": "blog",
+      "tag": "p > span",
+      "kind": "text",
+      "seed": "· AI chat",
+      "label": "P: · AI chat",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": " &middot; AI chat"
+      }
+    },
+    "blog.f0016": {
+      "scope": "blog",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "How to Add a Free AI Chat to Your Website (Step by Step)",
+      "label": "H3: How to Add a Free AI Chat to Your Website (Step by Step)",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How to Add a Free AI Chat to Your Website (Step by Step)"
+      }
+    },
+    "blog.f0017": {
+      "scope": "blog",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "What \"free\" really costs, the three main ways to add an AI chat, and a step-by-step setup that works on WordPress, Shopify, Wix and more.",
+      "label": "P: What \"free\" really costs, the three main ways to add an AI chat, and a step-by-s",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "What \"free\" really costs, the three main ways to add an AI chat, and a step-by-step setup that works on WordPress, Shopify, Wix and more."
+      }
+    },
+    "blog.f0018": {
+      "scope": "blog",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Read the guide",
+      "label": "SPAN: Read the guide",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Read the guide"
+      }
+    },
+    "blog.f0019": {
+      "scope": "blog",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Have a question we should answer?",
+      "label": "H2: Have a question we should answer?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Have a question we should answer?"
+      }
+    },
+    "blog.f0020": {
+      "scope": "blog",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "If there's something about AI, apps or websites you'd like explained, ask us. The best questions become the next guide.",
+      "label": "P: If there's something about AI, apps or websites you'd like explained, ask us. Th",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "If there's something about AI, apps or websites you'd like explained, ask us. The best questions become the next guide."
+      }
+    },
+    "blog.f0021": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/contacts/",
+      "label": "Link URL: /contacts/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/contacts/"
+      }
+    },
+    "blog.f0022": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Ask a question",
+      "label": "A: Ask a question",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Ask a question"
+      }
+    },
+    "blog.f0023": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/free-tools/",
+      "label": "Link URL: /free-tools/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/free-tools/"
+      }
+    },
+    "blog.f0024": {
+      "scope": "blog",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Free tools",
+      "label": "A: Free tools",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free tools"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0001": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "title",
+      "kind": "text",
+      "seed": "How to Add a Free AI Chat to Your Website: Step-by-Step Guide | Terra Connect",
+      "label": "TITLE: How to Add a Free AI Chat to Your Website: Step-by-Step Guide | Terra Connect",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How to Add a Free AI Chat to Your Website: Step-by-Step Guide | Terra Connect"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0002": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "How to add a free AI chat to your website in about 20 minutes: what free really costs, three options compared, and step-by-step setup that works on WordPress, Shopify, Wix and more.",
+      "label": "description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "How to add a free AI chat to your website in about 20 minutes: what free really costs, three options compared, and step-by-step setup that works on WordPress, Shopify, Wix and more."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0003": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "How to Add a Free AI Chat to Your Website (Step by Step)",
+      "label": "og:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "How to Add a Free AI Chat to Your Website (Step by Step)"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0004": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "What free really costs, three ways to do it, and a step-by-step setup that works on any website.",
+      "label": "og:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "What free really costs, three ways to do it, and a step-by-step setup that works on any website."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0005": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "How to Add a Free AI Chat to Your Website (Step by Step)",
+      "label": "twitter:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "How to Add a Free AI Chat to Your Website (Step by Step)"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0006": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "What free really costs, three ways to do it, and a step-by-step setup that works on any website.",
+      "label": "twitter:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "What free really costs, three ways to do it, and a step-by-step setup that works on any website."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0007": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#main",
+      "label": "Link URL: #main",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#main"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0008": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Skip to main content",
+      "label": "A: Skip to main content",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Skip to main content"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0009": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "span",
+      "kind": "rich",
+      "seed": "<a href=\"/blog/\">Blog</a> &middot; AI chat",
+      "label": "SPAN: Blog · AI chat",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<a href=\"/blog/\">Blog</a> &middot; AI chat"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0010": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h1",
+      "kind": "text",
+      "seed": "How to Add a Free AI Chat to Your Website",
+      "label": "H1: How to Add a Free AI Chat to Your Website",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How to Add a Free AI Chat to Your Website"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0011": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A plain-English guide for small businesses: what \"free\" really costs, the three main ways to do it, and a step-by-step setup you can finish in an afternoon.",
+      "label": "P: A plain-English guide for small businesses: what \"free\" really costs, the three ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A plain-English guide for small businesses: what \"free\" really costs, the three main ways to do it, and a step-by-step setup you can finish in an afternoon."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0012": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "time",
+      "kind": "text",
+      "seed": "10 December 2026",
+      "label": "TIME: 10 December 2026",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "10 December 2026"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0013": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p > span",
+      "kind": "text",
+      "seed": "· By the Terra Connect team, London · 9 minute read",
+      "label": "P: · By the Terra Connect team, London · 9 minute read",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": " &middot; By the Terra Connect team, London &middot; 9 minute read"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0014": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "The short answer",
+      "label": "H2: The short answer",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "The short answer"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0015": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "To add a free AI chat to your website, pick a chat tool, connect it to an AI model, teach it about your business, and paste one line of code into your site's footer. With a self-hosted tool such as Terraconnect Chat the software is free; you only pay for a small server (from about £5 a month) and the AI messages it answers, which is often less than a penny per conversation with a small model.",
+      "label": "P: To add a free AI chat to your website, pick a chat tool, connect it to an AI mod",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "To add a free AI chat to your website, pick a chat tool, connect it to an AI model, teach it about your business, and paste one line of code into your site's footer. With a self-hosted tool such as Terraconnect Chat the software is free; you only pay for a small server (from about £5 a month) and the AI messages it answers, which is often less than a penny per conversation with a small model."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0016": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A good AI chat answers the questions your customers ask every day (prices, opening hours, what you do and don't offer) and passes the conversation to a person when it can't help. Done well, it means fewer missed enquiries outside office hours and fewer repetitive emails. Done badly, it makes things up. Most of this guide is about doing it well.",
+      "label": "P: A good AI chat answers the questions your customers ask every day (prices, openi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A good AI chat answers the questions your customers ask every day (prices, opening hours, what you do and don't offer) and passes the conversation to a person when it can't help. Done well, it means fewer missed enquiries outside office hours and fewer repetitive emails. Done badly, it makes things up. Most of this guide is about doing it well."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0017": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "What \"free\" really means",
+      "label": "H2: What \"free\" really means",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "What \"free\" really means"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0018": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Almost every \"free AI chatbot\" has a cost somewhere. It's worth knowing where before you choose:",
+      "label": "P: Almost every \"free AI chatbot\" has a cost somewhere. It's worth knowing where be",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Almost every \"free AI chatbot\" has a cost somewhere. It's worth knowing where before you choose:"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0019": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>The chat software.</strong> Hosted services often have a free plan with limits on chats, team members or AI replies, then a monthly fee. Self-hosted software can be completely free.",
+      "label": "LI: The chat software. Hosted services often have a free plan with limits on chats, ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>The chat software.</strong> Hosted services often have a free plan with limits on chats, team members or AI replies, then a monthly fee. Self-hosted software can be completely free."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0020": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Somewhere to run it.</strong> Hosted services run it for you. Self-hosted chat needs a small virtual server (VPS), usually from about £5 a month.",
+      "label": "LI: Somewhere to run it. Hosted services run it for you. Self-hosted chat needs a sm",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Somewhere to run it.</strong> Hosted services run it for you. Self-hosted chat needs a small virtual server (VPS), usually from about £5 a month."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0021": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>The AI itself.</strong> Each answer uses an AI model such as OpenAI's GPT, Anthropic's Claude or DeepSeek. You pay the provider per use. Small, fast models are cheap and good enough for most customer questions.",
+      "label": "LI: The AI itself. Each answer uses an AI model such as OpenAI's GPT, Anthropic's Cl",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>The AI itself.</strong> Each answer uses an AI model such as OpenAI's GPT, Anthropic's Claude or DeepSeek. You pay the provider per use. Small, fast models are cheap and good enough for most customer questions."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0022": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Your time.</strong> Plan an afternoon to set it up and teach it about your business, then ten minutes a week to check what it couldn't answer.",
+      "label": "LI: Your time. Plan an afternoon to set it up and teach it about your business, then",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Your time.</strong> Plan an afternoon to set it up and teach it about your business, then ten minutes a week to check what it couldn't answer."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0023": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Three ways to add an AI chat for free",
+      "label": "H2: Three ways to add an AI chat for free",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Three ways to add an AI chat for free"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0024": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Free plan of a hosted chat service",
+      "label": "TH: Free plan of a hosted chat service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free plan of a hosted chat service"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0025": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Website builder or WordPress plugin",
+      "label": "TH: Website builder or WordPress plugin",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Website builder or WordPress plugin"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0026": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Self-hosted chat",
+      "label": "TH: Self-hosted chat",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Self-hosted chat"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0027": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Setup",
+      "label": "TH: Setup",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Setup"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0028": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Sign up, paste a script",
+      "label": "TD: Sign up, paste a script",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Sign up, paste a script"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0029": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Install from your site's app store",
+      "label": "TD: Install from your site's app store",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Install from your site's app store"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0030": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Install on a small server, about 20 minutes",
+      "label": "TD: Install on a small server, about 20 minutes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Install on a small server, about 20 minutes"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0031": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Ongoing cost",
+      "label": "TH: Ongoing cost",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Ongoing cost"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0032": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Free up to a limit, then monthly fees",
+      "label": "TD: Free up to a limit, then monthly fees",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free up to a limit, then monthly fees"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0033": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Often free with paid add-ons",
+      "label": "TD: Often free with paid add-ons",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Often free with paid add-ons"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0034": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Server from about £5 a month, plus AI usage",
+      "label": "TD: Server from about £5 a month, plus AI usage",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Server from about £5 a month, plus AI usage"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0035": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Where chats are stored",
+      "label": "TH: Where chats are stored",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Where chats are stored"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0036": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "The provider's servers",
+      "label": "TD: The provider's servers",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The provider's servers"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0037": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Your site or the plugin maker's servers",
+      "label": "TD: Your site or the plugin maker's servers",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your site or the plugin maker's servers"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0038": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Only your server",
+      "label": "TD: Only your server",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Only your server"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0039": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Choice of AI model",
+      "label": "TH: Choice of AI model",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Choice of AI model"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0040": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Usually theirs",
+      "label": "TD: Usually theirs",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Usually theirs"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0041": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Sometimes",
+      "label": "TD: Sometimes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Sometimes"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0042": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Yours",
+      "label": "TD: Yours",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yours"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0043": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Best for",
+      "label": "TH: Best for",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Best for"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0044": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Trying an AI chat quickly",
+      "label": "TD: Trying an AI chat quickly",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Trying an AI chat quickly"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0045": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "A single simple site",
+      "label": "TD: A single simple site",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A single simple site"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0046": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Low running costs, several sites, full control of data",
+      "label": "TD: Low running costs, several sites, full control of data",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Low running costs, several sites, full control of data"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0047": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "There's no single right answer. If you just want to see whether visitors use a chat at all, a hosted free plan is the quickest test. If you already know you want a chat long term, on more than one site, or you'd rather keep customer conversations off other companies' servers, self-hosting usually works out cheaper and simpler to control. The rest of this guide shows the self-hosted route, step by step.",
+      "label": "P: There's no single right answer. If you just want to see whether visitors use a c",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "There's no single right answer. If you just want to see whether visitors use a chat at all, a hosted free plan is the quickest test. If you already know you want a chat long term, on more than one site, or you'd rather keep customer conversations off other companies' servers, self-hosting usually works out cheaper and simpler to control. The rest of this guide shows the self-hosted route, step by step."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0048": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Step by step: a free, self-hosted AI chat",
+      "label": "H2: Step by step: a free, self-hosted AI chat",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Step by step: a free, self-hosted AI chat"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0049": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We'll use <a href=\"/free-tools/\">Terraconnect Chat</a>, the free chat we built for our own website and now give away. The same steps apply, in broad strokes, to most self-hosted chat tools.",
+      "label": "P: We'll use Terraconnect Chat, the free chat we built for our own website and now ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We'll use <a href=\"/free-tools/\">Terraconnect Chat</a>, the free chat we built for our own website and now give away. The same steps apply, in broad strokes, to most self-hosted chat tools."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0050": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Get a small server",
+      "label": "H3: Get a small server",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Get a small server"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0051": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Rent a VPS with Ubuntu 24.04 or 22.04, or Debian 12, with at least 2 GB of memory and 20 GB of disk. Hostinger, Hetzner, DigitalOcean and OVH all offer these. A fresh server is easiest, because the installer needs ports 80 and 443 free.",
+      "label": "P: Rent a VPS with Ubuntu 24.04 or 22.04, or Debian 12, with at least 2 GB of memor",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Rent a VPS with Ubuntu 24.04 or 22.04, or Debian 12, with at least 2 GB of memory and 20 GB of disk. Hostinger, Hetzner, DigitalOcean and OVH all offer these. A fresh server is easiest, because the installer needs ports 80 and 443 free."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0052": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Point a subdomain at it",
+      "label": "H3: Point a subdomain at it",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Point a subdomain at it"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0053": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Where you manage your domain's DNS, add one record so that, for example, chat.yourcompany.co.uk points to your server's IP address:",
+      "label": "P: Where you manage your domain's DNS, add one record so that, for example, chat.yo",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Where you manage your domain's DNS, add one record so that, for example, chat.yourcompany.co.uk points to your server's IP address:"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0054": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Type",
+      "label": "TH: Type",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Type"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0055": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Name",
+      "label": "TH: Name",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Name"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0056": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Value",
+      "label": "TH: Value",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Value"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0057": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "A",
+      "label": "TH: A",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0058": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "chat",
+      "label": "TD: chat",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "chat"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0059": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Your server's IP address",
+      "label": "TD: Your server's IP address",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your server's IP address"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0060": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It usually works within minutes. If you use Cloudflare, set the record to \"DNS only\" while you install.",
+      "label": "P: It usually works within minutes. If you use Cloudflare, set the record to \"DNS o",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It usually works within minutes. If you use Cloudflare, set the record to \"DNS only\" while you install."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0061": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Run the installer",
+      "label": "H3: Run the installer",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Run the installer"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0062": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Connect to the server over SSH and run the install command from the setup guide we email you. It checks the server, installs everything it needs, creates secure passwords and gets a free HTTPS certificate. It takes 3 to 10 minutes, and at the end it shows your chat console address and a one-time setup code.",
+      "label": "P: Connect to the server over SSH and run the install command from the setup guide ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connect to the server over SSH and run the install command from the setup guide we email you. It checks the server, installs everything it needs, creates secure passwords and gets a free HTTPS certificate. It takes 3 to 10 minutes, and at the end it shows your chat console address and a one-time setup code."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0063": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Create your account",
+      "label": "H3: Create your account",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Create your account"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0064": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Open the console address (for example chat.yourcompany.co.uk/app), enter your name, email, a strong password and the setup code. This first account is the owner. Sign-up then closes, and you add the rest of your team from the Team page.",
+      "label": "P: Open the console address (for example chat.yourcompany.co.uk/app), enter your na",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Open the console address (for example chat.yourcompany.co.uk/app), enter your name, email, a strong password and the setup code. This first account is the owner. Sign-up then closes, and you add the rest of your team from the Team page."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0065": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Paste one line into your website",
+      "label": "H3: Paste one line into your website",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Paste one line into your website"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0066": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "In the console, add your website and its domain, then copy the install code. It looks like this:",
+      "label": "P: In the console, add your website and its domain, then copy the install code. It ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "In the console, add your website and its domain, then copy the install code. It looks like this:"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0067": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "code > span",
+      "kind": "text",
+      "seed": "<script src=\"https://chat.yourcompany.co.uk/widget.js\" data-site=\"tc_xxxxxxxxxxxx\" async></script>",
+      "label": "CODE: <script src=\"https://chat.yourcompany.co.uk/widget.js\" data-site=\"tc_xxxxxxxxxxx",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "&lt;script src=\"https://chat.yourcompany.co.uk/widget.js\" data-site=\"tc_xxxxxxxxxxxx\" async&gt;&lt;/script&gt;"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0068": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Paste it just before the closing body tag, on every page:",
+      "label": "P: Paste it just before the closing body tag, on every page:",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Paste it just before the closing body tag, on every page:"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0069": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Website type",
+      "label": "TH: Website type",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Website type"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0070": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Where to paste it",
+      "label": "TH: Where to paste it",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Where to paste it"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0071": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "WordPress",
+      "label": "TH: WordPress",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "WordPress"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0072": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "A plugin such as WPCode or Insert Headers and Footers, in the footer box",
+      "label": "TD: A plugin such as WPCode or Insert Headers and Footers, in the footer box",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A plugin such as WPCode or Insert Headers and Footers, in the footer box"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0073": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Shopify",
+      "label": "TH: Shopify",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Shopify"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0074": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Online Store, Themes, Edit code, theme.liquid, before the closing body tag",
+      "label": "TD: Online Store, Themes, Edit code, theme.liquid, before the closing body tag",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Online Store, Themes, Edit code, theme.liquid, before the closing body tag"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0075": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Wix",
+      "label": "TH: Wix",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Wix"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0076": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Settings, Custom code, footer",
+      "label": "TD: Settings, Custom code, footer",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Settings, Custom code, footer"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0077": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Squarespace",
+      "label": "TH: Squarespace",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Squarespace"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0078": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Settings, Code injection, footer",
+      "label": "TD: Settings, Code injection, footer",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Settings, Code injection, footer"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0079": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Webflow",
+      "label": "TH: Webflow",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Webflow"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0080": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Project settings, Custom code, footer code",
+      "label": "TD: Project settings, Custom code, footer code",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Project settings, Custom code, footer code"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0081": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Your own HTML or PHP site",
+      "label": "TH: Your own HTML or PHP site",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your own HTML or PHP site"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0082": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Your shared footer file",
+      "label": "TD: Your shared footer file",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your shared footer file"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0083": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Then choose the chat's title, greeting, colours and the name of your AI assistant. If the chat doesn't appear and your browser console mentions a Content Security Policy, your site needs to allow the chat's address; the setup guide shows the exact lines.",
+      "label": "P: Then choose the chat's title, greeting, colours and the name of your AI assistan",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Then choose the chat's title, greeting, colours and the name of your AI assistant. If the chat doesn't appear and your browser console mentions a Content Security Policy, your site needs to allow the chat's address; the setup guide shows the exact lines."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0084": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Connect an AI model",
+      "label": "H3: Connect an AI model",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Connect an AI model"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0085": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "The AI stays off until you add a key. Create an API key with a provider (OpenAI, Anthropic, DeepSeek, Qwen, GLM, Kimi, OpenRouter or Perplexity), paste it in, test it, and pick a model. A small, fast model is the sensible default: it's quick, cheap and good at answering from the facts you give it. You can also set a monthly budget so costs never surprise you.",
+      "label": "P: The AI stays off until you add a key. Create an API key with a provider (OpenAI,",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The AI stays off until you add a key. Create an API key with a provider (OpenAI, Anthropic, DeepSeek, Qwen, GLM, Kimi, OpenRouter or Perplexity), paste it in, test it, and pick a model. A small, fast model is the sensible default: it's quick, cheap and good at answering from the facts you give it. You can also set a monthly budget so costs never surprise you."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0086": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Teach it about your business",
+      "label": "H3: Teach it about your business",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Teach it about your business"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0087": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "This is the step that decides whether your chat is useful. The quickest start is to give it your sitemap (yourcompany.co.uk/sitemap.xml) so it reads your whole site. Then add short question-and-answer pairs for the things customers ask most: prices or price ranges, opening hours, areas you cover, delivery times, and what you don't do.",
+      "label": "P: This is the step that decides whether your chat is useful. The quickest start is",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "This is the step that decides whether your chat is useful. The quickest start is to give it your sitemap (yourcompany.co.uk/sitemap.xml) so it reads your whole site. Then add short question-and-answer pairs for the things customers ask most: prices or price ranges, opening hours, areas you cover, delivery times, and what you don't do."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0088": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3 > span",
+      "kind": "text",
+      "seed": "Set the rules and test it",
+      "label": "H3: Set the rules and test it",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": " Set the rules and test it"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0089": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Write a few plain rules for the assistant: your tone, what it must never promise (exact quotes, delivery dates, legal or medical advice), and when to pass a chat to a person. Then use the test chat to ask it twenty real customer questions before visitors do. When it can't help, the chat moves to your team's inbox with the full conversation.",
+      "label": "P: Write a few plain rules for the assistant: your tone, what it must never promise",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Write a few plain rules for the assistant: your tone, what it must never promise (exact quotes, delivery dates, legal or medical advice), and when to pass a chat to a person. Then use the test chat to ask it twenty real customer questions before visitors do. When it can't help, the chat moves to your team's inbox with the full conversation."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0090": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Five tips for an AI chat customers actually like",
+      "label": "H2: Five tips for an AI chat customers actually like",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Five tips for an AI chat customers actually like"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0091": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Answer the top ten first",
+      "label": "H3: Answer the top ten first",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Answer the top ten first"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0092": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Look at your inbox and phone notes. Ten clear answers to the questions people really ask beat a hundred pages of marketing text.",
+      "label": "P: Look at your inbox and phone notes. Ten clear answers to the questions people re",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Look at your inbox and phone notes. Ten clear answers to the questions people really ask beat a hundred pages of marketing text."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0093": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Make handover easy",
+      "label": "H3: Make handover easy",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Make handover easy"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0094": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Visitors should always be able to reach a person. Say in the greeting that they can ask for one.",
+      "label": "P: Visitors should always be able to reach a person. Say in the greeting that they ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Visitors should always be able to reach a person. Say in the greeting that they can ask for one."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0095": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Don't let it guess prices",
+      "label": "H3: Don't let it guess prices",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Don't let it guess prices"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0096": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Give price ranges you're happy to stand behind, and tell it to offer a quote for anything else.",
+      "label": "P: Give price ranges you're happy to stand behind, and tell it to offer a quote for",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Give price ranges you're happy to stand behind, and tell it to offer a quote for anything else."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0097": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Read what it couldn't answer",
+      "label": "H3: Read what it couldn't answer",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Read what it couldn't answer"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0098": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Once a week, check the questions it got stuck on and add answers. It gets noticeably better within a month.",
+      "label": "P: Once a week, check the questions it got stuck on and add answers. It gets notice",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Once a week, check the questions it got stuck on and add answers. It gets noticeably better within a month."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0099": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Mention it in your privacy policy",
+      "label": "H3: Mention it in your privacy policy",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Mention it in your privacy policy"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0100": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Say that you use a chat, what it stores and, if you use an AI provider, that messages are processed by them.",
+      "label": "P: Say that you use a chat, what it stores and, if you use an AI provider, that mes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Say that you use a chat, what it stores and, if you use an AI provider, that messages are processed by them."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0101": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Back up your settings",
+      "label": "H3: Back up your settings",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Back up your settings"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0102": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Keep a copy of the server's settings file in a password manager and download a backup now and then. A backup on a lost server is no backup.",
+      "label": "P: Keep a copy of the server's settings file in a password manager and download a b",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Keep a copy of the server's settings file in a password manager and download a backup now and then. A backup on a lost server is no backup."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0103": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Common mistakes to avoid",
+      "label": "H2: Common mistakes to avoid",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Common mistakes to avoid"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0104": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Switching it on with no knowledge.</strong> An AI with nothing to go on will give vague or wrong answers. Add your facts first.",
+      "label": "LI: Switching it on with no knowledge. An AI with nothing to go on will give vague o",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Switching it on with no knowledge.</strong> An AI with nothing to go on will give vague or wrong answers. Add your facts first."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0105": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Hiding the human option.</strong> A chat that won't let people reach you loses more customers than it saves.",
+      "label": "LI: Hiding the human option. A chat that won't let people reach you loses more custo",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Hiding the human option.</strong> A chat that won't let people reach you loses more customers than it saves."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0106": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Using the most expensive model.</strong> For answering customer questions from your own facts, a small model is usually just as good and many times cheaper.",
+      "label": "LI: Using the most expensive model. For answering customer questions from your own f",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Using the most expensive model.</strong> For answering customer questions from your own facts, a small model is usually just as good and many times cheaper."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0107": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Forgetting your phone.</strong> Turn on notifications so handovers don't sit unanswered until Monday.",
+      "label": "LI: Forgetting your phone. Turn on notifications so handovers don't sit unanswered u",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Forgetting your phone.</strong> Turn on notifications so handovers don't sit unanswered until Monday."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0108": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Questions people ask about free AI chat",
+      "label": "H2: Questions people ask about free AI chat",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Questions people ask about free AI chat"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0109": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Can I add an AI chat to my website for free?",
+      "label": "SUMMARY: Can I add an AI chat to my website for free?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Can I add an AI chat to my website for free?"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0110": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. Self-hosted chat software such as Terraconnect Chat has no licence fee. You pay only for a small server, from about £5 a month, and the AI provider's usage charges, which for a small model are often less than a penny per conversation.",
+      "label": "P: Yes. Self-hosted chat software such as Terraconnect Chat has no licence fee. You",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. Self-hosted chat software such as Terraconnect Chat has no licence fee. You pay only for a small server, from about £5 a month, and the AI provider's usage charges, which for a small model are often less than a penny per conversation."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0111": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Do I need to know how to code?",
+      "label": "SUMMARY: Do I need to know how to code?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Do I need to know how to code?"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0112": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No coding is needed to use the chat. Installing a self-hosted chat means copying a few commands into a server, which a step-by-step guide walks you through. Adding it to your website is a single line pasted into your footer.",
+      "label": "P: No coding is needed to use the chat. Installing a self-hosted chat means copying",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No coding is needed to use the chat. Installing a self-hosted chat means copying a few commands into a server, which a step-by-step guide walks you through. Adding it to your website is a single line pasted into your footer."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0113": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "How long does it take to set up?",
+      "label": "SUMMARY: How long does it take to set up?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How long does it take to set up?"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0114": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "The installation itself takes about 20 minutes. Teaching the AI about your business and testing it is the bigger job: allow an afternoon to do it properly.",
+      "label": "P: The installation itself takes about 20 minutes. Teaching the AI about your busin",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The installation itself takes about 20 minutes. Teaching the AI about your business and testing it is the bigger job: allow an afternoon to do it properly."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0115": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Will an AI chat work on WordPress, Shopify or Wix?",
+      "label": "SUMMARY: Will an AI chat work on WordPress, Shopify or Wix?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Will an AI chat work on WordPress, Shopify or Wix?"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0116": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. Any website that lets you add custom code to the footer can run it, including WordPress, Shopify, Wix, Squarespace and Webflow.",
+      "label": "P: Yes. Any website that lets you add custom code to the footer can run it, includi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. Any website that lets you add custom code to the footer can run it, including WordPress, Shopify, Wix, Squarespace and Webflow."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0117": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Is an AI chat GDPR compliant?",
+      "label": "SUMMARY: Is an AI chat GDPR compliant?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Is an AI chat GDPR compliant?"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0118": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It can be, if you set it up with care. Tell visitors in your privacy policy that you use a chat and what it stores, keep only what you need, and check your AI provider's data terms. A self-hosted chat helps because conversations are stored only on a server you choose, for example in the UK or EU.",
+      "label": "P: It can be, if you set it up with care. Tell visitors in your privacy policy that",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It can be, if you set it up with care. Tell visitors in your privacy policy that you use a chat and what it stores, keep only what you need, and check your AI provider's data terms. A self-hosted chat helps because conversations are stored only on a server you choose, for example in the UK or EU."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0119": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Can the AI chat book appointments or take orders?",
+      "label": "SUMMARY: Can the AI chat book appointments or take orders?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Can the AI chat book appointments or take orders?"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0120": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A standard AI chat answers questions and passes leads to your team. Booking appointments or checking orders means connecting it to your booking system, shop or CRM, which is custom work. We build these connections as part of our <a href=\"/ai-automation-agency/\">AI automation service</a>.",
+      "label": "P: A standard AI chat answers questions and passes leads to your team. Booking appo",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A standard AI chat answers questions and passes leads to your team. Booking appointments or checking orders means connecting it to your booking system, shop or CRM, which is custom work. We build these connections as part of our <a href=\"/ai-automation-agency/\">AI automation service</a>."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0121": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Try Terraconnect Chat free",
+      "label": "H2: Try Terraconnect Chat free",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Try Terraconnect Chat free"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0122": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It's the chat we built for our own website, and you can try it on this page. Tell us where to send it and we'll email you the installer and setup guide. Prefer us to set it up or connect it to your booking system? We can do that too.",
+      "label": "P: It's the chat we built for our own website, and you can try it on this page. Tel",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It's the chat we built for our own website, and you can try it on this page. Tell us where to send it and we'll email you the installer and setup guide. Prefer us to set it up or connect it to your booking system? We can do that too."
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0123": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/free-tools/#get-chat",
+      "label": "Link URL: /free-tools/#get-chat",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/free-tools/#get-chat"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0124": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Get Terraconnect Chat free",
+      "label": "A: Get Terraconnect Chat free",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Get Terraconnect Chat free"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0125": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/ai-automation-agency/",
+      "label": "Link URL: /ai-automation-agency/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/ai-automation-agency/"
+      }
+    },
+    "blog.how-to-add-a-free-ai-chat-to-your-website.f0126": {
+      "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
+      "tag": "a",
+      "kind": "text",
+      "seed": "AI chatbots built for you",
+      "label": "A: AI chatbots built for you",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "AI chatbots built for you"
       }
     }
   }

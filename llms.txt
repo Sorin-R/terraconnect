@@ -47,6 +47,11 @@
 
 - [Terraconnect Chat](https://terraconnect.co.uk/free-tools/): free, self-hosted AI live chat for websites, built in-house and used on terraconnect.co.uk. AI answers from your own knowledge base (OpenAI, Claude, DeepSeek, Qwen, GLM, Kimi, OpenRouter or Perplexity, your own key), hands over to a person, multi-site inbox, nightly backups. Runs on your own Ubuntu/Debian VPS; Terra Connect has no access to your data. Request it free via the form on the page.
 
+## Guides
+
+- [How to add a free AI chat to your website](https://terraconnect.co.uk/blog/how-to-add-a-free-ai-chat-to-your-website/): costs, three options compared, step-by-step self-hosted setup (WordPress, Shopify, Wix, Squarespace, Webflow)
+- [Blog](https://terraconnect.co.uk/blog/): all guides
+
 ## Price guide (GBP, guide only)
 
 - Economic: £250 to £5k (fixes, small features, AI review, simple website)
