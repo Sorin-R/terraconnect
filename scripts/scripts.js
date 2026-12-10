@@ -1171,6 +1171,12 @@ document.querySelectorAll('.contact-form').forEach(contactForm => {
                     const successMessage = this.dataset.successMessage || 'Message sent. We will get back to you soon.';
                     this.reset();
                     setFormStatus(this, successMessage, 'success');
+                    // Lead magnets: open the gated content once the request is sent.
+                    const reveal = this.dataset.reveal && document.querySelector(this.dataset.reveal);
+                    if (reveal) {
+                        reveal.hidden = false;
+                        reveal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 })
                 .catch(error => {
                     console.error('EmailJS submission failed:', error);

@@ -1,5 +1,5 @@
 {
-  "version": "20261210-seo-plan-1",
+  "version": "20261210-seo-plan-2",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -76,6 +76,7 @@
     "blog/index.php",
     "blog/how-to-add-a-free-ai-chat-to-your-website/index.php",
     "free-tools/index.php",
+    "ai-automation-checklist/index.php",
     "get-a-quote/index.php",
     "includes/footer.php",
     "includes/header.php",

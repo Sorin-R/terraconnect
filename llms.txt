@@ -47,6 +47,7 @@
 ## Free tools
 
 - [Terraconnect Chat](https://terraconnect.co.uk/free-tools/): free, self-hosted AI live chat for websites, built in-house and used on terraconnect.co.uk. AI answers from your own knowledge base (OpenAI, Claude, DeepSeek, Qwen, GLM, Kimi, OpenRouter or Perplexity, your own key), hands over to a person, multi-site inbox, nightly backups. Runs on your own Ubuntu/Debian VPS; Terra Connect has no access to your data. Request it free via the form on the page.
+- [Free AI automation checklist](https://terraconnect.co.uk/ai-automation-checklist/): 25-point checklist for choosing what to automate first with AI, checking data and tools, and staying UK GDPR-safe. First 5 points are public; the rest open after a short form.
 
 ## Guides
 
