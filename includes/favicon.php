@@ -1,4 +1,5 @@
 <?php include __DIR__ . '/page-loader.php'; ?>
+<?php include __DIR__ . '/schema.php'; ?>
 <script src="/scripts/webmcp.js?v=20261209-agent-1" defer></script>
 <!-- Favicons / Manifest -->
 <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
