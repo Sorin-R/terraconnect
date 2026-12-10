@@ -76,7 +76,7 @@
                     <h2<?= tc_cms_attrs('services.ai-consulting-strategy.f0012', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0012', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0013', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0013', 'v1') ?></p>
                     <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0014', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0014', 'v1') ?></p>
-                    <p><img src="/images/img-png/ai-consulting-strategy-visual.png" alt="<?= tc_cms_attribute('services.ai-consulting-strategy.f0015') ?>" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin-top:14px;" <?= tc_cms_bindings(['alt' => 'services.ai-consulting-strategy.f0015']) ?>/></p>
+                    <p><img src="/images/img-webp/services/ai-consulting-strategy-visual.webp" srcset="/images/img-webp/services/ai-consulting-strategy-visual-800.webp 800w, /images/img-webp/services/ai-consulting-strategy-visual.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="800" alt="<?= tc_cms_attribute('services.ai-consulting-strategy.f0015') ?>" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin-top:14px;" <?= tc_cms_bindings(['alt' => 'services.ai-consulting-strategy.f0015']) ?>/></p>
                 </article>
 
                 <article class="service-section">

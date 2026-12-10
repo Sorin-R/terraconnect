@@ -142,7 +142,7 @@
                 <!-- Front End Web Developer Services Image -->
                 <section class="content-section">
                     <figure class="section-figure">
-                        <img src="/images/img-png/front-end-web-developer-services.png"
+                        <img src="/images/img-webp/services/front-end-web-developer-services.webp" srcset="/images/img-webp/services/front-end-web-developer-services-800.webp 800w, /images/img-webp/services/front-end-web-developer-services.webp 1536w" sizes="(max-width: 900px) 100vw, 900px" width="1536" height="1024"
                              alt="<?= tc_cms_attribute('frontend-development.f0019') ?>"
                              title="Expert front end web developer building modern, fast-loading websites"
                              loading="lazy"
