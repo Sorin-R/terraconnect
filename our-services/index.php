@@ -37,6 +37,7 @@
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
 
     <link rel="preload" href="/styles/index.min.css?v=20261210-seo-phase1-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -45,8 +46,8 @@ media="print" onload="this.media='all'" />
 
     <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-phase1-1" />
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-phase1-1" media="(max-width: 1024px)" />
-
-    <link rel="stylesheet" href="/styles/pages/our-services.min.css?v=20261210-seo-phase1-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261210-seo-phase1-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -64,133 +65,259 @@ media="print" onload="this.media='all'" />
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main">
+        <main id="main" class="sv">
             <section class="hero" aria-labelledby="services-heading">
                 <div class="hero-text">
                     <h1 id="services-heading" class="hero-h1"<?= tc_cms_attrs('our-services.f0009', 'v1') ?>><?= tc_cms_content('our-services.f0009', 'v1') ?></h1>
-                    <p class="hero-p"<?= tc_cms_attrs('our-services.f0010', 'v1') ?>><?= tc_cms_content('our-services.f0010', 'v1') ?></p>
+                    <p class="hero-p"<?= tc_cms_attrs('our-services.f0089', 'v1') ?>><?= tc_cms_content('our-services.f0089', 'v1') ?></p>
+                    <p class="sv-updated"<?= tc_cms_attrs('our-services.f0090', 'v1') ?>><?= tc_cms_content('our-services.f0090', 'v1') ?></p>
                 </div>
+                <div class="hero-cta">
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0091') ?>"<?= tc_cms_attrs('our-services.f0092', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0091']) ?>><?= tc_cms_content('our-services.f0092', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('our-services.f0093') ?>"<?= tc_cms_attrs('our-services.f0094', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0093']) ?>><?= tc_cms_content('our-services.f0094', 'v1') ?></a>
+                </div>
+                <figure class="pp-art">
+                    <?php tc_sv_image('our-services-hero', 'The Terra Connect team planning web, mobile and AI projects in a London studio', 1200, 800, '(max-width: 1024px) 92vw, 560px', true); ?>
+                    <figcaption<?= tc_cms_attrs('our-services.f0095', 'v1') ?>><?= tc_cms_content('our-services.f0095', 'v1') ?></figcaption>
+                </figure>
             </section>
 
-            <section class="services-wrap" aria-label="Service links hub">
-                <div class="services-intro"><span<?= tc_cms_attrs('our-services.f0011', 'v1') ?>><?= tc_cms_content('our-services.f0011', 'v1') ?></span></div>
-
-                <h2 class="services-section-title"<?= tc_cms_attrs('our-services.f0012', 'v1') ?>><?= tc_cms_content('our-services.f0012', 'v1') ?></h2>
-                <div class="services-grid">
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0013', 'v1') ?>><?= tc_cms_content('our-services.f0013', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0014', 'v1') ?>><?= tc_cms_content('our-services.f0014', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0015', 'v1') ?>><?= tc_cms_content('our-services.f0015', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0016') ?>"<?= tc_cms_attrs('our-services.f0017', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0016']) ?>><?= tc_cms_content('our-services.f0017', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0018', 'v1') ?>><?= tc_cms_content('our-services.f0018', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0019', 'v1') ?>><?= tc_cms_content('our-services.f0019', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0020', 'v1') ?>><?= tc_cms_content('our-services.f0020', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0021') ?>"<?= tc_cms_attrs('our-services.f0022', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0021']) ?>><?= tc_cms_content('our-services.f0022', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0023', 'v1') ?>><?= tc_cms_content('our-services.f0023', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0024', 'v1') ?>><?= tc_cms_content('our-services.f0024', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0025', 'v1') ?>><?= tc_cms_content('our-services.f0025', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0026') ?>"<?= tc_cms_attrs('our-services.f0027', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0026']) ?>><?= tc_cms_content('our-services.f0027', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0028', 'v1') ?>><?= tc_cms_content('our-services.f0028', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0029', 'v1') ?>><?= tc_cms_content('our-services.f0029', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0030', 'v1') ?>><?= tc_cms_content('our-services.f0030', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0031') ?>"<?= tc_cms_attrs('our-services.f0032', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0031']) ?>><?= tc_cms_content('our-services.f0032', 'v1') ?></a></div>
-                    </article>
-                </div>
-
-                <h2 class="services-section-title"<?= tc_cms_attrs('our-services.f0033', 'v1') ?>><?= tc_cms_content('our-services.f0033', 'v1') ?></h2>
-                <div class="services-grid">
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0034', 'v1') ?>><?= tc_cms_content('our-services.f0034', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0035', 'v1') ?>><?= tc_cms_content('our-services.f0035', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0036', 'v1') ?>><?= tc_cms_content('our-services.f0036', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0037') ?>"<?= tc_cms_attrs('our-services.f0038', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0037']) ?>><?= tc_cms_content('our-services.f0038', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0039', 'v1') ?>><?= tc_cms_content('our-services.f0039', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0040', 'v1') ?>><?= tc_cms_content('our-services.f0040', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0041', 'v1') ?>><?= tc_cms_content('our-services.f0041', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0042') ?>"<?= tc_cms_attrs('our-services.f0043', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0042']) ?>><?= tc_cms_content('our-services.f0043', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0044', 'v1') ?>><?= tc_cms_content('our-services.f0044', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0045', 'v1') ?>><?= tc_cms_content('our-services.f0045', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0046', 'v1') ?>><?= tc_cms_content('our-services.f0046', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0047') ?>"<?= tc_cms_attrs('our-services.f0048', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0047']) ?>><?= tc_cms_content('our-services.f0048', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0049', 'v1') ?>><?= tc_cms_content('our-services.f0049', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0050', 'v1') ?>><?= tc_cms_content('our-services.f0050', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0051', 'v1') ?>><?= tc_cms_content('our-services.f0051', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0052') ?>"<?= tc_cms_attrs('our-services.f0053', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0052']) ?>><?= tc_cms_content('our-services.f0053', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0054', 'v1') ?>><?= tc_cms_content('our-services.f0054', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0055', 'v1') ?>><?= tc_cms_content('our-services.f0055', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0056', 'v1') ?>><?= tc_cms_content('our-services.f0056', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0057') ?>"<?= tc_cms_attrs('our-services.f0058', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0057']) ?>><?= tc_cms_content('our-services.f0058', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0059', 'v1') ?>><?= tc_cms_content('our-services.f0059', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0060', 'v1') ?>><?= tc_cms_content('our-services.f0060', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0061', 'v1') ?>><?= tc_cms_content('our-services.f0061', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0062') ?>"<?= tc_cms_attrs('our-services.f0063', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0062']) ?>><?= tc_cms_content('our-services.f0063', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0064', 'v1') ?>><?= tc_cms_content('our-services.f0064', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0065', 'v1') ?>><?= tc_cms_content('our-services.f0065', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0066', 'v1') ?>><?= tc_cms_content('our-services.f0066', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0067') ?>"<?= tc_cms_attrs('our-services.f0068', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0067']) ?>><?= tc_cms_content('our-services.f0068', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0069', 'v1') ?>><?= tc_cms_content('our-services.f0069', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0070', 'v1') ?>><?= tc_cms_content('our-services.f0070', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0071', 'v1') ?>><?= tc_cms_content('our-services.f0071', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0072') ?>"<?= tc_cms_attrs('our-services.f0073', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0072']) ?>><?= tc_cms_content('our-services.f0073', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0074', 'v1') ?>><?= tc_cms_content('our-services.f0074', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0075', 'v1') ?>><?= tc_cms_content('our-services.f0075', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0076', 'v1') ?>><?= tc_cms_content('our-services.f0076', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0077') ?>"<?= tc_cms_attrs('our-services.f0078', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0077']) ?>><?= tc_cms_content('our-services.f0078', 'v1') ?></a></div>
-                    </article>
-
-                    <article class="service-card">
-                        <h3<?= tc_cms_attrs('our-services.f0079', 'v1') ?>><?= tc_cms_content('our-services.f0079', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('our-services.f0080', 'v1') ?>><?= tc_cms_content('our-services.f0080', 'v1') ?></p>
-                        <div class="service-meta"><span class="service-badge live"<?= tc_cms_attrs('our-services.f0081', 'v1') ?>><?= tc_cms_content('our-services.f0081', 'v1') ?></span></div>
-                        <div class="service-actions"><a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0082') ?>"<?= tc_cms_attrs('our-services.f0083', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0082']) ?>><?= tc_cms_content('our-services.f0083', 'v1') ?></a></div>
-                    </article>
-                </div>
-
-                <section class="services-cta" aria-label="Services call to action">
-                    <p<?= tc_cms_attrs('our-services.f0084', 'v1') ?>><?= tc_cms_content('our-services.f0084', 'v1') ?></p>
-                    <a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0085') ?>"<?= tc_cms_attrs('our-services.f0086', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0085']) ?>><?= tc_cms_content('our-services.f0086', 'v1') ?></a>
-                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('our-services.f0087') ?>"<?= tc_cms_attrs('our-services.f0088', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0087']) ?>><?= tc_cms_content('our-services.f0088', 'v1') ?></a>
+            <div class="content-container">
+                <section class="content-section sv-facts-section" aria-label="Key facts">
+                    <ul class="sv-facts">
+                        <li><strong<?= tc_cms_attrs('our-services.f0096', 'v1') ?>><?= tc_cms_content('our-services.f0096', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0097', 'v1') ?>><?= tc_cms_content('our-services.f0097', 'v1') ?></span></li>
+                        <li><strong<?= tc_cms_attrs('our-services.f0098', 'v1') ?>><?= tc_cms_content('our-services.f0098', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0099', 'v1') ?>><?= tc_cms_content('our-services.f0099', 'v1') ?></span></li>
+                        <li><strong<?= tc_cms_attrs('our-services.f0100', 'v1') ?>><?= tc_cms_content('our-services.f0100', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0101', 'v1') ?>><?= tc_cms_content('our-services.f0101', 'v1') ?></span></li>
+                        <li><strong<?= tc_cms_attrs('our-services.f0102', 'v1') ?>><?= tc_cms_content('our-services.f0102', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0103', 'v1') ?>><?= tc_cms_content('our-services.f0103', 'v1') ?></span></li>
+                    </ul>
                 </section>
-            </section>
+
+                <section class="content-section" id="what-we-do">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0104', 'v1') ?>><?= tc_cms_content('our-services.f0104', 'v1') ?></h2>
+                    <div class="sv-answer">
+                        <p<?= tc_cms_attrs('our-services.f0105', 'v1') ?>><?= tc_cms_content('our-services.f0105', 'v1') ?></p>
+                    </div>
+                    <p<?= tc_cms_attrs('our-services.f0106', 'v1') ?>><?= tc_cms_content('our-services.f0106', 'v1') ?></p>
+                </section>
+
+                <section class="content-section" id="services">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0107', 'v1') ?>><?= tc_cms_content('our-services.f0107', 'v1') ?></h2>
+                    <h3 class="sv-group-title"<?= tc_cms_attrs('our-services.f0108', 'v1') ?>><?= tc_cms_content('our-services.f0108', 'v1') ?></h3>
+                    <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0109') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0109']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0110', 'v1') ?>><?= tc_cms_content('our-services.f0110', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0111', 'v1') ?>><?= tc_cms_content('our-services.f0111', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0112', 'v1') ?>><?= tc_cms_content('our-services.f0112', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0113') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0113']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0114', 'v1') ?>><?= tc_cms_content('our-services.f0114', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0115', 'v1') ?>><?= tc_cms_content('our-services.f0115', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0116', 'v1') ?>><?= tc_cms_content('our-services.f0116', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0117') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0117']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0118', 'v1') ?>><?= tc_cms_content('our-services.f0118', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0119', 'v1') ?>><?= tc_cms_content('our-services.f0119', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0120', 'v1') ?>><?= tc_cms_content('our-services.f0120', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0121') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0121']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0122', 'v1') ?>><?= tc_cms_content('our-services.f0122', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0123', 'v1') ?>><?= tc_cms_content('our-services.f0123', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0124', 'v1') ?>><?= tc_cms_content('our-services.f0124', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0125') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0125']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0126', 'v1') ?>><?= tc_cms_content('our-services.f0126', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0127', 'v1') ?>><?= tc_cms_content('our-services.f0127', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0128', 'v1') ?>><?= tc_cms_content('our-services.f0128', 'v1') ?></span>
+                        </a>
+                    </div>
+                    <h3 class="sv-group-title"<?= tc_cms_attrs('our-services.f0129', 'v1') ?>><?= tc_cms_content('our-services.f0129', 'v1') ?></h3>
+                    <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0130') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0130']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0131', 'v1') ?>><?= tc_cms_content('our-services.f0131', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0132', 'v1') ?>><?= tc_cms_content('our-services.f0132', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0133', 'v1') ?>><?= tc_cms_content('our-services.f0133', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0134') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0134']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0135', 'v1') ?>><?= tc_cms_content('our-services.f0135', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0136', 'v1') ?>><?= tc_cms_content('our-services.f0136', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0137', 'v1') ?>><?= tc_cms_content('our-services.f0137', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0138') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0138']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0139', 'v1') ?>><?= tc_cms_content('our-services.f0139', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0140', 'v1') ?>><?= tc_cms_content('our-services.f0140', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0141', 'v1') ?>><?= tc_cms_content('our-services.f0141', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0142') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0142']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0143', 'v1') ?>><?= tc_cms_content('our-services.f0143', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0144', 'v1') ?>><?= tc_cms_content('our-services.f0144', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0145', 'v1') ?>><?= tc_cms_content('our-services.f0145', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0146') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0146']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0147', 'v1') ?>><?= tc_cms_content('our-services.f0147', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0148', 'v1') ?>><?= tc_cms_content('our-services.f0148', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0149', 'v1') ?>><?= tc_cms_content('our-services.f0149', 'v1') ?></span>
+                        </a>
+                    </div>
+                    <h3 class="sv-group-title"<?= tc_cms_attrs('our-services.f0150', 'v1') ?>><?= tc_cms_content('our-services.f0150', 'v1') ?></h3>
+                    <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0151') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0151']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0152', 'v1') ?>><?= tc_cms_content('our-services.f0152', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0153', 'v1') ?>><?= tc_cms_content('our-services.f0153', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0154', 'v1') ?>><?= tc_cms_content('our-services.f0154', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0155') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0155']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0156', 'v1') ?>><?= tc_cms_content('our-services.f0156', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0157', 'v1') ?>><?= tc_cms_content('our-services.f0157', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0158', 'v1') ?>><?= tc_cms_content('our-services.f0158', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0159') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0159']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0160', 'v1') ?>><?= tc_cms_content('our-services.f0160', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0161', 'v1') ?>><?= tc_cms_content('our-services.f0161', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0162', 'v1') ?>><?= tc_cms_content('our-services.f0162', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0163') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0163']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0164', 'v1') ?>><?= tc_cms_content('our-services.f0164', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0165', 'v1') ?>><?= tc_cms_content('our-services.f0165', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0166', 'v1') ?>><?= tc_cms_content('our-services.f0166', 'v1') ?></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="content-section" id="choose">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0167', 'v1') ?>><?= tc_cms_content('our-services.f0167', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('our-services.f0168', 'v1') ?>><?= tc_cms_content('our-services.f0168', 'v1') ?></p>
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th scope="col"<?= tc_cms_attrs('our-services.f0169', 'v1') ?>><?= tc_cms_content('our-services.f0169', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('our-services.f0170', 'v1') ?>><?= tc_cms_content('our-services.f0170', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('our-services.f0171', 'v1') ?>><?= tc_cms_content('our-services.f0171', 'v1') ?></th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0172', 'v1') ?>><?= tc_cms_content('our-services.f0172', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0173', 'v1') ?>><?= tc_cms_content('our-services.f0173', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0174', 'v1') ?>><?= tc_cms_content('our-services.f0174', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0175', 'v1') ?>><?= tc_cms_content('our-services.f0175', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0176', 'v1') ?>><?= tc_cms_content('our-services.f0176', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0177', 'v1') ?>><?= tc_cms_content('our-services.f0177', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0178', 'v1') ?>><?= tc_cms_content('our-services.f0178', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0179', 'v1') ?>><?= tc_cms_content('our-services.f0179', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0180', 'v1') ?>><?= tc_cms_content('our-services.f0180', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0181', 'v1') ?>><?= tc_cms_content('our-services.f0181', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0182', 'v1') ?>><?= tc_cms_content('our-services.f0182', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0183', 'v1') ?>><?= tc_cms_content('our-services.f0183', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0184', 'v1') ?>><?= tc_cms_content('our-services.f0184', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0185', 'v1') ?>><?= tc_cms_content('our-services.f0185', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0186', 'v1') ?>><?= tc_cms_content('our-services.f0186', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0187', 'v1') ?>><?= tc_cms_content('our-services.f0187', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0188', 'v1') ?>><?= tc_cms_content('our-services.f0188', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0189', 'v1') ?>><?= tc_cms_content('our-services.f0189', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0190', 'v1') ?>><?= tc_cms_content('our-services.f0190', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0191', 'v1') ?>><?= tc_cms_content('our-services.f0191', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0192', 'v1') ?>><?= tc_cms_content('our-services.f0192', 'v1') ?></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p<?= tc_cms_attrs('our-services.f0193', 'v1') ?>><?= tc_cms_content('our-services.f0193', 'v1') ?></p>
+                </section>
+
+                <section class="content-section" id="how-we-work">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0194', 'v1') ?>><?= tc_cms_content('our-services.f0194', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('our-services.f0195', 'v1') ?>><?= tc_cms_content('our-services.f0195', 'v1') ?></p>
+                    <div class="process-grid">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('our-services.f0196', 'v1') ?>><?= tc_cms_content('our-services.f0196', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('our-services.f0197', 'v1') ?>><?= tc_cms_content('our-services.f0197', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('our-services.f0198', 'v1') ?>><?= tc_cms_content('our-services.f0198', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('our-services.f0199', 'v1') ?>><?= tc_cms_content('our-services.f0199', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('our-services.f0200', 'v1') ?>><?= tc_cms_content('our-services.f0200', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('our-services.f0201', 'v1') ?>><?= tc_cms_content('our-services.f0201', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('our-services.f0202', 'v1') ?>><?= tc_cms_content('our-services.f0202', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('our-services.f0203', 'v1') ?>><?= tc_cms_content('our-services.f0203', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('our-services.f0204', 'v1') ?>><?= tc_cms_content('our-services.f0204', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('our-services.f0205', 'v1') ?>><?= tc_cms_content('our-services.f0205', 'v1') ?></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="why-us">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0206', 'v1') ?>><?= tc_cms_content('our-services.f0206', 'v1') ?></h2>
+                    <ul class="feature-list">
+                        <li<?= tc_cms_attrs('our-services.f0207', 'v1') ?>><?= tc_cms_content('our-services.f0207', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('our-services.f0208', 'v1') ?>><?= tc_cms_content('our-services.f0208', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('our-services.f0209', 'v1') ?>><?= tc_cms_content('our-services.f0209', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('our-services.f0210', 'v1') ?>><?= tc_cms_content('our-services.f0210', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('our-services.f0211', 'v1') ?>><?= tc_cms_content('our-services.f0211', 'v1') ?></li>
+                    </ul>
+                </section>
+
+                <section class="content-section" id="pricing">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0212', 'v1') ?>><?= tc_cms_content('our-services.f0212', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('our-services.f0213', 'v1') ?>><?= tc_cms_content('our-services.f0213', 'v1') ?></p>
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th scope="col"<?= tc_cms_attrs('our-services.f0214', 'v1') ?>><?= tc_cms_content('our-services.f0214', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('our-services.f0215', 'v1') ?>><?= tc_cms_content('our-services.f0215', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('our-services.f0216', 'v1') ?>><?= tc_cms_content('our-services.f0216', 'v1') ?></th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0217', 'v1') ?>><?= tc_cms_content('our-services.f0217', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0218', 'v1') ?>><?= tc_cms_content('our-services.f0218', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0219', 'v1') ?>><?= tc_cms_content('our-services.f0219', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0220', 'v1') ?>><?= tc_cms_content('our-services.f0220', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0221', 'v1') ?>><?= tc_cms_content('our-services.f0221', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0222', 'v1') ?>><?= tc_cms_content('our-services.f0222', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0223', 'v1') ?>><?= tc_cms_content('our-services.f0223', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0224', 'v1') ?>><?= tc_cms_content('our-services.f0224', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0225', 'v1') ?>><?= tc_cms_content('our-services.f0225', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0226', 'v1') ?>><?= tc_cms_content('our-services.f0226', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0227', 'v1') ?>><?= tc_cms_content('our-services.f0227', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0228', 'v1') ?>><?= tc_cms_content('our-services.f0228', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('our-services.f0229', 'v1') ?>><?= tc_cms_content('our-services.f0229', 'v1') ?></th><td<?= tc_cms_attrs('our-services.f0230', 'v1') ?>><?= tc_cms_content('our-services.f0230', 'v1') ?></td><td<?= tc_cms_attrs('our-services.f0231', 'v1') ?>><?= tc_cms_content('our-services.f0231', 'v1') ?></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="content-section" id="faq">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0232', 'v1') ?>><?= tc_cms_content('our-services.f0232', 'v1') ?></h2>
+                    <?php tc_sv_faq_start(); ?>
+                    <div class="sv-faq">
+                        <details>
+                            <summary<?= tc_cms_attrs('our-services.f0233', 'v1') ?>><?= tc_cms_content('our-services.f0233', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('our-services.f0234', 'v1') ?>><?= tc_cms_content('our-services.f0234', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('our-services.f0235', 'v1') ?>><?= tc_cms_content('our-services.f0235', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('our-services.f0236', 'v1') ?>><?= tc_cms_content('our-services.f0236', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('our-services.f0237', 'v1') ?>><?= tc_cms_content('our-services.f0237', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('our-services.f0238', 'v1') ?>><?= tc_cms_content('our-services.f0238', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('our-services.f0239', 'v1') ?>><?= tc_cms_content('our-services.f0239', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('our-services.f0240', 'v1') ?>><?= tc_cms_content('our-services.f0240', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('our-services.f0241', 'v1') ?>><?= tc_cms_content('our-services.f0241', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('our-services.f0242', 'v1') ?>><?= tc_cms_content('our-services.f0242', 'v1') ?></p>
+                            </div>
+                        </details>
+                    </div>
+                    <?php tc_sv_faq_end(); ?>
+                </section>
+
+                <section class="content-section cta-section">
+                    <h2 class="section-title"<?= tc_cms_attrs('our-services.f0243', 'v1') ?>><?= tc_cms_content('our-services.f0243', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('our-services.f0244', 'v1') ?>><?= tc_cms_content('our-services.f0244', 'v1') ?></p>
+                    <div class="hero-cta">
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('our-services.f0245') ?>"<?= tc_cms_attrs('our-services.f0246', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0245']) ?>><?= tc_cms_content('our-services.f0246', 'v1') ?></a>
+                        <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('our-services.f0247') ?>"<?= tc_cms_attrs('our-services.f0248', 'v1') ?><?= tc_cms_bindings(['href' => 'our-services.f0247']) ?>><?= tc_cms_content('our-services.f0248', 'v1') ?></a>
+                    </div>
+                </section>
+            </div>
         </main>
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
 
 </html>
