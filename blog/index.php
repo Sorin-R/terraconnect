@@ -67,6 +67,12 @@
             "blogPost": [
                 {
                     "@type": "BlogPosting",
+                    "headline": "How Much Does an App Cost in the UK? (2026 Price Guide)",
+                    "url": "https://terraconnect.co.uk/blog/how-much-does-an-app-cost-uk/",
+                    "datePublished": "2026-12-10"
+                },
+                {
+                    "@type": "BlogPosting",
                     "headline": "How to Add a Free AI Chat to Your Website (Step by Step)",
                     "url": "https://terraconnect.co.uk/blog/how-to-add-a-free-ai-chat-to-your-website/",
                     "datePublished": "2026-12-10"
@@ -96,6 +102,12 @@
                 <section class="content-section" id="latest">
                     <h2 class="section-title"<?= tc_cms_attrs('blog.f0012', 'v1') ?>><?= tc_cms_content('blog.f0012', 'v1') ?></h2>
                     <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('blog.f0025') ?>"<?= tc_cms_bindings(['href' => 'blog.f0025']) ?>>
+                            <p class="blog-meta"><time datetime="2026-12-10"<?= tc_cms_attrs('blog.f0026', 'v1') ?>><?= tc_cms_content('blog.f0026', 'v1') ?></time><span<?= tc_cms_attrs('blog.f0027', 'v1') ?>><?= tc_cms_content('blog.f0027', 'v1') ?></span></p>
+                            <h3<?= tc_cms_attrs('blog.f0028', 'v1') ?>><?= tc_cms_content('blog.f0028', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('blog.f0029', 'v1') ?>><?= tc_cms_content('blog.f0029', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('blog.f0030', 'v1') ?>><?= tc_cms_content('blog.f0030', 'v1') ?></span>
+                        </a>
                         <a class="sv-card" href="<?= tc_cms_attribute('blog.f0013') ?>"<?= tc_cms_bindings(['href' => 'blog.f0013']) ?>>
                             <p class="blog-meta"><time datetime="2026-12-10"<?= tc_cms_attrs('blog.f0014', 'v1') ?>><?= tc_cms_content('blog.f0014', 'v1') ?></time><span<?= tc_cms_attrs('blog.f0015', 'v1') ?>><?= tc_cms_content('blog.f0015', 'v1') ?></span></p>
                             <h3<?= tc_cms_attrs('blog.f0016', 'v1') ?>><?= tc_cms_content('blog.f0016', 'v1') ?></h3>
