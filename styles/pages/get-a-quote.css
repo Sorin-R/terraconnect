@@ -113,6 +113,9 @@
 .quote-intro { max-width: 720px; margin: 0 auto 18px; text-align: center; line-height: 1.7; color: var(--tc-muted); }
 .quote-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0 auto 28px; padding: 0; list-style: none; }
 .quote-points li { padding: 6px 14px; border: 1px solid rgba(118, 120, 237, .45); border-radius: 999px; font-size: .9rem; color: var(--tc-text); background: rgba(61, 52, 139, .35); }
+.quote-book { margin: -12px auto 28px; text-align: center; color: var(--tc-text); font-size: .95rem; }
+.quote-book .quote-book-link { gap: 6px; margin-left: 4px; color: var(--tc-yellow); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; vertical-align: middle; }
+.quote-book .quote-book-link svg { width: 16px; height: 16px; }
 .quote-points a, .quote-privacy a, .quote-next a { color: var(--tc-yellow); }
 .quote-privacy { margin: 10px 0 0; text-align: center; font-size: .85rem; color: var(--tc-muted); }
 .quote-next { max-width: 900px; margin: 0 auto 60px; padding: 32px 36px; border: 1px solid rgba(118, 120, 237, .3); border-radius: 18px; background: rgba(2, 10, 34, .85); }

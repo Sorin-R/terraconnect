@@ -48,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261210-seo-phase1-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261210-booking-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-phase1-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-phase1-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-booking-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-booking-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261210-seo-phase1-1" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261210-booking-1" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -114,6 +114,7 @@ media="print" onload="this.media='all'" />
                         <li<?= tc_cms_attrs('get-a-quote.f0041', 'v1') ?>><?= tc_cms_content('get-a-quote.f0041', 'v1') ?></li>
                         <li<?= tc_cms_attrs('get-a-quote.f0042', 'v1') ?>><?= tc_cms_content('get-a-quote.f0042', 'v1') ?></li>
                     </ul>
+                    <p class="quote-book">Prefer to talk it through first? <?= tc_booking_button('quote-book-link') ?></p>
                     <form id="quote-form" class="contact-form" action="#" method="POST" aria-labelledby="contact-form-title"
                         data-emailjs-service="service_pkq52m8" data-emailjs-template="template_dlwb3sa"
                         data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
@@ -226,7 +227,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-booking-1" defer></script>
 
 </body>
 
