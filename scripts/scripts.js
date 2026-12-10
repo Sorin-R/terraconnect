@@ -968,6 +968,27 @@ function animateCounters() {
 
 document.addEventListener('DOMContentLoaded', animateCounters);
 
+// Lead tracking. Sends GA4 events only when analytics consent was given
+// (gtag is loaded only after the visitor accepts cookies).
+function tcTrack(eventName, params) {
+    if (!window.__tcGaLoaded || typeof window.gtag !== 'function') return;
+    window.gtag('event', eventName, params || {});
+}
+
+document.addEventListener('click', function (e) {
+    const link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const where = link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'page';
+    if (href.startsWith('tel:')) {
+        tcTrack('contact_click', { method: 'phone', link_location: where, page_path: window.location.pathname });
+    } else if (href.startsWith('mailto:')) {
+        tcTrack('contact_click', { method: 'email', link_location: where, page_path: window.location.pathname });
+    } else if (/^\/get-a-quote\/?(?:[?#]|$)/.test(href) || /^https:\/\/terraconnect\.co\.uk\/get-a-quote\//.test(href)) {
+        tcTrack('quote_cta_click', { link_text: (link.textContent || '').trim().slice(0, 60), page_path: window.location.pathname });
+    }
+}, { capture: true, passive: true });
+
 // Form submission handling
 function getEmailJsConfig(form) {
     return {
@@ -1090,6 +1111,10 @@ document.querySelectorAll('.contact-form').forEach(contactForm => {
                     publicKey: emailJsConfig.publicKey,
                 })
                 .then(() => {
+                    tcTrack('generate_lead', {
+                        form_type: (this.elements.formType?.value || 'Website enquiry').trim(),
+                        page_path: window.location.pathname,
+                    });
                     const successMessage = this.dataset.successMessage || 'Message sent. We will get back to you soon.';
                     this.reset();
                     setFormStatus(this, successMessage, 'success');

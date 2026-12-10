@@ -36,9 +36,9 @@
         integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usznumpJZHc8y+WMpmWMvKbmksZLIylc9KIosN7aDMa2sTr7QvoQoP37FeO+KA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261209-chat-widget-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261209-chat-widget-1" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261209-chat-widget-1" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-phase1-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-phase1-1" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261210-seo-phase1-1" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
@@ -77,7 +77,7 @@
                 <div class="notes-section">
                     <h2<?= tc_cms_attrs('mobile-applications.f0013', 'v1') ?>><?= tc_cms_content('mobile-applications.f0013', 'v1') ?></h2>
                     <div class="image-container">
-                        <img src="/images/img-png/mobile-application-development-intro.png"
+                        <img src="/images/img-webp/services/mobile-application-development-intro.webp" srcset="/images/img-webp/services/mobile-application-development-intro-800.webp 800w, /images/img-webp/services/mobile-application-development-intro.webp 1536w" sizes="(max-width: 900px) 100vw, 900px" width="1536" height="1024"
                             alt="<?= tc_cms_attribute('mobile-applications.f0014') ?>"
                             class="content-image" loading="lazy"<?= tc_cms_bindings(['alt' => 'mobile-applications.f0014']) ?>>
                     </div>
@@ -121,7 +121,7 @@
                 <div class="notes-section">
                     <p<?= tc_cms_attrs('mobile-applications.f0029', 'v1') ?>><?= tc_cms_content('mobile-applications.f0029', 'v1') ?></p>
                     <div class="image-container">
-                        <img src="/images/img-png/mobile-application-development-process.png"
+                        <img src="/images/img-webp/services/mobile-application-development-process.webp" srcset="/images/img-webp/services/mobile-application-development-process-800.webp 800w, /images/img-webp/services/mobile-application-development-process.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="533"
                             alt="<?= tc_cms_attribute('mobile-applications.f0030') ?>"
                             class="content-image" loading="lazy"<?= tc_cms_bindings(['alt' => 'mobile-applications.f0030']) ?>>
                     </div>
@@ -219,7 +219,7 @@
                 <div class="notes-section">
                     <p<?= tc_cms_attrs('mobile-applications.f0101', 'v1') ?>><?= tc_cms_content('mobile-applications.f0101', 'v1') ?></p>
                     <div class="image-container">
-                        <img src="/images/img-png/mobile-application-development-tech-stack.png"
+                        <img src="/images/img-webp/services/mobile-application-development-tech-stack.webp" srcset="/images/img-webp/services/mobile-application-development-tech-stack-800.webp 800w, /images/img-webp/services/mobile-application-development-tech-stack.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="533"
                             alt="<?= tc_cms_attribute('mobile-applications.f0102') ?>"
                             class="content-image" loading="lazy"<?= tc_cms_bindings(['alt' => 'mobile-applications.f0102']) ?>>
                     </div>
@@ -312,7 +312,7 @@
                 <div class="notes-section">
                     <p<?= tc_cms_attrs('mobile-applications.f0149', 'v1') ?>><?= tc_cms_content('mobile-applications.f0149', 'v1') ?></p>
                     <div class="image-container">
-                        <img src="/images/img-png/mobile-application-development-aso.png"
+                        <img src="/images/img-webp/services/mobile-application-development-aso.webp" srcset="/images/img-webp/services/mobile-application-development-aso-800.webp 800w, /images/img-webp/services/mobile-application-development-aso.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="800"
                             alt="<?= tc_cms_attribute('mobile-applications.f0150') ?>"
                             class="content-image" loading="lazy"<?= tc_cms_bindings(['alt' => 'mobile-applications.f0150']) ?>>
                     </div>
@@ -537,7 +537,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261209-chat-widget-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 
