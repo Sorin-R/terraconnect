@@ -164,6 +164,7 @@
                     <p<?= tc_cms_attrs('services.custom-software-development.f0066', 'v1') ?>><?= tc_cms_content('services.custom-software-development.f0066', 'v1') ?></p>
                 </article>
 
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('custom-software'); ?>
                 <section class="service-cta" aria-label="Service call to action">
                     <p<?= tc_cms_attrs('services.custom-software-development.f0067', 'v1') ?>><?= tc_cms_content('services.custom-software-development.f0067', 'v1') ?></p>
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('services.custom-software-development.f0068') ?>"<?= tc_cms_attrs('services.custom-software-development.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'services.custom-software-development.f0068']) ?>><?= tc_cms_content('services.custom-software-development.f0069', 'v1') ?></a>

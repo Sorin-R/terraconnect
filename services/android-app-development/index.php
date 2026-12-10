@@ -145,6 +145,7 @@
                     <p<?= tc_cms_attrs('services.android-app-development.f0056', 'v1') ?>><?= tc_cms_content('services.android-app-development.f0056', 'v1') ?></p>
                 </article>
 
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('android'); ?>
                 <section class="service-cta" aria-label="Service call to action">
                     <p<?= tc_cms_attrs('services.android-app-development.f0057', 'v1') ?>><?= tc_cms_content('services.android-app-development.f0057', 'v1') ?></p>
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('services.android-app-development.f0058') ?>"<?= tc_cms_attrs('services.android-app-development.f0059', 'v1') ?><?= tc_cms_bindings(['href' => 'services.android-app-development.f0058']) ?>><?= tc_cms_content('services.android-app-development.f0059', 'v1') ?></a>
