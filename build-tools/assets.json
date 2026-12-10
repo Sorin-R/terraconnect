@@ -1,5 +1,5 @@
 {
-  "version": "20261210-booking-1",
+  "version": "20261210-free-tools-1",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -17,6 +17,7 @@
     "styles/pages/data-processing-agreement.css",
     "styles/pages/frontend-development.css",
     "styles/pages/get-a-quote.css",
+    "styles/pages/free-tools.css",
     "styles/pages/home.css",
     "styles/pages/intellectual-property-policy.css",
     "styles/pages/marketing-automation-services.css",
@@ -71,6 +72,7 @@
     "cookie-policy/index.php",
     "data-processing-agreement/index.php",
     "frontend-development/index.php",
+    "free-tools/index.php",
     "get-a-quote/index.php",
     "includes/footer.php",
     "includes/header.php",

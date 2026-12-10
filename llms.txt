@@ -43,6 +43,10 @@
 - [React Native app development](https://terraconnect.co.uk/services/react-native-app-development/): one codebase for iPhone and Android, built with Expo
 - [Cross-platform app development](https://terraconnect.co.uk/services/cross-platform-app-development/): one app for iPhone, Android and web from shared code
 
+## Free tools
+
+- [Terraconnect Chat](https://terraconnect.co.uk/free-tools/): free, self-hosted AI live chat for websites, built in-house and used on terraconnect.co.uk. AI answers from your own knowledge base (OpenAI, Claude, DeepSeek, Qwen, GLM, Kimi, OpenRouter or Perplexity, your own key), hands over to a person, multi-site inbox, nightly backups. Runs on your own Ubuntu/Debian VPS; Terra Connect has no access to your data. Request it free via the form on the page.
+
 ## Price guide (GBP, guide only)
 
 - Economic: £250 to £5k (fixes, small features, AI review, simple website)

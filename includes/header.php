@@ -37,6 +37,7 @@
             <li><a href="<?= tc_cms_attribute('global.header.f0010') ?>"<?= tc_cms_bindings(['href' => 'global.header.f0010']) ?>><svg class="menu-link-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9"/></svg><span<?= tc_cms_attrs('global.header.f0011', 'v1') ?>><?= tc_cms_content('global.header.f0011', 'v1') ?></span></a></li>
             <li><a href="<?= tc_cms_attribute('global.header.f0012') ?>"<?= tc_cms_bindings(['href' => 'global.header.f0012']) ?>><svg class="menu-link-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-3a7 7 0 0 1 14 0v3m0-18a4 4 0 0 1 0 8m3 10v-3a7 7 0 0 0-2-5"/></svg><span<?= tc_cms_attrs('global.header.f0013', 'v1') ?>><?= tc_cms_content('global.header.f0013', 'v1') ?></span></a></li>
             <li><a href="<?= tc_cms_attribute('global.header.f0014') ?>"<?= tc_cms_bindings(['href' => 'global.header.f0014']) ?>><svg class="menu-link-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span<?= tc_cms_attrs('global.header.f0015', 'v1') ?>><?= tc_cms_content('global.header.f0015', 'v1') ?></span></a></li>
+            <li><a href="/free-tools/"><svg class="menu-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zm10 14V7m0 0H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg><span>Free tools</span></a></li>
         </ul>
     </nav>
 </header>
