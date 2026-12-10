@@ -23,6 +23,10 @@ RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
 RewriteRule ^(.*/)?index\.php$ /$1 [L,R=301]
 
+# Folder URLs with no page of their own go to the matching overview.
+RewriteRule ^services/?$ /our-services/ [R=301,L]
+RewriteRule ^process/?$ /process/initial-consultation/ [R=301,L]
+
 # ----------------------------------------------------------------------
 # Agent readiness: generated sitemaps, MCP endpoint, Markdown for agents
 # ----------------------------------------------------------------------

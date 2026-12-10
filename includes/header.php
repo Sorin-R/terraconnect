@@ -1,3 +1,10 @@
+<style id="tc-header-call-css">
+.header-call{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--tc-lavender,#7678ed);border-radius:999px;color:var(--tc-text,#fbfaff);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none;background:rgba(61,52,139,.18);transition:background-color 180ms,border-color 180ms}
+.header-call:hover{border-color:var(--tc-yellow,#f7b801);background:rgba(118,120,237,.2)}
+.header-call svg{flex:0 0 18px;color:var(--tc-yellow,#f7b801)}
+@media (max-width:1024px){.header-call{width:44px;height:44px;padding:0;justify-content:center;margin-right:8px}.header-call-number{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (max-width:400px){.header-call{width:40px;height:40px;margin-right:6px}#site-header .logo-header{width:170px;height:auto}}
+</style>
 <header id="site-header">
     <a href="<?= tc_cms_attribute('global.header.f0001') ?>" class="logo-link" aria-label="Terra Connect Home"<?= tc_cms_bindings(['href' => 'global.header.f0001']) ?>>
         <img class="logo-header" src="/images/img-svg/logo.svg?v=20261205-vector2" alt="<?= tc_cms_attribute('global.header.f0002') ?>" width="200" height="50"
@@ -6,6 +13,7 @@
 
     <?php $tc3dPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'; ?>
     <div class="header-actions">
+        <a class="header-call focus-ring" href="tel:+447537988738" aria-label="Call Terra Connect on 07537 988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="header-call-number">07537 988738</span></a>
         <a class="header-explore-3d focus-ring" href="/metaverse/#<?= htmlspecialchars($tc3dPath, ENT_QUOTES, 'UTF-8') ?>"<?= tc_cms_attrs('global.header.f0003', 'v1') ?>><?= tc_cms_content('global.header.f0003', 'v1') ?></a>
         <button type="button" class="menu-icon focus-ring" id="menuToggle" aria-controls="navMenu" aria-expanded="false"
             aria-label="Open menu">
