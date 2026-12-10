@@ -976,7 +976,7 @@
       "from": [
         "/get-a-quote/"
       ],
-      "to": "/get-a-quote/?service=ai-chatbots"
+      "to": "/get-a-quote/?service=ai-integration"
     },
     {
       "id": "2026-12-10-cta-ai-workflow-automation-f0012",
