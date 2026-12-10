@@ -210,6 +210,11 @@
       "id": "terms-of-service",
       "path": "/terms-of-service/",
       "title": "Terms of Service — Terra Connect Ltd"
+    },
+    "free-tools": {
+      "id": "free-tools",
+      "path": "/free-tools/",
+      "title": "Free AI Chat for Your Website, Self-Hosted | Terra Connect"
     }
   },
   "fields": {
@@ -60123,6 +60128,1218 @@
       "attribute": "",
       "variants": {
         "v1": "<a href=\"/ai-automation-agency/\"><strong>AI automation agency</strong></a>: Pilot chatbots tested with real questions."
+      }
+    },
+    "free-tools.f0001": {
+      "scope": "free-tools",
+      "tag": "title",
+      "kind": "text",
+      "seed": "Free AI Chat for Your Website, Self-Hosted | Terra Connect",
+      "label": "TITLE: Free AI Chat for Your Website, Self-Hosted | Terra Connect",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free AI Chat for Your Website, Self-Hosted | Terra Connect"
+      }
+    },
+    "free-tools.f0002": {
+      "scope": "free-tools",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Free tools from Terra Connect. Terraconnect Chat is a free, self-hosted AI live chat for your website: AI answers from your own knowledge, hands over to a person, and your data stays on your server.",
+      "label": "description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Free tools from Terra Connect. Terraconnect Chat is a free, self-hosted AI live chat for your website: AI answers from your own knowledge, hands over to a person, and your data stays on your server."
+      }
+    },
+    "free-tools.f0003": {
+      "scope": "free-tools",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Free tools from Terra Connect: Terraconnect Chat",
+      "label": "og:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Free tools from Terra Connect: Terraconnect Chat"
+      }
+    },
+    "free-tools.f0004": {
+      "scope": "free-tools",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "A free, self-hosted AI live chat for your website. Your AI key, your server, your data.",
+      "label": "og:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "A free, self-hosted AI live chat for your website. Your AI key, your server, your data."
+      }
+    },
+    "free-tools.f0005": {
+      "scope": "free-tools",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Free tools from Terra Connect: Terraconnect Chat",
+      "label": "twitter:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Free tools from Terra Connect: Terraconnect Chat"
+      }
+    },
+    "free-tools.f0006": {
+      "scope": "free-tools",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "A free, self-hosted AI live chat for your website. Your AI key, your server, your data.",
+      "label": "twitter:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "A free, self-hosted AI live chat for your website. Your AI key, your server, your data."
+      }
+    },
+    "free-tools.f0007": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#main",
+      "label": "Link URL: #main",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#main"
+      }
+    },
+    "free-tools.f0008": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Skip to main content",
+      "label": "A: Skip to main content",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Skip to main content"
+      }
+    },
+    "free-tools.f0009": {
+      "scope": "free-tools",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Free tools",
+      "label": "SPAN: Free tools",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free tools"
+      }
+    },
+    "free-tools.f0010": {
+      "scope": "free-tools",
+      "tag": "h1",
+      "kind": "text",
+      "seed": "Free Tools for Your Business",
+      "label": "H1: Free Tools for Your Business",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Free Tools for Your Business"
+      }
+    },
+    "free-tools.f0011": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Software we built to run our own business, now free for yours. The first one is Terraconnect Chat: an AI live chat for your website that runs on your own server, so your conversations stay yours.",
+      "label": "P: Software we built to run our own business, now free for yours. The first one is ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Software we built to run our own business, now free for yours. The first one is Terraconnect Chat: an AI live chat for your website that runs on your own server, so your conversations stay yours."
+      }
+    },
+    "free-tools.f0012": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Updated December 2026 by the Terra Connect team, London",
+      "label": "P: Updated December 2026 by the Terra Connect team, London",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Updated December 2026 by the Terra Connect team, London"
+      }
+    },
+    "free-tools.f0013": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#get-chat",
+      "label": "Link URL: #get-chat",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#get-chat"
+      }
+    },
+    "free-tools.f0014": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Get Terraconnect Chat free",
+      "label": "A: Get Terraconnect Chat free",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Get Terraconnect Chat free"
+      }
+    },
+    "free-tools.f0015": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#chat-features",
+      "label": "Link URL: #chat-features",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#chat-features"
+      }
+    },
+    "free-tools.f0016": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "text",
+      "seed": "See what it does",
+      "label": "A: See what it does",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "See what it does"
+      }
+    },
+    "free-tools.f0017": {
+      "scope": "free-tools",
+      "tag": "span",
+      "kind": "text",
+      "seed": "no licence fee, no per-seat price",
+      "label": "SPAN: no licence fee, no per-seat price",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "no licence fee, no per-seat price"
+      }
+    },
+    "free-tools.f0018": {
+      "scope": "free-tools",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "Your server",
+      "label": "STRONG: Your server",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your server"
+      }
+    },
+    "free-tools.f0019": {
+      "scope": "free-tools",
+      "tag": "span",
+      "kind": "text",
+      "seed": "chats and contacts never pass through us",
+      "label": "SPAN: chats and contacts never pass through us",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "chats and contacts never pass through us"
+      }
+    },
+    "free-tools.f0020": {
+      "scope": "free-tools",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "8 AI providers",
+      "label": "STRONG: 8 AI providers",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "8 AI providers"
+      }
+    },
+    "free-tools.f0021": {
+      "scope": "free-tools",
+      "tag": "span",
+      "kind": "text",
+      "seed": "use your own key, or none at all",
+      "label": "SPAN: use your own key, or none at all",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "use your own key, or none at all"
+      }
+    },
+    "free-tools.f0022": {
+      "scope": "free-tools",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "About 20 min",
+      "label": "STRONG: About 20 min",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About 20 min"
+      }
+    },
+    "free-tools.f0023": {
+      "scope": "free-tools",
+      "tag": "span",
+      "kind": "text",
+      "seed": "to install with one command",
+      "label": "SPAN: to install with one command",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "to install with one command"
+      }
+    },
+    "free-tools.f0024": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Our product &middot; Built in-house",
+      "label": "P: Our product · Built in-house",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Our product &middot; Built in-house"
+      }
+    },
+    "free-tools.f0025": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Terraconnect Chat: a free AI live chat for your website",
+      "label": "H2: Terraconnect Chat: a free AI live chat for your website",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Terraconnect Chat: a free AI live chat for your website"
+      }
+    },
+    "free-tools.f0026": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Terraconnect Chat is a free, self-hosted live chat for websites. An AI assistant answers visitors from your own knowledge base, and hands the conversation to a person when it can't help. Your team replies from a web inbox. Everything runs on your own server, so Terra Connect never sees your chats.",
+      "label": "P: Terraconnect Chat is a free, self-hosted live chat for websites. An AI assistant",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Terraconnect Chat is a free, self-hosted live chat for websites. An AI assistant answers visitors from your own knowledge base, and hands the conversation to a person when it can't help. Your team replies from a web inbox. Everything runs on your own server, so Terra Connect never sees your chats."
+      }
+    },
+    "free-tools.f0027": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We built it for ourselves. We wanted an AI chat that knew our services, didn't charge per seat, and didn't send our visitors' messages to another company. It now runs the chat on terraconnect.co.uk: the chat bubble in the corner of this page is Terraconnect Chat, so you can try it right now.",
+      "label": "P: We built it for ourselves. We wanted an AI chat that knew our services, didn't c",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We built it for ourselves. We wanted an AI chat that knew our services, didn't charge per seat, and didn't send our visitors' messages to another company. It now runs the chat on terraconnect.co.uk: the chat bubble in the corner of this page is Terraconnect Chat, so you can try it right now."
+      }
+    },
+    "free-tools.f0028": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Once it worked well for us, we decided to give it away. If you run a small business, an agency or a web studio, you can install it on your own server and use it on as many websites as you like.",
+      "label": "P: Once it worked well for us, we decided to give it away. If you run a small busin",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Once it worked well for us, we decided to give it away. If you run a small business, an agency or a web studio, you can install it on your own server and use it on as many websites as you like."
+      }
+    },
+    "free-tools.f0029": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "What Terraconnect Chat does",
+      "label": "H2: What Terraconnect Chat does",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "What Terraconnect Chat does"
+      }
+    },
+    "free-tools.f0030": {
+      "scope": "free-tools",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Answers from your knowledge",
+      "label": "H3: Answers from your knowledge",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Answers from your knowledge"
+      }
+    },
+    "free-tools.f0031": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Add your services, prices, opening hours and FAQs. The AI assistant answers from that, in your tone, and you give it any name you like.",
+      "label": "P: Add your services, prices, opening hours and FAQs. The AI assistant answers from",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Add your services, prices, opening hours and FAQs. The AI assistant answers from that, in your tone, and you give it any name you like."
+      }
+    },
+    "free-tools.f0032": {
+      "scope": "free-tools",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Hands over to a person",
+      "label": "H3: Hands over to a person",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Hands over to a person"
+      }
+    },
+    "free-tools.f0033": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "When a visitor asks for a human, or the AI isn't sure, the chat moves to your team's inbox, with the whole conversation so far.",
+      "label": "P: When a visitor asks for a human, or the AI isn't sure, the chat moves to your te",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "When a visitor asks for a human, or the AI isn't sure, the chat moves to your team's inbox, with the whole conversation so far."
+      }
+    },
+    "free-tools.f0034": {
+      "scope": "free-tools",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Many websites, one inbox",
+      "label": "H3: Many websites, one inbox",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Many websites, one inbox"
+      }
+    },
+    "free-tools.f0035": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Add the chat to several websites, each with its own look, assistant and knowledge, and answer them all from one place.",
+      "label": "P: Add the chat to several websites, each with its own look, assistant and knowledg",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Add the chat to several websites, each with its own look, assistant and knowledge, and answer them all from one place."
+      }
+    },
+    "free-tools.f0036": {
+      "scope": "free-tools",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Your choice of AI",
+      "label": "H3: Your choice of AI",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Your choice of AI"
+      }
+    },
+    "free-tools.f0037": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Works with OpenAI, Anthropic (Claude), DeepSeek, Qwen, GLM, Kimi, OpenRouter and Perplexity. You add your own key and pay the provider directly. With no key, every chat goes to a person.",
+      "label": "P: Works with OpenAI, Anthropic (Claude), DeepSeek, Qwen, GLM, Kimi, OpenRouter and",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Works with OpenAI, Anthropic (Claude), DeepSeek, Qwen, GLM, Kimi, OpenRouter and Perplexity. You add your own key and pay the provider directly. With no key, every chat goes to a person."
+      }
+    },
+    "free-tools.f0038": {
+      "scope": "free-tools",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Chat insights",
+      "label": "H3: Chat insights",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Chat insights"
+      }
+    },
+    "free-tools.f0039": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "See what visitors ask about, what they want and how chats end, so you know which questions to answer better on your site. You can switch this off per website.",
+      "label": "P: See what visitors ask about, what they want and how chats end, so you know which",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "See what visitors ask about, what they want and how chats end, so you know which questions to answer better on your site. You can switch this off per website."
+      }
+    },
+    "free-tools.f0040": {
+      "scope": "free-tools",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Nightly backups",
+      "label": "H3: Nightly backups",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Nightly backups"
+      }
+    },
+    "free-tools.f0041": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "The server backs up your data every night and keeps the last 14 days, and updating to a new version is one command.",
+      "label": "P: The server backs up your data every night and keeps the last 14 days, and updati",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The server backs up your data every night and keeps the last 14 days, and updating to a new version is one command."
+      }
+    },
+    "free-tools.f0042": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A phone app for your team, so you can answer chats from your iPhone or Android phone, is in testing now.",
+      "label": "P: A phone app for your team, so you can answer chats from your iPhone or Android p",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A phone app for your team, so you can answer chats from your iPhone or Android phone, is in testing now."
+      }
+    },
+    "free-tools.f0043": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Self-hosted or a monthly chat service?",
+      "label": "H2: Self-hosted or a monthly chat service?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Self-hosted or a monthly chat service?"
+      }
+    },
+    "free-tools.f0044": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Hosted chat tools are quicker to start: you sign up and paste a script. Terraconnect Chat asks a little more of you at the start, and gives you more control afterwards. Here is the honest difference.",
+      "label": "P: Hosted chat tools are quicker to start: you sign up and paste a script. Terracon",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Hosted chat tools are quicker to start: you sign up and paste a script. Terraconnect Chat asks a little more of you at the start, and gives you more control afterwards. Here is the honest difference."
+      }
+    },
+    "free-tools.f0045": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Terraconnect Chat",
+      "label": "TH: Terraconnect Chat",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Terraconnect Chat"
+      }
+    },
+    "free-tools.f0046": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Typical hosted chat service",
+      "label": "TH: Typical hosted chat service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Typical hosted chat service"
+      }
+    },
+    "free-tools.f0047": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Price",
+      "label": "TH: Price",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Price"
+      }
+    },
+    "free-tools.f0048": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Free. You pay for your own server (from about £5 a month) and any AI usage.",
+      "label": "TD: Free. You pay for your own server (from about £5 a month) and any AI usage.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free. You pay for your own server (from about £5 a month) and any AI usage."
+      }
+    },
+    "free-tools.f0049": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Monthly fee, often per team member, with AI features as an extra.",
+      "label": "TD: Monthly fee, often per team member, with AI features as an extra.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Monthly fee, often per team member, with AI features as an extra."
+      }
+    },
+    "free-tools.f0050": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Where your data lives",
+      "label": "TH: Where your data lives",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Where your data lives"
+      }
+    },
+    "free-tools.f0051": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Only on your server",
+      "label": "TD: Only on your server",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Only on your server"
+      }
+    },
+    "free-tools.f0052": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "On the provider's servers",
+      "label": "TD: On the provider's servers",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "On the provider's servers"
+      }
+    },
+    "free-tools.f0053": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "AI model",
+      "label": "TH: AI model",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "AI model"
+      }
+    },
+    "free-tools.f0054": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Your choice of 8 providers, with your own key",
+      "label": "TD: Your choice of 8 providers, with your own key",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your choice of 8 providers, with your own key"
+      }
+    },
+    "free-tools.f0055": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "The provider's choice",
+      "label": "TD: The provider's choice",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The provider's choice"
+      }
+    },
+    "free-tools.f0056": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Setup",
+      "label": "TH: Setup",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Setup"
+      }
+    },
+    "free-tools.f0057": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Install on a server, about 20 minutes",
+      "label": "TD: Install on a server, about 20 minutes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Install on a server, about 20 minutes"
+      }
+    },
+    "free-tools.f0058": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Sign up and paste a script",
+      "label": "TD: Sign up and paste a script",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Sign up and paste a script"
+      }
+    },
+    "free-tools.f0059": {
+      "scope": "free-tools",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Looking after it",
+      "label": "TH: Looking after it",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Looking after it"
+      }
+    },
+    "free-tools.f0060": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "You run updates (one command)",
+      "label": "TD: You run updates (one command)",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "You run updates (one command)"
+      }
+    },
+    "free-tools.f0061": {
+      "scope": "free-tools",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "The provider does it for you",
+      "label": "TD: The provider does it for you",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The provider does it for you"
+      }
+    },
+    "free-tools.f0062": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "If you would rather not look after a server at all, a hosted service may suit you better, and that's fine. If you want low running costs and full control of your customer data, self-hosting is hard to beat.",
+      "label": "P: If you would rather not look after a server at all, a hosted service may suit yo",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "If you would rather not look after a server at all, a hosted service may suit you better, and that's fine. If you want low running costs and full control of your customer data, self-hosting is hard to beat."
+      }
+    },
+    "free-tools.f0063": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "What you need to run it",
+      "label": "H2: What you need to run it",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "What you need to run it"
+      }
+    },
+    "free-tools.f0064": {
+      "scope": "free-tools",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>A small server (VPS)</strong> with Ubuntu 24.04 or 22.04, or Debian 12, at least 2 GB of memory and 20 GB of disk. Any provider works, such as Hostinger, Hetzner, DigitalOcean or OVH.",
+      "label": "LI: A small server (VPS) with Ubuntu 24.04 or 22.04, or Debian 12, at least 2 GB of ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>A small server (VPS)</strong> with Ubuntu 24.04 or 22.04, or Debian 12, at least 2 GB of memory and 20 GB of disk. Any provider works, such as Hostinger, Hetzner, DigitalOcean or OVH."
+      }
+    },
+    "free-tools.f0065": {
+      "scope": "free-tools",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>A domain you control</strong>, so you can point a subdomain such as chat.yourcompany.com at the server.",
+      "label": "LI: A domain you control, so you can point a subdomain such as chat.yourcompany.com ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>A domain you control</strong>, so you can point a subdomain such as chat.yourcompany.com at the server."
+      }
+    },
+    "free-tools.f0066": {
+      "scope": "free-tools",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>An AI key (optional)</strong> from any of the supported providers. You can add it later.",
+      "label": "LI: An AI key (optional) from any of the supported providers. You can add it later.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>An AI key (optional)</strong> from any of the supported providers. You can add it later."
+      }
+    },
+    "free-tools.f0067": {
+      "scope": "free-tools",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>A website where you can add one line of code</strong>. It works with WordPress, Shopify, Wix, Squarespace and hand-built sites.",
+      "label": "LI: A website where you can add one line of code. It works with WordPress, Shopify, ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>A website where you can add one line of code</strong>. It works with WordPress, Shopify, Wix, Squarespace and hand-built sites."
+      }
+    },
+    "free-tools.f0068": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "The installer sets up everything else, including the secure HTTPS certificate. Our step-by-step guide walks you through it, from pointing your domain to adding the chat to your site.",
+      "label": "P: The installer sets up everything else, including the secure HTTPS certificate. O",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The installer sets up everything else, including the secure HTTPS certificate. Our step-by-step guide walks you through it, from pointing your domain to adding the chat to your site."
+      }
+    },
+    "free-tools.f0069": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Questions about Terraconnect Chat",
+      "label": "H2: Questions about Terraconnect Chat",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Questions about Terraconnect Chat"
+      }
+    },
+    "free-tools.f0070": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Is Terraconnect Chat really free?",
+      "label": "SUMMARY: Is Terraconnect Chat really free?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Is Terraconnect Chat really free?"
+      }
+    },
+    "free-tools.f0071": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. There is no licence fee and no charge per team member or per website. Your only costs are your own server, usually from about £5 a month, and whatever your AI provider charges for the messages the assistant answers.",
+      "label": "P: Yes. There is no licence fee and no charge per team member or per website. Your ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. There is no licence fee and no charge per team member or per website. Your only costs are your own server, usually from about £5 a month, and whatever your AI provider charges for the messages the assistant answers."
+      }
+    },
+    "free-tools.f0072": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Can Terra Connect see my chats?",
+      "label": "SUMMARY: Can Terra Connect see my chats?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Can Terra Connect see my chats?"
+      }
+    },
+    "free-tools.f0073": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No. Conversations, contacts, settings, AI keys and backups are stored only on your server. We have no access to your installation.",
+      "label": "P: No. Conversations, contacts, settings, AI keys and backups are stored only on yo",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No. Conversations, contacts, settings, AI keys and backups are stored only on your server. We have no access to your installation."
+      }
+    },
+    "free-tools.f0074": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Do I need an AI key to use it?",
+      "label": "SUMMARY: Do I need an AI key to use it?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Do I need an AI key to use it?"
+      }
+    },
+    "free-tools.f0075": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No. Without a key it works as a normal live chat and every conversation goes to your team. Add a key whenever you want the AI assistant to start answering.",
+      "label": "P: No. Without a key it works as a normal live chat and every conversation goes to ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No. Without a key it works as a normal live chat and every conversation goes to your team. Add a key whenever you want the AI assistant to start answering."
+      }
+    },
+    "free-tools.f0076": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Which AI models can it use?",
+      "label": "SUMMARY: Which AI models can it use?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Which AI models can it use?"
+      }
+    },
+    "free-tools.f0077": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It works with OpenAI, Anthropic (Claude), DeepSeek, Qwen, GLM, Kimi, OpenRouter and Perplexity. Each website can use a different provider and model.",
+      "label": "P: It works with OpenAI, Anthropic (Claude), DeepSeek, Qwen, GLM, Kimi, OpenRouter ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It works with OpenAI, Anthropic (Claude), DeepSeek, Qwen, GLM, Kimi, OpenRouter and Perplexity. Each website can use a different provider and model."
+      }
+    },
+    "free-tools.f0078": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Will it work on my WordPress or Shopify site?",
+      "label": "SUMMARY: Will it work on my WordPress or Shopify site?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Will it work on my WordPress or Shopify site?"
+      }
+    },
+    "free-tools.f0079": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. You add one script tag to your site's footer, which WordPress, Shopify, Wix, Squarespace and most website builders allow. It also works on hand-built sites.",
+      "label": "P: Yes. You add one script tag to your site's footer, which WordPress, Shopify, Wix",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. You add one script tag to your site's footer, which WordPress, Shopify, Wix, Squarespace and most website builders allow. It also works on hand-built sites."
+      }
+    },
+    "free-tools.f0080": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Is a self-hosted chat better for GDPR?",
+      "label": "SUMMARY: Is a self-hosted chat better for GDPR?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Is a self-hosted chat better for GDPR?"
+      }
+    },
+    "free-tools.f0081": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It gives you more control. You choose where the server is, for example in the UK or the EU, and no third-party chat company processes your visitors' messages. You still need to mention the chat in your privacy policy, and if you use an AI provider, its terms apply to the messages it answers.",
+      "label": "P: It gives you more control. You choose where the server is, for example in the UK",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It gives you more control. You choose where the server is, for example in the UK or the EU, and no third-party chat company processes your visitors' messages. You still need to mention the chat in your privacy policy, and if you use an AI provider, its terms apply to the messages it answers."
+      }
+    },
+    "free-tools.f0082": {
+      "scope": "free-tools",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "What happens after I request it?",
+      "label": "SUMMARY: What happens after I request it?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "What happens after I request it?"
+      }
+    },
+    "free-tools.f0083": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We email you the installer and the step-by-step setup guide. If you get stuck, reply to that email and we'll help.",
+      "label": "P: We email you the installer and the step-by-step setup guide. If you get stuck, r",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We email you the installer and the step-by-step setup guide. If you get stuck, reply to that email and we'll help."
+      }
+    },
+    "free-tools.f0084": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Get Terraconnect Chat free",
+      "label": "H2: Get Terraconnect Chat free",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Get Terraconnect Chat free"
+      }
+    },
+    "free-tools.f0085": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Tell us where to send it and we'll email you the installer and setup guide. No payment details, and no sales calls unless you ask for one.",
+      "label": "P: Tell us where to send it and we'll email you the installer and setup guide. No p",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Tell us where to send it and we'll email you the installer and setup guide. No payment details, and no sales calls unless you ask for one."
+      }
+    },
+    "free-tools.f0086": {
+      "scope": "free-tools",
+      "tag": "label",
+      "kind": "text",
+      "seed": "First name *",
+      "label": "LABEL: First name *",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "First name *"
+      }
+    },
+    "free-tools.f0087": {
+      "scope": "free-tools",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Last name *",
+      "label": "LABEL: Last name *",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Last name *"
+      }
+    },
+    "free-tools.f0088": {
+      "scope": "free-tools",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Email *",
+      "label": "LABEL: Email *",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Email *"
+      }
+    },
+    "free-tools.f0089": {
+      "scope": "free-tools",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Your website",
+      "label": "LABEL: Your website",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your website"
+      }
+    },
+    "free-tools.f0090": {
+      "scope": "free-tools",
+      "tag": "input",
+      "kind": "text",
+      "seed": "yourcompany.co.uk",
+      "label": "Placeholder: yourcompany.co.uk",
+      "max": 20000,
+      "attribute": "placeholder",
+      "variants": {
+        "v1": "yourcompany.co.uk"
+      }
+    },
+    "free-tools.f0091": {
+      "scope": "free-tools",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Anything we should know? (optional)",
+      "label": "LABEL: Anything we should know? (optional)",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Anything we should know? (optional)"
+      }
+    },
+    "free-tools.f0092": {
+      "scope": "free-tools",
+      "tag": "button",
+      "kind": "text",
+      "seed": "Send me Terraconnect Chat",
+      "label": "BUTTON: Send me Terraconnect Chat",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Send me Terraconnect Chat"
+      }
+    },
+    "free-tools.f0093": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We only use your email to send the chat and setup help. See our <a href=\"/privacy-policy/\">privacy policy</a>.",
+      "label": "P: We only use your email to send the chat and setup help. See our privacy policy.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We only use your email to send the chat and setup help. See our <a href=\"/privacy-policy/\">privacy policy</a>."
+      }
+    },
+    "free-tools.f0094": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "More free tools on the way",
+      "label": "H2: More free tools on the way",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "More free tools on the way"
+      }
+    },
+    "free-tools.f0095": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Terraconnect Chat is the first. We'll add other tools here as we build them for our own work and they're ready to share.",
+      "label": "P: Terraconnect Chat is the first. We'll add other tools here as we build them for ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Terraconnect Chat is the first. We'll add other tools here as we build them for our own work and they're ready to share."
+      }
+    },
+    "free-tools.f0096": {
+      "scope": "free-tools",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Want an AI assistant built for you instead?",
+      "label": "H2: Want an AI assistant built for you instead?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Want an AI assistant built for you instead?"
+      }
+    },
+    "free-tools.f0097": {
+      "scope": "free-tools",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "If you'd rather not run it yourself, or you need an AI chatbot connected to your booking system, CRM or shop, we can build and look after it for you.",
+      "label": "P: If you'd rather not run it yourself, or you need an AI chatbot connected to your",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "If you'd rather not run it yourself, or you need an AI chatbot connected to your booking system, CRM or shop, we can build and look after it for you."
+      }
+    },
+    "free-tools.f0098": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/ai-automation-agency/",
+      "label": "Link URL: /ai-automation-agency/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/ai-automation-agency/"
+      }
+    },
+    "free-tools.f0099": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "text",
+      "seed": "AI chatbots and agents",
+      "label": "A: AI chatbots and agents",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "AI chatbots and agents"
+      }
+    },
+    "free-tools.f0100": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/get-a-quote/",
+      "label": "Link URL: /get-a-quote/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/get-a-quote/"
+      }
+    },
+    "free-tools.f0101": {
+      "scope": "free-tools",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Get a free quote",
+      "label": "A: Get a free quote",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Get a free quote"
       }
     }
   }
