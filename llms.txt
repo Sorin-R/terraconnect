@@ -5,7 +5,9 @@
 - Email: hello@terraconnect.co.uk
 - Telephone: +44 7537 988738
 - Location: London, England, UK
-- Hours: Monday to Friday, 09:00 to 18:00 UK time
+- Hours: Monday to Friday 09:00 to 18:00, Saturday 10:00 to 16:00, UK time
+- Free first consultation (book a 20-minute video call: https://cal.com/sorin-rotaru-terraconnect/free-20-minute-consultation); written fixed-price proposal before work starts
+- Does not offer general IT support, helpdesk or Microsoft 365 management
 - Every page below is also available as Markdown: request it with the header `Accept: text/markdown`.
 - MCP server (read-only, no auth): https://terraconnect.co.uk/mcp ([server card](https://terraconnect.co.uk/.well-known/mcp/server-card.json))
 
@@ -36,10 +38,18 @@
 ## Mobile apps
 
 - [Mobile applications](https://terraconnect.co.uk/mobile-applications/): iOS and Android app development
-- [iOS app development](https://terraconnect.co.uk/services/ios-app-development/)
-- [Android app development](https://terraconnect.co.uk/services/android-app-development/)
-- [React Native app development](https://terraconnect.co.uk/services/react-native-app-development/)
-- [Cross-platform app development](https://terraconnect.co.uk/services/cross-platform-app-development/)
+- [iOS app development](https://terraconnect.co.uk/services/ios-app-development/): iPhone and iPad apps in Swift or React Native, App Store submission
+- [Android app development](https://terraconnect.co.uk/services/android-app-development/): Kotlin and React Native apps for Google Play and business devices
+- [React Native app development](https://terraconnect.co.uk/services/react-native-app-development/): one codebase for iPhone and Android, built with Expo
+- [Cross-platform app development](https://terraconnect.co.uk/services/cross-platform-app-development/): one app for iPhone, Android and web from shared code
+
+## Price guide (GBP, guide only)
+
+- Economic: £250 to £5k (fixes, small features, AI review, simple website)
+- Small: £5k to £15k (simple web tool, online shop, chatbot, app MVP)
+- Medium: £15k to £40k (custom web app, business system, mobile app)
+- Large: £40k to £100k (SaaS platform, complex multi-platform product)
+- Very large: £100k+ (enterprise systems with many integrations)
 
 ## How we work
 

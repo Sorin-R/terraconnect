@@ -397,9 +397,13 @@ function tc_cms_apply_migrations(PDO $pdo): array {
             }
             $current = $changed[$scope]['values'][$migration['field']] ?? $field['seed'];
             if (in_array($current, $migration['from'], true)) {
-                $changed[$scope]['values'][$migration['field']] = tc_cms_sanitize($migration['to'], $field);
-                $changed[$scope]['dirty'] = true;
-                $status = 'applied';
+                try {
+                    $changed[$scope]['values'][$migration['field']] = tc_cms_sanitize($migration['to'], $field);
+                    $changed[$scope]['dirty'] = true;
+                    $status = 'applied';
+                } catch (TcCmsError $invalid) {
+                    $status = 'invalid';
+                }
             } else {
                 $status = 'skipped';
             }

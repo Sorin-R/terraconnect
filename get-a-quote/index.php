@@ -48,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261210-seo-phase1-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261210-booking-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-phase1-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-phase1-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-booking-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-booking-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261210-seo-phase1-1" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261210-booking-1" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -107,6 +107,14 @@ media="print" onload="this.media='all'" />
             <section class="contact-section get-a-quote-contact-section">
                 <div class="form-section">
                     <h1 id="contact-form-title" class="section-title"<?= tc_cms_attrs('get-a-quote.f0009', 'v1') ?>><?= tc_cms_content('get-a-quote.f0009', 'v1') ?></h1>
+                    <p class="quote-intro"<?= tc_cms_attrs('get-a-quote.f0038', 'v1') ?>><?= tc_cms_content('get-a-quote.f0038', 'v1') ?></p>
+                    <ul class="quote-points">
+                        <li<?= tc_cms_attrs('get-a-quote.f0039', 'v1') ?>><?= tc_cms_content('get-a-quote.f0039', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('get-a-quote.f0040', 'v1') ?>><?= tc_cms_content('get-a-quote.f0040', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('get-a-quote.f0041', 'v1') ?>><?= tc_cms_content('get-a-quote.f0041', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('get-a-quote.f0042', 'v1') ?>><?= tc_cms_content('get-a-quote.f0042', 'v1') ?></li>
+                    </ul>
+                    <p class="quote-book">Prefer to talk it through first? <?= tc_booking_button('quote-book-link') ?></p>
                     <form id="quote-form" class="contact-form" action="#" method="POST" aria-labelledby="contact-form-title"
                         data-emailjs-service="service_pkq52m8" data-emailjs-template="template_dlwb3sa"
                         data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
@@ -167,9 +175,9 @@ media="print" onload="this.media='all'" />
                                 <option value=""<?= tc_cms_attrs('get-a-quote.f0025', 'v1') ?>><?= tc_cms_content('get-a-quote.f0025', 'v1') ?></option>
                                 <option value="under-5k"<?= tc_cms_attrs('get-a-quote.f0026', 'v1') ?>><?= tc_cms_content('get-a-quote.f0026', 'v1') ?></option>
                                 <option value="5k-15k">£5,000 - £15,000</option>
-                                <option value="15k-30k">£15,000 - £30,000</option>
-                                <option value="30k-50k">£30,000 - £50,000</option>
-                                <option value="over-50k"<?= tc_cms_attrs('get-a-quote.f0027', 'v1') ?>><?= tc_cms_content('get-a-quote.f0027', 'v1') ?></option>
+                                <option value="15k-40k">£15,000 - £40,000</option>
+                                <option value="40k-100k">£40,000 - £100,000</option>
+                                <option value="over-100k"<?= tc_cms_attrs('get-a-quote.f0043', 'v1') ?>><?= tc_cms_content('get-a-quote.f0043', 'v1') ?></option>
                             </select>
                         </div>
 
@@ -196,8 +204,20 @@ media="print" onload="this.media='all'" />
                             <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('get-a-quote.f0037', 'v1') ?>><?= tc_cms_content('get-a-quote.f0037', 'v1') ?></button>
                         </div>
                         <p class="form-status" role="status" aria-live="polite"></p>
+                        <p class="quote-privacy"<?= tc_cms_attrs('get-a-quote.f0044', 'v1') ?>><?= tc_cms_content('get-a-quote.f0044', 'v1') ?></p>
                     </form>
                 </div>
+            </section>
+
+
+            <section class="quote-next" aria-labelledby="quote-next-title">
+                <h2 id="quote-next-title"<?= tc_cms_attrs('get-a-quote.f0045', 'v1') ?>><?= tc_cms_content('get-a-quote.f0045', 'v1') ?></h2>
+                <ol class="quote-steps">
+                    <li<?= tc_cms_attrs('get-a-quote.f0046', 'v1') ?>><?= tc_cms_content('get-a-quote.f0046', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('get-a-quote.f0047', 'v1') ?>><?= tc_cms_content('get-a-quote.f0047', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('get-a-quote.f0048', 'v1') ?>><?= tc_cms_content('get-a-quote.f0048', 'v1') ?></li>
+                </ol>
+                <p<?= tc_cms_attrs('get-a-quote.f0049', 'v1') ?>><?= tc_cms_content('get-a-quote.f0049', 'v1') ?></p>
             </section>
 
         </main>
@@ -207,7 +227,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-booking-1" defer></script>
 
 </body>
 

@@ -984,6 +984,8 @@ document.addEventListener('click', function (e) {
         tcTrack('contact_click', { method: 'phone', link_location: where, page_path: window.location.pathname });
     } else if (href.startsWith('mailto:')) {
         tcTrack('contact_click', { method: 'email', link_location: where, page_path: window.location.pathname });
+    } else if (/^https:\/\/cal\.com\//.test(href)) {
+        tcTrack('book_call_click', { link_location: where, page_path: window.location.pathname });
     } else if (/^\/get-a-quote\/?(?:[?#]|$)/.test(href) || /^https:\/\/terraconnect\.co\.uk\/get-a-quote\//.test(href)) {
         tcTrack('quote_cta_click', { link_text: (link.textContent || '').trim().slice(0, 60), page_path: window.location.pathname });
     }
