@@ -76,7 +76,23 @@ $restored = tc_cms_state('home', $uid);
 check($restored['values'][$plainId] === $initial && $restored['bases']['home'] === 2, 'Rollback must publish a new revision.');
 check($restored['values'][$globalId] === 'Shared navigation test', 'Page rollback modified a separate global document.');
 check(tc_cms_return_url('https://evil.test') === '/admin/' && tc_cms_return_url('/about-us/') === '/about-us/?edit=1', 'Return URL allowlist failed.');
+$migrations = json_decode(file_get_contents(TC_CMS_ROOT . '/content/migrations.json'), true)['migrations'];
+$h1 = null; $edited = null;
+foreach ($migrations as $m) {
+    if (!$h1 && tc_cms_field($m['field'])['tag'] === 'h1') $h1 = $m;
+    if (!$edited && tc_cms_field($m['field'])['tag'] === 'title' && $m['field'] !== ($h1['field'] ?? '')) $edited = $m;
+}
+$web = tc_cms_state(tc_cms_field($h1['field'])['scope'], $uid);
+tc_cms_publish(tc_cms_field($h1['field'])['scope'], $uid, [$h1['field'] => $h1['from'][0]], $web['bases']);
+$scopeE = tc_cms_field($edited['field'])['scope'];
+tc_cms_publish($scopeE, $uid, [$edited['field'] => 'Owner edited title'], tc_cms_state($scopeE, $uid)['bases']);
+$report = tc_cms_apply_migrations($pdo);
+tc_cms_write_snapshot($pdo);
+check(($report[$h1['id']] ?? '') === 'applied' && ($report[$edited['id']] ?? '') === 'skipped', 'Migrations must apply only over expected values.');
+check(tc_cms_state($scopeE, $uid)['values'][$edited['field']] === 'Owner edited title', 'Migration overwrote an owner edit.');
+check(tc_cms_state(tc_cms_field($h1['field'])['scope'], $uid)['values'][$h1['field']] === $h1['to'], 'Migration was not published.');
+check(tc_cms_apply_migrations($pdo) === [], 'Migrations must run only once.');
 $_SERVER['REMOTE_ADDR'] = '192.0.2.1';
 for ($i = 0; $i < 8; $i++) rejects(fn() => tc_cms_login('wrong@example.test', 'invalid password'), 401);
 rejects(fn() => tc_cms_login('wrong@example.test', 'invalid password'), 429);
-echo 'CMS integration passed: ' . $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) . ', drafts, XSS, conflicts, shared content, rollback, passwords and rate limits.' . PHP_EOL;
+echo 'CMS integration passed: ' . $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) . ', drafts, XSS, conflicts, shared content, rollback, migrations, passwords and rate limits.' . PHP_EOL;

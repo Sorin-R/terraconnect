@@ -366,3 +366,67 @@ function tc_cms_restore(string $page, int $userId, int $revisionId, array $bases
     }
     return tc_cms_publish($page, $userId, $changes, $bases, 'restore', $expectedDraftVersion);
 }
+
+/* One-off changes to published content, listed in content/migrations.json and
+   applied once by tools/cms-bootstrap.php on deploy. A change is applied only
+   while the live value still equals one of its "from" values, so anything the
+   owner has since edited in the CMS editor is left alone. */
+function tc_cms_apply_migrations(PDO $pdo): array {
+    $file = TC_CMS_ROOT . '/content/migrations.json';
+    if (!is_file($file)) return [];
+    $list = json_decode(file_get_contents($file), true, 64, JSON_THROW_ON_ERROR)['migrations'] ?? [];
+    $done = $pdo->prepare('SELECT value FROM tc_cms_meta WHERE name=?');
+    $mark = $pdo->prepare('INSERT INTO tc_cms_meta(name,value) VALUES(?,?)');
+    $report = [];
+    $pdo->beginTransaction();
+    try {
+        $changed = [];
+        foreach ($list as $migration) {
+            $key = 'mig:' . $migration['id'];
+            if (strlen($key) > 64) throw new RuntimeException('Migration id too long: ' . $migration['id']);
+            $done->execute([$key]);
+            if ($done->fetchColumn() !== false) continue;
+            $field = tc_cms_field($migration['field']);
+            $scope = $field['scope'];
+            if (!isset($changed[$scope])) {
+                $query = $pdo->prepare('SELECT body FROM tc_cms_documents WHERE scope=?');
+                $query->execute([$scope]);
+                $body = $query->fetchColumn();
+                if ($body === false) throw new RuntimeException('Missing CMS document ' . $scope);
+                $changed[$scope] = ['values' => json_decode($body, true, 64, JSON_THROW_ON_ERROR), 'dirty' => false];
+            }
+            $current = $changed[$scope]['values'][$migration['field']] ?? $field['seed'];
+            if (in_array($current, $migration['from'], true)) {
+                $changed[$scope]['values'][$migration['field']] = tc_cms_sanitize($migration['to'], $field);
+                $changed[$scope]['dirty'] = true;
+                $status = 'applied';
+            } else {
+                $status = 'skipped';
+            }
+            $mark->execute([$key, $status . ' ' . gmdate('c')]);
+            $report[$migration['id']] = $status;
+        }
+        $now = gmdate('c');
+        $any = false;
+        foreach ($changed as $scope => $document) {
+            if (!$document['dirty']) continue;
+            $any = true;
+            $query = $pdo->prepare('SELECT revision FROM tc_cms_documents WHERE scope=?');
+            $query->execute([$scope]);
+            $revision = (int)$query->fetchColumn() + 1;
+            $body = tc_cms_json($document['values']);
+            $pdo->prepare('UPDATE tc_cms_documents SET revision=?,body=?,updated_at=? WHERE scope=?')->execute([$revision, $body, $now, $scope]);
+            $pdo->prepare('INSERT INTO tc_cms_revisions(scope,revision,actor_id,action,body,created_at) VALUES(?,?,0,?,?,?)')
+                ->execute([$scope, $revision, 'migration', $body, $now]);
+        }
+        if ($any) {
+            $generation = (int)$pdo->query("SELECT value FROM tc_cms_meta WHERE name='generation'")->fetchColumn() + 1;
+            $pdo->prepare('UPDATE tc_cms_meta SET value=? WHERE name=?')->execute([(string)$generation, 'generation']);
+        }
+        $pdo->commit();
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $error;
+    }
+    return $report;
+}

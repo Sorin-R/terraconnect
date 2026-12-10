@@ -1,0 +1,241 @@
+{
+  "_note": "One-off published-content changes applied once on deploy by tools/cms-bootstrap.php. A change is applied only if the live value still equals one of the from values, so later editor edits are never overwritten.",
+  "migrations": [
+    {
+      "id": "2026-12-10-title-home.f0001",
+      "field": "home.f0001",
+      "from": [
+        "AI Agency — Web & App Development in London | Terra Connect"
+      ],
+      "to": "AI Agency London: Web, App & AI Automation | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-home.f0003",
+      "field": "home.f0003",
+      "from": [
+        "AI Agency — Web & App Development in London | Terra Connect"
+      ],
+      "to": "AI Agency London: Web, App & AI Automation | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-home.f0005",
+      "field": "home.f0005",
+      "from": [
+        "AI Agency — Web & App Development in London | Terra Connect"
+      ],
+      "to": "AI Agency London: Web, App & AI Automation | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.ai-consulting-strategy.f0001",
+      "field": "services.ai-consulting-strategy.f0001",
+      "from": [
+        "AI Consulting Services — Terra Connect"
+      ],
+      "to": "AI Consulting London: AI Strategy & Roadmaps | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.ai-consulting-strategy.f0003",
+      "field": "services.ai-consulting-strategy.f0003",
+      "from": [
+        "AI Consulting Services — Terra Connect"
+      ],
+      "to": "AI Consulting London: AI Strategy & Roadmaps | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.ai-consulting-strategy.f0005",
+      "field": "services.ai-consulting-strategy.f0005",
+      "from": [
+        "AI Consulting Services — Terra Connect"
+      ],
+      "to": "AI Consulting London: AI Strategy & Roadmaps | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.web-app-development.f0001",
+      "field": "services.web-app-development.f0001",
+      "from": [
+        "Web App Development Services — Terra Connect"
+      ],
+      "to": "Web App Development London: SaaS & Dashboards | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.web-app-development.f0003",
+      "field": "services.web-app-development.f0003",
+      "from": [
+        "Web App Development Services — Terra Connect"
+      ],
+      "to": "Web App Development London: SaaS & Dashboards | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.web-app-development.f0005",
+      "field": "services.web-app-development.f0005",
+      "from": [
+        "Web App Development Services — Terra Connect"
+      ],
+      "to": "Web App Development London: SaaS & Dashboards | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.custom-software-development.f0001",
+      "field": "services.custom-software-development.f0001",
+      "from": [
+        "Software Development Services — Terra Connect"
+      ],
+      "to": "Bespoke Software Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.custom-software-development.f0003",
+      "field": "services.custom-software-development.f0003",
+      "from": [
+        "Software Development Services — Terra Connect"
+      ],
+      "to": "Bespoke Software Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.custom-software-development.f0005",
+      "field": "services.custom-software-development.f0005",
+      "from": [
+        "Software Development Services — Terra Connect"
+      ],
+      "to": "Bespoke Software Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.ecommerce-development.f0001",
+      "field": "services.ecommerce-development.f0001",
+      "from": [
+        "Ecommerce Development Services — Terra Connect"
+      ],
+      "to": "Ecommerce Development London: Shopify & WooCommerce"
+    },
+    {
+      "id": "2026-12-10-title-s.ecommerce-development.f0003",
+      "field": "services.ecommerce-development.f0003",
+      "from": [
+        "Ecommerce Development Services — Terra Connect"
+      ],
+      "to": "Ecommerce Development London: Shopify & WooCommerce"
+    },
+    {
+      "id": "2026-12-10-title-s.ecommerce-development.f0005",
+      "field": "services.ecommerce-development.f0005",
+      "from": [
+        "Ecommerce Development Services — Terra Connect"
+      ],
+      "to": "Ecommerce Development London: Shopify & WooCommerce"
+    },
+    {
+      "id": "2026-12-10-title-s.ios-app-development.f0001",
+      "field": "services.ios-app-development.f0001",
+      "from": [
+        "iOS App Development Services — Terra Connect"
+      ],
+      "to": "iOS App Development London: Swift Apps | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.ios-app-development.f0003",
+      "field": "services.ios-app-development.f0003",
+      "from": [
+        "iOS App Development Services — Terra Connect"
+      ],
+      "to": "iOS App Development London: Swift Apps | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.ios-app-development.f0005",
+      "field": "services.ios-app-development.f0005",
+      "from": [
+        "iOS App Development Services — Terra Connect"
+      ],
+      "to": "iOS App Development London: Swift Apps | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.android-app-development.f0001",
+      "field": "services.android-app-development.f0001",
+      "from": [
+        "Android App Development Services — Terra Connect"
+      ],
+      "to": "Android App Development London: Kotlin | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.android-app-development.f0003",
+      "field": "services.android-app-development.f0003",
+      "from": [
+        "Android App Development Services — Terra Connect"
+      ],
+      "to": "Android App Development London: Kotlin | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.android-app-development.f0005",
+      "field": "services.android-app-development.f0005",
+      "from": [
+        "Android App Development Services — Terra Connect"
+      ],
+      "to": "Android App Development London: Kotlin | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.react-native-app-development.f0001",
+      "field": "services.react-native-app-development.f0001",
+      "from": [
+        "Native React App Development Services | Terra Connect"
+      ],
+      "to": "React Native App Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.react-native-app-development.f0003",
+      "field": "services.react-native-app-development.f0003",
+      "from": [
+        "Native React App Development Services | Terra Connect"
+      ],
+      "to": "React Native App Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.react-native-app-development.f0005",
+      "field": "services.react-native-app-development.f0005",
+      "from": [
+        "Native React App Development Services | Terra Connect"
+      ],
+      "to": "React Native App Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.cross-platform-app-development.f0001",
+      "field": "services.cross-platform-app-development.f0001",
+      "from": [
+        "Cross-Platform App Development Services — Terra Connect"
+      ],
+      "to": "Cross-Platform App Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.cross-platform-app-development.f0003",
+      "field": "services.cross-platform-app-development.f0003",
+      "from": [
+        "Cross-Platform App Development Services — Terra Connect"
+      ],
+      "to": "Cross-Platform App Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-s.cross-platform-app-development.f0005",
+      "field": "services.cross-platform-app-development.f0005",
+      "from": [
+        "Cross-Platform App Development Services — Terra Connect"
+      ],
+      "to": "Cross-Platform App Development London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-h1-s.ai-consulting",
+      "field": "services.ai-consulting-strategy.f0009",
+      "from": [
+        "AI Consulting London: AI Strategy & Roadmaps | Terra Connect",
+        "AI Consulting London: AI Strategy & Roadmaps",
+        "AI Consulting and Strategy Services"
+      ],
+      "to": "AI Consulting & Strategy in London"
+    },
+    {
+      "id": "2026-12-10-h1-s.web-app",
+      "field": "services.web-app-development.f0009",
+      "from": [
+        "Web App Development London: SaaS & Dashboards | Terra Connect",
+        "Web App Development London: SaaS & Dashboards",
+        "Web App Development Services"
+      ],
+      "to": "Web App Development in London"
+    }
+  ]
+}
