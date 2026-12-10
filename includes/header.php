@@ -9,9 +9,10 @@
 .header-book svg{flex:0 0 18px;color:var(--tc-yellow,#f7b801)}
 @media (max-width:1180px){.header-book{display:none}}
 .tc-book{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.hero-cta .tc-book{padding-left:16px;padding-right:16px}.tc-book svg{flex:0 0 18px}
-/* While the menu is open, the header buttons fade out so the panel edge never cuts through them; the same actions sit at the bottom of the panel. */
-.header-book,.header-call,.header-explore-3d{transition:opacity 200ms,visibility 0s linear 0s}
-body.nav-open .header-book,body.nav-open .header-call,body.nav-open .header-explore-3d{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 150ms,visibility 0s linear 150ms}
+/* While the menu is open, the Book and Call buttons fade out so the panel edge never cuts through them; the same actions sit at the bottom of the panel. */
+
+.header-book,.header-call{transition:opacity 200ms,visibility 0s linear 0s}
+body.nav-open .header-book,body.nav-open .header-call{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 150ms,visibility 0s linear 150ms}
 #navMenu .menu-contact{display:none}
 #site-header #navMenu.active .menu-contact,#site-header #navMenu .menu-contact{display:flex;flex-direction:column;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(118,120,237,.25);opacity:0;transform:translate3d(0,10px,0);transition:opacity 250ms,transform 350ms cubic-bezier(.22,.8,.25,1)}
 #site-header #navMenu.active .menu-contact{opacity:1;transform:none;transition-delay:320ms}
@@ -56,7 +57,6 @@ body.nav-open .header-book,body.nav-open .header-call,body.nav-open .header-expl
             <p class="menu-contact-title">Talk to us</p>
             <a class="menu-book focus-ring" href="<?= TC_BOOKING_URL ?>" target="_blank" rel="noopener" data-book-call><?= tc_booking_icon() ?><span>Book a free 20-minute call</span></a>
             <a class="focus-ring" href="tel:+447537988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call 07537 988738</span></a>
-            <a class="focus-ring" href="/metaverse/#<?= htmlspecialchars($tc3dPath, ENT_QUOTES, 'UTF-8') ?>">Explore in 3D</a>
         </div>
     </nav>
 </header>
