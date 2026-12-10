@@ -692,6 +692,386 @@
         "Terra Connect Ltd &bull; London &bull; Registered in England &amp; Wales"
       ],
       "to": "Terra Connect Ltd &bull; London &bull; Registered in England &amp; Wales &bull; Company No. 12492304"
+    },
+    {
+      "id": "2026-12-10-cta-ios-app-development-f0065",
+      "field": "services.ios-app-development.f0065",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my iPhone app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-ios-app-development-f0064",
+      "field": "services.ios-app-development.f0064",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-ios-app-development-f0175",
+      "field": "services.ios-app-development.f0175",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my iPhone app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-ios-app-development-f0174",
+      "field": "services.ios-app-development.f0174",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-android-app-development-f0065",
+      "field": "services.android-app-development.f0065",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my Android app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-android-app-development-f0064",
+      "field": "services.android-app-development.f0064",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-android-app-development-f0172",
+      "field": "services.android-app-development.f0172",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my Android app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-android-app-development-f0171",
+      "field": "services.android-app-development.f0171",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-cross-platform-app-devel-f0030",
+      "field": "services.cross-platform-app-development.f0030",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-cross-platform-app-devel-f0029",
+      "field": "services.cross-platform-app-development.f0029",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-cross-platform-app-devel-f0135",
+      "field": "services.cross-platform-app-development.f0135",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-cross-platform-app-devel-f0134",
+      "field": "services.cross-platform-app-development.f0134",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-react-native-app-develop-f0072",
+      "field": "services.react-native-app-development.f0072",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my React Native estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-react-native-app-develop-f0071",
+      "field": "services.react-native-app-development.f0071",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-react-native-app-develop-f0191",
+      "field": "services.react-native-app-development.f0191",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my React Native estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-react-native-app-develop-f0190",
+      "field": "services.react-native-app-development.f0190",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-web-app-development-f0075",
+      "field": "services.web-app-development.f0075",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my web app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-web-app-development-f0074",
+      "field": "services.web-app-development.f0074",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-web-app-development-f0190",
+      "field": "services.web-app-development.f0190",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my web app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-web-app-development-f0189",
+      "field": "services.web-app-development.f0189",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-custom-software-developm-f0075",
+      "field": "services.custom-software-development.f0075",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my software estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-custom-software-developm-f0074",
+      "field": "services.custom-software-development.f0074",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-custom-software-developm-f0197",
+      "field": "services.custom-software-development.f0197",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my software estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-custom-software-developm-f0196",
+      "field": "services.custom-software-development.f0196",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-ecommerce-development-f0076",
+      "field": "services.ecommerce-development.f0076",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my online shop estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-ecommerce-development-f0075",
+      "field": "services.ecommerce-development.f0075",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-ecommerce-development-f0194",
+      "field": "services.ecommerce-development.f0194",
+      "from": [
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my online shop estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-ecommerce-development-f0193",
+      "field": "services.ecommerce-development.f0193",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-ai-automation-agency-f0012",
+      "field": "ai-automation-agency.f0012",
+      "from": [
+        "GET A QUOTE",
+        "Get a free quote",
+        "Get a Quote",
+        "Start Your Project"
+      ],
+      "to": "Get my AI automation estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-ai-automation-agency-f0011",
+      "field": "ai-automation-agency.f0011",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=ai-chatbots"
+    },
+    {
+      "id": "2026-12-10-cta-ai-workflow-automation-f0012",
+      "field": "ai-workflow-automation.f0012",
+      "from": [
+        "Get a Quote",
+        "Get a free quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my automation estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-ai-workflow-automation-f0011",
+      "field": "ai-workflow-automation.f0011",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=ai-integration"
+    },
+    {
+      "id": "2026-12-10-cta-mobile-applications-f0010",
+      "field": "mobile-applications.f0010",
+      "from": [
+        "GET A QUOTE",
+        "Get a free quote",
+        "Get a Quote",
+        "Start Your Project"
+      ],
+      "to": "Get my app estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-mobile-applications-f0009",
+      "field": "mobile-applications.f0009",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=app-development"
+    },
+    {
+      "id": "2026-12-10-cta-frontend-development-f0012",
+      "field": "frontend-development.f0012",
+      "from": [
+        "Start Your Project",
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE"
+      ],
+      "to": "Get my website estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-frontend-development-f0011",
+      "field": "frontend-development.f0011",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=web-development"
+    },
+    {
+      "id": "2026-12-10-cta-backend-development-f0012",
+      "field": "backend-development.f0012",
+      "from": [
+        "Start Your Project",
+        "Get a free quote",
+        "Get a Quote",
+        "GET A QUOTE"
+      ],
+      "to": "Get my backend estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-backend-development-f0011",
+      "field": "backend-development.f0011",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=backend-systems"
+    },
+    {
+      "id": "2026-12-10-cta-marketing-automation-ser-f0012",
+      "field": "marketing-automation-services.f0012",
+      "from": [
+        "Get a Quote",
+        "Get a free quote",
+        "GET A QUOTE",
+        "Start Your Project"
+      ],
+      "to": "Get my marketing automation estimate"
+    },
+    {
+      "id": "2026-12-10-ctaurl-marketing-automation-ser-f0011",
+      "field": "marketing-automation-services.f0011",
+      "from": [
+        "/get-a-quote/"
+      ],
+      "to": "/get-a-quote/?service=ai-integration"
     }
   ]
 }

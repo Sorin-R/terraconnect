@@ -9,8 +9,6 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- Preconnect / DNS Prefetch -->
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- More specific keywords based on content -->
     <meta name="keywords" content="mobile app development, iOS app development, Android app development,
@@ -32,13 +30,10 @@
     <link rel="canonical" href="https://terraconnect.co.uk/mobile-applications/" />
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usznumpJZHc8y+WMpmWMvKbmksZLIylc9KIosN7aDMa2sTr7QvoQoP37FeO+KA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-footer-gap-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-footer-gap-1" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261210-footer-gap-1" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-plan-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-plan-1" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261210-seo-plan-1" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
@@ -66,8 +61,8 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('mobile-applications.f0011') ?>"<?= tc_cms_attrs('mobile-applications.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0011']) ?>><?= tc_cms_content('mobile-applications.f0012', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/services/mobile-applications.webp" srcset="/images/img-webp/services/mobile-applications-720.webp 720w, /images/img-webp/services/mobile-applications.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect developer designs an iOS and Android app, from interface to end-to-end delivery" fetchpriority="high" decoding="async" />
-                    <figcaption>Service 03 &middot; Mobile applications</figcaption>
+                    <img src="/images/img-webp/services/mobile-applications.webp" srcset="/images/img-webp/services/mobile-applications-720.webp 720w, /images/img-webp/services/mobile-applications.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('mobile-applications.f0227') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'mobile-applications.f0227']) ?>/>
+                    <figcaption<?= tc_cms_attrs('mobile-applications.f0228', 'v1') ?>><?= tc_cms_content('mobile-applications.f0228', 'v1') ?></figcaption>
                 </figure>
             </section>
             <div class="content-container">
@@ -186,30 +181,6 @@
                         <div class="benefit-label"><a href="<?= tc_cms_attribute('mobile-applications.f0078') ?>"<?= tc_cms_attrs('mobile-applications.f0079', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0078']) ?>><?= tc_cms_content('mobile-applications.f0079', 'v1') ?></a></div>
                         <div class="benefit-description"><strong<?= tc_cms_attrs('mobile-applications.f0080', 'v1') ?>><?= tc_cms_content('mobile-applications.f0080', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0081', 'v1') ?>><?= tc_cms_content('mobile-applications.f0081', 'v1') ?></span><br><span<?= tc_cms_attrs('mobile-applications.f0082', 'v1') ?>><?= tc_cms_content('mobile-applications.f0082', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0083', 'v1') ?>><?= tc_cms_content('mobile-applications.f0083', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0084', 'v1') ?>><?= tc_cms_content('mobile-applications.f0084', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0085', 'v1') ?>><?= tc_cms_content('mobile-applications.f0085', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0086', 'v1') ?>><?= tc_cms_content('mobile-applications.f0086', 'v1') ?></span></div>
                     </div>
-                </div>
-            </section>
-
-            <!-- Our Mobile App Development Process -->
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('mobile-applications.f0087', 'v1') ?>><?= tc_cms_content('mobile-applications.f0087', 'v1') ?></h2>
-                <div class="notes-section">
-                    <h3<?= tc_cms_attrs('mobile-applications.f0088', 'v1') ?>><?= tc_cms_content('mobile-applications.f0088', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('mobile-applications.f0089', 'v1') ?>><?= tc_cms_content('mobile-applications.f0089', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('mobile-applications.f0090', 'v1') ?>><?= tc_cms_content('mobile-applications.f0090', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('mobile-applications.f0091', 'v1') ?>><?= tc_cms_content('mobile-applications.f0091', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('mobile-applications.f0092', 'v1') ?>><?= tc_cms_content('mobile-applications.f0092', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('mobile-applications.f0093', 'v1') ?>><?= tc_cms_content('mobile-applications.f0093', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('mobile-applications.f0094', 'v1') ?>><?= tc_cms_content('mobile-applications.f0094', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('mobile-applications.f0095', 'v1') ?>><?= tc_cms_content('mobile-applications.f0095', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('mobile-applications.f0096', 'v1') ?>><?= tc_cms_content('mobile-applications.f0096', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('mobile-applications.f0097', 'v1') ?>><?= tc_cms_content('mobile-applications.f0097', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('mobile-applications.f0098', 'v1') ?>><?= tc_cms_content('mobile-applications.f0098', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('mobile-applications.f0099', 'v1') ?>><?= tc_cms_content('mobile-applications.f0099', 'v1') ?></p>
                 </div>
             </section>
 
@@ -538,7 +509,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261210-footer-gap-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-plan-1" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 

@@ -5,8 +5,6 @@
 <head><meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <title<?= tc_cms_attrs('services.marketing-automation-services.f0001', 'v1') ?>><?= tc_cms_content('services.marketing-automation-services.f0001', 'v1') ?></title>
     <meta name="description" content="<?= tc_cms_attribute('services.marketing-automation-services.f0002') ?>" <?= tc_cms_bindings(['content' => 'services.marketing-automation-services.f0002']) ?>/>
@@ -35,13 +33,12 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261210-footer-gap-1" as="style" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
+    <link rel="preload" href="/styles/index.min.css?v=20261210-seo-plan-1" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261210-footer-gap-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-footer-gap-1" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-plan-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-plan-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/services-marketing-automation-services.min.css?v=20261210-footer-gap-1" />
+    <link rel="stylesheet" href="/styles/pages/services-marketing-automation-services.min.css?v=20261210-seo-plan-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -187,7 +184,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-footer-gap-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-plan-1"></script>
 </body>
 
 </html>

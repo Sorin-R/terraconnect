@@ -5,8 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <title<?= tc_cms_attrs('cancellation-policy.f0001', 'v1') ?>><?= tc_cms_content('cancellation-policy.f0001', 'v1') ?></title>
     <meta name="description" content="<?= tc_cms_attribute('cancellation-policy.f0002') ?>" <?= tc_cms_bindings(['content' => 'cancellation-policy.f0002']) ?>/>
     <link rel="canonical" href="https://terraconnect.co.uk/cancellation-policy/" />
@@ -16,16 +14,18 @@
     <meta property="og:url" content="https://terraconnect.co.uk/cancellation-policy/" />
     <meta property="og:title" content="<?= tc_cms_attribute('cancellation-policy.f0003') ?>" <?= tc_cms_bindings(['content' => 'cancellation-policy.f0003']) ?>/>
     <meta property="og:description" content="<?= tc_cms_attribute('cancellation-policy.f0004') ?>" <?= tc_cms_bindings(['content' => 'cancellation-policy.f0004']) ?>/>
+    <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
+    <meta property="og:image:alt" content="Terra Connect logo" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta name="theme-color" content="#4657ed" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261210-footer-gap-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-footer-gap-1" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/cancellation-policy.min.css?v=20261210-footer-gap-1" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-plan-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-plan-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/cancellation-policy.min.css?v=20261210-seo-plan-1" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://chat.terraconnect.co.uk https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src 'none';" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
@@ -134,6 +134,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-footer-gap-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-plan-1" defer></script>
 </body>
 </html>

@@ -9,8 +9,6 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- Preconnect / DNS Prefetch -->
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
     <title<?= tc_cms_attrs('frontend-development.f0001', 'v1') ?>><?= tc_cms_content('frontend-development.f0001', 'v1') ?></title>
@@ -49,18 +47,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261210-footer-gap-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261210-seo-plan-1" as="style" />
 
     <!-- Fonts / Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-footer-gap-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-footer-gap-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-plan-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-plan-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/frontend-development.min.css?v=20261210-footer-gap-1" />
+    <link rel="stylesheet" href="/styles/pages/frontend-development.min.css?v=20261210-seo-plan-1" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <!-- Structured Data for Service Page -->
@@ -291,7 +287,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-footer-gap-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-plan-1" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 

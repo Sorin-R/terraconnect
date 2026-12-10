@@ -991,6 +991,57 @@ document.addEventListener('click', function (e) {
     }
 }, { capture: true, passive: true });
 
+// Terraconnect Chat tracking. The widget lives in an open shadow root
+// (#terraconnect-chat), so we listen inside it once it appears.
+// chat_open: launcher opened. chat_start: first message sent on this page view.
+// chat_human_request: visitor asked for a person (also sent as generate_lead).
+(function () {
+    let started = false;
+    function hook(host) {
+        const root = host.shadowRoot;
+        if (!root || host.dataset.tcTracked) return;
+        host.dataset.tcTracked = '1';
+        const page = () => window.location.pathname;
+        const firstMessage = () => {
+            if (started) return;
+            const input = root.querySelector('textarea');
+            if (input && !input.value.trim()) return;
+            started = true;
+            tcTrack('chat_start', { page_path: page() });
+        };
+        root.addEventListener('click', function (e) {
+            const t = e.target.closest && e.target.closest('button');
+            if (!t) return;
+            if (t.classList.contains('launcher')) tcTrack('chat_open', { page_path: page() });
+            else if (t.classList.contains('send')) firstMessage();
+            else if (t.classList.contains('human')) {
+                tcTrack('chat_human_request', { page_path: page() });
+                tcTrack('generate_lead', { form_type: 'Chat handover', page_path: page() });
+            }
+        }, true);
+        root.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey && e.target && e.target.tagName === 'TEXTAREA') firstMessage();
+        }, true);
+    }
+    function find() {
+        const host = document.getElementById('terraconnect-chat');
+        if (host && host.shadowRoot) { hook(host); return true; }
+        return false;
+    }
+    if (find()) return;
+    const obs = new MutationObserver(function () { if (find()) obs.disconnect(); });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { obs.disconnect(); }, 30000);
+})();
+
+// Quote form: preselect the service when a page links to /get-a-quote/?service=...
+document.addEventListener('DOMContentLoaded', function () {
+    const select = document.querySelector('#quote-form select[name="service"]');
+    if (!select) return;
+    const wanted = new URLSearchParams(window.location.search).get('service');
+    if (wanted && [...select.options].some(o => o.value === wanted)) select.value = wanted;
+});
+
 // Form submission handling
 function getEmailJsConfig(form) {
     return {
