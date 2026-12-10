@@ -8,6 +8,7 @@ if (is_file(tc_cms_private_dir() . '/config.php')) {
         $pdo = tc_cms_pdo();
         tc_cms_schema($pdo);
         tc_cms_seed_documents($pdo);
+        foreach (tc_cms_apply_migrations($pdo) as $id => $status) echo "TC_CMS_MIGRATION $id $status\n";
         tc_cms_write_snapshot($pdo);
     });
     echo "TC_CMS_CONFIGURED\n";
