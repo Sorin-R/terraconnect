@@ -209,3 +209,8 @@ main.sv .comparison-table tbody th {
     font-size: .95rem !important;
     font-weight: 600;
 }
+
+/* Keep the last section's bottom margin inside main, so the page background
+   reaches the footer (pages without the "Next service" pager showed a strip
+   of the hero photo above the footer). */
+main.sv .content-container { display: flow-root; }
