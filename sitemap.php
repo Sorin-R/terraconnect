@@ -43,6 +43,7 @@ const TC_SITEMAP_PAGES = [
     '/security-policy/' => ['yearly', '0.3'],
     '/service-level-agreement/' => ['yearly', '0.3'],
     '/services/ai-consulting-strategy/' => ['monthly', '0.7'],
+    '/services/ai-chatbot-development/' => ['monthly', '0.8'],
     '/services/android-app-development/' => ['monthly', '0.7'],
     '/services/cross-platform-app-development/' => ['monthly', '0.7'],
     '/services/custom-software-development/' => ['monthly', '0.7'],

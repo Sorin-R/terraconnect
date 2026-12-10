@@ -21,6 +21,7 @@ function tc_pricing_services(): array {
     $ai = ['One chatbot or one automated workflow', 'A set of connected automations or an AI assistant on your data', 'AI agents linked to your CRM, email and internal tools', 'Company-wide AI automation across several teams', 'An enterprise AI programme with custom models and governance'];
     return [
         'ai-consulting' => ['AI consulting', 'AI consulting', $ai],
+        'ai-chatbot' => ['AI chatbot development', 'an AI chatbot', ['A website chatbot that answers FAQs from your own content', 'A chatbot with lead capture, handover to staff and CRM sync', 'A multi-channel assistant (website, WhatsApp, email) with bookings', 'A customer service AI linked to orders, accounts and several systems', 'An enterprise assistant with custom models, governance and SLAs']],
         'ai-automation' => ['AI automation', 'an AI automation project', $ai],
         'ai-workflow' => ['workflow automation', 'a workflow automation project', $ai],
         'marketing-automation' => ['marketing automation', 'a marketing automation setup', $ai],

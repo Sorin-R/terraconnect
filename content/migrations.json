@@ -1072,6 +1072,94 @@
         "/get-a-quote/"
       ],
       "to": "/get-a-quote/?service=ai-integration"
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-h1",
+      "field": "ai-automation-agency.f0009",
+      "from": [
+        "AI Automation Agency in London: AI Chatbots and Agents for Your Business"
+      ],
+      "to": "AI Automation Agency in London: AI Agents and Automation for Your Business"
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-desc-f0002",
+      "field": "ai-automation-agency.f0002",
+      "from": [
+        "AI automation agency in London. We build AI chatbots and agents that answer customers, qualify leads and handle admin, trained on your own knowledge."
+      ],
+      "to": "AI automation agency in London. We build AI agents and automations that qualify leads, handle admin and connect your tools, trained on your own knowledge."
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-desc-f0004",
+      "field": "ai-automation-agency.f0004",
+      "from": [
+        "AI automation agency in London. We build AI chatbots and agents that answer customers, qualify leads and handle admin, trained on your own knowledge."
+      ],
+      "to": "AI automation agency in London. We build AI agents and automations that qualify leads, handle admin and connect your tools, trained on your own knowledge."
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-desc-f0006",
+      "field": "ai-automation-agency.f0006",
+      "from": [
+        "AI automation agency in London. We build AI chatbots and agents that answer customers, qualify leads and handle admin, trained on your own knowledge."
+      ],
+      "to": "AI automation agency in London. We build AI agents and automations that qualify leads, handle admin and connect your tools, trained on your own knowledge."
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-link-f0092",
+      "field": "ai-automation-agency.f0092",
+      "from": [
+        "AI Agents and <a href=\"#ai-chatbots\">AI Chatbots</a>"
+      ],
+      "to": "AI Agents and <a href=\"/services/ai-chatbot-development/\">AI Chatbots</a>"
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-link-f0093",
+      "field": "ai-automation-agency.f0093",
+      "from": [
+        "AI agents and <a href=\"#ai-chatbots\">chatbots</a> are key services. They make customer service work\n                    better and keep people engaged. Also, chatbots automate talks. So, they give 24/7 support."
+      ],
+      "to": "AI agents and <a href=\"/services/ai-chatbot-development/\">chatbots</a> are key services. They make customer service work\n                    better and keep people engaged. Also, chatbots automate talks. So, they give 24/7 support."
+    },
+    {
+      "id": "2026-12-10-chatbot-agency-link-f0098",
+      "field": "ai-automation-agency.f0098",
+      "from": [
+        "Also, these tools make communication processes smoother. So, this cuts workload. Plus, <a\n                        href=\"#ai-chatbots\">AI chatbots</a> learn and grow. So, they offer accurate help."
+      ],
+      "to": "Also, these tools make communication processes smoother. So, this cuts workload. Plus, <a\n                        href=\"/services/ai-chatbot-development/\">AI chatbots</a> learn and grow. So, they offer accurate help."
+    },
+    {
+      "id": "2026-12-10-chatbot-hub-agency-text",
+      "field": "our-services.f0157",
+      "from": [
+        "AI chatbots and agents for customer service and sales."
+      ],
+      "to": "AI agents that handle tasks across your business."
+    },
+    {
+      "id": "2026-12-10-chatbot-blog1-f0120",
+      "field": "blog.how-to-add-a-free-ai-chat-to-your-website.f0120",
+      "from": [
+        "A standard AI chat answers questions and passes leads to your team. Booking appointments or checking orders means connecting it to your booking system, shop or CRM, which is custom work. We build these connections as part of our <a href=\"/ai-automation-agency/\">AI automation service</a>."
+      ],
+      "to": "A standard AI chat answers questions and passes leads to your team. Booking appointments or checking orders means connecting it to your booking system, shop or CRM, which is custom work. We build these connections as part of our <a href=\"/services/ai-chatbot-development/\">AI chatbot development service</a>."
+    },
+    {
+      "id": "2026-12-10-chatbot-blog1-f0125",
+      "field": "blog.how-to-add-a-free-ai-chat-to-your-website.f0125",
+      "from": [
+        "/ai-automation-agency/"
+      ],
+      "to": "/services/ai-chatbot-development/"
+    },
+    {
+      "id": "2026-12-10-chatbot-hub-count",
+      "field": "our-services.f0096",
+      "from": [
+        "14 services"
+      ],
+      "to": "15 services"
     }
   ]
 }

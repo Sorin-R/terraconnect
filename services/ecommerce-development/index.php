@@ -58,7 +58,7 @@
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main" class="sv" data-pp-step="3" data-pp-total="8" data-pp-prev="/services/custom-software-development/|Custom Software Development" data-pp-next="/services/ios-app-development/|iOS App Development">
+        <main id="main" class="sv" data-pp-step="3" data-pp-total="9" data-pp-prev="/services/custom-software-development/|Custom Software Development" data-pp-next="/services/ios-app-development/|iOS App Development">
             <section class="hero" aria-labelledby="service-heading">
                 <div class="hero-text">
                     <h1 id="service-heading" class="hero-h1"<?= tc_cms_attrs('services.ecommerce-development.f0009', 'v1') ?>><?= tc_cms_content('services.ecommerce-development.f0009', 'v1') ?></h1>

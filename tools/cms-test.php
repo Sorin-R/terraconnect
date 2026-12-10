@@ -31,7 +31,7 @@ rejects(fn() => tc_cms_password_hash('short'), 422);
 $pdo->prepare('INSERT INTO tc_cms_users(email,password_hash,created_at) VALUES(?,?,?)')->execute(['owner@example.test', $hash, gmdate('c')]);
 $uid = (int)$pdo->lastInsertId();
 $page = tc_cms_state('home', $uid);
-check(count(tc_cms_catalog()['pages']) === 45, 'Public page count changed.');
+check(count(tc_cms_catalog()['pages']) === 46, 'Public page count changed.');
 $plainId = $richId = $urlId = $globalId = null;
 foreach ($page['fields'] as $id => $field) {
     if ($field['scope'] === 'home') {

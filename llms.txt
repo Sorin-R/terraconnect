@@ -23,6 +23,7 @@
 ## AI and automation
 
 - [AI consulting and strategy](https://terraconnect.co.uk/services/ai-consulting-strategy/): AI roadmaps, use-case discovery and adoption
+- [AI chatbot development](https://terraconnect.co.uk/services/ai-chatbot-development/): custom AI chatbots for websites and messaging, with lead capture and human handover
 - [AI automation agency](https://terraconnect.co.uk/ai-automation-agency/): AI chatbots and agents for marketing and customer service
 - [AI workflow automation](https://terraconnect.co.uk/ai-workflow-automation/): automating business processes with AI
 - [Marketing automation](https://terraconnect.co.uk/marketing-automation-services/): CRM, email and campaign automation

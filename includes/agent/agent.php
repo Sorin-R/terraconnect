@@ -42,6 +42,7 @@ function tc_agent_company(): array {
         'quotePage' => TC_AGENT_ORIGIN . '/get-a-quote/',
         'services' => [
             ['name' => 'AI consulting and strategy', 'url' => TC_AGENT_ORIGIN . '/services/ai-consulting-strategy/'],
+            ['name' => 'AI chatbot development', 'url' => TC_AGENT_ORIGIN . '/services/ai-chatbot-development/'],
             ['name' => 'AI automation agency and chatbots', 'url' => TC_AGENT_ORIGIN . '/ai-automation-agency/'],
             ['name' => 'AI workflow automation', 'url' => TC_AGENT_ORIGIN . '/ai-workflow-automation/'],
             ['name' => 'Marketing automation', 'url' => TC_AGENT_ORIGIN . '/marketing-automation-services/'],

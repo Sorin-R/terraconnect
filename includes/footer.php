@@ -33,6 +33,7 @@
                     <a href="<?= tc_cms_attribute('global.footer.f0020') ?>"<?= tc_cms_attrs('global.footer.f0021', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0020']) ?>><?= tc_cms_content('global.footer.f0021', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0022') ?>"<?= tc_cms_attrs('global.footer.f0023', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0022']) ?>><?= tc_cms_content('global.footer.f0023', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0024') ?>"<?= tc_cms_attrs('global.footer.f0025', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0024']) ?>><?= tc_cms_content('global.footer.f0025', 'v1') ?></a>
+                    <a href="<?= tc_cms_attribute('global.footer.f0070') ?>"<?= tc_cms_attrs('global.footer.f0071', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0070']) ?>><?= tc_cms_content('global.footer.f0071', 'v1') ?></a>
                 </nav>
             </div>
 
@@ -45,8 +46,8 @@
                     <a href="<?= tc_cms_attribute('global.footer.f0033') ?>"<?= tc_cms_attrs('global.footer.f0034', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0033']) ?>><?= tc_cms_content('global.footer.f0034', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0035') ?>"<?= tc_cms_attrs('global.footer.f0036', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0035']) ?>><?= tc_cms_content('global.footer.f0036', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0037') ?>"<?= tc_cms_attrs('global.footer.f0038', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0037']) ?>><?= tc_cms_content('global.footer.f0038', 'v1') ?></a>
-                    <a href="/free-tools/">Free tools</a>
-                    <a href="/blog/">Blog</a>
+                    <a href="<?= tc_cms_attribute('global.footer.f0072') ?>"<?= tc_cms_attrs('global.footer.f0073', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0072']) ?>><?= tc_cms_content('global.footer.f0073', 'v1') ?></a>
+                    <a href="<?= tc_cms_attribute('global.footer.f0074') ?>"<?= tc_cms_attrs('global.footer.f0075', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0074']) ?>><?= tc_cms_content('global.footer.f0075', 'v1') ?></a>
                 </nav>
             </div>
 
