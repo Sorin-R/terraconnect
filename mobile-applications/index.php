@@ -435,6 +435,7 @@
             </section>
 
             <!-- Contact Form -->
+            <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('mobile', false); ?>
             <section class="contact-section">
                 <div class="form-section">
                     <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('mobile-applications.f0199', 'v1') ?>><?= tc_cms_content('mobile-applications.f0199', 'v1') ?></h2>

@@ -113,6 +113,7 @@
     {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://terraconnect.co.uk/#organization",
         "name": "Terra Connect Ltd",
         "alternateName": "Terra Connect",
         "url": "https://terraconnect.co.uk/",

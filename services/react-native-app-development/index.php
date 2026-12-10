@@ -160,6 +160,7 @@
                     <p<?= tc_cms_attrs('services.react-native-app-development.f0063', 'v1') ?>><?= tc_cms_content('services.react-native-app-development.f0063', 'v1') ?></p>
                 </article>
 
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('react-native'); ?>
                 <section class="service-cta" aria-label="Service call to action">
                     <p<?= tc_cms_attrs('services.react-native-app-development.f0064', 'v1') ?>><?= tc_cms_content('services.react-native-app-development.f0064', 'v1') ?></p>
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('services.react-native-app-development.f0065') ?>"<?= tc_cms_attrs('services.react-native-app-development.f0066', 'v1') ?><?= tc_cms_bindings(['href' => 'services.react-native-app-development.f0065']) ?>><?= tc_cms_content('services.react-native-app-development.f0066', 'v1') ?></a>

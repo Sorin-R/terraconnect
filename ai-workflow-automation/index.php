@@ -241,6 +241,7 @@
                     </div>
                 </section>
 
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-workflow'); ?>
                 <section class="content-section cta-section">
                     <h2<?= tc_cms_attrs('ai-workflow-automation.f0084', 'v1') ?>><?= tc_cms_content('ai-workflow-automation.f0084', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('ai-workflow-automation.f0085', 'v1') ?>><?= tc_cms_content('ai-workflow-automation.f0085', 'v1') ?></p>

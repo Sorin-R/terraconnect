@@ -90,6 +90,7 @@
                     <p<?= tc_cms_attrs('services.cross-platform-app-development.f0021', 'v1') ?>><?= tc_cms_content('services.cross-platform-app-development.f0021', 'v1') ?></p>
                 </article>
 
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('cross-platform'); ?>
                 <section class="service-cta" aria-label="Service call to action">
                     <p<?= tc_cms_attrs('services.cross-platform-app-development.f0022', 'v1') ?>><?= tc_cms_content('services.cross-platform-app-development.f0022', 'v1') ?></p>
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('services.cross-platform-app-development.f0023') ?>"<?= tc_cms_attrs('services.cross-platform-app-development.f0024', 'v1') ?><?= tc_cms_bindings(['href' => 'services.cross-platform-app-development.f0023']) ?>><?= tc_cms_content('services.cross-platform-app-development.f0024', 'v1') ?></a>

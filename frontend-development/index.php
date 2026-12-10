@@ -268,6 +268,7 @@
                 </section>
 
                 <!-- Call to Action -->
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('frontend'); ?>
                 <section class="content-section cta-section">
                     <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0066', 'v1') ?>><?= tc_cms_content('frontend-development.f0066', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('frontend-development.f0067', 'v1') ?>><?= tc_cms_content('frontend-development.f0067', 'v1') ?></p>

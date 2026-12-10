@@ -319,6 +319,7 @@ media="print" onload="this.media='all'" />
                 </section>
 
                 <!-- Final Thoughts & CTA -->
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('backend'); ?>
                 <section class="content-section cta-section">
                     <h2 class="section-title"<?= tc_cms_attrs('backend-development.f0081', 'v1') ?>><?= tc_cms_content('backend-development.f0081', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('backend-development.f0082', 'v1') ?>><?= tc_cms_content('backend-development.f0082', 'v1') ?></p>

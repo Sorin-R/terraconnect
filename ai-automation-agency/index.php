@@ -550,6 +550,7 @@ media="print" onload="this.media='all'" />
             </section>
 
             <!-- Contact Form -->
+            <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-automation', false); ?>
             <section class="contact-section">
                 <div class="form-section">
                     <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('ai-automation-agency.f0209', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0209', 'v1') ?></h2>
