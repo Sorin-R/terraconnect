@@ -236,6 +236,262 @@
         "Web App Development Services"
       ],
       "to": "Web App Development in London"
+    },
+    {
+      "id": "2026-12-10-desc-our-services.f0002",
+      "field": "our-services.f0002",
+      "from": [
+        "Browse Terra Connect services: AI automation, frontend, backend, mobile app development, and new specialist services now live."
+      ],
+      "to": "Web apps, mobile apps, ecommerce, custom software and AI consulting from one London team. Clear prices from £250 and a free first consultation."
+    },
+    {
+      "id": "2026-12-10-desc-our-services.f0004",
+      "field": "our-services.f0004",
+      "from": [
+        "Explore current and newly launched Terra Connect services across AI, web, software, and mobile development."
+      ],
+      "to": "Web apps, mobile apps, ecommerce, custom software and AI consulting from one London team. Clear prices from £250 and a free first consultation."
+    },
+    {
+      "id": "2026-12-10-desc-our-services.f0006",
+      "field": "our-services.f0006",
+      "from": [
+        "Explore current and newly launched Terra Connect services across AI, web, software, and mobile development."
+      ],
+      "to": "Web apps, mobile apps, ecommerce, custom software and AI consulting from one London team. Clear prices from £250 and a free first consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.web-app-development.f0002",
+      "field": "services.web-app-development.f0002",
+      "from": [
+        "Web app development services for SaaS platforms, dashboards, and internal tools. We plan, design, build, and launch web applications with clear milestones."
+      ],
+      "to": "Web app development in London: customer portals, SaaS products, booking systems and dashboards. Fixed quotes, most apps £5k to £40k. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.web-app-development.f0004",
+      "field": "services.web-app-development.f0004",
+      "from": [
+        "Web app development services for SaaS platforms, dashboards, and internal tools. We plan, design, build, and launch web applications with clear milestones."
+      ],
+      "to": "Web app development in London: customer portals, SaaS products, booking systems and dashboards. Fixed quotes, most apps £5k to £40k. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.web-app-development.f0006",
+      "field": "services.web-app-development.f0006",
+      "from": [
+        "Web app development services for SaaS platforms, dashboards, and internal tools. We plan, design, build, and launch web applications with clear milestones."
+      ],
+      "to": "Web app development in London: customer portals, SaaS products, booking systems and dashboards. Fixed quotes, most apps £5k to £40k. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.custom-software-development.f0002",
+      "field": "services.custom-software-development.f0002",
+      "from": [
+        "Software development services that replace manual workflows with scalable digital systems. We plan, build, and deliver bespoke solutions with clear milestones."
+      ],
+      "to": "Bespoke software development in London. Replace spreadsheets and connect your tools with a system built around your business. Fixed price per phase."
+    },
+    {
+      "id": "2026-12-10-desc-s.custom-software-development.f0004",
+      "field": "services.custom-software-development.f0004",
+      "from": [
+        "Software development services that replace manual workflows with scalable digital systems. We plan, build, and deliver bespoke solutions with clear milestones."
+      ],
+      "to": "Bespoke software development in London. Replace spreadsheets and connect your tools with a system built around your business. Fixed price per phase."
+    },
+    {
+      "id": "2026-12-10-desc-s.custom-software-development.f0006",
+      "field": "services.custom-software-development.f0006",
+      "from": [
+        "Software development services that replace manual workflows with scalable digital systems. We plan, build, and deliver bespoke solutions with clear milestones."
+      ],
+      "to": "Bespoke software development in London. Replace spreadsheets and connect your tools with a system built around your business. Fixed price per phase."
+    },
+    {
+      "id": "2026-12-10-desc-s.ecommerce-development.f0002",
+      "field": "services.ecommerce-development.f0002",
+      "from": [
+        "Ecommerce development services for Shopify, WooCommerce, and custom stores. We design, build, and launch online shops focused on conversion and growth."
+      ],
+      "to": "Ecommerce development in London: Shopify, WooCommerce and custom online shops built to sell. Most new stores £5k to £15k. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.ecommerce-development.f0004",
+      "field": "services.ecommerce-development.f0004",
+      "from": [
+        "Ecommerce development services for Shopify, WooCommerce, and custom stores. We design, build, and launch online shops focused on conversion and growth."
+      ],
+      "to": "Ecommerce development in London: Shopify, WooCommerce and custom online shops built to sell. Most new stores £5k to £15k. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.ecommerce-development.f0006",
+      "field": "services.ecommerce-development.f0006",
+      "from": [
+        "Ecommerce development services for Shopify, WooCommerce, and custom stores. We design, build, and launch online shops focused on conversion and growth."
+      ],
+      "to": "Ecommerce development in London: Shopify, WooCommerce and custom online shops built to sell. Most new stores £5k to £15k. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.ios-app-development.f0002",
+      "field": "services.ios-app-development.f0002",
+      "from": [
+        "iOS App Development services for startups and teams that need secure Swift apps, faster releases, and clear growth from discovery to App Store launch."
+      ],
+      "to": "iOS app development in London. iPhone and iPad apps designed, built and published on the App Store. Swift or React Native. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.ios-app-development.f0004",
+      "field": "services.ios-app-development.f0004",
+      "from": [
+        "iOS App Development services for startups and teams that need secure Swift apps, faster releases, and clear growth from discovery to App Store launch."
+      ],
+      "to": "iOS app development in London. iPhone and iPad apps designed, built and published on the App Store. Swift or React Native. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.ios-app-development.f0006",
+      "field": "services.ios-app-development.f0006",
+      "from": [
+        "iOS App Development services for startups and teams that need secure Swift apps, faster releases, and clear growth from discovery to App Store launch."
+      ],
+      "to": "iOS app development in London. iPhone and iPad apps designed, built and published on the App Store. Swift or React Native. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.android-app-development.f0002",
+      "field": "services.android-app-development.f0002",
+      "from": [
+        "Android App Development services for startups and teams that need scalable apps, clean Kotlin engineering, and faster releases from strategy to Play Store."
+      ],
+      "to": "Android app development in London. Kotlin and React Native apps tested on real devices and published on Google Play. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.android-app-development.f0004",
+      "field": "services.android-app-development.f0004",
+      "from": [
+        "Android App Development services for startups and teams that need scalable apps, clean Kotlin engineering, and faster releases from strategy to Play Store."
+      ],
+      "to": "Android app development in London. Kotlin and React Native apps tested on real devices and published on Google Play. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.android-app-development.f0006",
+      "field": "services.android-app-development.f0006",
+      "from": [
+        "Android App Development services for startups and teams that need scalable apps, clean Kotlin engineering, and faster releases from strategy to Play Store."
+      ],
+      "to": "Android app development in London. Kotlin and React Native apps tested on real devices and published on Google Play. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.react-native-app-development.f0002",
+      "field": "services.react-native-app-development.f0002",
+      "from": [
+        "Native React app development for fast, scalable iOS and Android products. Terra Connect plans, builds, tests, and supports launches with clear milestones."
+      ],
+      "to": "React Native app development in London. One codebase for iPhone and Android, built with Expo. Faster launches, lower cost. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.react-native-app-development.f0004",
+      "field": "services.react-native-app-development.f0004",
+      "from": [
+        "Native React app development for fast, scalable iOS and Android products. Terra Connect plans, builds, tests, and supports launches with clear milestones."
+      ],
+      "to": "React Native app development in London. One codebase for iPhone and Android, built with Expo. Faster launches, lower cost. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.react-native-app-development.f0006",
+      "field": "services.react-native-app-development.f0006",
+      "from": [
+        "Native React app development for fast, scalable iOS and Android products. Terra Connect plans, builds, tests, and supports launches with clear milestones."
+      ],
+      "to": "React Native app development in London. One codebase for iPhone and Android, built with Expo. Faster launches, lower cost. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.cross-platform-app-development.f0002",
+      "field": "services.cross-platform-app-development.f0002",
+      "from": [
+        "Cross-platform app development for businesses that need one product experience across iOS and Android without duplicating effort."
+      ],
+      "to": "Cross-platform app development in London. One app for iPhone, Android and web from shared code, usually 30 to 40% cheaper. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.cross-platform-app-development.f0004",
+      "field": "services.cross-platform-app-development.f0004",
+      "from": [
+        "Cross-platform app development for businesses that need one product experience across iOS and Android without duplicating effort."
+      ],
+      "to": "Cross-platform app development in London. One app for iPhone, Android and web from shared code, usually 30 to 40% cheaper. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.cross-platform-app-development.f0006",
+      "field": "services.cross-platform-app-development.f0006",
+      "from": [
+        "Cross-platform app development for businesses that need one product experience across iOS and Android without duplicating effort."
+      ],
+      "to": "Cross-platform app development in London. One app for iPhone, Android and web from shared code, usually 30 to 40% cheaper. Free consultation."
+    },
+    {
+      "id": "2026-12-10-desc-s.ai-consulting-strategy.f0002",
+      "field": "services.ai-consulting-strategy.f0002",
+      "from": [
+        "AI consulting services for businesses that need clear roadmaps, use-case review, and implementation planning. We help you adopt AI with less risk."
+      ],
+      "to": "Practical AI consulting for UK businesses. Find where AI saves time, get a costed roadmap and a working pilot. London based, from £250."
+    },
+    {
+      "id": "2026-12-10-desc-s.ai-consulting-strategy.f0004",
+      "field": "services.ai-consulting-strategy.f0004",
+      "from": [
+        "AI consulting services for businesses that need clear roadmaps, use-case review, and implementation planning. We help you adopt AI with less risk."
+      ],
+      "to": "Practical AI consulting for UK businesses. Find where AI saves time, get a costed roadmap and a working pilot. London based, from £250."
+    },
+    {
+      "id": "2026-12-10-desc-s.ai-consulting-strategy.f0006",
+      "field": "services.ai-consulting-strategy.f0006",
+      "from": [
+        "AI consulting services for businesses that need clear roadmaps, use-case review, and implementation planning. We help you adopt AI with less risk."
+      ],
+      "to": "Practical AI consulting for UK businesses. Find where AI saves time, get a costed roadmap and a working pilot. London based, from £250."
+    },
+    {
+      "id": "2026-12-10-h1-s.react-native",
+      "field": "services.react-native-app-development.f0009",
+      "from": [
+        "Native React App Development Services"
+      ],
+      "to": "React Native App Development in London"
+    },
+    {
+      "id": "2026-12-10-title-our-services.f0001",
+      "field": "our-services.f0001",
+      "from": [
+        "Our Services — Terra Connect | AI Agency in London"
+      ],
+      "to": "Web, App & AI Development Services London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-our-services.f0003",
+      "field": "our-services.f0003",
+      "from": [
+        "Our Services — Terra Connect"
+      ],
+      "to": "Web, App & AI Development Services London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-title-our-services.f0005",
+      "field": "our-services.f0005",
+      "from": [
+        "Our Services — Terra Connect"
+      ],
+      "to": "Web, App & AI Development Services London | Terra Connect"
+    },
+    {
+      "id": "2026-12-10-h1-our-services",
+      "field": "our-services.f0009",
+      "from": [
+        "Our Services"
+      ],
+      "to": "Software, App and AI Development Services in London"
     }
   ]
 }

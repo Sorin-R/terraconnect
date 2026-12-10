@@ -34,14 +34,15 @@
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
 
     <link rel="preload" href="/styles/index.min.css?v=20261210-seo-phase1-1" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-phase1-1" />
     <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-phase1-1" media="(max-width: 1024px)" />
-
-    <link rel="stylesheet" href="/styles/pages/services-web-app-development.min.css?v=20261210-seo-phase1-1" />
+    <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261210-seo-phase1-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -59,124 +60,246 @@
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main">
+        <main id="main" class="sv" data-pp-step="1" data-pp-total="8" data-pp-next="/services/custom-software-development/|Custom Software Development">
             <section class="hero" aria-labelledby="service-heading">
                 <div class="hero-text">
                     <h1 id="service-heading" class="hero-h1"<?= tc_cms_attrs('services.web-app-development.f0009', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0009', 'v1') ?></h1>
-                    <p class="hero-p"<?= tc_cms_attrs('services.web-app-development.f0010', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0010', 'v1') ?></p>
+                    <p class="hero-p"<?= tc_cms_attrs('services.web-app-development.f0072', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0072', 'v1') ?></p>
+                    <p class="sv-updated"<?= tc_cms_attrs('services.web-app-development.f0073', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0073', 'v1') ?></p>
                 </div>
+                <div class="hero-cta">
+                    <a class="btn focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0074') ?>"<?= tc_cms_attrs('services.web-app-development.f0075', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0074']) ?>><?= tc_cms_content('services.web-app-development.f0075', 'v1') ?></a>
+                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0076') ?>"<?= tc_cms_attrs('services.web-app-development.f0077', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0076']) ?>><?= tc_cms_content('services.web-app-development.f0077', 'v1') ?></a>
+                </div>
+                <figure class="pp-art">
+                    <?php tc_sv_image('web-app-development-hero', 'A Terra Connect developer reviewing a web app dashboard on a laptop in a London office', 1200, 800, '(max-width: 1024px) 92vw, 560px', true); ?>
+                    <figcaption<?= tc_cms_attrs('services.web-app-development.f0078', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0078', 'v1') ?></figcaption>
+                </figure>
             </section>
 
-            <section class="service-wrap" aria-label="Service details">
-                <div class="service-intro">
-                    <p<?= tc_cms_attrs('services.web-app-development.f0011', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0011', 'v1') ?></p>
-                </div>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0012', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0012', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0013', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0013', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0014', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0014', 'v1') ?></p>
-                    <p><img src="/images/img-webp/services/web-app-development-visual.webp" srcset="/images/img-webp/services/web-app-development-visual-800.webp 800w, /images/img-webp/services/web-app-development-visual.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="1600" height="800" alt="<?= tc_cms_attribute('services.web-app-development.f0015') ?>" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;margin-top:14px;" <?= tc_cms_bindings(['alt' => 'services.web-app-development.f0015']) ?>/></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0016', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0016', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0017', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0017', 'v1') ?></p>
-                    <ul class="deliver-list">
-                        <li<?= tc_cms_attrs('services.web-app-development.f0018', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0018', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0019', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0019', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0020', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0020', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0021', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0021', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0022', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0022', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0023', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0023', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0024', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0024', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0025', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0025', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0026', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0026', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0027', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0027', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0028', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0028', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('services.web-app-development.f0029', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0029', 'v1') ?></li>
+            <div class="content-container">
+                <section class="content-section sv-facts-section" aria-label="Key facts">
+                    <ul class="sv-facts">
+                        <li><strong<?= tc_cms_attrs('services.web-app-development.f0079', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0079', 'v1') ?></strong> <span<?= tc_cms_attrs('services.web-app-development.f0080', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0080', 'v1') ?></span></li>
+                        <li><strong<?= tc_cms_attrs('services.web-app-development.f0081', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0081', 'v1') ?></strong> <span<?= tc_cms_attrs('services.web-app-development.f0082', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0082', 'v1') ?></span></li>
+                        <li><strong<?= tc_cms_attrs('services.web-app-development.f0083', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0083', 'v1') ?></strong> <span<?= tc_cms_attrs('services.web-app-development.f0084', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0084', 'v1') ?></span></li>
+                        <li><strong<?= tc_cms_attrs('services.web-app-development.f0085', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0085', 'v1') ?></strong> <span<?= tc_cms_attrs('services.web-app-development.f0086', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0086', 'v1') ?></span></li>
                     </ul>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0030', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0030', 'v1') ?></h2>
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0031', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0031', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0032', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0032', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0033', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0033', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0034', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0034', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0035', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0035', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0036', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0036', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0037', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0037', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0038', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0038', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0039', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0039', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0040', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0040', 'v1') ?></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0041', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0041', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0042', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0042', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0043', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0043', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0044', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0044', 'v1') ?></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0045', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0045', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0046', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0046', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0047', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0047', 'v1') ?></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0048', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0048', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0049', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0049', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0050', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0050', 'v1') ?></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0051', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0051', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0052', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0052', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0053', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0053', 'v1') ?></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0054', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0054', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0055', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0055', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0056', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0056', 'v1') ?></p>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0057', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0057', 'v1') ?></p>
-                </article>
-
-                <article class="service-section">
-                    <h2<?= tc_cms_attrs('services.web-app-development.f0058', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0058', 'v1') ?></h2>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0059', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0059', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0060', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0060', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0061', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0061', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0062', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0062', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0063', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0063', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0064', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0064', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('services.web-app-development.f0065', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0065', 'v1') ?></h3>
-                    <p<?= tc_cms_attrs('services.web-app-development.f0066', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0066', 'v1') ?></p>
-                </article>
-
-                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('web-app'); ?>
-                <section class="service-cta" aria-label="Service call to action">
-                    <p<?= tc_cms_attrs('services.web-app-development.f0067', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0067', 'v1') ?></p>
-                    <a class="btn focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0068') ?>"<?= tc_cms_attrs('services.web-app-development.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0068']) ?>><?= tc_cms_content('services.web-app-development.f0069', 'v1') ?></a>
-                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0070') ?>"<?= tc_cms_attrs('services.web-app-development.f0071', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0070']) ?>><?= tc_cms_content('services.web-app-development.f0071', 'v1') ?></a>
                 </section>
-            </section>
+
+                <section class="content-section" id="what-is">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0087', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0087', 'v1') ?></h2>
+                    <div class="sv-answer">
+                        <p<?= tc_cms_attrs('services.web-app-development.f0088', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0088', 'v1') ?></p>
+                    </div>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0089', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0089', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0090', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0090', 'v1') ?></p>
+                </section>
+
+                <section class="content-section" id="what-we-build">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0091', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0091', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0092', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0092', 'v1') ?></p>
+                    <div class="sv-cards sv-cards-3">
+                        <div class="sv-card">
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0093', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0093', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0094', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0094', 'v1') ?></p>
+                        </div>
+                        <div class="sv-card">
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0095', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0095', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0096', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0096', 'v1') ?></p>
+                        </div>
+                        <div class="sv-card">
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0097', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0097', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0098', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0098', 'v1') ?></p>
+                        </div>
+                        <div class="sv-card">
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0099', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0099', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0100', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0100', 'v1') ?></p>
+                        </div>
+                        <div class="sv-card">
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0101', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0101', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0102', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0102', 'v1') ?></p>
+                        </div>
+                        <div class="sv-card">
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0103', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0103', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0104', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0104', 'v1') ?></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="process">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0105', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0105', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0106', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0106', 'v1') ?></p>
+                    <div class="process-grid">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('services.web-app-development.f0107', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0107', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('services.web-app-development.f0108', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0108', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('services.web-app-development.f0109', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0109', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('services.web-app-development.f0110', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0110', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('services.web-app-development.f0111', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0111', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('services.web-app-development.f0112', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0112', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('services.web-app-development.f0113', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0113', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('services.web-app-development.f0114', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0114', 'v1') ?></p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <h3 class="step-title"<?= tc_cms_attrs('services.web-app-development.f0115', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0115', 'v1') ?></h3>
+                            <p class="step-description"<?= tc_cms_attrs('services.web-app-development.f0116', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0116', 'v1') ?></p>
+                        </div>
+                    </div>
+                    <figure class="sv-figure">
+                        <?php tc_sv_image('web-app-development-visual', 'Web app dashboard development from plan to design to build', 1600, 800, '(max-width: 900px) 100vw, 900px'); ?>
+                        <figcaption<?= tc_cms_attrs('services.web-app-development.f0117', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0117', 'v1') ?></figcaption>
+                    </figure>
+                </section>
+
+                <section class="content-section" id="web-app-vs-website">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0118', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0118', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0119', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0119', 'v1') ?></p>
+                    <div class="comparison-table">
+                        <table>
+                            <thead><tr><th scope="col"></th><th scope="col"<?= tc_cms_attrs('services.web-app-development.f0120', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0120', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('services.web-app-development.f0121', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0121', 'v1') ?></th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row"<?= tc_cms_attrs('services.web-app-development.f0122', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0122', 'v1') ?></th><td<?= tc_cms_attrs('services.web-app-development.f0123', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0123', 'v1') ?></td><td<?= tc_cms_attrs('services.web-app-development.f0124', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0124', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('services.web-app-development.f0125', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0125', 'v1') ?></th><td<?= tc_cms_attrs('services.web-app-development.f0126', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0126', 'v1') ?></td><td<?= tc_cms_attrs('services.web-app-development.f0127', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0127', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('services.web-app-development.f0128', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0128', 'v1') ?></th><td<?= tc_cms_attrs('services.web-app-development.f0129', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0129', 'v1') ?></td><td<?= tc_cms_attrs('services.web-app-development.f0130', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0130', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('services.web-app-development.f0131', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0131', 'v1') ?></th><td<?= tc_cms_attrs('services.web-app-development.f0132', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0132', 'v1') ?></td><td<?= tc_cms_attrs('services.web-app-development.f0133', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0133', 'v1') ?></td></tr>
+                                <tr><th scope="row"<?= tc_cms_attrs('services.web-app-development.f0134', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0134', 'v1') ?></th><td<?= tc_cms_attrs('services.web-app-development.f0135', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0135', 'v1') ?></td><td<?= tc_cms_attrs('services.web-app-development.f0136', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0136', 'v1') ?></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0137', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0137', 'v1') ?></p>
+                </section>
+
+                <section class="content-section" id="technology">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0138', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0138', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0139', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0139', 'v1') ?></p>
+                    <ul class="sv-tags">
+                        <li<?= tc_cms_attrs('services.web-app-development.f0140', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0140', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0141', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0141', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0142', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0142', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0143', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0143', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0144', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0144', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0145', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0145', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0146', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0146', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0147', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0147', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0148', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0148', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0149', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0149', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0150', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0150', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0151', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0151', 'v1') ?></li>
+                    </ul>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0152', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0152', 'v1') ?></p>
+                </section>
+
+                <section class="content-section" id="why-us">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0153', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0153', 'v1') ?></h2>
+                    <ul class="feature-list">
+                        <li<?= tc_cms_attrs('services.web-app-development.f0154', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0154', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0155', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0155', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0156', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0156', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0157', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0157', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('services.web-app-development.f0158', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0158', 'v1') ?></li>
+                    </ul>
+                    <div class="highlight-box">
+                        <h3<?= tc_cms_attrs('services.web-app-development.f0159', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0159', 'v1') ?></h3>
+                        <p<?= tc_cms_attrs('services.web-app-development.f0160', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0160', 'v1') ?></p>
+                    </div>
+                </section>
+
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('web-app', false); ?>
+
+                <section class="content-section" id="faq">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0161', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0161', 'v1') ?></h2>
+                    <?php tc_sv_faq_start(); ?>
+                    <div class="sv-faq">
+                        <details>
+                            <summary<?= tc_cms_attrs('services.web-app-development.f0162', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0162', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.web-app-development.f0163', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0163', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.web-app-development.f0164', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0164', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.web-app-development.f0165', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0165', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.web-app-development.f0166', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0166', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.web-app-development.f0167', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0167', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.web-app-development.f0168', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0168', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.web-app-development.f0169', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0169', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.web-app-development.f0170', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0170', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.web-app-development.f0171', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0171', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.web-app-development.f0172', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0172', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.web-app-development.f0173', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0173', 'v1') ?></p>
+                            </div>
+                        </details>
+                    </div>
+                    <?php tc_sv_faq_end(); ?>
+                </section>
+
+                <section class="content-section" id="related">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0174', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0174', 'v1') ?></h2>
+                    <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.web-app-development.f0175') ?>"<?= tc_cms_bindings(['href' => 'services.web-app-development.f0175']) ?>>
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0176', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0176', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0177', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0177', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('services.web-app-development.f0178', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0178', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.web-app-development.f0179') ?>"<?= tc_cms_bindings(['href' => 'services.web-app-development.f0179']) ?>>
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0180', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0180', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0181', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0181', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('services.web-app-development.f0182', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0182', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.web-app-development.f0183') ?>"<?= tc_cms_bindings(['href' => 'services.web-app-development.f0183']) ?>>
+                            <h3<?= tc_cms_attrs('services.web-app-development.f0184', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0184', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('services.web-app-development.f0185', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0185', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('services.web-app-development.f0186', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0186', 'v1') ?></span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="content-section cta-section">
+                    <h2 class="section-title"<?= tc_cms_attrs('services.web-app-development.f0187', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0187', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.web-app-development.f0188', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0188', 'v1') ?></p>
+                    <div class="hero-cta">
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0189') ?>"<?= tc_cms_attrs('services.web-app-development.f0190', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0189']) ?>><?= tc_cms_content('services.web-app-development.f0190', 'v1') ?></a>
+                        <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('services.web-app-development.f0191') ?>"<?= tc_cms_attrs('services.web-app-development.f0192', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0191']) ?>><?= tc_cms_content('services.web-app-development.f0192', 'v1') ?></a>
+                    </div>
+                </section>
+            </div>
         </main>
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261210-seo-phase1-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
 
 </html>

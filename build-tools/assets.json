@@ -47,7 +47,8 @@
     "styles/pages/subprocessor-list.css",
     "styles/pages/terms-of-service.css",
     "styles/technologies.css",
-    "styles/cms-editor.css"
+    "styles/cms-editor.css",
+    "styles/pages/service-pages.css"
   ],
   "js": [
     "scripts/scripts.js",
