@@ -87,8 +87,8 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.agile-development.f0013') ?>"<?= tc_cms_attrs('process.agile-development.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.agile-development.f0013']) ?>><?= tc_cms_content('process.agile-development.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/process/agile-development.webp" srcset="/images/img-webp/process/agile-development-720.webp 720w, /images/img-webp/process/agile-development.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="The Terra Connect team plans sprints on an agile board with backlog, in progress, review and done columns" fetchpriority="high" decoding="async" />
-                    <figcaption>Step 05 &middot; Agile development</figcaption>
+                    <img src="/images/img-webp/process/agile-development.webp" srcset="/images/img-webp/process/agile-development-720.webp 720w, /images/img-webp/process/agile-development.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('process.agile-development.f0086') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'process.agile-development.f0086']) ?>/>
+                    <figcaption<?= tc_cms_attrs('process.agile-development.f0087', 'v1') ?>><?= tc_cms_content('process.agile-development.f0087', 'v1') ?></figcaption>
                 </figure>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
@@ -217,6 +217,15 @@
                         <h3<?= tc_cms_attrs('process.agile-development.f0082', 'v1') ?>><?= tc_cms_content('process.agile-development.f0082', 'v1') ?></h3>
                         <p<?= tc_cms_attrs('process.agile-development.f0083', 'v1') ?>><?= tc_cms_content('process.agile-development.f0083', 'v1') ?></p>
                     </div>
+                </section>
+
+                <section class="content-section" id="related-services">
+                    <h2 class="section-title"<?= tc_cms_attrs('process.agile-development.f0088', 'v1') ?>><?= tc_cms_content('process.agile-development.f0088', 'v1') ?></h2>
+                    <ul class="feature-list">
+                        <li<?= tc_cms_attrs('process.agile-development.f0089', 'v1') ?>><?= tc_cms_content('process.agile-development.f0089', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.agile-development.f0090', 'v1') ?>><?= tc_cms_content('process.agile-development.f0090', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.agile-development.f0091', 'v1') ?>><?= tc_cms_content('process.agile-development.f0091', 'v1') ?></li>
+                    </ul>
                 </section>
 
                 <section class="content-section cta-section inline-style-1">

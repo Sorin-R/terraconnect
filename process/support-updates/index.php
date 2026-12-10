@@ -87,8 +87,8 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.support-updates.f0013') ?>"<?= tc_cms_attrs('process.support-updates.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.support-updates.f0013']) ?>><?= tc_cms_content('process.support-updates.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/process/support-updates.webp" srcset="/images/img-webp/process/support-updates-720.webp 720w, /images/img-webp/process/support-updates.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect support specialist handles live chat, tickets and product updates for a client app" fetchpriority="high" decoding="async" />
-                    <figcaption>Step 08 &middot; Ongoing support and updates</figcaption>
+                    <img src="/images/img-webp/process/support-updates.webp" srcset="/images/img-webp/process/support-updates-720.webp 720w, /images/img-webp/process/support-updates.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('process.support-updates.f0097') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'process.support-updates.f0097']) ?>/>
+                    <figcaption<?= tc_cms_attrs('process.support-updates.f0098', 'v1') ?>><?= tc_cms_content('process.support-updates.f0098', 'v1') ?></figcaption>
                 </figure>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
@@ -246,6 +246,15 @@
                         <h3<?= tc_cms_attrs('process.support-updates.f0093', 'v1') ?>><?= tc_cms_content('process.support-updates.f0093', 'v1') ?></h3>
                         <p<?= tc_cms_attrs('process.support-updates.f0094', 'v1') ?>><?= tc_cms_content('process.support-updates.f0094', 'v1') ?></p>
                     </div>
+                </section>
+
+                <section class="content-section" id="related-services">
+                    <h2 class="section-title"<?= tc_cms_attrs('process.support-updates.f0099', 'v1') ?>><?= tc_cms_content('process.support-updates.f0099', 'v1') ?></h2>
+                    <ul class="feature-list">
+                        <li<?= tc_cms_attrs('process.support-updates.f0100', 'v1') ?>><?= tc_cms_content('process.support-updates.f0100', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0101', 'v1') ?>><?= tc_cms_content('process.support-updates.f0101', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.support-updates.f0102', 'v1') ?>><?= tc_cms_content('process.support-updates.f0102', 'v1') ?></li>
+                    </ul>
                 </section>
 
                 <section class="content-section cta-section inline-style-1">

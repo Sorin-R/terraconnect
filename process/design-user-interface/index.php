@@ -87,8 +87,8 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.design-user-interface.f0013') ?>"<?= tc_cms_attrs('process.design-user-interface.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.design-user-interface.f0013']) ?>><?= tc_cms_content('process.design-user-interface.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/process/design-user-interface.webp" srcset="/images/img-webp/process/design-user-interface-720.webp 720w, /images/img-webp/process/design-user-interface.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect designer sketches user-centred, responsive interface screens on a tablet" fetchpriority="high" decoding="async" />
-                    <figcaption>Step 03 &middot; Design the user interface</figcaption>
+                    <img src="/images/img-webp/process/design-user-interface.webp" srcset="/images/img-webp/process/design-user-interface-720.webp 720w, /images/img-webp/process/design-user-interface.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('process.design-user-interface.f0082') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'process.design-user-interface.f0082']) ?>/>
+                    <figcaption<?= tc_cms_attrs('process.design-user-interface.f0083', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0083', 'v1') ?></figcaption>
                 </figure>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
@@ -212,6 +212,15 @@
                 </section>
 
                 <!-- CTA Section -->
+                <section class="content-section" id="related-services">
+                    <h2 class="section-title"<?= tc_cms_attrs('process.design-user-interface.f0084', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0084', 'v1') ?></h2>
+                    <ul class="feature-list">
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0085', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0085', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0086', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0086', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.design-user-interface.f0087', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0087', 'v1') ?></li>
+                    </ul>
+                </section>
+
                 <section class="content-section cta-section">
                     <h2<?= tc_cms_attrs('process.design-user-interface.f0078', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0078', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('process.design-user-interface.f0079', 'v1') ?>><?= tc_cms_content('process.design-user-interface.f0079', 'v1') ?></p>

@@ -87,8 +87,8 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('process.quality-assurance.f0013') ?>"<?= tc_cms_attrs('process.quality-assurance.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'process.quality-assurance.f0013']) ?>><?= tc_cms_content('process.quality-assurance.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/process/quality-assurance.webp" srcset="/images/img-webp/process/quality-assurance-720.webp 720w, /images/img-webp/process/quality-assurance.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect tester runs functional, performance, security and user acceptance tests until they pass" fetchpriority="high" decoding="async" />
-                    <figcaption>Step 06 &middot; Quality assurance and testing</figcaption>
+                    <img src="/images/img-webp/process/quality-assurance.webp" srcset="/images/img-webp/process/quality-assurance-720.webp 720w, /images/img-webp/process/quality-assurance.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('process.quality-assurance.f0093') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'process.quality-assurance.f0093']) ?>/>
+                    <figcaption<?= tc_cms_attrs('process.quality-assurance.f0094', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0094', 'v1') ?></figcaption>
                 </figure>
                 <div class="process-roadmap" aria-label="Process roadmap">
                     <ol class="process-roadmap-track">
@@ -240,6 +240,15 @@
                             <p class="step-description"<?= tc_cms_attrs('process.quality-assurance.f0090', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0090', 'v1') ?></p>
                         </div>
                     </div>
+                </section>
+
+                <section class="content-section" id="related-services">
+                    <h2 class="section-title"<?= tc_cms_attrs('process.quality-assurance.f0095', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0095', 'v1') ?></h2>
+                    <ul class="feature-list">
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0096', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0096', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0097', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0097', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('process.quality-assurance.f0098', 'v1') ?>><?= tc_cms_content('process.quality-assurance.f0098', 'v1') ?></li>
+                    </ul>
                 </section>
 
                 <section class="content-section cta-section inline-style-1">
