@@ -35,12 +35,12 @@
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261211-seo-plan-3" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261211-seo-plan-4" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-3" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-3" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-4" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-4" media="(max-width: 1024px)" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
-    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261211-seo-plan-3" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261211-seo-plan-4" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -58,7 +58,7 @@
     <div class="background">
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
-        <main id="main" class="sv" data-pp-step="5" data-pp-total="8" data-pp-prev="/services/ios-app-development/|iOS App Development" data-pp-next="/services/react-native-app-development/|React Native App Development">
+        <main id="main" class="sv" data-pp-step="5" data-pp-total="9" data-pp-prev="/services/ios-app-development/|iOS App Development" data-pp-next="/services/react-native-app-development/|React Native App Development">
             <section class="hero" aria-labelledby="service-heading">
                 <div class="hero-text">
                     <h1 id="service-heading" class="hero-h1"<?= tc_cms_attrs('services.android-app-development.f0009', 'v1') ?>><?= tc_cms_content('services.android-app-development.f0009', 'v1') ?></h1>
@@ -283,7 +283,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-3" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-4" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>

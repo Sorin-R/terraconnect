@@ -1,5 +1,5 @@
 {
-  "version": "20261211-seo-plan-3",
+  "version": "20261211-seo-plan-4",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -97,6 +97,7 @@
     "security-policy/index.php",
     "service-level-agreement/index.php",
     "services/ai-consulting-strategy/index.php",
+    "services/ai-chatbot-development/index.php",
     "services/ai-workflow-automation/index.php",
     "services/android-app-development/index.php",
     "services/cross-platform-app-development/index.php",
