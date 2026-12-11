@@ -1,5 +1,5 @@
 {
-  "version": "20261210-seo-plan-1",
+  "version": "20261211-seo-plan-3",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -112,6 +112,14 @@
     "includes/home-scenes.php",
     "includes/cms/bootstrap.php",
     "admin/view.php",
-    "admin/setup/index.php"
+    "admin/setup/index.php",
+    "services/custom-ai-integration/index.php",
+    "services/ai-agents-back-office/index.php",
+    "services/ai-operations-automation/index.php",
+    "services/ai-outbound-marketing/index.php",
+    "services/ai-customer-support/index.php",
+    "services/ai-knowledge-base-crm/index.php",
+    "services/ai-readiness-audit/index.php",
+    "services/cross-app-agentic-automation/index.php"
   ]
 }

@@ -1,0 +1,74 @@
+[
+  {
+    "page": "/services/custom-ai-integration/",
+    "primary": "custom AI integration services",
+    "secondary": [
+      "Codex integration",
+      "Claude integration",
+      "AI software integration"
+    ]
+  },
+  {
+    "page": "/services/ai-agents-back-office/",
+    "primary": "AI agents for back-office automation",
+    "secondary": [
+      "custom AI agents",
+      "intelligent request routing",
+      "back-office workflow automation"
+    ]
+  },
+  {
+    "page": "/services/ai-operations-automation/",
+    "primary": "AI operations automation",
+    "secondary": [
+      "business workflow automation",
+      "AI process automation",
+      "operations workflow design"
+    ]
+  },
+  {
+    "page": "/services/ai-outbound-marketing/",
+    "primary": "AI outbound marketing automation",
+    "secondary": [
+      "AI lead qualification",
+      "personalised outreach automation",
+      "outbound sales workflow"
+    ]
+  },
+  {
+    "page": "/services/ai-customer-support/",
+    "primary": "AI customer support automation",
+    "secondary": [
+      "AI receptionist for business",
+      "customer service chatbot",
+      "AI appointment booking"
+    ]
+  },
+  {
+    "page": "/services/ai-knowledge-base-crm/",
+    "primary": "AI knowledge base and CRM integration",
+    "secondary": [
+      "internal knowledge assistant",
+      "custom CRM integration",
+      "company knowledge search"
+    ]
+  },
+  {
+    "page": "/services/ai-readiness-audit/",
+    "primary": "AI readiness audit",
+    "secondary": [
+      "business AI audit",
+      "AI integration assessment",
+      "AI implementation roadmap"
+    ]
+  },
+  {
+    "page": "/services/cross-app-agentic-automation/",
+    "primary": "cross-app agentic automation",
+    "secondary": [
+      "AI app integration",
+      "agentic workflow automation",
+      "business application integration"
+    ]
+  }
+]

@@ -42,10 +42,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-plan-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-plan-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/privacy-policy.min.css?v=20261210-seo-plan-1" />
+    <link rel="stylesheet" href="/styles/pages/privacy-policy.min.css?v=20261211-seo-plan-3" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -324,7 +324,7 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-seo-plan-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-3" defer></script>
 </body>
 
 </html>
