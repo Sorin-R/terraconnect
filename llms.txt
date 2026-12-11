@@ -22,6 +22,15 @@
 
 ## AI and automation
 
+- [Custom AI integration](https://terraconnect.co.uk/services/custom-ai-integration/): Connect Codex and Claude to your business software with custom AI integration services in London and across the UK. Plan a controlled, practical implementation.
+- [AI agents & back-office routing](https://terraconnect.co.uk/services/ai-agents-back-office/): Build AI agents for back-office automation: triage requests, prepare documents and route work between your inbox, CRM and databases. London and UK delivery.
+- [Workflow & operations automation](https://terraconnect.co.uk/services/ai-operations-automation/): Connect requests, checks and handovers with practical AI operations automation. Terra Connect designs business workflows for London and UK teams.
+- [Marketing & outbound growth](https://terraconnect.co.uk/services/ai-outbound-marketing/): Plan AI outbound marketing automation for research, lead qualification, reviewed outreach and CRM follow-up. A practical service for London and UK businesses.
+- [Customer support & reception](https://terraconnect.co.uk/services/ai-customer-support/): Create an AI customer support assistant or receptionist for enquiries, FAQs and appointment requests. Built around your knowledge, systems and human handover.
+- [Knowledge & all-in-one CRM](https://terraconnect.co.uk/services/ai-knowledge-base-crm/): Bring company knowledge and customer records together with an AI knowledge base and custom CRM integration. Search, source-backed answers and clear follow-up.
+- [AI readiness audit](https://terraconnect.co.uk/services/ai-readiness-audit/): An AI readiness audit of your workflows, data and software. Get prioritised opportunities, integration requirements and a practical implementation roadmap.
+- [Cross-app automation](https://terraconnect.co.uk/services/cross-app-agentic-automation/): Connect business apps through scoped AI agents, APIs and reliable workflows. Automate cross-app handovers with approvals, error handling and clear ownership.
+
 - [AI consulting and strategy](https://terraconnect.co.uk/services/ai-consulting-strategy/): AI roadmaps, use-case discovery and adoption
 - [AI chatbot development](https://terraconnect.co.uk/services/ai-chatbot-development/): custom AI chatbots for websites and messaging, with lead capture and human handover
 - [AI automation agency](https://terraconnect.co.uk/ai-automation-agency/): AI chatbots and agents for marketing and customer service
