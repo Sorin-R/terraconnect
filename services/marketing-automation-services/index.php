@@ -33,12 +33,12 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261210-seo-plan-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261211-seo-plan-5" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261210-seo-plan-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261210-seo-plan-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-5" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-5" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/services-marketing-automation-services.min.css?v=20261210-seo-plan-2" />
+    <link rel="stylesheet" href="/styles/pages/services-marketing-automation-services.min.css?v=20261211-seo-plan-5" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -184,7 +184,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261210-seo-plan-2"></script>
+    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-5"></script>
 </body>
 
 </html>

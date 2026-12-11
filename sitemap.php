@@ -9,6 +9,14 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/cms/bootstrap.php';
 
 const TC_SITEMAP_PAGES = [
+    '/services/custom-ai-integration/' => ['monthly', '0.8'],
+    '/services/ai-agents-back-office/' => ['monthly', '0.8'],
+    '/services/ai-operations-automation/' => ['monthly', '0.8'],
+    '/services/ai-outbound-marketing/' => ['monthly', '0.8'],
+    '/services/ai-customer-support/' => ['monthly', '0.8'],
+    '/services/ai-knowledge-base-crm/' => ['monthly', '0.8'],
+    '/services/ai-readiness-audit/' => ['monthly', '0.8'],
+    '/services/cross-app-agentic-automation/' => ['monthly', '0.8'],
     '/' => ['weekly', '1.0'],
     '/about-us/' => ['monthly', '0.9'],
     '/accessibility-statement/' => ['yearly', '0.3'],

@@ -51,7 +51,7 @@
         const count = cards.length;
         const initial = 0;
         const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
-        const smooth = n => { n = clamp(n); return n * n * (3 - 2 * n); };
+        const smooth = n => { n = clamp(n); return n * n * n * (n * (n * 6 - 15) + 10); };
         const lerp = (a, b, t) => a + (b - a) * t;
         const stage = catalog.querySelector('.home3d-catalog-stage');
         const hint = stage.querySelector('.home3d-camera-hint');
@@ -72,6 +72,7 @@
         let progress = 0, manual = selected, pinned = true, visible = false;
         let frame = 0, last = 0, settleFrames = 0, dragging = null, suppressUntil = 0;
         let state = null, lastScroll = scrollY, measureSignature = null;
+        let navigation = null;
         const cycle = index => ((index % count) + count) % count;
         const readingProgress = index => 0.12 + clamp(index, 0, count - 1) / (count - 1) * 0.76;
         // Cards have solid fronts, backs, and a 14px edge. These are decorative
@@ -92,10 +93,10 @@
             if (progress <= 0.88) {
                 const position = (progress - 0.12) / 0.76 * (count - 1);
                 const index = Math.min(count - 1, Math.floor(position));
-                const segment = smooth((position - index - 0.28) / 0.44);
+                const segment = smooth((position - index - 0.18) / 0.64);
                 const passing = Math.sin(segment * Math.PI);
-                return { index: index + segment, yaw: passing * (phone.matches ? 8 : 15),
-                    pitch: -passing * 3, z: -passing * 140, spread: 1.02,
+                return { index: index + segment, yaw: passing * 8,
+                    pitch: -passing * 1.8, z: -passing * 80, spread: 1.02,
                     depth: 270, lift: 16, turn: 32 };
             }
             const retreat = smooth((progress - 0.88) / 0.12);
@@ -104,13 +105,13 @@
         }
         function paint() {
             const unit = phone.matches ? 0.72 : Math.min(1, container.clientWidth / 1200);
-            const reading = !dragging && Math.abs(state.index - Math.round(state.index)) < .0005 &&
-                Math.abs(state.yaw) < .01 && Math.abs(state.pitch) < .01 && Math.abs(state.z) < .01;
+            const reading = !dragging && !navigation && Math.abs(state.index - Math.round(state.index)) < .00001 &&
+                Math.abs(state.yaw) < .001 && Math.abs(state.pitch) < .001 && Math.abs(state.z) < .001;
             if (reading) alignReadingPosition();
             wrap.style.transform = 'translateZ(' + (state.z * unit).toFixed(2) + 'px) rotateX(' +
                 state.pitch.toFixed(2) + 'deg) rotateY(' + state.yaw.toFixed(2) + 'deg)';
             cards.forEach((card, i) => {
-                const d = ((i - state.index + count / 2) % count + count) % count - count / 2;
+                const d = phone.matches ? cycle(i - state.index + count / 2) - count / 2 : i - state.index;
                 const distance = Math.abs(d);
                 const fade = 1 - smooth((distance - 1.2) / 0.65);
                 const focus = 1 - smooth((distance - 0.06) / 0.38);
@@ -130,7 +131,7 @@
                 items[i].style.setProperty('--home3d-preview-art-shift', (d < 0 ? 280 : 0) + 'px');
             });
             // During the final overview keep the last reading selection stable.
-            selected = clamp(Math.round(state.index), 0, count - 1);
+            selected = phone.matches ? cycle(Math.round(state.index)) : clamp(Math.round(state.index), 0, count - 1);
             if (previous !== selected) {
                 previous = selected;
                 cards.forEach((card, i) => {
@@ -143,8 +144,10 @@
                 });
                 status.textContent = (selected + 1) + ' / ' + count;
             }
-            prev.disabled = next.disabled = false;
-            prev.setAttribute('aria-disabled', 'false'); next.setAttribute('aria-disabled', 'false');
+            prev.disabled = !phone.matches && selected === 0;
+            next.disabled = !phone.matches && selected === count - 1;
+            prev.setAttribute('aria-disabled', String(prev.disabled));
+            next.setAttribute('aria-disabled', String(next.disabled));
             container.classList.toggle('home3d-reading', reading);
         }
         function tick(now) {
@@ -152,32 +155,47 @@
             if (ctx.closed || document.hidden || !visible) { last = 0; return; }
             progress = clamp((scrollY - top) / travel);
             const goal = target();
+            const tween = !pinned && !dragging && navigation;
+            if (tween) {
+                const elapsed = clamp((now - tween.start) / tween.duration);
+                goal.index = lerp(tween.from, tween.to, smooth(elapsed));
+                if (elapsed === 1) navigation = null;
+            }
             const amount = dragging || staticMotion() ? 1 : 1 - Math.exp(-12 * Math.min((now - (last || now - 16)) / 1000, 0.06));
             last = now;
             let difference = 0;
             if (!state) state = { ...goal };
             for (const key of Object.keys(goal)) {
                 const delta = goal[key] - state[key];
-                difference = Math.max(difference, Math.abs(delta));
-                state[key] += delta * amount;
+                difference = Math.max(difference, Math.abs(delta) * (key === 'index' ? width : 1));
+                state[key] += delta * (tween && key === 'index' ? 1 : amount);
             }
-            if (!dragging && difference <= .002) state = { ...goal };
+            if (!dragging && !navigation && difference <= .025) state = { ...goal };
             paint();
-            if (difference > 0.002 || settleFrames-- > 0) frame = requestAnimationFrame(tick);
+            if (navigation || difference > .025 || settleFrames-- > 0) frame = requestAnimationFrame(tick);
             else last = 0;
         }
         function wake() {
             if (visible && !frame && !ctx.closed && !document.hidden) frame = requestAnimationFrame(tick);
         }
-        function go(index, focus = false) {
-            index = cycle(Math.round(index));
+        function go(index, focus = false, absolute = false) {
+            index = Math.round(index);
+            if (phone.matches) {
+                // Keep a continuous logical position through the seam. Only the
+                // visible card number wraps, so last-to-first never reverses.
+                if (!absolute) index = Math.round(manual) + cycle(index - Math.round(manual) + count / 2) - count / 2;
+            } else index = clamp(index, 0, count - 1);
             manual = index;
+            navigation = !pinned && !staticMotion() && state && Math.abs(state.index - index) > .00001 ? {
+                from: state.index, to: index, start: performance.now(),
+                duration: 520 + 100 * Math.min(2, Math.abs(state.index - index)),
+            } : null;
             if (pinned) {
-                window.scrollTo({ top: top + readingProgress(index) * travel, behavior: 'smooth' });
+                window.scrollTo({ top: top + readingProgress(index) * travel, behavior: staticMotion() ? 'auto' : 'smooth' });
             }
             settleFrames = 4;
             wake();
-            if (focus) cards[index].focus({ preventScroll: true });
+            if (focus) cards[cycle(index)].focus({ preventScroll: true });
         }
         function alignReadingPosition() {
             const ratio = devicePixelRatio || 1, rect = container.getBoundingClientRect();
@@ -230,19 +248,19 @@
             if (visible) alignReadingPosition();
             wake();
         }
-        ctx.on(prev, 'click', e => { e.preventDefault(); go(selected - 1); });
-        ctx.on(next, 'click', e => { e.preventDefault(); go(selected + 1); });
+        ctx.on(prev, 'click', e => { e.preventDefault(); go(phone.matches ? manual - 1 : selected - 1, false, phone.matches); });
+        ctx.on(next, 'click', e => { e.preventDefault(); go(phone.matches ? manual + 1 : selected + 1, false, phone.matches); });
         ctx.on(stage, 'keydown', e => {
             if (!container.contains(e.target) && !controls.contains(e.target)) return;
             if (e.altKey || e.ctrlKey || e.metaKey) return;
             let index;
-            if (e.key === 'ArrowLeft') index = selected - 1;
-            else if (e.key === 'ArrowRight') index = selected + 1;
+            if (e.key === 'ArrowLeft') index = (phone.matches ? manual : selected) - 1;
+            else if (e.key === 'ArrowRight') index = (phone.matches ? manual : selected) + 1;
             else if (e.key === 'Home') index = 0;
             else if (e.key === 'End') index = count - 1;
             else return;
             e.preventDefault();
-            go(index, Boolean(e.target.closest('.caroucel-link')));
+            go(index, Boolean(e.target.closest('.caroucel-link')), phone.matches && /^Arrow/.test(e.key));
         });
         ctx.on(wrap, 'focusin', e => {
             const index = cards.indexOf(e.target.closest('.caroucel-link'));
@@ -255,18 +273,29 @@
         });
         ctx.on(container, 'pointerdown', e => {
             if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
-            dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, index: selected, active: false };
-            manual = selected;
+            navigation = null;
+            manual = state ? state.index : manual;
+            dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, index: manual,
+                lastX: e.clientX, lastTime: performance.now(), velocity: 0, active: false };
         });
         ctx.on(container, 'pointermove', e => {
             if (!dragging || e.pointerId !== dragging.id) return;
             const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
-            if (!dragging.active && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { dragging = null; return; }
+            if (!dragging.active && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+                const index = Math.round(dragging.index); dragging = null;
+                if (phone.matches) go(index, false, true);
+                return;
+            }
             if (!dragging.active && Math.abs(dx) < 8) return;
             dragging.active = true;
             container.setPointerCapture(e.pointerId);
             container.classList.add('home3d-dragging');
-            manual = clamp(dragging.index - dx / (width * 0.72), 0, count - 1);
+            const now = performance.now();
+            const velocity = (e.clientX - dragging.lastX) / Math.max(8, now - dragging.lastTime);
+            dragging.velocity = dragging.velocity * .45 + velocity * .55;
+            dragging.lastX = e.clientX; dragging.lastTime = now;
+            manual = dragging.index - dx / (width * 1.02);
+            if (!phone.matches) manual = clamp(manual, 0, count - 1);
             e.preventDefault();
             wake();
         });
@@ -276,12 +305,13 @@
             dragging = null;
             container.classList.remove('home3d-dragging');
             if (container.hasPointerCapture(e.pointerId)) container.releasePointerCapture(e.pointerId);
-            if (!gesture.active) { wake(); return; }
+            if (!gesture.active) { if (!pinned) go(Math.round(manual), false, phone.matches); else wake(); return; }
             suppressUntil = performance.now() + 400;
-            let index = Math.round(manual);
+            const velocity = performance.now() - gesture.lastTime < 100 ? clamp(gesture.velocity, -2.2, 2.2) : 0;
+            let index = Math.round(manual - velocity * 120 / (width * 1.02));
             const dx = e.clientX - gesture.x;
-            if (index === gesture.index && Math.abs(dx) > 35) index += dx < 0 ? 1 : -1;
-            go(e.type === 'pointercancel' ? gesture.index : index);
+            if (index === Math.round(gesture.index) && Math.abs(dx) > Math.min(50, width * .14)) index += dx < 0 ? 1 : -1;
+            go(e.type === 'pointercancel' || e.type === 'lostpointercapture' ? Math.round(gesture.index) : index, false, phone.matches);
         }
         ctx.on(container, 'pointerup', endDrag);
         ctx.on(container, 'pointercancel', endDrag);

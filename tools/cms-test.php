@@ -31,7 +31,7 @@ rejects(fn() => tc_cms_password_hash('short'), 422);
 $pdo->prepare('INSERT INTO tc_cms_users(email,password_hash,created_at) VALUES(?,?,?)')->execute(['owner@example.test', $hash, gmdate('c')]);
 $uid = (int)$pdo->lastInsertId();
 $page = tc_cms_state('home', $uid);
-check(count(tc_cms_catalog()['pages']) === 47, 'Public page count changed.');
+check(count(tc_cms_catalog()['pages']) === 55, 'Public page count changed.');
 $plainId = $richId = $urlId = $globalId = null;
 foreach ($page['fields'] as $id => $field) {
     if ($field['scope'] === 'home') {
@@ -86,11 +86,31 @@ $web = tc_cms_state(tc_cms_field($h1['field'])['scope'], $uid);
 tc_cms_publish(tc_cms_field($h1['field'])['scope'], $uid, [$h1['field'] => $h1['from'][0]], $web['bases']);
 $scopeE = tc_cms_field($edited['field'])['scope'];
 tc_cms_publish($scopeE, $uid, [$edited['field'] => 'Owner edited title'], tc_cms_state($scopeE, $uid)['bases']);
+// New service destinations must update already-published card links, while
+// preserving the owner's card copy and any subsequently customised URL.
+$cardMigrations = array_values(array_filter($migrations, fn($m) => str_starts_with($m['id'], '2026-12-11-ai-page-')));
+check(count($cardMigrations) === 8, 'Expected eight dedicated AI service destinations.');
+$oldCardLinks = [];
+foreach ($cardMigrations as $m) $oldCardLinks[$m['field']] = $m['from'][0];
+$customLink = $cardMigrations[7]['field'];
+$oldCardLinks[$customLink] = '/contacts/';
+$oldCardLinks['home.f0042'] = 'Owner written AI card title';
+tc_cms_publish('home', $uid, $oldCardLinks, tc_cms_state('home', $uid)['bases']);
+foreach ($cardMigrations as $m) {
+    $newScope = 'services.' . basename(trim($m['to'], '/'));
+    $newFields = tc_cms_state($newScope, $uid)['fields'];
+    check(count(array_filter($newFields, fn($f) => $f['scope'] === $newScope && $f['tag'] === 'summary')) === 5, 'New service FAQs must be editable.');
+}
 $report = tc_cms_apply_migrations($pdo);
 tc_cms_write_snapshot($pdo);
 check(($report[$h1['id']] ?? '') === 'applied' && ($report[$edited['id']] ?? '') === 'skipped', 'Migrations must apply only over expected values.');
 check(tc_cms_state($scopeE, $uid)['values'][$edited['field']] === 'Owner edited title', 'Migration overwrote an owner edit.');
 check(tc_cms_state(tc_cms_field($h1['field'])['scope'], $uid)['values'][$h1['field']] === $h1['to'], 'Migration was not published.');
+$afterCards = tc_cms_state('home', $uid)['values'];
+foreach ($cardMigrations as $m) {
+    check($afterCards[$m['field']] === ($m['field'] === $customLink ? '/contacts/' : $m['to']), 'Dedicated card URL migration failed.');
+}
+check($afterCards['home.f0042'] === 'Owner written AI card title', 'Card link migration changed owner-written copy.');
 check(tc_cms_apply_migrations($pdo) === [], 'Migrations must run only once.');
 $_SERVER['REMOTE_ADDR'] = '192.0.2.1';
 for ($i = 0; $i < 8; $i++) rejects(fn() => tc_cms_login('wrong@example.test', 'invalid password'), 401);
