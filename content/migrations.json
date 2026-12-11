@@ -1176,6 +1176,70 @@
         "Terraconnect Chat is the first. We'll add other tools here as we build them for our own work and they're ready to share."
       ],
       "to": "Not sure where AI fits in your business? Get our free <a href=\"/ai-automation-checklist/\">AI automation checklist</a>: 25 questions to find what to automate first. We will add more tools here as we build them."
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0041",
+      "field": "home.f0041",
+      "from": [
+        "/mobile-applications/"
+      ],
+      "to": "/services/custom-ai-integration/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0045",
+      "field": "home.f0045",
+      "from": [
+        "/mobile-applications/"
+      ],
+      "to": "/services/ai-agents-back-office/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0049",
+      "field": "home.f0049",
+      "from": [
+        "/ai-workflow-automation/"
+      ],
+      "to": "/services/ai-operations-automation/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0053",
+      "field": "home.f0053",
+      "from": [
+        "/marketing-automation-services/"
+      ],
+      "to": "/services/ai-outbound-marketing/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0057",
+      "field": "home.f0057",
+      "from": [
+        "/backend-development/"
+      ],
+      "to": "/services/ai-customer-support/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0061",
+      "field": "home.f0061",
+      "from": [
+        "/frontend-development/"
+      ],
+      "to": "/services/ai-knowledge-base-crm/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0065",
+      "field": "home.f0065",
+      "from": [
+        "/our-services/"
+      ],
+      "to": "/services/ai-readiness-audit/"
+    },
+    {
+      "id": "2026-12-11-ai-page-home.f0069",
+      "field": "home.f0069",
+      "from": [
+        "/our-services/"
+      ],
+      "to": "/services/cross-app-agentic-automation/"
     }
   ]
 }
