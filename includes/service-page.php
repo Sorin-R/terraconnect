@@ -6,12 +6,15 @@
    naming the file and size to supply. Dropping the WebP files in place is
    enough to replace a placeholder.
 
+   The optional CMS bindings keep editable image attributes attached when a
+   mapped page uses tc_sv_image() instead of writing its own <img> tag.
+
    tc_sv_faq_start() / tc_sv_faq_end(): wrap the FAQ markup. The questions and
    answers are read back from the rendered HTML (so CMS edits are included)
    and published as FAQPage structured data. */
 
 if (!function_exists('tc_sv_image')) {
-    function tc_sv_image(string $name, string $alt, int $width, int $height, string $sizes, bool $eager = false): void
+    function tc_sv_image(string $name, string $alt, int $width, int $height, string $sizes, bool $eager = false, array $cmsBindings = []): void
     {
         $dir = $_SERVER['DOCUMENT_ROOT'] . '/images/img-webp/services/';
         $url = '/images/img-webp/services/';
@@ -27,7 +30,8 @@ if (!function_exists('tc_sv_image')) {
             echo '<img src="' . $url . $name . '.webp"'
                 . ($srcset ? ' srcset="' . $srcset . '" sizes="' . htmlspecialchars($sizes, ENT_QUOTES, 'UTF-8') . '"' : '')
                 . ' width="' . $width . '" height="' . $height . '" alt="' . $alt . '"'
-                . ($eager ? ' fetchpriority="high"' : ' loading="lazy"') . ' decoding="async" />';
+                . ($eager ? ' fetchpriority="high"' : ' loading="lazy"') . ' decoding="async"'
+                . ($cmsBindings && function_exists('tc_cms_bindings') ? tc_cms_bindings($cmsBindings) : '') . ' />';
             return;
         }
         echo '<div class="sv-ph" role="img" aria-label="' . $alt . '" style="aspect-ratio:' . $width . ' / ' . $height . '">'

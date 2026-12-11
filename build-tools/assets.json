@@ -1,5 +1,5 @@
 {
-  "version": "20261211-ai-service-pages-1",
+  "version": "20261211-ai-editorial-1",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -50,8 +50,7 @@
     "styles/pages/terms-of-service.css",
     "styles/technologies.css",
     "styles/cms-editor.css",
-    "styles/pages/service-pages.css",
-    "styles/pages/ai-solutions.css"
+    "styles/pages/service-pages.css"
   ],
   "js": [
     "scripts/scripts.js",
