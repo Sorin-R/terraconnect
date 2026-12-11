@@ -214,3 +214,8 @@ main.sv .comparison-table tbody th {
    reaches the footer (pages without the "Next service" pager showed a strip
    of the hero photo above the footer). */
 main.sv .content-container { display: flow-root; }
+/* The desktop contents grid already contains margins. Preserve that layout;
+   on mobile, flow-root still keeps the final section clear of the footer. */
+@media (min-width: 1025px) {
+    main.sv .content-container.pp-has-toc { display: grid; }
+}
