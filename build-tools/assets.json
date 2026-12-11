@@ -1,5 +1,5 @@
 {
-  "version": "20261211-seo-plan-5",
+  "version": "20261211-seo-plan-6",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -75,6 +75,7 @@
     "frontend-development/index.php",
     "blog/index.php",
     "blog/how-to-add-a-free-ai-chat-to-your-website/index.php",
+    "blog/how-much-does-an-app-cost-uk/index.php",
     "free-tools/index.php",
     "ai-automation-checklist/index.php",
     "get-a-quote/index.php",

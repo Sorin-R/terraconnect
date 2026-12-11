@@ -61,6 +61,7 @@
 ## Guides
 
 - [How to add a free AI chat to your website](https://terraconnect.co.uk/blog/how-to-add-a-free-ai-chat-to-your-website/): costs, three options compared, step-by-step self-hosted setup (WordPress, Shopify, Wix, Squarespace, Webflow)
+- [How much does an app cost in the UK?](https://terraconnect.co.uk/blog/how-much-does-an-app-cost-uk/): 2026 price guide from £250 to £100k+, cost drivers, native vs cross-platform, running costs after launch
 - [Blog](https://terraconnect.co.uk/blog/): all guides
 
 ## Price guide (GBP, guide only)

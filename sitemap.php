@@ -32,6 +32,7 @@ const TC_SITEMAP_PAGES = [
     '/frontend-development/' => ['monthly', '0.9'],
     '/blog/' => ['weekly', '0.7'],
     '/blog/how-to-add-a-free-ai-chat-to-your-website/' => ['monthly', '0.7'],
+    '/blog/how-much-does-an-app-cost-uk/' => ['monthly', '0.7'],
     '/free-tools/' => ['monthly', '0.8'],
     '/get-a-quote/' => ['monthly', '0.6'],
     '/intellectual-property-policy/' => ['yearly', '0.3'],

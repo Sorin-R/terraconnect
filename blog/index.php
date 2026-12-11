@@ -35,13 +35,13 @@
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261211-seo-plan-5" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261211-seo-plan-6" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-5" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-5" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-6" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-6" media="(max-width: 1024px)" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
-    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261211-seo-plan-5" />
-    <link rel="stylesheet" href="/styles/pages/blog.min.css?v=20261211-seo-plan-5" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261211-seo-plan-6" />
+    <link rel="stylesheet" href="/styles/pages/blog.min.css?v=20261211-seo-plan-6" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -65,6 +65,12 @@
                 "@id": "https://terraconnect.co.uk/#organization"
             },
             "blogPost": [
+                {
+                    "@type": "BlogPosting",
+                    "headline": "How Much Does an App Cost in the UK? (2026 Price Guide)",
+                    "url": "https://terraconnect.co.uk/blog/how-much-does-an-app-cost-uk/",
+                    "datePublished": "2026-12-10"
+                },
                 {
                     "@type": "BlogPosting",
                     "headline": "How to Add a Free AI Chat to Your Website (Step by Step)",
@@ -96,6 +102,12 @@
                 <section class="content-section" id="latest">
                     <h2 class="section-title"<?= tc_cms_attrs('blog.f0012', 'v1') ?>><?= tc_cms_content('blog.f0012', 'v1') ?></h2>
                     <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('blog.f0025') ?>"<?= tc_cms_bindings(['href' => 'blog.f0025']) ?>>
+                            <p class="blog-meta"><time datetime="2026-12-10"<?= tc_cms_attrs('blog.f0026', 'v1') ?>><?= tc_cms_content('blog.f0026', 'v1') ?></time><span<?= tc_cms_attrs('blog.f0027', 'v1') ?>><?= tc_cms_content('blog.f0027', 'v1') ?></span></p>
+                            <h3<?= tc_cms_attrs('blog.f0028', 'v1') ?>><?= tc_cms_content('blog.f0028', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('blog.f0029', 'v1') ?>><?= tc_cms_content('blog.f0029', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('blog.f0030', 'v1') ?>><?= tc_cms_content('blog.f0030', 'v1') ?></span>
+                        </a>
                         <a class="sv-card" href="<?= tc_cms_attribute('blog.f0013') ?>"<?= tc_cms_bindings(['href' => 'blog.f0013']) ?>>
                             <p class="blog-meta"><time datetime="2026-12-10"<?= tc_cms_attrs('blog.f0014', 'v1') ?>><?= tc_cms_content('blog.f0014', 'v1') ?></time><span<?= tc_cms_attrs('blog.f0015', 'v1') ?>><?= tc_cms_content('blog.f0015', 'v1') ?></span></p>
                             <h3<?= tc_cms_attrs('blog.f0016', 'v1') ?>><?= tc_cms_content('blog.f0016', 'v1') ?></h3>
@@ -120,7 +132,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-5" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-6" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
 </html>
