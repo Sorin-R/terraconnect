@@ -63192,6 +63192,30 @@
         "v1": "AI chatbots built for you"
       }
     },
+    "mobile-applications.f0227": {
+      "scope": "mobile-applications",
+      "tag": "img",
+      "kind": "text",
+      "seed": "A Terra Connect developer designs an iOS and Android app, from interface to end-to-end delivery",
+      "label": "Image description: A Terra Connect developer designs an iOS and Android app, from interfa",
+      "max": 20000,
+      "attribute": "alt",
+      "variants": {
+        "v1": "A Terra Connect developer designs an iOS and Android app, from interface to end-to-end delivery"
+      }
+    },
+    "mobile-applications.f0228": {
+      "scope": "mobile-applications",
+      "tag": "figcaption",
+      "kind": "rich",
+      "seed": "Service 03 &middot; Mobile applications",
+      "label": "FIGCAPTION: Service 03 · Mobile applications",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Service 03 &middot; Mobile applications"
+      }
+    },
     "services.custom-ai-integration.f0001": {
       "scope": "services.custom-ai-integration",
       "tag": "title",

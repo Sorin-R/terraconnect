@@ -8,8 +8,6 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
     <!-- Preconnect / DNS Prefetch -->
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
     <!-- Primary SEO -->
     <title<?= tc_cms_attrs('terms-of-service.f0001', 'v1') ?>><?= tc_cms_content('terms-of-service.f0001', 'v1') ?></title>
@@ -26,9 +24,12 @@
     <meta property="og:url" content="https://terraconnect.co.uk/terms-of-service/" />
     <meta property="og:title" content="<?= tc_cms_attribute('terms-of-service.f0003') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0003']) ?>/>
     <meta property="og:description" content="<?= tc_cms_attribute('terms-of-service.f0004') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0004']) ?>/>
+    <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
+    <meta property="og:image:alt" content="Terra Connect logo" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta name="twitter:title" content="<?= tc_cms_attribute('terms-of-service.f0005') ?>" <?= tc_cms_bindings(['content' => 'terms-of-service.f0005']) ?>/>
 
     <!-- App / Theme -->
@@ -37,15 +38,13 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Fonts / Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261211-ai-service-pages-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-ai-service-pages-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/terms-of-service.min.css?v=20261211-ai-service-pages-1" />
+    <link rel="stylesheet" href="/styles/pages/terms-of-service.min.css?v=20261211-seo-plan-3" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -191,7 +190,7 @@ media="print" onload="this.media='all'" />
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261211-ai-service-pages-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-3" defer></script>
 </body>
 
 </html>
