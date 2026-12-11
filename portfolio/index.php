@@ -36,13 +36,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261211-seo-plan-6" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261211-about-stats-1" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261211-seo-plan-6" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-seo-plan-6" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261211-about-stats-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-about-stats-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261211-seo-plan-6" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261211-about-stats-1" />
 
     <script type="application/ld+json">
         {
@@ -201,7 +201,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261211-seo-plan-6"></script>
+    <script src="/scripts/scripts.min.js?v=20261211-about-stats-1"></script>
 </body>
 
 </html>
