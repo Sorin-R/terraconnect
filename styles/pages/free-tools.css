@@ -8,3 +8,13 @@ main.ft .ft-get .form-submit { text-align: left; }
 main.ft .ft-privacy { margin-top: 14px; font-size: .9rem; opacity: .85; }
 main.ft .ft-privacy a { color: var(--tc-yellow, #f7b801); }
 main.ft .content-section > p a { color: var(--tc-yellow, #f7b801); }
+
+/* AI automation checklist (lead magnet) */
+main.ac [hidden] { display: none !important; }
+main.ac .ac-group-title { margin: 32px 0 12px; font-size: 1.25rem; }
+main.ac .ac-list { margin-bottom: 8px; }
+main.ac .ac-print { margin-top: 28px; }
+@media print {
+    #site-header, footer, .skip-link, main.ac .hero-cta, main.ac #get-checklist, main.ac #related, main.ac .cta-section, main.ac .sv-facts-section, #terraconnect-chat, [class*="cookie"] { display: none !important; }
+    body, .background, main.ac, main.ac * { background: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; opacity: 1 !important; filter: none !important; }
+}

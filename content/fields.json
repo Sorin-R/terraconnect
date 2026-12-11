@@ -231,6 +231,11 @@
       "path": "/services/ai-chatbot-development/",
       "title": "AI Chatbot Development UK: Chatbots for Business | Terra Connect"
     },
+    "ai-automation-checklist": {
+      "id": "ai-automation-checklist",
+      "path": "/ai-automation-checklist/",
+      "title": "Free AI Automation Checklist for UK Businesses | Terra Connect"
+    },
     "services.custom-ai-integration": {
       "id": "services.custom-ai-integration",
       "path": "/services/custom-ai-integration/",
@@ -64791,6 +64796,1038 @@
       "attribute": "",
       "variants": {
         "v1": "Blog"
+      }
+    },
+    "ai-automation-checklist.f0001": {
+      "scope": "ai-automation-checklist",
+      "tag": "title",
+      "kind": "text",
+      "seed": "Free AI Automation Checklist for UK Businesses | Terra Connect",
+      "label": "TITLE: Free AI Automation Checklist for UK Businesses | Terra Connect",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free AI Automation Checklist for UK Businesses | Terra Connect"
+      }
+    },
+    "ai-automation-checklist.f0002": {
+      "scope": "ai-automation-checklist",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "A free 25-point AI automation checklist for small UK businesses. Find which tasks to automate first, check your data, choose the right tools and stay GDPR-safe.",
+      "label": "description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "A free 25-point AI automation checklist for small UK businesses. Find which tasks to automate first, check your data, choose the right tools and stay GDPR-safe."
+      }
+    },
+    "ai-automation-checklist.f0003": {
+      "scope": "ai-automation-checklist",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Free AI Automation Checklist for UK Businesses | Terra Connect",
+      "label": "og:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Free AI Automation Checklist for UK Businesses | Terra Connect"
+      }
+    },
+    "ai-automation-checklist.f0004": {
+      "scope": "ai-automation-checklist",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "A free 25-point AI automation checklist for small UK businesses. Find which tasks to automate first, check your data, choose the right tools and stay GDPR-safe.",
+      "label": "og:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "A free 25-point AI automation checklist for small UK businesses. Find which tasks to automate first, check your data, choose the right tools and stay GDPR-safe."
+      }
+    },
+    "ai-automation-checklist.f0005": {
+      "scope": "ai-automation-checklist",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "Free AI Automation Checklist for UK Businesses | Terra Connect",
+      "label": "twitter:title",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "Free AI Automation Checklist for UK Businesses | Terra Connect"
+      }
+    },
+    "ai-automation-checklist.f0006": {
+      "scope": "ai-automation-checklist",
+      "tag": "meta",
+      "kind": "text",
+      "seed": "A free 25-point AI automation checklist for small UK businesses. Find which tasks to automate first, check your data, choose the right tools and stay GDPR-safe.",
+      "label": "twitter:description",
+      "max": 20000,
+      "attribute": "content",
+      "variants": {
+        "v1": "A free 25-point AI automation checklist for small UK businesses. Find which tasks to automate first, check your data, choose the right tools and stay GDPR-safe."
+      }
+    },
+    "ai-automation-checklist.f0007": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#main",
+      "label": "Link URL: #main",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#main"
+      }
+    },
+    "ai-automation-checklist.f0008": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Skip to main content",
+      "label": "A: Skip to main content",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Skip to main content"
+      }
+    },
+    "ai-automation-checklist.f0009": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Free resource",
+      "label": "SPAN: Free resource",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free resource"
+      }
+    },
+    "ai-automation-checklist.f0010": {
+      "scope": "ai-automation-checklist",
+      "tag": "h1",
+      "kind": "text",
+      "seed": "Free AI Automation Checklist",
+      "label": "H1: Free AI Automation Checklist",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Free AI Automation Checklist"
+      }
+    },
+    "ai-automation-checklist.f0011": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "25 practical questions to find which tasks in your business to automate first, check you have what you need, and stay safe with UK GDPR. Written for small and growing UK businesses.",
+      "label": "P: 25 practical questions to find which tasks in your business to automate first, c",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "25 practical questions to find which tasks in your business to automate first, check you have what you need, and stay safe with UK GDPR. Written for small and growing UK businesses."
+      }
+    },
+    "ai-automation-checklist.f0012": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#get-checklist",
+      "label": "Link URL: #get-checklist",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#get-checklist"
+      }
+    },
+    "ai-automation-checklist.f0013": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Get the full checklist",
+      "label": "A: Get the full checklist",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Get the full checklist"
+      }
+    },
+    "ai-automation-checklist.f0014": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#start",
+      "label": "Link URL: #start",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#start"
+      }
+    },
+    "ai-automation-checklist.f0015": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Read the first 5 now",
+      "label": "A: Read the first 5 now",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Read the first 5 now"
+      }
+    },
+    "ai-automation-checklist.f0016": {
+      "scope": "ai-automation-checklist",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "25 points",
+      "label": "STRONG: 25 points",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "25 points"
+      }
+    },
+    "ai-automation-checklist.f0017": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "in 5 short sections.",
+      "label": "SPAN: in 5 short sections.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "in 5 short sections."
+      }
+    },
+    "ai-automation-checklist.f0018": {
+      "scope": "ai-automation-checklist",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "10 minutes",
+      "label": "STRONG: 10 minutes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "10 minutes"
+      }
+    },
+    "ai-automation-checklist.f0019": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "to work through with your team.",
+      "label": "SPAN: to work through with your team.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "to work through with your team."
+      }
+    },
+    "ai-automation-checklist.f0020": {
+      "scope": "ai-automation-checklist",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "Free",
+      "label": "STRONG: Free",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Free"
+      }
+    },
+    "ai-automation-checklist.f0021": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "no payment details needed.",
+      "label": "SPAN: no payment details needed.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "no payment details needed."
+      }
+    },
+    "ai-automation-checklist.f0022": {
+      "scope": "ai-automation-checklist",
+      "tag": "strong",
+      "kind": "text",
+      "seed": "Optional audit",
+      "label": "STRONG: Optional audit",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Optional audit"
+      }
+    },
+    "ai-automation-checklist.f0023": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "a free 20-minute call to go through it.",
+      "label": "SPAN: a free 20-minute call to go through it.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "a free 20-minute call to go through it."
+      }
+    },
+    "ai-automation-checklist.f0024": {
+      "scope": "ai-automation-checklist",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Where should you start with AI automation?",
+      "label": "H2: Where should you start with AI automation?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Where should you start with AI automation?"
+      }
+    },
+    "ai-automation-checklist.f0025": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Start with one repetitive task that follows the same steps each time, uses information you already have written down, and would save real time if it ran on its own. This checklist helps you find that task, then plan it safely.",
+      "label": "P: Start with one repetitive task that follows the same steps each time, uses infor",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Start with one repetitive task that follows the same steps each time, uses information you already have written down, and would save real time if it ran on its own. This checklist helps you find that task, then plan it safely."
+      }
+    },
+    "ai-automation-checklist.f0026": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "1. Find the right tasks",
+      "label": "H3: 1. Find the right tasks",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "1. Find the right tasks"
+      }
+    },
+    "ai-automation-checklist.f0027": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "List the tasks your team repeats every day or every week, and roughly how long each one takes.",
+      "label": "LI: List the tasks your team repeats every day or every week, and roughly how long e",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "List the tasks your team repeats every day or every week, and roughly how long each one takes."
+      }
+    },
+    "ai-automation-checklist.f0028": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Mark the tasks that follow the same steps each time. These are the easiest to automate.",
+      "label": "LI: Mark the tasks that follow the same steps each time. These are the easiest to au",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Mark the tasks that follow the same steps each time. These are the easiest to automate."
+      }
+    },
+    "ai-automation-checklist.f0029": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Note where work waits for someone: copying data, chasing replies, approving simple requests.",
+      "label": "LI: Note where work waits for someone: copying data, chasing replies, approving simp",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Note where work waits for someone: copying data, chasing replies, approving simple requests."
+      }
+    },
+    "ai-automation-checklist.f0030": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Pick the questions customers ask again and again by email, phone or chat.",
+      "label": "LI: Pick the questions customers ask again and again by email, phone or chat.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Pick the questions customers ask again and again by email, phone or chat."
+      }
+    },
+    "ai-automation-checklist.f0031": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Choose one task where saving time or answering faster would make a real difference this month.",
+      "label": "LI: Choose one task where saving time or answering faster would make a real differen",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Choose one task where saving time or answering faster would make a real difference this month."
+      }
+    },
+    "ai-automation-checklist.f0032": {
+      "scope": "ai-automation-checklist",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Get the full checklist",
+      "label": "H2: Get the full checklist",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Get the full checklist"
+      }
+    },
+    "ai-automation-checklist.f0033": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Tell us where to find you and the other 20 points open straight away on this page. You can print them or save them as a PDF.",
+      "label": "P: Tell us where to find you and the other 20 points open straight away on this pag",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Tell us where to find you and the other 20 points open straight away on this page. You can print them or save them as a PDF."
+      }
+    },
+    "ai-automation-checklist.f0034": {
+      "scope": "ai-automation-checklist",
+      "tag": "label",
+      "kind": "text",
+      "seed": "First name *",
+      "label": "LABEL: First name *",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "First name *"
+      }
+    },
+    "ai-automation-checklist.f0035": {
+      "scope": "ai-automation-checklist",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Last name *",
+      "label": "LABEL: Last name *",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Last name *"
+      }
+    },
+    "ai-automation-checklist.f0036": {
+      "scope": "ai-automation-checklist",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Work email *",
+      "label": "LABEL: Work email *",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Work email *"
+      }
+    },
+    "ai-automation-checklist.f0037": {
+      "scope": "ai-automation-checklist",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Company",
+      "label": "LABEL: Company",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Company"
+      }
+    },
+    "ai-automation-checklist.f0038": {
+      "scope": "ai-automation-checklist",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Would you like a free AI automation audit?",
+      "label": "LABEL: Would you like a free AI automation audit?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Would you like a free AI automation audit?"
+      }
+    },
+    "ai-automation-checklist.f0039": {
+      "scope": "ai-automation-checklist",
+      "tag": "option",
+      "kind": "text",
+      "seed": "No thanks, just the checklist",
+      "label": "OPTION: No thanks, just the checklist",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No thanks, just the checklist"
+      }
+    },
+    "ai-automation-checklist.f0040": {
+      "scope": "ai-automation-checklist",
+      "tag": "option",
+      "kind": "text",
+      "seed": "Yes, book me a free 20-minute audit call",
+      "label": "OPTION: Yes, book me a free 20-minute audit call",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes, book me a free 20-minute audit call"
+      }
+    },
+    "ai-automation-checklist.f0041": {
+      "scope": "ai-automation-checklist",
+      "tag": "label",
+      "kind": "text",
+      "seed": "Which task would you most like to automate? (optional)",
+      "label": "LABEL: Which task would you most like to automate? (optional)",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Which task would you most like to automate? (optional)"
+      }
+    },
+    "ai-automation-checklist.f0042": {
+      "scope": "ai-automation-checklist",
+      "tag": "button",
+      "kind": "text",
+      "seed": "Show me the full checklist",
+      "label": "BUTTON: Show me the full checklist",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Show me the full checklist"
+      }
+    },
+    "ai-automation-checklist.f0043": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We use your details only to reply to this request. No newsletter, and we never share your data. See our <a href=\"/privacy-policy/\">privacy policy</a>.",
+      "label": "P: We use your details only to reply to this request. No newsletter, and we never s",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We use your details only to reply to this request. No newsletter, and we never share your data. See our <a href=\"/privacy-policy/\">privacy policy</a>."
+      }
+    },
+    "ai-automation-checklist.f0044": {
+      "scope": "ai-automation-checklist",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "The full AI automation checklist",
+      "label": "H2: The full AI automation checklist",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "The full AI automation checklist"
+      }
+    },
+    "ai-automation-checklist.f0045": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "2. Check your data and tools",
+      "label": "H3: 2. Check your data and tools",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "2. Check your data and tools"
+      }
+    },
+    "ai-automation-checklist.f0046": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Write down the tools the task touches, such as email, CRM, spreadsheets, accounting or booking software.",
+      "label": "LI: Write down the tools the task touches, such as email, CRM, spreadsheets, account",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Write down the tools the task touches, such as email, CRM, spreadsheets, accounting or booking software."
+      }
+    },
+    "ai-automation-checklist.f0047": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Check whether those tools have an API or a built-in integration (most modern tools do).",
+      "label": "LI: Check whether those tools have an API or a built-in integration (most modern too",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Check whether those tools have an API or a built-in integration (most modern tools do)."
+      }
+    },
+    "ai-automation-checklist.f0048": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Make sure the information the AI needs is written down: prices, policies, FAQs and process notes.",
+      "label": "LI: Make sure the information the AI needs is written down: prices, policies, FAQs a",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Make sure the information the AI needs is written down: prices, policies, FAQs and process notes."
+      }
+    },
+    "ai-automation-checklist.f0049": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Find out who owns each tool and can give access, so the project does not stall.",
+      "label": "LI: Find out who owns each tool and can give access, so the project does not stall.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Find out who owns each tool and can give access, so the project does not stall."
+      }
+    },
+    "ai-automation-checklist.f0050": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Remove out-of-date or duplicate documents before an AI learns from them.",
+      "label": "LI: Remove out-of-date or duplicate documents before an AI learns from them.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Remove out-of-date or duplicate documents before an AI learns from them."
+      }
+    },
+    "ai-automation-checklist.f0051": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "3. Choose the right approach",
+      "label": "H3: 3. Choose the right approach",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "3. Choose the right approach"
+      }
+    },
+    "ai-automation-checklist.f0052": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Use a simple automation (for example n8n, Make or Zapier) when the steps never change.",
+      "label": "LI: Use a simple automation (for example n8n, Make or Zapier) when the steps never c",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Use a simple automation (for example n8n, Make or Zapier) when the steps never change."
+      }
+    },
+    "ai-automation-checklist.f0053": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Use an AI chatbot when people ask questions in their own words and need answers from your content.",
+      "label": "LI: Use an AI chatbot when people ask questions in their own words and need answers ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Use an AI chatbot when people ask questions in their own words and need answers from your content."
+      }
+    },
+    "ai-automation-checklist.f0054": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Use an AI agent when a task needs judgement across several tools, such as qualifying a lead and updating the CRM.",
+      "label": "LI: Use an AI agent when a task needs judgement across several tools, such as qualif",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Use an AI agent when a task needs judgement across several tools, such as qualifying a lead and updating the CRM."
+      }
+    },
+    "ai-automation-checklist.f0055": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Compare an off-the-shelf tool with a custom build on monthly cost, fit and who owns the result.",
+      "label": "LI: Compare an off-the-shelf tool with a custom build on monthly cost, fit and who o",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Compare an off-the-shelf tool with a custom build on monthly cost, fit and who owns the result."
+      }
+    },
+    "ai-automation-checklist.f0056": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Start with a small pilot on one task before rolling anything out to the whole team.",
+      "label": "LI: Start with a small pilot on one task before rolling anything out to the whole te",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Start with a small pilot on one task before rolling anything out to the whole team."
+      }
+    },
+    "ai-automation-checklist.f0057": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "4. Plan for safety and UK GDPR",
+      "label": "H3: 4. Plan for safety and UK GDPR",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "4. Plan for safety and UK GDPR"
+      }
+    },
+    "ai-automation-checklist.f0058": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Choose AI providers and settings that do not train on your business data.",
+      "label": "LI: Choose AI providers and settings that do not train on your business data.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Choose AI providers and settings that do not train on your business data."
+      }
+    },
+    "ai-automation-checklist.f0059": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Keep personal data to a minimum, and decide where it is stored and for how long.",
+      "label": "LI: Keep personal data to a minimum, and decide where it is stored and for how long.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Keep personal data to a minimum, and decide where it is stored and for how long."
+      }
+    },
+    "ai-automation-checklist.f0060": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Tell customers when they are talking to an AI, and give them a way to reach a person.",
+      "label": "LI: Tell customers when they are talking to an AI, and give them a way to reach a pe",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Tell customers when they are talking to an AI, and give them a way to reach a person."
+      }
+    },
+    "ai-automation-checklist.f0061": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Keep a person in the loop for decisions about money, contracts or anything sensitive.",
+      "label": "LI: Keep a person in the loop for decisions about money, contracts or anything sensi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Keep a person in the loop for decisions about money, contracts or anything sensitive."
+      }
+    },
+    "ai-automation-checklist.f0062": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Update your privacy notice to cover the new tools before you go live.",
+      "label": "LI: Update your privacy notice to cover the new tools before you go live.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Update your privacy notice to cover the new tools before you go live."
+      }
+    },
+    "ai-automation-checklist.f0063": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "5. Measure the result",
+      "label": "H3: 5. Measure the result",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "5. Measure the result"
+      }
+    },
+    "ai-automation-checklist.f0064": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Measure the task before you start: time spent, response time, or number of enquiries handled.",
+      "label": "LI: Measure the task before you start: time spent, response time, or number of enqui",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Measure the task before you start: time spent, response time, or number of enquiries handled."
+      }
+    },
+    "ai-automation-checklist.f0065": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Agree what success looks like, for example \"replies within 5 minutes\" or \"2 hours saved a week\".",
+      "label": "LI: Agree what success looks like, for example \"replies within 5 minutes\" or \"2 hour",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Agree what success looks like, for example \"replies within 5 minutes\" or \"2 hours saved a week\"."
+      }
+    },
+    "ai-automation-checklist.f0066": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Set a monthly budget limit for AI usage so there are no surprise bills.",
+      "label": "LI: Set a monthly budget limit for AI usage so there are no surprise bills.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Set a monthly budget limit for AI usage so there are no surprise bills."
+      }
+    },
+    "ai-automation-checklist.f0067": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Review the results after 30 days with the people who do the work.",
+      "label": "LI: Review the results after 30 days with the people who do the work.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Review the results after 30 days with the people who do the work."
+      }
+    },
+    "ai-automation-checklist.f0068": {
+      "scope": "ai-automation-checklist",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Keep what works, fix what does not, and then pick the next task from your list.",
+      "label": "LI: Keep what works, fix what does not, and then pick the next task from your list.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Keep what works, fix what does not, and then pick the next task from your list."
+      }
+    },
+    "ai-automation-checklist.f0069": {
+      "scope": "ai-automation-checklist",
+      "tag": "button",
+      "kind": "text",
+      "seed": "Print or save as PDF",
+      "label": "BUTTON: Print or save as PDF",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Print or save as PDF"
+      }
+    },
+    "ai-automation-checklist.f0070": {
+      "scope": "ai-automation-checklist",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Ready to automate your first task?",
+      "label": "H2: Ready to automate your first task?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Ready to automate your first task?"
+      }
+    },
+    "ai-automation-checklist.f0071": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-chatbot-development/",
+      "label": "Link URL: /services/ai-chatbot-development/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-chatbot-development/"
+      }
+    },
+    "ai-automation-checklist.f0072": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI chatbot development",
+      "label": "H3: AI chatbot development",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI chatbot development"
+      }
+    },
+    "ai-automation-checklist.f0073": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Answer customer questions from your own content, day and night.",
+      "label": "P: Answer customer questions from your own content, day and night.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Answer customer questions from your own content, day and night."
+      }
+    },
+    "ai-automation-checklist.f0074": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "ai-automation-checklist.f0075": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/ai-workflow-automation/",
+      "label": "Link URL: /ai-workflow-automation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/ai-workflow-automation/"
+      }
+    },
+    "ai-automation-checklist.f0076": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI workflow automation",
+      "label": "H3: AI workflow automation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI workflow automation"
+      }
+    },
+    "ai-automation-checklist.f0077": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Automate repetitive admin across the tools you already use.",
+      "label": "P: Automate repetitive admin across the tools you already use.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Automate repetitive admin across the tools you already use."
+      }
+    },
+    "ai-automation-checklist.f0078": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "ai-automation-checklist.f0079": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/ai-automation-agency/",
+      "label": "Link URL: /ai-automation-agency/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/ai-automation-agency/"
+      }
+    },
+    "ai-automation-checklist.f0080": {
+      "scope": "ai-automation-checklist",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI automation agency",
+      "label": "H3: AI automation agency",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI automation agency"
+      }
+    },
+    "ai-automation-checklist.f0081": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "AI agents that handle tasks across your business.",
+      "label": "P: AI agents that handle tasks across your business.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "AI agents that handle tasks across your business."
+      }
+    },
+    "ai-automation-checklist.f0082": {
+      "scope": "ai-automation-checklist",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "ai-automation-checklist.f0083": {
+      "scope": "ai-automation-checklist",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Prefer to talk it through?",
+      "label": "H2: Prefer to talk it through?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Prefer to talk it through?"
+      }
+    },
+    "ai-automation-checklist.f0084": {
+      "scope": "ai-automation-checklist",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Book a free 20-minute call. Bring your list, and we will tell you which task to automate first and what it would cost.",
+      "label": "P: Book a free 20-minute call. Bring your list, and we will tell you which task to ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Book a free 20-minute call. Bring your list, and we will tell you which task to automate first and what it would cost."
+      }
+    },
+    "ai-automation-checklist.f0085": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/contacts/",
+      "label": "Link URL: /contacts/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/contacts/"
+      }
+    },
+    "ai-automation-checklist.f0086": {
+      "scope": "ai-automation-checklist",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Contact us",
+      "label": "A: Contact us",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Contact us"
       }
     },
     "services.custom-ai-integration.f0001": {

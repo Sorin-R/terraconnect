@@ -1162,6 +1162,22 @@
       "to": "15 services"
     },
     {
+      "id": "2026-12-10-checklist-freetools-f0094",
+      "field": "free-tools.f0094",
+      "from": [
+        "More free tools on the way"
+      ],
+      "to": "More free resources"
+    },
+    {
+      "id": "2026-12-10-checklist-freetools-f0095",
+      "field": "free-tools.f0095",
+      "from": [
+        "Terraconnect Chat is the first. We'll add other tools here as we build them for our own work and they're ready to share."
+      ],
+      "to": "Not sure where AI fits in your business? Get our free <a href=\"/ai-automation-checklist/\">AI automation checklist</a>: 25 questions to find what to automate first. We will add more tools here as we build them."
+    },
+    {
       "id": "2026-12-11-ai-page-home.f0041",
       "field": "home.f0041",
       "from": [
