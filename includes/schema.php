@@ -12,6 +12,14 @@ $tcSchemaPath = $tcSchemaCatalog[$tcSchemaPage]['path'] ?? '';
 if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_company')) {
     $tcOrigin = 'https://terraconnect.co.uk';
     $tcSchemaNames = [
+        '/services/custom-ai-integration/' => 'Custom AI integration',
+        '/services/ai-agents-back-office/' => 'AI agents & back-office routing',
+        '/services/ai-operations-automation/' => 'Workflow & operations automation',
+        '/services/ai-outbound-marketing/' => 'Marketing & outbound growth',
+        '/services/ai-customer-support/' => 'Customer support & reception',
+        '/services/ai-knowledge-base-crm/' => 'Knowledge & all-in-one CRM',
+        '/services/ai-readiness-audit/' => 'AI readiness audit',
+        '/services/cross-app-agentic-automation/' => 'Cross-app automation',
         '/our-services/' => 'Our Services',
         '/services/ai-consulting-strategy/' => 'AI Consulting & Strategy',
         '/services/android-app-development/' => 'Android App Development',
@@ -51,6 +59,14 @@ if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_c
 
     // Service schema for pages that have none of their own.
     $tcServiceDescriptions = [
+        '/services/custom-ai-integration/' => 'Connect Codex and Claude to your business software with custom AI integration services in London and across the UK. Plan a controlled, practical implementation.',
+        '/services/ai-agents-back-office/' => 'Build AI agents for back-office automation: triage requests, prepare documents and route work between your inbox, CRM and databases. London and UK delivery.',
+        '/services/ai-operations-automation/' => 'Connect requests, checks and handovers with practical AI operations automation. Terra Connect designs business workflows for London and UK teams.',
+        '/services/ai-outbound-marketing/' => 'Plan AI outbound marketing automation for research, lead qualification, reviewed outreach and CRM follow-up. A practical service for London and UK businesses.',
+        '/services/ai-customer-support/' => 'Create an AI customer support assistant or receptionist for enquiries, FAQs and appointment requests. Built around your knowledge, systems and human handover.',
+        '/services/ai-knowledge-base-crm/' => 'Bring company knowledge and customer records together with an AI knowledge base and custom CRM integration. Search, source-backed answers and clear follow-up.',
+        '/services/ai-readiness-audit/' => 'An AI readiness audit of your workflows, data and software. Get prioritised opportunities, integration requirements and a practical implementation roadmap.',
+        '/services/cross-app-agentic-automation/' => 'Connect business apps through scoped AI agents, APIs and reliable workflows. Automate cross-app handovers with approvals, error handling and clear ownership.',
         '/mobile-applications/' => 'Mobile application development for iOS and Android, with native and cross-platform expertise, from strategy and design to App Store launch and support.',
         '/services/ai-consulting-strategy/' => 'AI consulting for businesses that need clear roadmaps, use-case review and implementation planning, so they can adopt AI with less risk.',
         '/services/android-app-development/' => 'Android app development with clean Kotlin engineering for startups and teams, from strategy to Play Store release.',

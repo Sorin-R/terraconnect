@@ -1,5 +1,5 @@
 {
-  "version": "20261211-carousel-smooth-loop-1",
+  "version": "20261211-ai-service-pages-1",
   "css": [
     "styles/home3d.css",
     "styles/index.css",
@@ -50,7 +50,8 @@
     "styles/pages/terms-of-service.css",
     "styles/technologies.css",
     "styles/cms-editor.css",
-    "styles/pages/service-pages.css"
+    "styles/pages/service-pages.css",
+    "styles/pages/ai-solutions.css"
   ],
   "js": [
     "scripts/scripts.js",
@@ -112,6 +113,14 @@
     "includes/home-scenes.php",
     "includes/cms/bootstrap.php",
     "admin/view.php",
-    "admin/setup/index.php"
+    "admin/setup/index.php",
+    "services/custom-ai-integration/index.php",
+    "services/ai-agents-back-office/index.php",
+    "services/ai-operations-automation/index.php",
+    "services/ai-outbound-marketing/index.php",
+    "services/ai-customer-support/index.php",
+    "services/ai-knowledge-base-crm/index.php",
+    "services/ai-readiness-audit/index.php",
+    "services/cross-app-agentic-automation/index.php"
   ]
 }
