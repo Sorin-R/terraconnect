@@ -446,8 +446,8 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
     --tc-catalog-cover: none;
     background: transparent !important;
 }
-/* Hero smoke: warm orange (matches the ring) in light mode instead of electric blue. */
-:root[data-theme="light"] .home3d-hero-smog { filter: hue-rotate(140deg) saturate(1.2); }
+/* Hero smoke in light mode: muted slate blue, like real smog. */
+:root[data-theme="light"] .home3d-hero-smog { filter: hue-rotate(-25deg) saturate(.5) brightness(.8); }
 
 /* ======================================================================
    Light mode "London at daybreak" (12 Dec)

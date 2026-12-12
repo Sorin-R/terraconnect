@@ -40,7 +40,7 @@ if (!$setup || (int)$setup['expiresAt'] < time()) {
     echo '<div class="cms-admin-card"><h1>Protected owner setup</h1><p>Open the private setup link provided to the website owner.</p></div>';
     echo '<script type="application/json" id="cms-setup-state">' .
         json_encode(['csrf' => tc_cms_csrf()], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '</script>' .
-        '<script src="/scripts/cms-setup.min.js?v=20261212-daybreak-1" defer></script>';
+        '<script src="/scripts/cms-setup.min.js?v=20261212-smog-blue-1" defer></script>';
     tc_cms_admin_bottom();
     exit;
 }
