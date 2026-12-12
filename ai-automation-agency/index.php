@@ -45,16 +45,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-4" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-1" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261212-hero-zoom-1" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <!-- Structured Data for Article -->
@@ -108,7 +108,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
         <main id="main" class="sv" data-pp-step="4" data-pp-total="6" data-pp-prev="/mobile-applications/|Mobile Applications" data-pp-next="/ai-workflow-automation/|AI Workflow Automation">
             <!-- Hero -->
-            <section class="hero" aria-labelledby="hero-heading">
+            <section class="hero" data-hero-zoom aria-labelledby="hero-heading">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('ai-automation-agency.f0009', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0009', 'v1') ?></h1>
                     <div class="hero-p-background">
@@ -650,7 +650,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-1" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 

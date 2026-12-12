@@ -27,10 +27,10 @@
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
- <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
- <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
+ <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-1" />
+ <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-1" media="(max-width: 1024px)" />
  <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
- <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-contact-4" />
+ <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-hero-zoom-1" />
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
         script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://maps.googleapis.com https://kit.fontawesome.com 'unsafe-inline';
@@ -46,7 +46,7 @@
  <div class="background">
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
   <main id="main" class="sv" data-pp-step="4" data-pp-total="8" data-pp-prev="/services/ai-operations-automation/|Workflow &amp; operations automation" data-pp-next="/services/ai-customer-support/|Customer support &amp; reception">
-   <section class="hero" aria-labelledby="service-heading">
+   <section class="hero" data-hero-zoom aria-labelledby="service-heading">
     <div class="hero-text"><p class="sv-updated"<?= tc_cms_attrs('services.ai-outbound-marketing.f0014', 'v1') ?>><?= tc_cms_content('services.ai-outbound-marketing.f0014', 'v1') ?></p>
      <h1 id="service-heading" class="hero-h1"<?= tc_cms_attrs('services.ai-outbound-marketing.f0015', 'v1') ?>><?= tc_cms_content('services.ai-outbound-marketing.f0015', 'v1') ?></h1>
      <p class="hero-p"<?= tc_cms_attrs('services.ai-outbound-marketing.f0016', 'v1') ?>><?= tc_cms_content('services.ai-outbound-marketing.f0016', 'v1') ?></p></div>
@@ -120,7 +120,7 @@
   </main>
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
  </div>
- <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
+ <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-1" defer></script>
  <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
  <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>

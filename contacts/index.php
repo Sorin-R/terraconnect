@@ -48,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-4" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/contacts.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/pages/contacts.min.css?v=20261212-hero-zoom-1" />
 
     <!-- Structured Data for Contact Page -->
     <script type="application/ld+json">
@@ -161,7 +161,7 @@ media="print" onload="this.media='all'" />
 
         <main id="main">
             <!-- Hero -->
-            <section class="hero" aria-labelledby="hero-heading">
+            <section class="hero" data-hero-zoom aria-labelledby="hero-heading">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('contacts.f0009', 'v1') ?>><?= tc_cms_content('contacts.f0009', 'v1') ?></h1>
                     <p class="hero-p"<?= tc_cms_attrs('contacts.f0010', 'v1') ?>><?= tc_cms_content('contacts.f0010', 'v1') ?></p>
@@ -435,26 +435,8 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script>
-        /* Hero zoom on scroll, same curve as the homepage hero (scripts/home3d.js). */
-        (function () {
-            var hero = document.querySelector('.hero');
-            if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            var ticking = false;
-            function update() {
-                ticking = false;
-                var t = Math.max(0, window.scrollY) / 420;
-                var zoom = (0.16 + 0.237 * Math.exp(-t * t)) / 0.397;
-                hero.style.setProperty('--ct-zoom', zoom.toFixed(4));
-            }
-            window.addEventListener('scroll', function () {
-                if (!ticking) { ticking = true; requestAnimationFrame(update); }
-            }, { passive: true });
-            update();
-        })();
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-1" defer></script>
 
 </body>
 

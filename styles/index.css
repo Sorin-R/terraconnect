@@ -2388,3 +2388,18 @@ main :is(p, li, td, dd) a:not(.btn, [class*="btn"], [class*="button"], .tc-book)
 main :is(p, li, td, dd) a:not(.btn, [class*="btn"], [class*="button"], .tc-book):not(nav *, .process-roadmap *):hover {
     text-decoration-thickness: 2px;
 }
+
+/* ============ Hero zoom on scroll ============
+   Heroes marked data-hero-zoom shrink as the page scrolls, with the same
+   curve as the homepage hero. --hero-zoom is set in scripts/scripts.js. */
+.hero[data-hero-zoom] {
+    transform: scale(var(--hero-zoom, 1));
+    transform-origin: 50% 35%;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero[data-hero-zoom] {
+        transform: none;
+    }
+}
