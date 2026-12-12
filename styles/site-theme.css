@@ -173,30 +173,33 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 :root[data-theme="light"] main .pp-art figcaption::before { flex: 0 0 26px; }
 
-/* Adjust whole runs of text so glyph spacing, links and line wrapping are preserved. */
-main.sb-js {
-    --tc-reading-dim: #b6bfd6;
-}
-:root[data-theme="light"] main.sb-js { --tc-reading-dim: #4b556b; }
+/* The original letter sweep follows reading order in either palette. */
+main.sb-js { --tc-reading-dim: #4e5478; }
+:root[data-theme="light"] main.sb-js { --tc-reading-dim: #625d75; }
 main.sb-js [data-scroll-tone] {
-    color: color-mix(in srgb, var(--tc-text) var(--sb-ink, 100%), var(--tc-reading-dim)) !important;
+    --sb-ink: calc(var(--sb-progress, 1) * 100%);
+    color: color-mix(in srgb, var(--tc-text) var(--sb-ink), var(--tc-reading-dim)) !important;
     text-shadow: none;
 }
 main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
-@media (prefers-reduced-motion: reduce) {
-    main.sb-js [data-scroll-tone] { --sb-ink: 100% !important; }
+main.sb-js [data-scroll-tone] .sb-w {
+    --sb-front: calc((var(--sb-progress, 1) * (var(--sb-length) + 10) - var(--sb-start)) / var(--sb-count) * 100%);
+    --sb-feather: calc(10 / var(--sb-count) * 100%);
+    background-image: linear-gradient(90deg, var(--tc-text) calc(var(--sb-front) - var(--sb-feather)), var(--tc-reading-dim) var(--sb-front));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
-/* Letter-by-letter sweep (scripts/scroll-bright.js puts an inline --k, 0 to 1,
-   on each letter). Dark: faint indigo to white. Light: pale grey to ink. */
-main.sb-js { --sb-letter-dim: #4e5478; --sb-letter-lit: #ffffff; }
-:root[data-theme="light"] main.sb-js { --sb-letter-dim: #b3aec4; --sb-letter-lit: #172039; }
-main.sb-js .sb-words,
-:root[data-theme="light"] main.sb-js .sb-words { color: var(--sb-letter-dim) !important; -webkit-text-fill-color: currentColor; }
-main.sb-js .sb-words .sb-w { white-space: nowrap; }
-main.sb-js .sb-words .sb-c,
-:root[data-theme="light"] main.sb-js .sb-words .sb-c {
-    color: color-mix(in srgb, var(--sb-letter-lit) calc(var(--k, 0) * 100%), var(--sb-letter-dim));
+@media (prefers-reduced-motion: reduce), print {
+    main.sb-js [data-scroll-tone] { --sb-progress: 1 !important; }
 }
+@media print {
+    main.sb-js [data-scroll-tone] .sb-w {
+        background-image: none;
+        -webkit-text-fill-color: currentColor;
+    }
+}
+body.cms-editing [data-scroll-tone] { --sb-progress: 1 !important; }
 :root[data-theme="light"] .pp-progress span { background: var(--tc-accent); }
 
 /* Navigation, footer, cookie consent and editing controls. */
