@@ -19,7 +19,7 @@
         /* Paint <main>'s background directly. A variable on <body> changed every
            frame restyles every element on the page and makes scrolling stutter. */
         const main = document.querySelector('main');
-        if (main) main.style.setProperty('background', 'rgb(245 243 250 / ' + (0.75 * progress).toFixed(4) + ')', 'important');
+        if (main) main.style.setProperty('background', 'rgb(245 243 250 / ' + ((main.querySelector('#catalog') ? 0.25 : 0.75) * progress).toFixed(4) + ')', 'important');
     }
 
     function scheduleLightCover() {

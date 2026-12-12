@@ -42,10 +42,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-light-smoke-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-light-smoke-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-daybreak-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-daybreak-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/privacy-policy.min.css?v=20261212-light-smoke-1" />
+    <link rel="stylesheet" href="/styles/pages/privacy-policy.min.css?v=20261212-daybreak-1" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -324,7 +324,7 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-light-smoke-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-daybreak-1" defer></script>
 </body>
 
 </html>
