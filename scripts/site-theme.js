@@ -190,6 +190,8 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.addEventListener('pointerdown', function (event) {
         if (event.button !== 0 && event.pointerType === 'mouse') return;
+        // Elements with their own click animation (homepage process tiles) opt out.
+        if (event.target instanceof Element && event.target.closest('.home3d-tile, [data-no-spark]')) return;
         const spark = document.createElement('span');
         spark.className = 'tc-spark';
         spark.setAttribute('aria-hidden', 'true');
