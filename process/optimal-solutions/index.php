@@ -27,12 +27,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.min.css?v=20261212-light-fixes-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-letters-3" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261212-light-fixes-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-light-fixes-2" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261212-letters-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-letters-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-optimal-solutions.min.css?v=20261212-light-fixes-2" />
+    <link rel="stylesheet" href="/styles/pages/process-optimal-solutions.min.css?v=20261212-letters-3" />
 
     <script type="application/ld+json">
     {
@@ -227,8 +227,8 @@
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
-    <script src="/scripts/scripts.min.js?v=20261212-light-fixes-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-letters-3" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261212-light-parity-1" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-letters-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261212-letters-3" defer></script>
 </body>
 </html>
