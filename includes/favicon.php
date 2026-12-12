@@ -1,3 +1,4 @@
+<?php include __DIR__ . '/site-theme.php'; ?>
 <?php include __DIR__ . '/page-loader.php'; ?>
 <?php include __DIR__ . '/schema.php'; ?>
 <script src="/scripts/webmcp.js?v=20261209-agent-1" defer></script>
