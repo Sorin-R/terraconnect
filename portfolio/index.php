@@ -122,7 +122,7 @@
                     <article class="portfolio-card">
                         <div class="pf-card__cover" aria-hidden="true">
                             <span class="pf-card__no">02</span>
-                            <span class="pf-card__type">Online shop</span>
+                            <span class="pf-card__type">WooCommerce demo</span>
                             <span class="pf-card__hint">Hover to preview</span>
                         </div>
                         <img src="/images/img-png/buy-zone.png" alt="<?= tc_cms_attribute('portfolio.f0024') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0024']) ?>/>
@@ -143,7 +143,7 @@
                     <article class="portfolio-card">
                         <div class="pf-card__cover" aria-hidden="true">
                             <span class="pf-card__no">03</span>
-                            <span class="pf-card__type">Service website</span>
+                            <span class="pf-card__type">Client project</span>
                             <span class="pf-card__hint">Hover to preview</span>
                         </div>
                         <img src="/images/img-png/gbone.png" alt="<?= tc_cms_attribute('portfolio.f0032') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0032']) ?>/>
