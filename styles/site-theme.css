@@ -111,8 +111,8 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
     --tc-light-line: #dad6e4;
     --tc-light-shadow: 0 16px 40px rgba(30, 33, 68, .12);
     --tc-bridge: url('/images/img-webp/jeremiah-desktop.webp');
-    --tc-photo: linear-gradient(180deg, #f8f7f3e8, #f8f7f3ce 53%, #f8f7f3e0), var(--tc-bridge);
-    --tc-catalog-cover: var(--tc-photo);
+    --tc-photo: linear-gradient(180deg, #f8f7f3c4, #f8f7f3b8 53%, #f8f7f3cc), var(--tc-bridge);
+    --tc-light-section-glow: rgba(var(--tc-blue-rgb), .34);
     background-color: var(--tc-bg);
 }
 @media (max-width: 1024px) {
@@ -136,13 +136,15 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
     --pf-soft: var(--tc-muted);
     --pf-dim: var(--tc-muted);
     color: var(--tc-text);
-    background: transparent !important;
 }
-:root[data-theme="light"] main:not(:has(> #catalog)) {
-    background: linear-gradient(180deg, transparent, var(--tc-bg) min(850px, 95svh)) !important;
+@media screen {
+    :root[data-theme="light"] body main {
+        --tc-page-scroll-cover: rgb(79 70 105 / calc(.11 * var(--tc-light-scroll, 0)));
+        background: var(--tc-page-scroll-cover) !important;
+    }
 }
-:root[data-theme="light"] main:is(.sv, [data-pp-step]) {
-    background: rgba(248, 247, 243, calc(.62 + var(--pp-shade, 0) * .12)) !important;
+@media print {
+    :root[data-theme="light"] main { --tc-page-scroll-cover: #fff; }
 }
 :root[data-theme="light"] main :is(.content-container, .ab-content, .portfolio-wrap) {
     color: var(--tc-text);
@@ -205,8 +207,7 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
 }
 :root[data-theme="light"] body:not(.nav-open) #site-header.scrolled {
     background: rgba(248, 247, 243, .93) !important;
-    border-bottom: 1px solid var(--tc-light-line);
-    box-shadow: 0 8px 28px #22233b14 !important;
+    box-shadow: 0 8px 28px rgba(30, 33, 68, .18), inset 0 -1px 0 rgba(var(--tc-lavender-rgb), .18) !important;
 }
 :root[data-theme="light"] #site-header :is(.header-book,.header-call,.header-explore-3d) {
     background: var(--tc-surface);
@@ -241,7 +242,7 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
 :root[data-theme="light"] .footer-background > footer {
     background: #ece9f4;
     color: var(--tc-text);
-    box-shadow: none;
+    box-shadow: 0 0 100px var(--tc-light-section-glow);
     border-color: var(--tc-light-line);
 }
 :root[data-theme="light"] .footer-background :is(h3,p,a,span) { color: var(--tc-text); }
@@ -298,8 +299,10 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
 /* Home scenes retain the existing geometry, artwork and pointer interactions. */
 :root[data-theme="light"] .home3d-specks { opacity: .65; }
 :root[data-theme="light"] #catalog.home3d-catalog {
+    /* Match the dark catalog's full cover, with a pale violet wash. */
+    --tc-catalog-cover: linear-gradient(180deg, #f4f1f9d6, #f4f1f994 55%, #f4f1f9ce), var(--tc-bridge);
     background-color: var(--tc-bg);
-    box-shadow: none;
+    box-shadow: 0 0 100px var(--tc-light-section-glow);
 }
 :root[data-theme="light"] #catalog.home3d-catalog .holl h2 { text-shadow: none; }
 :root[data-theme="light"] .home3d-catalog-controls::before {
@@ -319,6 +322,9 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
     background: #fefdfb !important;
     box-shadow: none;
     border-color: var(--tc-light-line);
+}
+@media (max-width: 1024px) {
+    :root[data-theme="light"] .web-section.home3d-tech { box-shadow: 0 0 110px var(--tc-light-section-glow); }
 }
 :root[data-theme="light"] .home3d-tech .tech-label,
 :root[data-theme="light"] .home3d-quotes :is(.testimonial-role,.testimonial-card blockquote p),
