@@ -72,7 +72,7 @@
         let progress = 0, manual = selected, pinned = true, visible = false;
         let frame = 0, last = 0, settleFrames = 0, dragging = null, suppressUntil = 0;
         let state = null, lastScroll = scrollY, measureSignature = null;
-        let navigation = null;
+        let navigation = null, scrollSettleTimer = 0, scrollIdle = true;
         const cycle = index => ((index % count) + count) % count;
         const readingProgress = index => 0.12 + clamp(index, 0, count - 1) / (count - 1) * 0.76;
         // Cards have solid fronts, backs, and a 14px edge. These are decorative
@@ -81,6 +81,10 @@
         dotButtons.forEach((dot, i) => ctx.on(dot, 'click', () => go(i)));
 
         function target() {
+            if (pinned && !dragging && scrollIdle && progress >= .12 && progress <= .88) {
+                return { index: clamp(Math.round((progress - .12) / .76 * (count - 1)), 0, count - 1),
+                    yaw: 0, pitch: 0, z: 0, spread: 1.02, depth: 270, lift: 16, turn: 32 };
+            }
             if (!pinned || dragging) {
                 return { index: manual, yaw: dragging ? clamp((manual - Math.round(manual)) * 28, -12, 12) : 0,
                     pitch: dragging ? -3 : 0, z: 0, spread: 1.02, depth: 270, lift: 16, turn: 32 };
@@ -323,10 +327,13 @@
         }, { capture: true });
         ctx.on(container, 'dragstart', e => e.preventDefault());
         ctx.on(window, 'scroll', () => {
-            // No wheel interception, snap points, or automatic scrolling. A
-            // stationary scroll position is also a stationary camera.
             if (Math.abs(scrollY - lastScroll) < 0.2) return;
             lastScroll = scrollY;
+            if (pinned) {
+                scrollIdle = false;
+                clearTimeout(scrollSettleTimer);
+                scrollSettleTimer = setTimeout(() => { scrollIdle = true; wake(); }, 160);
+            }
             if (!observer) {
                 const rect = catalog.getBoundingClientRect();
                 visible = rect.top < innerHeight && rect.bottom > 0;
@@ -351,6 +358,7 @@
         if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => measure(true));
         return () => {
             cancelAnimationFrame(frame);
+            clearTimeout(scrollSettleTimer);
             if (observer) observer.disconnect();
             resize.disconnect();
             catalog.classList.remove('home3d-catalog-unpinned');
@@ -379,9 +387,9 @@
             cards.forEach((card, i) => {
                 const depth = (i - selected + cards.length) % cards.length;
                 const x = depth ? (depth % 2 ? 8 : -8) : 0;
-                card.style.transform = 'translate3d(' + x + 'px,' + (depth * 14) + 'px,' +
+                card.style.transform = depth ? 'translate3d(' + x + 'px,' + (depth * 14) + 'px,' +
                     (24 - depth * 24) + 'px) scale(' + (1 - depth * 0.04) +
-                    ') rotateZ(' + (depth ? (depth % 2 ? 1.5 : -1.5) : 0) + 'deg)';
+                    ') rotateZ(' + (depth % 2 ? 1.5 : -1.5) + 'deg)' : 'none';
                 card.style.zIndex = String(cards.length - depth);
                 card.style.opacity = depth ? String(0.65 - (depth - 1) * 0.2) : '1';
                 card.setAttribute('aria-hidden', String(depth !== 0));
@@ -422,7 +430,7 @@
             e.preventDefault();
             drag.dx = dx;
             cards[selected].style.transform = 'translate3d(' + dx.toFixed(2) +
-                'px,0,24px) rotateZ(' + (dx / grid.clientWidth * 6).toFixed(2) + 'deg)';
+                'px,0,0) rotateZ(' + (dx / grid.clientWidth * 6).toFixed(2) + 'deg)';
         });
         const end = e => {
             if (!drag || drag.id !== e.pointerId) return;

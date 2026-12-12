@@ -70,14 +70,14 @@
         });
         if (sprites.some(sprite => !sprite)) { return; }
 
-        function surface() {
+        function surface(withPhoto = true) {
             const layer = document.createElement('div');
             layer.className = 'home3d-surface';
             layer.setAttribute('aria-hidden', 'true');
             layer.setAttribute('inert', '');
             // Mobile uses the same CSS photo plane from the first paint.
             // The canvas adds lights without replacing that background.
-            const photo = phone.matches ? null : document.createElement('div');
+            const photo = withPhoto ? document.createElement('div') : null;
             if (photo) {
                 photo.className = 'home3d-photo';
                 photo.style.backgroundImage = image;
@@ -101,7 +101,7 @@
                 window.className = 'home3d-window';
                 window.setAttribute('aria-hidden', 'true');
                 window.setAttribute('inert', '');
-                window.appendChild(surface());
+                window.appendChild(surface(false));
                 panel.prepend(window);
                 nodes.push(window);
             }
@@ -704,14 +704,9 @@
         if (!section) return () => {};
         const events = new AbortController();
         const cleanups = [];
-        const snapshots = new Map();
         const animations = [];
         const on = (el, type, fn, options = {}) =>
             el.addEventListener(type, fn, { ...options, signal: events.signal });
-        const remember = (el, attrs = ['class', 'style']) => {
-            if (!snapshots.has(el)) snapshots.set(el, attrs.map(name => [name, el.getAttribute(name)]));
-        };
-        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
         root.classList.add('has-home3d-ui');
 
         const scene = section.querySelector(phone.matches ? '.mobile-align-blocks' : '.align-blocks');
@@ -719,11 +714,6 @@
             ? '.left-block-row,.midle-block-row,.right-block-row'
             : '.top-block-row,.lower-block-row')]
             .sort((a, b) => Number(a.querySelector('h3').textContent) - Number(b.querySelector('h3').textContent));
-        for (const tile of tiles) {
-            remember(tile);
-            tile.classList.add('home3d-tile');
-            tilt(tile, on, cleanups, 12, phone.matches ? 12 : 22);
-        }
         const ns = 'http://www.w3.org/2000/svg';
         const svg = document.createElementNS(ns, 'svg');
         svg.classList.add('home3d-process-path');
@@ -752,8 +742,8 @@
                 if (tile.contains(document.activeElement)) return;
                 const number = Number(tile.querySelector('h3').textContent);
                 animations.push(tile.animate([
-                    { transform: 'translateY(28px) translateZ(-32px) rotateZ(45deg)' },
-                    { transform: 'translateY(0px) translateZ(0px) rotateZ(45deg)' },
+                    { transform: 'translateY(28px)' },
+                    { transform: 'none' },
                 ], { duration: 650, delay: (number - 1) * 90,
                     easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
             });
@@ -789,12 +779,6 @@
             animations.forEach(a => a.cancel());
             cleanups.forEach(fn => fn());
             root.classList.remove('has-home3d-ui');
-            for (const [el, attrs] of snapshots) for (const [name, value] of attrs) {
-                // Materialize pending CSSOM changes before removing the style
-                // attribute, so Chrome cannot later serialize an empty one.
-                if (name === 'style') el.getAttribute(name);
-                if (value === null) el.removeAttribute(name); else el.setAttribute(name, value);
-            }
         };
     }
 
@@ -882,14 +866,8 @@
             return()=>{};
         }
         const states=tiles.map(tile=>{
-            const nodes=[...tile.childNodes],link=tile.querySelector('.tile-link'),css=getComputedStyle(tile);
-            const face=document.createElement('div');face.className='home3d-diamond-face';
-            Object.assign(face.style,{background:css.background,border:css.border,borderRadius:css.borderRadius,
-                boxShadow:css.getPropertyValue('--home3d-tile-bevel')||'none'});
-            nodes.forEach(node=>{if(node!==link)face.appendChild(node);});tile.replaceChildren(face,link);
-            ctx.store(tile);ctx.mark(tile,'home3d-dissolve-ready');
-            ctx.cleanups.push(()=>tile.replaceChildren(...nodes));
-            return{tile,brushes:[],data:new Float32Array(24)};
+            ctx.store(tile);
+            return {tile,brushes:[],data:new Float32Array(24)};
         });
         ctx.mark(section,'home3d-particle-process');section.prepend(canvas);
         gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
@@ -899,6 +877,7 @@
         const reset=state=>{
             state.brushes.length=0;
             state.tile.style.removeProperty('--home3d-diamond-mask');
+            state.tile.style.removeProperty('--home3d-diamond-copy-mask');
             state.tile.classList.remove('home3d-disintegrating');
         };
         const resetAll=()=>{states.forEach(reset);cancelAnimationFrame(frame);frame=0;last=0;
@@ -929,14 +908,21 @@
                 if(!state.brushes.length){reset(state);continue;}
                 busy=true;
                 state.data.fill(0);
-                const masks=state.brushes.map((brush,index)=>{
+                const faceMasks=[],copyMasks=[];
+                const centerX=state.tile.offsetWidth/2,centerY=state.tile.offsetHeight/2;
+                state.brushes.forEach((brush,index)=>{
                     const elapsed=Math.max(0,(now-brush.start)/1000);
                     const amount=Math.min(1,(1-Math.exp(-elapsed*40))*Math.exp(-elapsed*5.5)*1.5);
                     state.data.set([brush.x,brush.y,brush.radius,amount],index*4);
-                    const alpha=(1-amount).toFixed(4),x=(brush.x+state.tile.offsetWidth/2).toFixed(2),y=(brush.y+state.tile.offsetHeight/2).toFixed(2);
-                    return 'radial-gradient(circle '+brush.radius.toFixed(2)+'px at '+x+'px '+y+'px,rgba(0,0,0,'+alpha+') 0%,rgba(0,0,0,'+alpha+') 55%,#000 100%)';
+                    const alpha=(1-amount).toFixed(4);
+                    const mask=(x,y)=>'radial-gradient(circle '+brush.radius.toFixed(2)+'px at '+
+                        (x+centerX).toFixed(2)+'px '+(y+centerY).toFixed(2)+'px,rgba(0,0,0,'+alpha+
+                        ') 0%,rgba(0,0,0,'+alpha+') 55%,#000 100%)';
+                    faceMasks.push(mask(brush.x,brush.y));
+                    copyMasks.push(mask((brush.x-brush.y)*Math.SQRT1_2,(brush.x+brush.y)*Math.SQRT1_2));
                 });
-                state.tile.style.setProperty('--home3d-diamond-mask',masks.join(','));
+                state.tile.style.setProperty('--home3d-diamond-mask',faceMasks.join(','));
+                state.tile.style.setProperty('--home3d-diamond-copy-mask',copyMasks.join(','));
                 const r=state.tile.getBoundingClientRect();
                 gl.uniform2f(uniforms.origin,r.left+r.width/2-sectionRect.left,r.top+r.height/2-sectionRect.top);
                 gl.uniform2f(uniforms.tileSize,state.tile.offsetWidth,state.tile.offsetHeight);
@@ -981,47 +967,6 @@
         measure();
         return()=>ctx.destroy();
     }
-
-    function tilt(el, on, cleanups, maxAngle = 12, lift = 22, base = 'rotateZ(45deg)', steadyControls = false, hitTarget = el) {
-        let pending = 0, x = 0, y = 0;
-        const cancelMotion = () => el.getAnimations().forEach(animation => {
-            if (animation.effect.getKeyframes().some(frame => 'transform' in frame)) animation.cancel();
-        });
-        const set = (rx, ry, z) => {
-            el.style.transform = 'translateZ(' + z + 'px) rotateX(' +
-                rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) ' + base;
-        };
-        const reset = () => {
-            cancelAnimationFrame(pending);
-            pending = 0;
-            set(0, 0, hitTarget.contains(document.activeElement) ? lift : 0);
-        };
-        on(hitTarget, 'pointermove', e => {
-            if (!pointer.matches || e.pointerType === 'touch') return;
-            if (el.classList.contains('home3d-disintegrating')) { cancelMotion(); reset(); return; }
-            if (steadyControls && e.target.closest('a,button,summary')) {
-                cancelMotion();
-                reset();
-                return;
-            }
-            const r = hitTarget.getBoundingClientRect();
-            x = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
-            y = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
-            if (pending) return;
-            pending = requestAnimationFrame(() => {
-                pending = 0;
-                if (el.classList.contains('home3d-disintegrating')) { cancelMotion(); reset(); return; }
-                cancelMotion();
-                set(-y * maxAngle, x * maxAngle, lift);
-            });
-        });
-        on(hitTarget, 'pointerleave', reset);
-        on(hitTarget, 'focusin', () => { cancelMotion(); set(0, 0, lift); });
-        on(hitTarget, 'focusout', reset);
-        cleanups.push(() => cancelAnimationFrame(pending));
-        if (hitTarget.contains(document.activeElement)) set(0, 0, lift);
-    }
-
 
     // Start decorative motion independently when each rendered section is nearby.
     function scheduleRestUI() {
@@ -1183,7 +1128,7 @@
         const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
         const states = cards.map((card, index) => {
             card.style.setProperty('--service-orbit-delay', (-index * 0.8) + 's');
-            return { card, art: card.querySelector('.home3d-service-art'), x: 0, y: 0, side: index % 2 ? -1 : 1 };
+            return { card, art: card.querySelector('.home3d-service-art'), x: 0, y: 0 };
         });
         function paint() {
             frame = 0;
@@ -1194,17 +1139,11 @@
                 const top = origin + state.card.offsetTop;
                 const cardHeight = state.card.offsetHeight;
                 const visible = !document.hidden && top < height && top + cardHeight > 0;
-                const approach = clamp((height * 0.88 - top) / (height * 0.58), 0, 1);
-                const entry = 1 - approach * approach * (3 - 2 * approach);
                 const travel = clamp(((height * 0.48 - top) / Math.max(cardHeight, height * 0.55)), -1, 1);
-                return { state, visible, entry, travel };
+                return { state, visible, travel };
             });
-            for (const { state, visible, entry, travel } of measured) {
+            for (const { state, visible, travel } of measured) {
                 state.card.classList.toggle('home3d-service-in-view', visible);
-                state.card.style.setProperty('--service-card-x', (entry * 14).toFixed(2) + 'deg');
-                state.card.style.setProperty('--service-card-y', (entry * state.side * 22).toFixed(2) + 'deg');
-                state.card.style.setProperty('--service-card-z', (-entry * 100).toFixed(2) + 'px');
-                state.card.style.setProperty('--service-card-rise', (entry * 38).toFixed(2) + 'px');
                 state.art.style.setProperty('--service-view-yaw', (travel * 14 + state.x * 15).toFixed(2) + 'deg');
                 state.art.style.setProperty('--service-view-pitch', (travel * 5 - state.y * 8).toFixed(2) + 'deg');
             }
@@ -1248,27 +1187,17 @@
 
     function enhanceTestimonials(grid) {
         const ctx = restContext();
-        const cards = [...grid.querySelectorAll('.testimonial-card')];
         const visible = new IntersectionObserver(entries => {
             grid.classList.toggle('home3d-ratings-visible', entries[0].isIntersecting);
         });
         visible.observe(grid);
         ctx.cleanups.push(() => { visible.disconnect(); grid.classList.remove('home3d-ratings-visible'); });
-        if (!phone.matches) {
-            const middle = Math.floor(cards.length / 2);
-            cards.forEach((card, i) => {
-                const side = Math.sign(i - middle);
-                const base = side ? 'translate3d(' + (side * 2) + 'px,12px,-22px) rotateY(' + (-side * 8) + 'deg) rotateZ(' + (side * 1.5) + 'deg)' : 'translateZ(34px)';
-                tilt(card, ctx.on, ctx.cleanups, 6, 14, base);
-            });
-            ctx.cleanups.push(() => { if (!phone.matches) cards.forEach(card => card.style.removeProperty('transform')); });
-        }
         return () => ctx.destroy();
     }
 
     function startAgain() {
         const replacement = document.createElement('script');
-        replacement.src = '/scripts/home3d.js?v=20261205-performance-1';
+        replacement.src = document.querySelector('script[src*="/scripts/home3d.min.js"]').src;
         replacement.async = true;
         document.body.appendChild(replacement);
     }

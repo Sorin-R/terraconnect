@@ -287,7 +287,7 @@
 
     <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 </body>
 
 </html>

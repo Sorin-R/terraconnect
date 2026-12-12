@@ -1,3 +1,18 @@
+/* Give the header actions the same profile as the theme switch track. */
+#site-header {
+    --tc-header-control-height: 44px;
+    --tc-header-control-radius: 14px;
+}
+#site-header .header-actions :is(.header-book,.header-call,.header-explore-3d,.tc-theme-toggle,#menuToggle) {
+    box-sizing: border-box;
+    height: var(--tc-header-control-height);
+    border-radius: var(--tc-header-control-radius);
+}
+#site-header #menuToggle { width: var(--tc-header-control-height); }
+@media (max-width: 400px) {
+    #site-header .header-call { width: var(--tc-header-control-height); }
+}
+
 /* The theme control belongs to the shared header in both palettes. */
 #site-header .tc-theme-toggle {
     --toggle-width: 78px;
@@ -96,7 +111,8 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
     --tc-light-line: #dad6e4;
     --tc-light-shadow: 0 16px 40px rgba(30, 33, 68, .12);
     --tc-bridge: url('/images/img-webp/jeremiah-desktop.webp');
-    --tc-photo: linear-gradient(180deg, #f8f7f3fa, #f8f7f3e0 53%, #f8f7f3f5), var(--tc-bridge);
+    --tc-photo: linear-gradient(180deg, #f8f7f3e8, #f8f7f3ce 53%, #f8f7f3e0), var(--tc-bridge);
+    --tc-catalog-cover: var(--tc-photo);
     background-color: var(--tc-bg);
 }
 @media (max-width: 1024px) {
@@ -106,7 +122,7 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
     :root[data-theme="light"] { --tc-bridge: url('/images/img-webp/jeremiah.webp'); }
 }
 
-/* Surround the photo with paper tones and give long-form copy a solid ground. */
+/* Blend editorial content into the page wash so headings and figures share one surface. */
 :root[data-theme="light"] body {
     background-color: var(--tc-bg) !important;
     color: var(--tc-text);
@@ -124,6 +140,9 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 :root[data-theme="light"] main:not(:has(> #catalog)) {
     background: linear-gradient(180deg, transparent, var(--tc-bg) min(850px, 95svh)) !important;
+}
+:root[data-theme="light"] main:is(.sv, [data-pp-step]) {
+    background: rgba(248, 247, 243, calc(.62 + var(--pp-shade, 0) * .12)) !important;
 }
 :root[data-theme="light"] main :is(.content-container, .ab-content, .portfolio-wrap) {
     color: var(--tc-text);
@@ -152,14 +171,18 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 :root[data-theme="light"] main .pp-art figcaption::before { flex: 0 0 26px; }
 
-/* Reuse the reading progress. Unsplit text in the editor and reduced motion
-   keeps solid ink when the shared script supplies an inline dark-mode colour. */
-:root[data-theme="light"] main.sb-js .sb-words { color: #625d75 !important; }
-:root[data-theme="light"] main.sb-js .sb-c {
-    color: color-mix(in srgb, #172039 calc(var(--k) * 100%), #625d75);
+/* Adjust whole runs of text so glyph spacing, links and line wrapping are preserved. */
+main.sb-js {
+    --tc-reading-dim: #b6bfd6;
 }
-:root[data-theme="light"] main.sb-js :is(p,li,h2,h3,blockquote,dd)[style*="color: rgb("]:not(.sb-words) {
-    -webkit-text-fill-color: var(--tc-text) !important;
+:root[data-theme="light"] main.sb-js { --tc-reading-dim: #4b556b; }
+main.sb-js [data-scroll-tone] {
+    color: color-mix(in srgb, var(--tc-text) var(--sb-ink, 100%), var(--tc-reading-dim)) !important;
+    text-shadow: none;
+}
+main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+    main.sb-js [data-scroll-tone] { --sb-ink: 100% !important; }
 }
 :root[data-theme="light"] .pp-progress span { background: var(--tc-accent); }
 
@@ -248,7 +271,7 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
     border-color: var(--tc-border);
 }
 :root[data-theme="light"] main :is(input,textarea)::placeholder { color: #657086; }
-:root[data-theme="light"] main :is(.contact-card,.form-section,.notes-section,.quote-next,.quote-points li,.tc-tier,.sv-card,
+:root[data-theme="light"] main :is(.contact-card,.form-section,.notes-section:not(.content-section > .notes-section),.quote-next,.quote-points li,.tc-tier,.sv-card,
     .process-step,.highlight-box,.faq-item,.faq-question,.faq-answer,.sv-answer,.sv-faq details,
     .comparison-table,.service-card,.benefit-card,.example-item,.analogy-item,.tech-modal,.portfolio-card,
     .service-section,.contact-container,.cta-section) {
@@ -273,10 +296,9 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 
 /* Home scenes retain the existing geometry, artwork and pointer interactions. */
-:root[data-theme="light"] .home3d-photo { opacity: .75; }
 :root[data-theme="light"] .home3d-specks { opacity: .65; }
 :root[data-theme="light"] #catalog.home3d-catalog {
-    background-color: #f1edf8;
+    background-color: var(--tc-bg);
     box-shadow: none;
 }
 :root[data-theme="light"] #catalog.home3d-catalog .holl h2 { text-shadow: none; }

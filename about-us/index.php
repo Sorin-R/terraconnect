@@ -352,7 +352,7 @@
     </div>
 
     <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261207-about-redesign-4" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 
 </body>
 
