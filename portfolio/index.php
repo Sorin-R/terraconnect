@@ -36,13 +36,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-scroll-fix-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-light-refresh-1" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-scroll-fix-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-scroll-fix-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-light-refresh-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-light-refresh-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-scroll-fix-1" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-light-refresh-1" />
 
     <script type="application/ld+json">
         {
@@ -244,7 +244,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-scroll-fix-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261212-light-refresh-1"></script>
 </body>
 
 </html>

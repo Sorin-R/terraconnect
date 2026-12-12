@@ -113,7 +113,8 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
     --tc-bridge: url('/images/img-webp/jeremiah-desktop.webp');
     --tc-photo: linear-gradient(180deg, #f8f7f3c4, #f8f7f3b8 53%, #f8f7f3cc), var(--tc-bridge);
     --tc-light-section-glow: rgba(var(--tc-blue-rgb), .34);
-    background-color: var(--tc-bg);
+    /* No background here: a colour on <html> stops <body>'s fixed photo from
+       covering the whole window, which cut the photo off in a hard line. */
 }
 @media (max-width: 1024px) {
     :root[data-theme="light"] { --tc-bridge: url('/images/img-webp/jeremiah-mobile.webp'); }
@@ -139,7 +140,7 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 @media screen {
     :root[data-theme="light"] body main {
-        background: rgb(79 70 105 / 0) !important;
+        background: rgb(245 243 250 / 0) !important;
     }
 }
 @media print {
@@ -416,3 +417,30 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
 :root[data-theme="light"] .home3d-star-front svg { fill: var(--tc-accent); }
 :root[data-theme="light"] .home3d-star-back svg { fill: #f08a24; }
 :root[data-theme="light"] .home3d-quotes .testimonial-stars { color: var(--tc-accent); }
+
+/* ---------- Light-mode refresh (12 Dec): cleaner palette + dark-mode-style depth ---------- */
+:root[data-theme="light"] {
+    --tc-bg: #f5f3fa;
+    --tc-surface-raised: #efecf8;
+    --tc-light-line: #dcd7ea;
+    --tc-photo: linear-gradient(180deg, #f5f3facc, #f5f3fab8 50%, #f5f3fad6), var(--tc-bridge);
+    --tc-light-depth: 0 0 100px rgba(36, 26, 92, .34), 0 0 24px rgba(36, 26, 92, .10);
+    --tc-light-section-glow: rgba(36, 26, 92, .34);
+}
+/* Sections that glow blue in dark mode get a soft violet-navy shadow in light mode. */
+:root[data-theme="light"] .web-section.home3d-tech,
+:root[data-theme="light"] #catalog.home3d-catalog,
+:root[data-theme="light"] .home3d-services {
+    box-shadow: var(--tc-light-depth) !important;
+    position: relative;
+}
+:root[data-theme="light"] .footer-background > footer {
+    background: radial-gradient(circle at 12% -20%, rgba(var(--tc-lavender-rgb), .14), transparent 45%),
+        linear-gradient(180deg, #f1eef9, #e9e5f4);
+    box-shadow: 0 -20px 100px rgba(36, 26, 92, .38), 0 -2px 20px rgba(36, 26, 92, .12);
+    border-top: 1px solid var(--tc-light-line);
+}
+:root[data-theme="light"] .footer-column { background: #ffffffc4; box-shadow: 0 10px 30px rgba(36, 26, 92, .08); }
+:root[data-theme="light"] #catalog.home3d-catalog {
+    --tc-catalog-cover: linear-gradient(180deg, #f5f3fae0, #f5f3faad 55%, #f5f3fad8), var(--tc-bridge);
+}

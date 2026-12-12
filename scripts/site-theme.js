@@ -19,7 +19,7 @@
         /* Paint <main>'s background directly. A variable on <body> changed every
            frame restyles every element on the page and makes scrolling stutter. */
         const main = document.querySelector('main');
-        if (main) main.style.setProperty('background', 'rgb(79 70 105 / ' + (0.11 * progress).toFixed(4) + ')', 'important');
+        if (main) main.style.setProperty('background', 'rgb(245 243 250 / ' + (0.75 * progress).toFixed(4) + ')', 'important');
     }
 
     function scheduleLightCover() {
@@ -31,7 +31,7 @@
         if (light) root.dataset.theme = 'light';
         else delete root.dataset.theme;
 
-        if (themeColor) themeColor.content = light ? '#f8f7f3' : defaultColor;
+        if (themeColor) themeColor.content = light ? '#f5f3fa' : defaultColor;
         if (button) {
             const label = light ? 'Switch to dark mode' : 'Switch to light mode';
             button.setAttribute('aria-label', label);
