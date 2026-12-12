@@ -577,3 +577,8 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
     from { transform: translate(var(--x), var(--y)) scale(.4); opacity: 1; filter: blur(0); }
     to   { transform: translate(var(--x), var(--y)) scale(3.2); opacity: 0; filter: blur(2px); }
 }
+/* "How we work" tiles in light mode: like dark mode, only the number and text
+   dissolve into particles; the white face stays whole (no grey hole). */
+:root[data-theme="light"] .home3d-disintegrating::before,
+:root[data-theme="light"] .home3d-disintegrating::after { mask-image: none; }
+:root[data-theme="light"] .home3d-process-particles { filter: saturate(1.5) brightness(.7); }
