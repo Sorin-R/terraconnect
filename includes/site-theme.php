@@ -6,5 +6,5 @@
         }
     } catch (_) { /* The default theme also works without storage. */ }
 </script>
-<link rel="stylesheet" href="/styles/site-theme.min.css?v=20261212-contact-2" />
-<script src="/scripts/site-theme.min.js?v=20261212-contact-2" defer></script>
+<link rel="stylesheet" href="/styles/site-theme.min.css?v=20261212-contact-3" />
+<script src="/scripts/site-theme.min.js?v=20261212-contact-3" defer></script>

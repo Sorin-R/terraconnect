@@ -27,10 +27,10 @@
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
- <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-2" />
- <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-2" media="(max-width: 1024px)" />
+ <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-3" />
+ <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-3" media="(max-width: 1024px)" />
  <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
- <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-contact-2" />
+ <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-contact-3" />
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
         script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://maps.googleapis.com https://kit.fontawesome.com 'unsafe-inline';
@@ -119,7 +119,7 @@
   </main>
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
  </div>
- <script src="/scripts/scripts.min.js?v=20261212-contact-2" defer></script>
+ <script src="/scripts/scripts.min.js?v=20261212-contact-3" defer></script>
  <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
  <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>
