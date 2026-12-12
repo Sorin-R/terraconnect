@@ -442,5 +442,9 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
 }
 :root[data-theme="light"] .footer-column { background: #ffffffc4; box-shadow: 0 10px 30px rgba(36, 26, 92, .08); }
 :root[data-theme="light"] #catalog.home3d-catalog {
-    --tc-catalog-cover: linear-gradient(180deg, #f5f3fae0, #f5f3faad 55%, #f5f3fad8), var(--tc-bridge);
+    /* No separate photo cover: the section sits on the page's own background, as in dark mode. */
+    --tc-catalog-cover: none;
+    background: transparent !important;
 }
+/* Hero smoke: warm orange (matches the ring) in light mode instead of electric blue. */
+:root[data-theme="light"] .home3d-hero-smog { filter: hue-rotate(140deg) saturate(1.2); }
