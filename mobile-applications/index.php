@@ -31,9 +31,9 @@
 
     <!-- Stylesheets -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-daybreak-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-daybreak-1" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261212-daybreak-1" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-smog-blue-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-smog-blue-2" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261212-smog-blue-2" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
@@ -509,7 +509,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-daybreak-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-smog-blue-2" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261212-scroll-fix-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-fix-1" defer></script>
 
