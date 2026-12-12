@@ -45,16 +45,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-3" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-light-fixes-2" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-light-fixes-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-light-fixes-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261212-light-fixes-2" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <!-- Structured Data for Article -->
@@ -650,7 +650,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-light-fixes-2" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261212-light-parity-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-letters-1" defer></script>
 

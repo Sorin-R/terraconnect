@@ -41,10 +41,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-light-fixes-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-light-fixes-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/terms-of-service.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/pages/terms-of-service.min.css?v=20261212-light-fixes-2" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -190,7 +190,7 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-light-fixes-2" defer></script>
 </body>
 
 </html>
