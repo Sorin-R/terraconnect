@@ -1020,7 +1020,7 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     box-shadow: 0 4px rgba(25, 15, 65, 0.3), 0 8px rgba(25, 15, 65, 0.3), 0 28px 44px #0006, inset 0 1px rgba(25, 15, 65, 0.073);
     transition: transform 240ms ease-out, box-shadow 240ms ease-out, opacity 240ms ease-out;
 }
-.home3d-quotes .testimonial-card blockquote { flex: 1; margin: 22px 0 28px; transform: translateZ(12px); }
+.home3d-quotes .testimonial-card blockquote { flex: 1; margin: 22px 0 28px; }
 .home3d-quotes .testimonial-card blockquote p {
     height: auto;
     overflow: visible;
@@ -1037,7 +1037,6 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     gap: 12px;
     padding-top: 22px;
     border-top: 1px solid rgba(137, 129, 195, 0.2);
-    transform: translateZ(16px);
 }
 .home3d-rating-author { display: flex; flex-direction: column; gap: 6px; }
 .home3d-quotes .testimonial-role { color: rgb(177, 169, 237); line-height: 1.5; font-size: .875rem; }
@@ -1192,9 +1191,10 @@ html.home3d-paused .home3d-rating-star { animation-play-state: paused !important
 #catalog.home3d-catalog #carouselWrap > .caroucel-link:not(:first-child) { visibility: hidden; }
 .home3d-quotes > .home3d-quote-controls { display: none; }
 @media (min-width: 1025px) {
-    .home3d-quotes > .testimonial-card:nth-child(1) { transform: translate3d(-2px,12px,-22px) rotateY(8deg) rotateZ(-1.5deg); }
-    .home3d-quotes > .testimonial-card:nth-child(2) { transform: translateZ(34px); }
-    .home3d-quotes > .testimonial-card:nth-child(3) { transform: translate3d(2px,12px,-22px) rotateY(-8deg) rotateZ(1.5deg); }
+    /* No translateZ here: depth scaling resamples the text and blurs it. */
+    .home3d-quotes > .testimonial-card:nth-child(1) { transform: translate3d(-2px,12px,0) rotateY(8deg) rotateZ(-1.5deg); }
+    .home3d-quotes > .testimonial-card:nth-child(2) { transform: translateY(-10px); }
+    .home3d-quotes > .testimonial-card:nth-child(3) { transform: translate3d(2px,12px,0) rotateY(-8deg) rotateZ(1.5deg); }
 }
 @media (max-width: 1024px) {
     #catalog.home3d-catalog {
@@ -1216,7 +1216,7 @@ html.home3d-paused .home3d-rating-star { animation-play-state: paused !important
         grid-area: 1 / 1; align-self: stretch; margin: 16px 10px 0;
         touch-action: pan-y pinch-zoom;
     }
-    .home3d-quotes > .testimonial-card:nth-child(1) { z-index: 3; transform: translate3d(0,0,24px) scale(1) rotateZ(0); }
+    .home3d-quotes > .testimonial-card:nth-child(1) { z-index: 3; }
     .home3d-quotes > .testimonial-card:nth-child(2) { z-index: 2; opacity: .65; transform: translate3d(8px,14px,0) scale(.96) rotateZ(1.5deg); }
     .home3d-quotes > .testimonial-card:nth-child(3) { z-index: 1; opacity: .45; transform: translate3d(-8px,28px,-24px) scale(.92) rotateZ(-1.5deg); }
     .home3d-quotes > .testimonial-card:not(:first-child) > * { visibility: hidden; }
