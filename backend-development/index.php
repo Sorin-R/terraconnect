@@ -48,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-4" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-3" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/backend-development.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/pages/backend-development.min.css?v=20261212-hero-zoom-3" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <!-- Structured Data for Service Page -->
@@ -108,7 +108,7 @@ media="print" onload="this.media='all'" />
 
         <main id="main" class="sv" data-pp-step="2" data-pp-total="6" data-pp-prev="/frontend-development/|Front-End Development" data-pp-next="/mobile-applications/|Mobile Applications">
             <!-- Hero -->
-            <section class="hero" aria-labelledby="hero-heading">
+            <section class="hero" data-hero-zoom aria-labelledby="hero-heading">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('backend-development.f0009', 'v1') ?>><?= tc_cms_content('backend-development.f0009', 'v1') ?></h1>
                     <p class="hero-p"<?= tc_cms_attrs('backend-development.f0010', 'v1') ?>><?= tc_cms_content('backend-development.f0010', 'v1') ?></p>
@@ -340,8 +340,8 @@ media="print" onload="this.media='all'" />
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
-    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261212-smooth-scroll-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 
 </body>

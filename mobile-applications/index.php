@@ -31,9 +31,9 @@
 
     <!-- Stylesheets -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261212-hero-zoom-3" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
@@ -49,7 +49,7 @@
         <!-- Main Content -->
         <main id="main" class="sv" data-pp-step="3" data-pp-total="6" data-pp-prev="/backend-development/|Back-End Development" data-pp-next="/ai-automation-agency/|AI &amp; Automation">
             <!-- Hero Section -->
-            <section class="hero" aria-labelledby="hero-heading">
+            <section class="hero" data-hero-zoom aria-labelledby="hero-heading">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('mobile-applications.f0007', 'v1') ?>><?= tc_cms_content('mobile-applications.f0007', 'v1') ?></h1>
                     <div class="hero-p-background">
@@ -509,8 +509,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
-    <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261212-smooth-scroll-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 
 </body>

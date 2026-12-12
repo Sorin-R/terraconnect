@@ -29,13 +29,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Terra Connect" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
-    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-4" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-3" as="style" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/process-agile-development.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/pages/process-agile-development.min.css?v=20261212-hero-zoom-3" />
 
     <script type="application/ld+json">
     {
@@ -77,7 +77,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main">
-            <section class="hero">
+            <section class="hero" data-hero-zoom>
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1"<?= tc_cms_attrs('process.agile-development.f0009', 'v1') ?>><?= tc_cms_content('process.agile-development.f0009', 'v1') ?></h1>
                     <p class="hero-p"<?= tc_cms_attrs('process.agile-development.f0010', 'v1') ?>><?= tc_cms_content('process.agile-development.f0010', 'v1') ?></p>
@@ -239,8 +239,8 @@
 
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
-    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
-    <script src="/scripts/process-pages.min.js?v=20261207-process-images-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261212-smooth-scroll-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 </body>
 </html>

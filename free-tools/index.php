@@ -35,13 +35,13 @@
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-4" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-3" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
-    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-contact-4" />
-    <link rel="stylesheet" href="/styles/pages/free-tools.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/pages/free-tools.min.css?v=20261212-hero-zoom-3" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -85,7 +85,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main" class="sv ft">
-            <section class="hero" aria-labelledby="ft-heading">
+            <section class="hero" data-hero-zoom aria-labelledby="ft-heading">
                 <div class="hero-text">
                     <p class="pp-kicker"><span<?= tc_cms_attrs('free-tools.f0009', 'v1') ?>><?= tc_cms_content('free-tools.f0009', 'v1') ?></span></p>
                     <h1 id="ft-heading" class="hero-h1"<?= tc_cms_attrs('free-tools.f0010', 'v1') ?>><?= tc_cms_content('free-tools.f0010', 'v1') ?></h1>
@@ -290,7 +290,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 </body>
 </html>

@@ -705,6 +705,8 @@
 
     (function () {
         if (document.documentElement.classList.contains('home3d-boot')) return;
+        /* Heroes with data-hero-zoom scale as one block instead (see below). */
+        if (document.querySelector('.hero[data-hero-zoom]')) return;
         const breakpoint = 1024; // desktop only
 
         // If we're on mobile, exit immediately (no scroll handler at all)
@@ -1201,3 +1203,21 @@ document.querySelectorAll('.contact-form').forEach(contactForm => {
         }, 2000);
     });
 });
+
+/* Hero zoom on scroll: same curve as the homepage hero (scripts/home3d.js).
+   Applies to any <section class="hero" data-hero-zoom>. */
+(function () {
+    var hero = document.querySelector('.hero[data-hero-zoom]');
+    if (!hero || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ticking = false;
+    function update() {
+        ticking = false;
+        var t = Math.max(0, window.scrollY) / 420;
+        var zoom = (0.16 + 0.237 * Math.exp(-t * t)) / 0.397;
+        hero.style.setProperty('--hero-zoom', zoom.toFixed(4));
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+})();
