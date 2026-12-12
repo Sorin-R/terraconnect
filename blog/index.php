@@ -133,6 +133,6 @@
     </div>
 
     <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-letters-1" defer></script>
 </body>
 </html>
