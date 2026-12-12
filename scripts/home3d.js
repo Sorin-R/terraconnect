@@ -1241,8 +1241,8 @@
             const middle = Math.floor(cards.length / 2);
             cards.forEach((card, i) => {
                 const side = Math.sign(i - middle);
-                const base = side ? 'translate3d(' + (side * 2) + 'px,12px,-22px) rotateY(' + (-side * 8) + 'deg) rotateZ(' + (side * 1.5) + 'deg)' : 'translateZ(34px)';
-                tilt(card, ctx.on, ctx.cleanups, 6, 14, base);
+                const base = side ? 'translate3d(' + (side * 2) + 'px,12px,0) rotateY(' + (-side * 8) + 'deg) rotateZ(' + (side * 1.5) + 'deg)' : 'translateY(-10px)';
+                tilt(card, ctx.on, ctx.cleanups, 6, 0, base);
             });
             ctx.cleanups.push(() => { if (!phone.matches) cards.forEach(card => card.style.removeProperty('transform')); });
         }

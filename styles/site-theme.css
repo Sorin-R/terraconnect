@@ -78,6 +78,12 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 @media (max-width: 1024px) {
     #site-header .tc-theme-toggle { --toggle-width: 72px; margin-inline-end: 8px; }
 }
+@media (max-width: 1024px) { #site-header .header-actions { margin-inline-start: 10px; } }
+@media (min-width: 401px) and (max-width: 1024px) {
+    /* Logo shrinks so call, theme switch and menu always fit beside it (big phones). */
+    #site-header .logo-link { min-width: 0; flex: 0 1 auto; }
+    html #site-header .logo-header { width: min(250px, calc(100vw - 232px)); max-width: 100%; }
+}
 @media (max-width: 400px) {
     #site-header .tc-theme-toggle { --toggle-width: 65px; --thumb-size: 34px; margin-inline-end: 6px; }
     #site-header .logo-link { min-width: 0; }
