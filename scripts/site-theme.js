@@ -16,7 +16,10 @@
         const progress = Math.round(1000 * Math.max(0, Math.min(1, scrollY / 520))) / 1000;
         if (progress === coverProgress) return;
         coverProgress = progress;
-        document.body.style.setProperty('--tc-light-scroll', progress);
+        /* Paint <main>'s background directly. A variable on <body> changed every
+           frame restyles every element on the page and makes scrolling stutter. */
+        const main = document.querySelector('main');
+        if (main) main.style.setProperty('background', 'rgb(79 70 105 / ' + (0.11 * progress).toFixed(4) + ')', 'important');
     }
 
     function scheduleLightCover() {
@@ -37,7 +40,8 @@
         setIcon(light, animate);
         if (light) scheduleLightCover();
         else if (coverProgress !== null) {
-            document.body.style.removeProperty('--tc-light-scroll');
+            const main = document.querySelector('main');
+            if (main) main.style.removeProperty('background');
             coverProgress = null;
         }
     }

@@ -133,7 +133,7 @@
             background: rgba(var(--tc-surface-rgb), 0.9);
             border-radius: 20px;
             margin-bottom: 40px;
-            backdrop-filter: blur(10px);
+            /* no backdrop blur: the panel is 90% opaque, and the blur over the fixed photo cost a full repaint every scroll frame */
             border: 1px solid rgba(var(--tc-lavender-rgb), 0.2);
             overflow: hidden;
         }
@@ -524,3 +524,6 @@
     }
 }
 
+
+/* Scroll performance: no backdrop blur on the 90%-opaque panels (12 Dec). */
+main .contact-section { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

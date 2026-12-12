@@ -103,7 +103,7 @@
         var target = 0, shown = 0, last = 0, running = false;
 
         function measure() {
-            if (shade) {
+            if (shade && document.documentElement.dataset.theme !== 'light') {
                 var a = 0.8 + Math.min(1, window.scrollY / 520) * 0.16;
                 main.style.setProperty('background', 'rgba(' + shade + ',' + a.toFixed(3) + ')', 'important');
             }

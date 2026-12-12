@@ -139,12 +139,11 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 @media screen {
     :root[data-theme="light"] body main {
-        --tc-page-scroll-cover: rgb(79 70 105 / calc(.11 * var(--tc-light-scroll, 0)));
-        background: var(--tc-page-scroll-cover) !important;
+        background: rgb(79 70 105 / 0) !important;
     }
 }
 @media print {
-    :root[data-theme="light"] main { --tc-page-scroll-cover: #fff; }
+    :root[data-theme="light"] main { background: #fff !important; }
 }
 :root[data-theme="light"] main :is(.content-container, .ab-content, .portfolio-wrap) {
     color: var(--tc-text);
