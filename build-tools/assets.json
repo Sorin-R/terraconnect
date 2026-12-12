@@ -1,6 +1,7 @@
 {
   "version": "20261212-contact-1",
   "css": [
+    "styles/site-theme.css",
     "styles/home3d.css",
     "styles/index.css",
     "styles/mobile-index.css",
@@ -53,6 +54,7 @@
     "styles/pages/service-pages.css"
   ],
   "js": [
+    "scripts/site-theme.js",
     "scripts/scripts.js",
     "scripts/home3d.js",
     "scripts/hero-smoke-worker.js",
@@ -112,6 +114,7 @@
     "subprocessor-list/index.php",
     "terms-of-service/index.php",
     "includes/technologies.php",
+    "includes/site-theme.php",
     "includes/home-scenes.php",
     "includes/cms/bootstrap.php",
     "admin/view.php",

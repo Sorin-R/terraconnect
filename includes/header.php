@@ -36,6 +36,10 @@ body.nav-open .header-book,body.nav-open .header-call{opacity:0;visibility:hidde
         <a class="header-book focus-ring" href="<?= TC_BOOKING_URL ?>" target="_blank" rel="noopener" data-book-call><?= tc_booking_icon() ?><span>Book a free call</span></a>
         <a class="header-call focus-ring" href="tel:+447537988738" aria-label="Call Terra Connect on 07537 988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="header-call-number">07537 988738</span></a>
         <a class="header-explore-3d focus-ring" href="/metaverse/#<?= htmlspecialchars($tc3dPath, ENT_QUOTES, 'UTF-8') ?>"<?= tc_cms_attrs('global.header.f0003', 'v1') ?>><?= tc_cms_content('global.header.f0003', 'v1') ?></a>
+        <button type="button" class="tc-theme-toggle" aria-label="Switch to light mode" title="Switch to light mode" hidden>
+            <span class="tc-theme-sun" aria-hidden="true">☼</span>
+            <span class="tc-theme-moon" aria-hidden="true">☾</span>
+        </button>
         <button type="button" class="menu-icon focus-ring" id="menuToggle" aria-controls="navMenu" aria-expanded="false"
             aria-label="Open menu">
             <span class="menu-glyph" aria-hidden="true"><span></span><span></span><span></span></span>
