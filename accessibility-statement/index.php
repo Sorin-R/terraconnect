@@ -24,9 +24,9 @@
     <meta name="theme-color" content="#4657ed" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261212-click-spark-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-click-spark-2" media="(max-width: 1024px)" />
-    <link rel="stylesheet" href="/styles/pages/accessibility-statement.min.css?v=20261212-click-spark-2" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261212-services-3d" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-services-3d" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/pages/accessibility-statement.min.css?v=20261212-services-3d" />
 
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://kit.fontawesome.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src 'none';" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
@@ -126,6 +126,6 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-click-spark-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-services-3d" defer></script>
 </body>
 </html>

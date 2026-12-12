@@ -46,16 +46,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-click-spark-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-services-3d" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-click-spark-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-click-spark-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-services-3d" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-services-3d" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261212-click-spark-2" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261212-services-3d" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -223,7 +223,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-click-spark-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-services-3d" defer></script>
 
 </body>
 

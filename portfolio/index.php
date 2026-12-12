@@ -36,13 +36,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-click-spark-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-services-3d" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-click-spark-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-click-spark-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-services-3d" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-services-3d" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-click-spark-2" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-services-3d" />
 
     <script type="application/ld+json">
         {
@@ -244,7 +244,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-click-spark-2"></script>
+    <script src="/scripts/scripts.min.js?v=20261212-services-3d"></script>
 </body>
 
 </html>

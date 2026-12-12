@@ -716,7 +716,9 @@ body.home3d-camera-page { overflow-x: clip !important; }
     padding: 28px;
     gap: 18px;
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, var(--service-card-rise, 0px), var(--service-card-z, 0px))
+        rotateX(var(--service-card-x, 0deg)) rotateY(var(--service-card-y, 0deg));
+    transform-style: preserve-3d;
     overflow: hidden;
     border: 1px solid rgba(138, 130, 198, 0.302);
     border-radius: 26px;
@@ -725,13 +727,15 @@ body.home3d-camera-page { overflow-x: clip !important; }
     color: var(--tc-text);
     box-shadow: inset 0 1px rgba(25, 15, 65, 0.042), 0 20px 36px #0004;
     cursor: auto;
-    transition: box-shadow 220ms ease-out, border-color 220ms;
+    transition: transform 180ms ease-out, box-shadow 220ms ease-out, border-color 220ms;
 }
 .home3d-services .service-block:focus-within,
 .home3d-services .service-block.home3d-service-engaged,
 .home3d-services .service-block.home3d-service-expanded {
     border-color: rgba(154, 145, 220, 0.6);
+    transform: translateZ(0);
 }
+.home3d-services .service-block.home3d-service-engaged { transition: border-color 220ms, box-shadow 220ms; }
 .home3d-services .service-block::after {
     content: '';
     position: absolute;
@@ -788,8 +792,13 @@ body.home3d-camera-page { overflow-x: clip !important; }
 .home3d-services .home3d-service-expanded .home3d-service-orbit,
 html.home3d-paused .home3d-service-orbit { animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
-    .home3d-services .service-block:hover { border-color: rgba(154, 145, 220, 0.6); }
+    .home3d-services .service-block:hover { border-color: rgba(154, 145, 220, 0.6); transform: translateZ(0); }
     .home3d-services .service-block:hover .home3d-service-orbit { animation-play-state: paused; }
+}
+@media (hover: none), (pointer: coarse) {
+    /* Keep touch targets fixed while the solid artwork turns inside each card. */
+    .home3d-services .service-block,
+    .home3d-services .service-block:hover { transform: translateZ(0); }
 }
 .home3d-solid-object {
     position: absolute;
@@ -994,6 +1003,8 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     scroll-margin-top: 120px;
 }
 .home3d-quotes {
+    perspective: 1200px;
+    transform-style: preserve-3d;
     gap: 28px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1009,8 +1020,7 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     box-shadow: 0 4px rgba(25, 15, 65, 0.3), 0 8px rgba(25, 15, 65, 0.3), 0 28px 44px #0006, inset 0 1px rgba(25, 15, 65, 0.073);
     transition: transform 240ms ease-out, box-shadow 240ms ease-out, opacity 240ms ease-out;
 }
-.home3d-quotes .testimonial-card:hover { transform: none; }
-.home3d-quotes .testimonial-card blockquote { flex: 1; margin: 22px 0 28px; }
+.home3d-quotes .testimonial-card blockquote { flex: 1; margin: 22px 0 28px; transform: translateZ(12px); }
 .home3d-quotes .testimonial-card blockquote p {
     height: auto;
     overflow: visible;
@@ -1027,6 +1037,7 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     gap: 12px;
     padding-top: 22px;
     border-top: 1px solid rgba(137, 129, 195, 0.2);
+    transform: translateZ(16px);
 }
 .home3d-rating-author { display: flex; flex-direction: column; gap: 6px; }
 .home3d-quotes .testimonial-role { color: rgb(177, 169, 237); line-height: 1.5; font-size: .875rem; }
@@ -1043,6 +1054,7 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     font-weight: 600;
 }
 .home3d-rating-scene { position: relative; height: 96px; width: 100%; perspective: 500px; transform-style: preserve-3d; transform: translateZ(38px); }
+.home3d-quotes .testimonial-card .home3d-rating-scene { transform-style: flat; } /* the star keeps its own 3D; avoids Chrome cutting the card face behind the scene */
 .home3d-rating-star {
     position: absolute;
     left: 10px;
@@ -1180,7 +1192,9 @@ html.home3d-paused .home3d-rating-star { animation-play-state: paused !important
 #catalog.home3d-catalog #carouselWrap > .caroucel-link:not(:first-child) { visibility: hidden; }
 .home3d-quotes > .home3d-quote-controls { display: none; }
 @media (min-width: 1025px) {
-    .home3d-quotes > .testimonial-card:nth-child(odd) { margin-top: 16px; }
+    .home3d-quotes > .testimonial-card:nth-child(1) { transform: translate3d(-2px,12px,-22px) rotateY(8deg) rotateZ(-1.5deg); }
+    .home3d-quotes > .testimonial-card:nth-child(2) { transform: translateZ(34px); }
+    .home3d-quotes > .testimonial-card:nth-child(3) { transform: translate3d(2px,12px,-22px) rotateY(-8deg) rotateZ(1.5deg); }
 }
 @media (max-width: 1024px) {
     #catalog.home3d-catalog {
@@ -1202,7 +1216,7 @@ html.home3d-paused .home3d-rating-star { animation-play-state: paused !important
         grid-area: 1 / 1; align-self: stretch; margin: 16px 10px 0;
         touch-action: pan-y pinch-zoom;
     }
-    .home3d-quotes > .testimonial-card:nth-child(1) { z-index: 3; }
+    .home3d-quotes > .testimonial-card:nth-child(1) { z-index: 3; transform: translate3d(0,0,24px) scale(1) rotateZ(0); }
     .home3d-quotes > .testimonial-card:nth-child(2) { z-index: 2; opacity: .65; transform: translate3d(8px,14px,0) scale(.96) rotateZ(1.5deg); }
     .home3d-quotes > .testimonial-card:nth-child(3) { z-index: 1; opacity: .45; transform: translate3d(-8px,28px,-24px) scale(.92) rotateZ(-1.5deg); }
     .home3d-quotes > .testimonial-card:not(:first-child) > * { visibility: hidden; }
