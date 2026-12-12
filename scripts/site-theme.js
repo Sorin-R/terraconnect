@@ -182,3 +182,20 @@
         };
     }
 })();
+
+/* Click spark: a small glowing dot puffs out wherever the visitor clicks.
+   Uses transform and opacity only, so it never slows scrolling. */
+(function () {
+    'use strict';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener('pointerdown', function (event) {
+        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        const spark = document.createElement('span');
+        spark.className = 'tc-spark';
+        spark.setAttribute('aria-hidden', 'true');
+        spark.style.setProperty('--x', event.clientX + 'px');
+        spark.style.setProperty('--y', event.clientY + 'px');
+        document.body.appendChild(spark);
+        setTimeout(function () { spark.remove(); }, 650);
+    }, { passive: true });
+})();

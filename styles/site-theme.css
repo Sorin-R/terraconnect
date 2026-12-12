@@ -553,3 +553,27 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
 :root[data-theme="light"] body:not(:has(#catalog)) {
     --tc-photo: linear-gradient(180deg, #fdfaf6b8, #fbf8f8a6 55%, #f5f3fad0), var(--tc-bridge);
 }
+
+/* ---------- Click spark (12 Dec): a small glowing dot puffs out wherever you click ---------- */
+.tc-spark {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2147483600;
+    background: radial-gradient(circle, #fff6d6 0 20%, #f7b801 55%, #f7b80100 75%);
+    box-shadow: 0 0 12px 3px rgba(247, 184, 1, .55);
+    animation: tc-spark-puff .6s ease-out forwards;
+}
+:root[data-theme="light"] .tc-spark {
+    background: radial-gradient(circle, #fff 0 20%, #7b6be0 55%, #7b6be000 75%);
+    box-shadow: 0 0 12px 3px rgba(123, 107, 224, .45);
+}
+@keyframes tc-spark-puff {
+    from { transform: translate(var(--x), var(--y)) scale(.4); opacity: 1; filter: blur(0); }
+    to   { transform: translate(var(--x), var(--y)) scale(3.2); opacity: 0; filter: blur(2px); }
+}
