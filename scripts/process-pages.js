@@ -178,9 +178,9 @@
                    and brighten the section being read. */
                 /* Set the background itself, not an inherited variable on <main>:
                    a variable there restyles every element on the page each frame. */
-                if (hasReadingCover) {
+                if (hasReadingCover && document.documentElement.dataset.theme !== 'light') {
                     var opacity = (0.8 + Math.max(0, Math.min(1, window.scrollY / 520)) * 0.16).toFixed(3);
-                    var cover = 'var(--tc-page-scroll-cover, rgba(var(--tc-surface-rgb), ' + opacity + '))';
+                    var cover = 'rgba(var(--tc-surface-rgb), ' + opacity + ')';
                     main.style.setProperty('background', cover, 'important');
                 }
                 var line = window.innerHeight * 0.3;
