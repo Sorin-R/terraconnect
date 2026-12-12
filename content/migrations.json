@@ -1248,6 +1248,390 @@
         "Support"
       ],
       "to": "Support before and after launch"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0002",
+      "field": "portfolio.f0002",
+      "from": [
+        "Explore Terra Connect portfolio projects across AI automation, websites, backend systems, and mobile experiences delivered for growth-focused businesses."
+      ],
+      "to": "Websites, web apps and mobile interfaces built by Terra Connect in London. See each project, what it needed and what we built."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0004",
+      "field": "portfolio.f0004",
+      "from": [
+        "Selected projects from Terra Connect covering AI solutions, modern web platforms, mobile apps, and scalable backend systems."
+      ],
+      "to": "Websites, web apps and mobile interfaces built by Terra Connect in London."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0006",
+      "field": "portfolio.f0006",
+      "from": [
+        "Selected projects from Terra Connect covering AI solutions, modern web platforms, mobile apps, and scalable backend systems."
+      ],
+      "to": "Websites, web apps and mobile interfaces built by Terra Connect in London."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0009",
+      "field": "portfolio.f0009",
+      "from": [
+        "Portfolio"
+      ],
+      "to": "Selected work"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0010",
+      "field": "portfolio.f0010",
+      "from": [
+        "\n                        Real work delivered for startups and growing businesses.<br>\n                        Explore selected builds across AI, web, backend, and mobile products<br>\n                        with clear outcomes and execution quality.\n                    "
+      ],
+      "to": "Websites, web apps and mobile screens we've designed and built. Each card says what the project needed and what we made."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0012",
+      "field": "portfolio.f0012",
+      "from": [
+        "Start Your Project"
+      ],
+      "to": "Start a project"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0014",
+      "field": "portfolio.f0014",
+      "from": [
+        "Talk to Us"
+      ],
+      "to": "Talk to us"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0015",
+      "field": "portfolio.f0015",
+      "from": [
+        "\n                    Every project in this portfolio is built with the same objective: measurable business outcomes.\n                    We focus on clean UX, fast load times, scalable architecture, and conversion-focused user flows.\n                "
+      ],
+      "to": "Each card shows the project as it was built. Hover over one to see the full screen, or open the live site where there is one."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0017",
+      "field": "portfolio.f0017",
+      "from": [
+        "Personal Portfolio Website"
+      ],
+      "to": "Sorin Rotaru, personal site"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0018",
+      "field": "portfolio.f0018",
+      "from": [
+        "Professional portfolio website for Sorin Rotaru with a clean hero layout, structured\n                                navigation, and sections for about, portfolio, education, and contact."
+      ],
+      "to": "A one-page portfolio for our founder. A plain hero, then work, education and contact, each one scroll apart. Quick to load on a phone."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0019",
+      "field": "portfolio.f0019",
+      "from": [
+        "Portfolio Site"
+      ],
+      "to": "Portfolio"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0020",
+      "field": "portfolio.f0020",
+      "from": [
+        "Frontend Build"
+      ],
+      "to": "Front end"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0021",
+      "field": "portfolio.f0021",
+      "from": [
+        "Responsive UI"
+      ],
+      "to": "Responsive"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0023",
+      "field": "portfolio.f0023",
+      "from": [
+        "View Live"
+      ],
+      "to": "Visit site"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0025",
+      "field": "portfolio.f0025",
+      "from": [
+        "BuyZone E-commerce Store"
+      ],
+      "to": "BuyZone, online shop"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0026",
+      "field": "portfolio.f0026",
+      "from": [
+        "Online retail storefront focused on gaming products with category navigation, search,\n                                promotions, and a streamlined path from discovery to checkout."
+      ],
+      "to": "A gaming store with categories, search and current offers on the first screen, so a shopper can go from browsing to the basket in a few clicks."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0027",
+      "field": "portfolio.f0027",
+      "from": [
+        "E-commerce"
+      ],
+      "to": "E-commerce"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0028",
+      "field": "portfolio.f0028",
+      "from": [
+        "UI/UX"
+      ],
+      "to": "UX"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0029",
+      "field": "portfolio.f0029",
+      "from": [
+        "Conversion Flow"
+      ],
+      "to": "Checkout flow"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0031",
+      "field": "portfolio.f0031",
+      "from": [
+        "View Live"
+      ],
+      "to": "Visit site"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0033",
+      "field": "portfolio.f0033",
+      "from": [
+        "GBONE Service Website"
+      ],
+      "to": "GBONE, furniture assembly"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0034",
+      "field": "portfolio.f0034",
+      "from": [
+        "Service-business website for a furniture assembly brand, designed with clear service\n                                categories, strong trust messaging, and a lead-oriented homepage structure."
+      ],
+      "to": "A service site for a flat-pack assembly business. Home and commercial jobs are split from the start, and every page ends with a simple way to get in touch."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0035",
+      "field": "portfolio.f0035",
+      "from": [
+        "Service Website"
+      ],
+      "to": "Service site"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0036",
+      "field": "portfolio.f0036",
+      "from": [
+        "Lead Generation"
+      ],
+      "to": "Lead capture"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0037",
+      "field": "portfolio.f0037",
+      "from": [
+        "Frontend"
+      ],
+      "to": "Front end"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0039",
+      "field": "portfolio.f0039",
+      "from": [
+        "Details"
+      ],
+      "to": "Related service"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0041",
+      "field": "portfolio.f0041",
+      "from": [
+        "SEO Analytics Dashboard"
+      ],
+      "to": "SEO dashboard"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0042",
+      "field": "portfolio.f0042",
+      "from": [
+        "Data-driven SEO research tool with KPI cards, rank tracking, and multi-site\n                                visibility metrics designed for daily monitoring and decision support."
+      ],
+      "to": "A web app for tracking keyword positions across several sites. Headline numbers at the top, rankings underneath, made to be checked in a couple of minutes each morning."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0043",
+      "field": "portfolio.f0043",
+      "from": [
+        "Web App"
+      ],
+      "to": "Web app"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0044",
+      "field": "portfolio.f0044",
+      "from": [
+        "Analytics"
+      ],
+      "to": "Analytics"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0045",
+      "field": "portfolio.f0045",
+      "from": [
+        "Dashboard UI"
+      ],
+      "to": "Dashboard"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0047",
+      "field": "portfolio.f0047",
+      "from": [
+        "Details"
+      ],
+      "to": "Related service"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0049",
+      "field": "portfolio.f0049",
+      "from": [
+        "Social Mobile App UI"
+      ],
+      "to": "Social app, mobile UI"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0050",
+      "field": "portfolio.f0050",
+      "from": [
+        "Mobile-first interface concept with feed-style interactions, social actions, and\n                                engagement-focused navigation designed for daily usage."
+      ],
+      "to": "A design concept for a feed-based app: posts, likes, comments and a bottom bar you can reach with one thumb."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0051",
+      "field": "portfolio.f0051",
+      "from": [
+        "Mobile Apps"
+      ],
+      "to": "Mobile app"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0052",
+      "field": "portfolio.f0052",
+      "from": [
+        "UI Design"
+      ],
+      "to": "UI design"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0053",
+      "field": "portfolio.f0053",
+      "from": [
+        "User Engagement"
+      ],
+      "to": "Concept"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0055",
+      "field": "portfolio.f0055",
+      "from": [
+        "Details"
+      ],
+      "to": "Related service"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0057",
+      "field": "portfolio.f0057",
+      "from": [
+        "Community Event Website"
+      ],
+      "to": "Mental Muscle Movement, events site"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0058",
+      "field": "portfolio.f0058",
+      "from": [
+        "Website for a sports and wellness community featuring event promotion, registration\n                                paths, and content sections aligned to participation goals."
+      ],
+      "to": "A site for a sports and wellbeing community. Upcoming events lead the page, signing up takes a couple of steps, and there's room for news and photos."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0059",
+      "field": "portfolio.f0059",
+      "from": [
+        "Website Build"
+      ],
+      "to": "Website"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0060",
+      "field": "portfolio.f0060",
+      "from": [
+        "Event Promotion"
+      ],
+      "to": "Events"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0061",
+      "field": "portfolio.f0061",
+      "from": [
+        "Content Structure"
+      ],
+      "to": "Content"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0063",
+      "field": "portfolio.f0063",
+      "from": [
+        "Details"
+      ],
+      "to": "Related service"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0064",
+      "field": "portfolio.f0064",
+      "from": [
+        "Ready to Build Something Similar?"
+      ],
+      "to": "Got something similar in mind?"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0065",
+      "field": "portfolio.f0065",
+      "from": [
+        "\n                        If you need a project with this level of quality and execution, we can plan the scope,\n                        timeline, and delivery approach with you.\n                    "
+      ],
+      "to": "Tell us what you want to build. We'll come back with a plan, a rough timeline and a price range, then you decide."
+    },
+    {
+      "id": "2026-12-12-portfolio-f0067",
+      "field": "portfolio.f0067",
+      "from": [
+        "Get a Quote"
+      ],
+      "to": "Get a quote"
+    },
+    {
+      "id": "2026-12-12-portfolio-f0069",
+      "field": "portfolio.f0069",
+      "from": [
+        "Contact Us"
+      ],
+      "to": "Contact us"
     }
   ]
 }

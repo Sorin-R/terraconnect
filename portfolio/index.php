@@ -36,13 +36,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261211-about-stats-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-portfolio-1" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261211-about-stats-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261211-about-stats-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-portfolio-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-portfolio-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261211-about-stats-1" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-portfolio-1" />
 
     <script type="application/ld+json">
         {
@@ -77,22 +77,33 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
 
         <main id="main">
-            <section class="hero" aria-labelledby="portfolio-heading">
-                <div class="hero-text">
-                    <h1 id="portfolio-heading" class="hero-h1"<?= tc_cms_attrs('portfolio.f0009', 'v1') ?>><?= tc_cms_content('portfolio.f0009', 'v1') ?></h1>
-                    <p class="hero-p"<?= tc_cms_attrs('portfolio.f0010', 'v1') ?>><?= tc_cms_content('portfolio.f0010', 'v1') ?></p>
-                </div>
-                <div class="hero-cta">
-                    <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0011') ?>"<?= tc_cms_attrs('portfolio.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0011']) ?>><?= tc_cms_content('portfolio.f0012', 'v1') ?></a>
-                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0013') ?>"<?= tc_cms_attrs('portfolio.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0013']) ?>><?= tc_cms_content('portfolio.f0014', 'v1') ?></a>
+            <section class="pf-hero" aria-labelledby="portfolio-heading">
+                <div class="pf-wrap">
+                    <p class="pf-eyebrow" aria-hidden="true"><span class="pf-eyebrow__dot"></span>Portfolio <span class="pf-eyebrow__sep">/</span> 06 projects</p>
+                    <div class="pf-hero__grid">
+                        <h1 id="portfolio-heading" class="pf-hero__title"<?= tc_cms_attrs('portfolio.f0009', 'v1') ?>><?= tc_cms_content('portfolio.f0009', 'v1') ?></h1>
+                        <div class="pf-hero__aside">
+                            <p class="pf-hero__lede"<?= tc_cms_attrs('portfolio.f0010', 'v1') ?>><?= tc_cms_content('portfolio.f0010', 'v1') ?></p>
+                            <div class="pf-actions">
+                                <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0011') ?>"<?= tc_cms_attrs('portfolio.f0012', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0011']) ?>><?= tc_cms_content('portfolio.f0012', 'v1') ?></a>
+                                <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0013') ?>"<?= tc_cms_attrs('portfolio.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0013']) ?>><?= tc_cms_content('portfolio.f0014', 'v1') ?></a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
-
             <section class="portfolio-wrap" aria-label="Portfolio projects">
-                <div class="portfolio-intro"><span<?= tc_cms_attrs('portfolio.f0015', 'v1') ?>><?= tc_cms_content('portfolio.f0015', 'v1') ?></span></div>
-
+                <div class="portfolio-intro">
+                    <span class="pf-num" aria-hidden="true">01&ndash;06</span>
+                    <span class="pf-intro__text"<?= tc_cms_attrs('portfolio.f0015', 'v1') ?>><?= tc_cms_content('portfolio.f0015', 'v1') ?></span>
+                </div>
                 <div class="portfolio-grid">
                     <article class="portfolio-card">
+                        <div class="pf-card__cover" aria-hidden="true">
+                            <span class="pf-card__no">01</span>
+                            <span class="pf-card__type">Personal site</span>
+                            <span class="pf-card__hint">Hover to preview</span>
+                        </div>
                         <img src="/images/img-png/sorin.terraconnect.png" alt="<?= tc_cms_attribute('portfolio.f0016') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0016']) ?>/>
                         <div class="portfolio-content">
                             <h3<?= tc_cms_attrs('portfolio.f0017', 'v1') ?>><?= tc_cms_content('portfolio.f0017', 'v1') ?></h3>
@@ -109,6 +120,11 @@
                     </article>
 
                     <article class="portfolio-card">
+                        <div class="pf-card__cover" aria-hidden="true">
+                            <span class="pf-card__no">02</span>
+                            <span class="pf-card__type">Online shop</span>
+                            <span class="pf-card__hint">Hover to preview</span>
+                        </div>
                         <img src="/images/img-png/buy-zone.png" alt="<?= tc_cms_attribute('portfolio.f0024') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0024']) ?>/>
                         <div class="portfolio-content">
                             <h3<?= tc_cms_attrs('portfolio.f0025', 'v1') ?>><?= tc_cms_content('portfolio.f0025', 'v1') ?></h3>
@@ -125,6 +141,11 @@
                     </article>
 
                     <article class="portfolio-card">
+                        <div class="pf-card__cover" aria-hidden="true">
+                            <span class="pf-card__no">03</span>
+                            <span class="pf-card__type">Service website</span>
+                            <span class="pf-card__hint">Hover to preview</span>
+                        </div>
                         <img src="/images/img-png/gbone.png" alt="<?= tc_cms_attribute('portfolio.f0032') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0032']) ?>/>
                         <div class="portfolio-content">
                             <h3<?= tc_cms_attrs('portfolio.f0033', 'v1') ?>><?= tc_cms_content('portfolio.f0033', 'v1') ?></h3>
@@ -141,6 +162,11 @@
                     </article>
 
                     <article class="portfolio-card">
+                        <div class="pf-card__cover" aria-hidden="true">
+                            <span class="pf-card__no">04</span>
+                            <span class="pf-card__type">Web app</span>
+                            <span class="pf-card__hint">Hover to preview</span>
+                        </div>
                         <img src="/images/img-png/seo-tool.png" alt="<?= tc_cms_attribute('portfolio.f0040') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0040']) ?>/>
                         <div class="portfolio-content">
                             <h3<?= tc_cms_attrs('portfolio.f0041', 'v1') ?>><?= tc_cms_content('portfolio.f0041', 'v1') ?></h3>
@@ -157,6 +183,11 @@
                     </article>
 
                     <article class="portfolio-card">
+                        <div class="pf-card__cover" aria-hidden="true">
+                            <span class="pf-card__no">05</span>
+                            <span class="pf-card__type">Mobile app</span>
+                            <span class="pf-card__hint">Hover to preview</span>
+                        </div>
                         <img src="/images/img-png/app.png" alt="<?= tc_cms_attribute('portfolio.f0048') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0048']) ?>/>
                         <div class="portfolio-content">
                             <h3<?= tc_cms_attrs('portfolio.f0049', 'v1') ?>><?= tc_cms_content('portfolio.f0049', 'v1') ?></h3>
@@ -173,6 +204,11 @@
                     </article>
 
                     <article class="portfolio-card">
+                        <div class="pf-card__cover" aria-hidden="true">
+                            <span class="pf-card__no">06</span>
+                            <span class="pf-card__type">Event website</span>
+                            <span class="pf-card__hint">Hover to preview</span>
+                        </div>
                         <img src="/images/img-png/laptop.png" alt="<?= tc_cms_attribute('portfolio.f0056') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0056']) ?>/>
                         <div class="portfolio-content">
                             <h3<?= tc_cms_attrs('portfolio.f0057', 'v1') ?>><?= tc_cms_content('portfolio.f0057', 'v1') ?></h3>
@@ -190,10 +226,17 @@
                 </div>
 
                 <section class="portfolio-cta" aria-label="Portfolio call to action">
-                    <h2<?= tc_cms_attrs('portfolio.f0064', 'v1') ?>><?= tc_cms_content('portfolio.f0064', 'v1') ?></h2>
-                    <p<?= tc_cms_attrs('portfolio.f0065', 'v1') ?>><?= tc_cms_content('portfolio.f0065', 'v1') ?></p>
-                    <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0066') ?>"<?= tc_cms_attrs('portfolio.f0067', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0066']) ?>><?= tc_cms_content('portfolio.f0067', 'v1') ?></a>
-                    <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0068') ?>"<?= tc_cms_attrs('portfolio.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0068']) ?>><?= tc_cms_content('portfolio.f0069', 'v1') ?></a>
+                    <div class="pf-cta__head">
+                        <span class="pf-num" aria-hidden="true">Next</span>
+                        <h2<?= tc_cms_attrs('portfolio.f0064', 'v1') ?>><?= tc_cms_content('portfolio.f0064', 'v1') ?></h2>
+                    </div>
+                    <div class="pf-cta__body">
+                        <p<?= tc_cms_attrs('portfolio.f0065', 'v1') ?>><?= tc_cms_content('portfolio.f0065', 'v1') ?></p>
+                        <div class="pf-actions">
+                            <a class="btn focus-ring" href="<?= tc_cms_attribute('portfolio.f0066') ?>"<?= tc_cms_attrs('portfolio.f0067', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0066']) ?>><?= tc_cms_content('portfolio.f0067', 'v1') ?></a>
+                            <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('portfolio.f0068') ?>"<?= tc_cms_attrs('portfolio.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0068']) ?>><?= tc_cms_content('portfolio.f0069', 'v1') ?></a>
+                        </div>
+                    </div>
                 </section>
             </section>
         </main>
@@ -201,7 +244,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261211-about-stats-1"></script>
+    <script src="/scripts/scripts.min.js?v=20261212-portfolio-1"></script>
 </body>
 
 </html>
