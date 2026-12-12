@@ -1,7 +1,8 @@
 /* Scroll-linked text brightening for pages where text sits on the photo.
    Text starts dim and lights up letter by letter, left to right in reading
    order, as each paragraph/heading scrolls up through the reading zone.
-   Also darkens <main>'s backdrop as the reader scrolls (--sb-shade).
+   Pages that declare --sb-shade on <main> also get a backdrop that darkens
+   as the reader scrolls.
 
    Letters are wrapped in spans only for visitors. When the CMS editor is
    active (elements carry data-cms-id) the markup is left untouched and
@@ -62,6 +63,9 @@
         main.classList.add('sb-js');
 
         var editing = !!document.querySelector('[data-cms-id]');
+        /* Pages that darken <main> while scrolling declare --sb-shade in CSS. */
+        var shade = getComputedStyle(main).getPropertyValue('--sb-shade').trim() !== '' &&
+            getComputedStyle(document.documentElement).getPropertyValue('--tc-surface-rgb').trim();
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var items = Array.prototype.filter.call(
             main.querySelectorAll('p, li, h2, h3, blockquote, dd'),
@@ -97,7 +101,10 @@
         var target = 0, shown = 0, last = 0, running = false;
 
         function measure() {
-            main.style.setProperty('--sb-shade', Math.min(1, window.scrollY / 520).toFixed(3));
+            if (shade) {
+                var a = 0.8 + Math.min(1, window.scrollY / 520) * 0.16;
+                main.style.setProperty('background', 'rgba(' + shade + ',' + a.toFixed(3) + ')', 'important');
+            }
             var doc = document.documentElement;
             if (reduce || window.scrollY + window.innerHeight >= doc.scrollHeight - 4) { target = total; return; }
             var vh = window.innerHeight, sum = 0;
@@ -110,6 +117,26 @@
             target = sum;
         }
 
+        /* Light letters one by one with an inline --k on each letter span.
+           Setting a variable on the paragraph instead would restyle every
+           letter in it on every frame, which made scrolling stutter. Only the
+           letters inside the 10-letter fade window change per frame. */
+        function paintLetters(m, t) {
+            if (!m.letters) m.letters = m.el.querySelectorAll('.sb-c');
+            var L = t * (m.n + 10);
+            var prev = m.L === undefined ? 0 : m.L;
+            var from = Math.max(0, Math.floor(Math.min(prev, L)) - 11);
+            var to = Math.min(m.letters.length - 1, Math.ceil(Math.max(prev, L)) + 1);
+            if (m.L === undefined) { from = 0; to = m.letters.length - 1; }
+            for (var i = from; i <= to; i++) {
+                var k = (L - i) / 10;
+                k = k < 0 ? 0 : k > 1 ? 1 : Math.round(k * 100) / 100;
+                var c = m.letters[i];
+                if (c._k !== k) { c._k = k; c.style.setProperty('--k', k); }
+            }
+            m.L = L;
+        }
+
         function paint() {
             for (var i = 0; i < meta.length; i++) {
                 var m = meta[i];
@@ -117,7 +144,7 @@
                 t = t < 0 ? 0 : t > 1 ? 1 : Math.round(t * 1000) / 1000;
                 if (m.t === t) continue;
                 m.t = t;
-                if (m.el.classList.contains('sb-words')) m.el.style.setProperty('--t', t);
+                if (m.el.classList.contains('sb-words')) paintLetters(m, t);
                 else paintWhole(m.el, t);
             }
         }
@@ -135,7 +162,13 @@
             else running = false;
         }
 
+        var pending = false;
         function kick() {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(function () { pending = false; settle(); });
+        }
+        function settle() {
             measure();
             if (!running && shown !== target) {
                 running = true;
@@ -146,7 +179,7 @@
         window.addEventListener('scroll', kick, { passive: true });
         window.addEventListener('resize', kick);
         measure();
-        if (reduce) { shown = target; paint(); } else { paint(); kick(); }
+        if (reduce) { shown = target; paint(); } else { paint(); settle(); }
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
