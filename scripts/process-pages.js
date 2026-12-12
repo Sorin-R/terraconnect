@@ -7,8 +7,7 @@
 
     function init() {
         var main = document.querySelector('main');
-        var surface = main && getComputedStyle(main).getPropertyValue('--pp-shade').trim() !== '' &&
-            getComputedStyle(document.documentElement).getPropertyValue('--tc-surface-rgb').trim();
+        var hasReadingCover = main && getComputedStyle(main).getPropertyValue('--pp-shade').trim() !== '';
         var track = document.querySelector('.process-roadmap-track');
         if (!track && !(main && main.hasAttribute('data-pp-step'))) return;
         var steps = track ? Array.prototype.slice.call(track.querySelectorAll('.process-roadmap-step')) : [];
@@ -179,7 +178,11 @@
                    and brighten the section being read. */
                 /* Set the background itself, not an inherited variable on <main>:
                    a variable there restyles every element on the page each frame. */
-                if (main && surface) main.style.setProperty('background', 'rgba(' + surface + ',' + (0.8 + Math.min(1, window.scrollY / 520) * 0.16).toFixed(3) + ')', 'important');
+                if (hasReadingCover) {
+                    var opacity = (0.8 + Math.max(0, Math.min(1, window.scrollY / 520)) * 0.16).toFixed(3);
+                    var cover = 'var(--tc-page-scroll-cover, rgba(var(--tc-surface-rgb), ' + opacity + '))';
+                    main.style.setProperty('background', cover, 'important');
+                }
                 var line = window.innerHeight * 0.3;
                 var reading = null;
                 allSections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) reading = sec; });

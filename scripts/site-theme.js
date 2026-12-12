@@ -7,6 +7,22 @@
     const defaultColor = themeColor?.content;
     const key = 'tc-theme';
     const setIcon = createPixelIcon(button);
+    let coverFrame = 0;
+    let coverProgress = null;
+
+    function updateLightCover() {
+        coverFrame = 0;
+        if (root.dataset.theme !== 'light') return;
+        const progress = Math.round(1000 * Math.max(0, Math.min(1, scrollY / 520))) / 1000;
+        if (progress === coverProgress) return;
+        coverProgress = progress;
+        document.body.style.setProperty('--tc-light-scroll', progress);
+    }
+
+    function scheduleLightCover() {
+        if (coverFrame || root.dataset.theme !== 'light') return;
+        coverFrame = requestAnimationFrame(updateLightCover);
+    }
 
     function applyTheme(light, animate = false) {
         if (light) root.dataset.theme = 'light';
@@ -19,6 +35,11 @@
             button.title = label;
         }
         setIcon(light, animate);
+        if (light) scheduleLightCover();
+        else if (coverProgress !== null) {
+            document.body.style.removeProperty('--tc-light-scroll');
+            coverProgress = null;
+        }
     }
 
     function readPreference() {
@@ -46,7 +67,9 @@
     });
     window.addEventListener('pageshow', function (event) {
         if (event.persisted) readPreference();
+        else scheduleLightCover();
     });
+    window.addEventListener('scroll', scheduleLightCover, { passive: true });
 
     function createPixelIcon(control) {
         const canvas = control?.querySelector('.tc-theme-pixels');

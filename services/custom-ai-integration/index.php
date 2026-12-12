@@ -121,7 +121,7 @@
   <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
  </div>
  <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
- <script src="/scripts/process-pages.min.js?v=20261212-smooth-scroll-1" defer></script>
+ <script src="/scripts/process-pages.min.js?v=20261212-light-parity-1" defer></script>
  <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 </body>
 </html>

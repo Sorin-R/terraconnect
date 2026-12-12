@@ -651,7 +651,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
-    <script src="/scripts/process-pages.min.js?v=20261212-smooth-scroll-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261212-light-parity-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 
 </body>
