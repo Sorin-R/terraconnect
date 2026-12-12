@@ -324,11 +324,9 @@
         font-size: 2rem;
     }
 
-#catalog {
+    #catalog {
         padding: 30px 0;
         flex-direction: column;
-        background-image: none !important;
-        background-color: transparent !important;
         background-attachment: scroll;
     }
 
