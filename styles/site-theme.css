@@ -470,7 +470,7 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
     :root[data-theme="light"] { --tc-bridge: url('/images/img-webp/jeremiah-light.webp'); }
 }
 
-/* Hero: a low morning sun glows behind the ring. */
+/* Hero: soft dawn colour in the lower corners (no glow inside the ring). */
 :root[data-theme="light"] .home3d-hero { isolation: isolate; }
 :root[data-theme="light"] .home3d-hero::before {
     content: "";
@@ -479,7 +479,6 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
     z-index: -2;
     pointer-events: none;
     background:
-        radial-gradient(circle at 50% 44%, #fff6e0 0 14%, #ffe2b8cc 24%, #ffc9a855 38%, transparent 58%),
         radial-gradient(ellipse 60% 40% at 15% 90%, #f7c6d966, transparent 70%),
         radial-gradient(ellipse 55% 45% at 88% 80%, #cfd8ff88, transparent 70%);
 }

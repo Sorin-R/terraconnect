@@ -46,16 +46,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-mist-moon-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-mist-moon-2" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-mist-moon-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-mist-moon-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-mist-moon-2" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-mist-moon-2" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261212-mist-moon-1" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261212-mist-moon-2" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -223,7 +223,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-mist-moon-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-mist-moon-2" defer></script>
 
 </body>
 
