@@ -705,6 +705,8 @@
 
     (function () {
         if (document.documentElement.classList.contains('home3d-boot')) return;
+        /* Heroes with data-hero-zoom scale as one block instead (see below). */
+        if (document.querySelector('.hero[data-hero-zoom]')) return;
         const breakpoint = 1024; // desktop only
 
         // If we're on mobile, exit immediately (no scroll handler at all)
