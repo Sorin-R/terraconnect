@@ -64,8 +64,8 @@ function tc_cms_toolbar(): string {
     ];
     $json = json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);
     return ($mode === 'edit' ? '<script>document.body.classList.add("cms-editing")</script>' : '') .
-        '<link rel="stylesheet" href="/styles/cms-editor.min.css?v=20261212-light-smoke-1">' .
+        '<link rel="stylesheet" href="/styles/cms-editor.min.css?v=20261212-daybreak-1">' .
         '<script type="application/json" id="tc-cms-state">' . $json . '</script>' .
-        '<script src="/scripts/cms-editor.min.js?v=20261212-light-smoke-1" defer></script>' .
+        '<script src="/scripts/cms-editor.min.js?v=20261212-daybreak-1" defer></script>' .
         '<div id="tc-cms-root" data-cms-ui="true"></div>';
 }
