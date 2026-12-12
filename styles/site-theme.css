@@ -446,8 +446,8 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
     --tc-catalog-cover: none;
     background: transparent !important;
 }
-/* Hero smoke in light mode: muted slate blue, like real smog. */
-:root[data-theme="light"] .home3d-hero-smog { filter: hue-rotate(-25deg) saturate(.4) brightness(1.2) opacity(.8); }
+/* Hero smoke in light mode: pale rose-white mist. */
+:root[data-theme="light"] .home3d-hero-smog { filter: hue-rotate(95deg) saturate(.22) brightness(1.9) opacity(.9); }
 
 /* ======================================================================
    Light mode "London at daybreak" (12 Dec)
