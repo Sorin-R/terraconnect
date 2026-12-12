@@ -36,13 +36,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-3" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-hero-zoom-2" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261212-hero-zoom-3" />
 
     <script type="application/ld+json">
         {
@@ -244,7 +244,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-2"></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3"></script>
 </body>
 
 </html>

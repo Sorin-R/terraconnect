@@ -36,12 +36,12 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-hero-zoom-3" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-hero-zoom-3" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-hero-zoom-3" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/ai-workflow-automation.min.css?v=20261212-hero-zoom-2" />
+    <link rel="stylesheet" href="/styles/pages/ai-workflow-automation.min.css?v=20261212-hero-zoom-3" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
@@ -249,9 +249,9 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-hero-zoom-3" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261212-smooth-scroll-1" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261212-smooth-scroll-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261212-theme-refinements-1" defer></script>
 </body>
 
 </html>
