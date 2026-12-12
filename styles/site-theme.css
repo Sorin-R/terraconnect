@@ -186,6 +186,17 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
     main.sb-js [data-scroll-tone] { --sb-ink: 100% !important; }
 }
+/* Letter-by-letter sweep (scripts/scroll-bright.js puts an inline --k, 0 to 1,
+   on each letter). Dark: faint indigo to white. Light: pale grey to ink. */
+main.sb-js { --sb-letter-dim: #4e5478; --sb-letter-lit: #ffffff; }
+:root[data-theme="light"] main.sb-js { --sb-letter-dim: #b3aec4; --sb-letter-lit: #172039; }
+main.sb-js .sb-words,
+:root[data-theme="light"] main.sb-js .sb-words { color: var(--sb-letter-dim) !important; -webkit-text-fill-color: currentColor; }
+main.sb-js .sb-words .sb-w { white-space: nowrap; }
+main.sb-js .sb-words .sb-c,
+:root[data-theme="light"] main.sb-js .sb-words .sb-c {
+    color: color-mix(in srgb, var(--sb-letter-lit) calc(var(--k, 0) * 100%), var(--sb-letter-dim));
+}
 :root[data-theme="light"] .pp-progress span { background: var(--tc-accent); }
 
 /* Navigation, footer, cookie consent and editing controls. */
@@ -365,3 +376,43 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
 
 /* Convert the existing white-on-navy loading plate as one decorative layer. */
 :root[data-theme="light"].tc-loading::before { filter: invert(1) hue-rotate(180deg); }
+
+/* ---------- Light-mode parity fixes (12 Dec) ---------- */
+/* Quick facts strip on service, free tools and checklist pages. */
+:root[data-theme="light"] main.sv .content-section > ul.sv-facts {
+    background: var(--tc-light-line);
+    border-color: var(--tc-light-line);
+    box-shadow: var(--tc-light-shadow);
+}
+:root[data-theme="light"] main.sv .content-section > ul.sv-facts > li { background: var(--tc-surface); }
+:root[data-theme="light"] main.sv .content-section > ul.sv-facts strong { color: var(--tc-yellow) !important; }
+:root[data-theme="light"] main.sv .sv-facts span { color: var(--tc-muted) !important; }
+
+/* Row headers in comparison tables. */
+:root[data-theme="light"] main .comparison-table tbody th {
+    background: var(--tc-surface-raised);
+    color: var(--tc-text);
+}
+
+/* Short-answer callout keeps its yellow edge. */
+:root[data-theme="light"] main .sv-answer { border-left-color: var(--tc-accent); }
+
+/* Cookie banner link: yellow on white is unreadable. */
+:root[data-theme="light"] #cookieConsent a { color: var(--tc-lavender); }
+
+/* Homepage service cards keep their own accent colour, as in dark mode. */
+:root[data-theme="light"] .home3d-services .service-block { --card-accent: var(--tc-accent); --card-ink: var(--tc-text); }
+:root[data-theme="light"] .home3d-services .service-block:nth-of-type(4n+2) { --card-accent: #f08a24; --card-ink: var(--tc-text); }
+:root[data-theme="light"] .home3d-services .service-block:nth-of-type(4n+3) { --card-accent: #e0562e; --card-ink: #fff; }
+:root[data-theme="light"] .home3d-services .service-block:nth-of-type(4n) { --card-accent: #6d5bd0; --card-ink: #fff; }
+:root[data-theme="light"] .home3d-services .service-block { border-top: 3px solid var(--card-accent); }
+:root[data-theme="light"] .home3d-services .service-block > a.btn {
+    background: var(--card-accent) !important;
+    border-color: var(--card-accent) !important;
+    color: var(--card-ink) !important;
+}
+
+/* Testimonial stars stay bright gold. */
+:root[data-theme="light"] .home3d-star-front svg { fill: var(--tc-accent); }
+:root[data-theme="light"] .home3d-star-back svg { fill: #f08a24; }
+:root[data-theme="light"] .home3d-quotes .testimonial-stars { color: var(--tc-accent); }
