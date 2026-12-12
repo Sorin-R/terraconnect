@@ -148,7 +148,7 @@
                             <span class="ab-ledger__label"<?= tc_cms_attrs('about-us.f0021', 'v1') ?>><?= tc_cms_content('about-us.f0021', 'v1') ?></span>
                         </div>
                         <div class="ab-ledger__item">
-                            <span class="ab-ledger__num">24/7</span>
+                            <span class="ab-ledger__num">Day 1+</span>
                             <span class="ab-ledger__label"<?= tc_cms_attrs('about-us.f0022', 'v1') ?>><?= tc_cms_content('about-us.f0022', 'v1') ?></span>
                         </div>
                     </div>

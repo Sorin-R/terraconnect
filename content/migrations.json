@@ -1240,6 +1240,14 @@
         "/our-services/"
       ],
       "to": "/services/cross-app-agentic-automation/"
+    },
+    {
+      "id": "2026-12-12-about-support-label",
+      "field": "about-us.f0022",
+      "from": [
+        "Support"
+      ],
+      "to": "Support before and after launch"
     }
   ]
 }
