@@ -1632,6 +1632,94 @@
         "Contact Us"
       ],
       "to": "Contact us"
+    },
+    {
+      "id": "2026-12-12-contacts-f0009",
+      "field": "contacts.f0009",
+      "from": [
+        "\n                        Get In Touch\n                    "
+      ],
+      "to": "Get in touch"
+    },
+    {
+      "id": "2026-12-12-contacts-f0010",
+      "field": "contacts.f0010",
+      "from": [
+        "\n                        Ready to transform your business with AI?<br>\n                        Let's discuss your project in detail<br>\n                        and create something extraordinary together.\n                    "
+      ],
+      "to": "Got a project in mind, or just a question? Send a message, give us a call or book a free 20-minute video call. We're based in London and work with businesses across the UK."
+    },
+    {
+      "id": "2026-12-12-contacts-f0012",
+      "field": "contacts.f0012",
+      "from": [
+        "Send Message"
+      ],
+      "to": "Send a message"
+    },
+    {
+      "id": "2026-12-12-contacts-f0014",
+      "field": "contacts.f0014",
+      "from": [
+        "View Details"
+      ],
+      "to": "Contact details"
+    },
+    {
+      "id": "2026-12-12-contacts-f0029",
+      "field": "contacts.f0029",
+      "from": [
+        "Send Us a Message"
+      ],
+      "to": "Send us a message"
+    },
+    {
+      "id": "2026-12-12-contacts-f0058",
+      "field": "contacts.f0058",
+      "from": [
+        "Why Work With Terra Connect?"
+      ],
+      "to": "Why work with Terra Connect?"
+    },
+    {
+      "id": "2026-12-12-contacts-f0059",
+      "field": "contacts.f0059",
+      "from": [
+        "As London's premier AI agency, we combine cutting-edge\n                                technology with practical business solutions. Our team understands the unique challenges\n                                facing UK businesses and delivers solutions that drive real results."
+      ],
+      "to": "We're a small London studio that builds websites, apps, back-end systems and AI tools for UK businesses. You talk directly to the people writing the code, so nothing gets lost between a salesperson and a developer."
+    },
+    {
+      "id": "2026-12-12-contacts-f0060",
+      "field": "contacts.f0060",
+      "from": [
+        "From AI-powered chatbots that enhance customer service to\n                                sophisticated web applications that streamline operations, we're committed to helping\n                                your business thrive in the digital age."
+      ],
+      "to": "We would rather tell you what not to build than sell you something you don't need. If a simple website or an off-the-shelf tool will do the job, we'll say so."
+    },
+    {
+      "id": "2026-12-12-contacts-f0061",
+      "field": "contacts.f0061",
+      "from": [
+        "<strong>Ready to start your AI journey? Get in touch today for a free\n                                    consultation.</strong>"
+      ],
+      "to": "<strong>Not sure where to start? Send a message or book a free call.</strong>"
+    },
+    {
+      "id": "2026-12-12-contacts-f0063",
+      "field": "contacts.f0063",
+      "from": [
+        "Call Now"
+      ],
+      "to": "Call us"
+    },
+    {
+      "id": "2026-12-12-contacts-f0065",
+      "field": "contacts.f0065",
+      "from": [
+        "Email Us"
+      ],
+      "to": "Email us"
     }
   ]
 }
