@@ -206,7 +206,7 @@
                     <article class="portfolio-card">
                         <div class="pf-card__cover" aria-hidden="true">
                             <span class="pf-card__no">06</span>
-                            <span class="pf-card__type">Event website</span>
+                            <span class="pf-card__type">Event landing page</span>
                             <span class="pf-card__hint">Hover to preview</span>
                         </div>
                         <img src="/images/img-png/laptop.png" alt="<?= tc_cms_attribute('portfolio.f0056') ?>" loading="lazy" <?= tc_cms_bindings(['alt' => 'portfolio.f0056']) ?>/>
