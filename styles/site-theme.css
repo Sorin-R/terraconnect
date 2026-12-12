@@ -429,8 +429,7 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
 }
 /* Sections that glow blue in dark mode get a soft violet-navy shadow in light mode. */
 :root[data-theme="light"] .web-section.home3d-tech,
-:root[data-theme="light"] #catalog.home3d-catalog,
-:root[data-theme="light"] .home3d-services {
+:root[data-theme="light"] #catalog.home3d-catalog {
     box-shadow: var(--tc-light-depth) !important;
     position: relative;
 }
@@ -507,15 +506,8 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
     display: inline;
 }
 
-/* Services: coloured morning light pooling behind the cards. */
-:root[data-theme="light"] .services-home-background {
-    background:
-        radial-gradient(ellipse 45% 35% at 8% 12%, #ffd9b8b3, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 92% 30%, #cfd8ffcc, transparent 70%),
-        radial-gradient(ellipse 45% 35% at 20% 78%, #f7c6d999, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 85% 92%, #b9a8f080, transparent 70%),
-        #fbf9ffd9;
-}
+/* Services: no backdrop behind the cards (Sorin, 12 Dec); cards float on the page photo. */
+:root[data-theme="light"] .services-home-background { background: none; }
 :root[data-theme="light"] .home3d-services .service-block {
     box-shadow: 0 2px 0 #fff inset, 0 22px 50px -18px rgba(36, 26, 92, .32), 0 0 0 1px #ebe6f6;
 }

@@ -968,6 +968,44 @@
         return()=>ctx.destroy();
     }
 
+    function tilt(el, on, cleanups, maxAngle = 12, lift = 22, base = 'rotateZ(45deg)', steadyControls = false, hitTarget = el) {
+        let pending = 0, x = 0, y = 0;
+        const cancelMotion = () => el.getAnimations().forEach(animation => {
+            if (animation.effect.getKeyframes().some(frame => 'transform' in frame)) animation.cancel();
+        });
+        const set = (rx, ry, z) => {
+            el.style.transform = 'translateZ(' + z + 'px) rotateX(' +
+                rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) ' + base;
+        };
+        const reset = () => {
+            cancelAnimationFrame(pending);
+            pending = 0;
+            set(0, 0, hitTarget.contains(document.activeElement) ? lift : 0);
+        };
+        on(hitTarget, 'pointermove', e => {
+            if (!pointer.matches || e.pointerType === 'touch') return;
+            if (steadyControls && e.target.closest('a,button,summary')) {
+                cancelMotion();
+                reset();
+                return;
+            }
+            const r = hitTarget.getBoundingClientRect();
+            x = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+            y = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+            if (pending) return;
+            pending = requestAnimationFrame(() => {
+                pending = 0;
+                cancelMotion();
+                set(-y * maxAngle, x * maxAngle, lift);
+            });
+        });
+        on(hitTarget, 'pointerleave', reset);
+        on(hitTarget, 'focusin', () => { cancelMotion(); set(0, 0, lift); });
+        on(hitTarget, 'focusout', reset);
+        cleanups.push(() => cancelAnimationFrame(pending));
+        if (hitTarget.contains(document.activeElement)) set(0, 0, lift);
+    }
+
     // Start decorative motion independently when each rendered section is nearby.
     function scheduleRestUI() {
         let closed = false;
@@ -1128,7 +1166,7 @@
         const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
         const states = cards.map((card, index) => {
             card.style.setProperty('--service-orbit-delay', (-index * 0.8) + 's');
-            return { card, art: card.querySelector('.home3d-service-art'), x: 0, y: 0 };
+            return { card, art: card.querySelector('.home3d-service-art'), x: 0, y: 0, side: index % 2 ? -1 : 1 };
         });
         function paint() {
             frame = 0;
@@ -1139,11 +1177,17 @@
                 const top = origin + state.card.offsetTop;
                 const cardHeight = state.card.offsetHeight;
                 const visible = !document.hidden && top < height && top + cardHeight > 0;
+                const approach = clamp((height * 0.88 - top) / (height * 0.58), 0, 1);
+                const entry = 1 - approach * approach * (3 - 2 * approach);
                 const travel = clamp(((height * 0.48 - top) / Math.max(cardHeight, height * 0.55)), -1, 1);
-                return { state, visible, travel };
+                return { state, visible, entry, travel };
             });
-            for (const { state, visible, travel } of measured) {
+            for (const { state, visible, entry, travel } of measured) {
                 state.card.classList.toggle('home3d-service-in-view', visible);
+                state.card.style.setProperty('--service-card-x', (entry * 14).toFixed(2) + 'deg');
+                state.card.style.setProperty('--service-card-y', (entry * state.side * 22).toFixed(2) + 'deg');
+                state.card.style.setProperty('--service-card-z', (-entry * 100).toFixed(2) + 'px');
+                state.card.style.setProperty('--service-card-rise', (entry * 38).toFixed(2) + 'px');
                 state.art.style.setProperty('--service-view-yaw', (travel * 14 + state.x * 15).toFixed(2) + 'deg');
                 state.art.style.setProperty('--service-view-pitch', (travel * 5 - state.y * 8).toFixed(2) + 'deg');
             }
@@ -1187,11 +1231,21 @@
 
     function enhanceTestimonials(grid) {
         const ctx = restContext();
+        const cards = [...grid.querySelectorAll('.testimonial-card')];
         const visible = new IntersectionObserver(entries => {
             grid.classList.toggle('home3d-ratings-visible', entries[0].isIntersecting);
         });
         visible.observe(grid);
         ctx.cleanups.push(() => { visible.disconnect(); grid.classList.remove('home3d-ratings-visible'); });
+        if (!phone.matches) {
+            const middle = Math.floor(cards.length / 2);
+            cards.forEach((card, i) => {
+                const side = Math.sign(i - middle);
+                const base = side ? 'translate3d(' + (side * 2) + 'px,12px,-22px) rotateY(' + (-side * 8) + 'deg) rotateZ(' + (side * 1.5) + 'deg)' : 'translateZ(34px)';
+                tilt(card, ctx.on, ctx.cleanups, 6, 14, base);
+            });
+            ctx.cleanups.push(() => { if (!phone.matches) cards.forEach(card => card.style.removeProperty('transform')); });
+        }
         return () => ctx.destroy();
     }
 
