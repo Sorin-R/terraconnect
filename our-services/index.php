@@ -38,13 +38,13 @@
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-2" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-4" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-2" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-2" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-4" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-4" media="(max-width: 1024px)" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
-    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-contact-2" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261212-contact-4" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -318,7 +318,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-contact-2" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-contact-4" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261207-services-redesign-1" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261207-services-redesign-1" defer></script>
 </body>

@@ -523,3 +523,17 @@
         font-size: clamp(13px, calc(var(--ct-base) * 0.036), 16px) !important;
     }
 }
+
+/* Scroll zoom: the hero shrinks as the page scrolls, like the homepage hero.
+   --ct-zoom is set by the small script at the bottom of contacts/index.php. */
+.hero {
+    transform: scale(var(--ct-zoom, 1));
+    transform-origin: 50% 35%;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        transform: none;
+    }
+}
