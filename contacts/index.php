@@ -48,7 +48,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261212-portfolio-1" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261212-contact-1" as="style" />
 
     <!-- Fonts / Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -56,10 +56,10 @@ media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-portfolio-1" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-portfolio-1" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261212-contact-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-contact-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/contacts.min.css?v=20261212-portfolio-1" />
+    <link rel="stylesheet" href="/styles/pages/contacts.min.css?v=20261212-contact-1" />
 
     <!-- Structured Data for Contact Page -->
     <script type="application/ld+json">
@@ -67,11 +67,11 @@ media="print" onload="this.media='all'" />
             "@context": "https://schema.org",
             "@type": "ContactPage",
             "name": "Contact Terra Connect",
-            "description": "Get in touch with Terra Connect, London's premier AI agency for web development, AI chatbots, and app development services.",
+            "description": "Get in touch with Terra Connect, a London studio building websites, apps, back-end systems and AI tools for UK businesses.",
             "url": "https://terraconnect.co.uk/contacts/",
             "publisher": {
                 "@type": "Organization",
-                "name": " Terra Connect Ltd",
+                "name": "Terra Connect Ltd",
                 "logo": {
                     "@type": "ImageObject",
                     "url": "https://terraconnect.co.uk/images/img-png/logo/logo.png",
@@ -79,6 +79,62 @@ media="print" onload="this.media='all'" />
                     "height": 60
                 }
             }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Is the first call really free?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes. The first call is 20 minutes on Zoom, Monday to Friday, and costs nothing. Pick a time with the Book a free call button at the top of this page."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Do you only work with businesses in London?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. We are based in London and work with businesses across the UK, by video call or in person in London."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "I only have an idea. Is it too early to get in touch?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. Plenty of projects start as a few sentences. We will help you work out what to build first and what can wait."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How much does a project cost?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "It depends on what you need. A small website costs far less than a custom app with accounts and payments. Our guide to app costs in the UK gives realistic price ranges."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Do you offer IT support or help desk services?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. We build websites, apps, back-end systems and AI tools. We do not provide office IT support such as device repairs or Microsoft 365 admin."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I call on a Saturday?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only."
+                    }
+                }
+            ]
         }
     </script>
 
@@ -185,10 +241,35 @@ media="print" onload="this.media='all'" />
                     </div>
                 </section>
 
+                <!-- What happens next -->
+                <section class="contact-section" aria-labelledby="next-steps-title">
+                    <div class="form-section">
+                        <h2 id="next-steps-title" class="section-title"<?= tc_cms_attrs('contacts.f0066', 'v1') ?>><?= tc_cms_content('contacts.f0066', 'v1') ?></h2>
+                        <p class="contact-lead"<?= tc_cms_attrs('contacts.f0067', 'v1') ?>><?= tc_cms_content('contacts.f0067', 'v1') ?></p>
+                        <ol class="contact-steps">
+                            <li class="contact-card">
+                                <span class="contact-step-no" aria-hidden="true">01</span>
+                                <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0068', 'v1') ?>><?= tc_cms_content('contacts.f0068', 'v1') ?></h3>
+                                <p class="contact-details"<?= tc_cms_attrs('contacts.f0069', 'v1') ?>><?= tc_cms_content('contacts.f0069', 'v1') ?></p>
+                            </li>
+                            <li class="contact-card">
+                                <span class="contact-step-no" aria-hidden="true">02</span>
+                                <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0070', 'v1') ?>><?= tc_cms_content('contacts.f0070', 'v1') ?></h3>
+                                <p class="contact-details"<?= tc_cms_attrs('contacts.f0071', 'v1') ?>><?= tc_cms_content('contacts.f0071', 'v1') ?></p>
+                            </li>
+                            <li class="contact-card">
+                                <span class="contact-step-no" aria-hidden="true">03</span>
+                                <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0072', 'v1') ?>><?= tc_cms_content('contacts.f0072', 'v1') ?></h3>
+                                <p class="contact-details"<?= tc_cms_attrs('contacts.f0073', 'v1') ?>><?= tc_cms_content('contacts.f0073', 'v1') ?></p>
+                            </li>
+                        </ol>
+                    </div>
+                </section>
                 <!-- Contact Form -->
                 <section id="form" class="contact-section">
                     <div class="form-section">
                         <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('contacts.f0029', 'v1') ?>><?= tc_cms_content('contacts.f0029', 'v1') ?></h2>
+                        <p class="contact-lead"<?= tc_cms_attrs('contacts.f0074', 'v1') ?>><?= tc_cms_content('contacts.f0074', 'v1') ?></p>
                         <form id="contact-form" class="contact-form" action="#" method="POST"
                             aria-labelledby="contact-form-title" data-emailjs-service="service_pkq52m8"
                             data-emailjs-template="template_dlwb3sa" data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
@@ -271,7 +352,7 @@ media="print" onload="this.media='all'" />
                             <div class="form-group">
                                 <label for="message"<?= tc_cms_attrs('contacts.f0056', 'v1') ?>><?= tc_cms_content('contacts.f0056', 'v1') ?></label>
                                 <textarea id="message" name="message" required aria-required="true"
-                                    placeholder="Please describe your project requirements, goals, and any specific features you need..."></textarea>
+                                    placeholder="What do you want to build, who is it for, and when do you need it?"></textarea>
                             </div>
 
                             <div class="form-submit">
@@ -282,6 +363,38 @@ media="print" onload="this.media='all'" />
                     </div>
                 </section>
 
+                <!-- Contact FAQ -->
+                <section class="contact-section" aria-labelledby="contact-faq-title">
+                    <div class="form-section">
+                        <h2 id="contact-faq-title" class="section-title"<?= tc_cms_attrs('contacts.f0075', 'v1') ?>><?= tc_cms_content('contacts.f0075', 'v1') ?></h2>
+                        <div class="contact-faq">
+                            <details>
+                                <summary<?= tc_cms_attrs('contacts.f0076', 'v1') ?>><?= tc_cms_content('contacts.f0076', 'v1') ?></summary>
+                                <p<?= tc_cms_attrs('contacts.f0077', 'v1') ?>><?= tc_cms_content('contacts.f0077', 'v1') ?></p>
+                            </details>
+                            <details>
+                                <summary<?= tc_cms_attrs('contacts.f0078', 'v1') ?>><?= tc_cms_content('contacts.f0078', 'v1') ?></summary>
+                                <p<?= tc_cms_attrs('contacts.f0079', 'v1') ?>><?= tc_cms_content('contacts.f0079', 'v1') ?></p>
+                            </details>
+                            <details>
+                                <summary<?= tc_cms_attrs('contacts.f0080', 'v1') ?>><?= tc_cms_content('contacts.f0080', 'v1') ?></summary>
+                                <p<?= tc_cms_attrs('contacts.f0081', 'v1') ?>><?= tc_cms_content('contacts.f0081', 'v1') ?></p>
+                            </details>
+                            <details>
+                                <summary<?= tc_cms_attrs('contacts.f0082', 'v1') ?>><?= tc_cms_content('contacts.f0082', 'v1') ?></summary>
+                                <p<?= tc_cms_attrs('contacts.f0083', 'v1') ?>><?= tc_cms_content('contacts.f0083', 'v1') ?></p>
+                            </details>
+                            <details>
+                                <summary<?= tc_cms_attrs('contacts.f0084', 'v1') ?>><?= tc_cms_content('contacts.f0084', 'v1') ?></summary>
+                                <p<?= tc_cms_attrs('contacts.f0085', 'v1') ?>><?= tc_cms_content('contacts.f0085', 'v1') ?></p>
+                            </details>
+                            <details>
+                                <summary<?= tc_cms_attrs('contacts.f0086', 'v1') ?>><?= tc_cms_content('contacts.f0086', 'v1') ?></summary>
+                                <p<?= tc_cms_attrs('contacts.f0087', 'v1') ?>><?= tc_cms_content('contacts.f0087', 'v1') ?></p>
+                            </details>
+                        </div>
+                    </div>
+                </section>
                 <!-- Google Maps -->
                 <section class="contact-section">
                     <div class="map-section">
@@ -323,7 +436,7 @@ media="print" onload="this.media='all'" />
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261212-portfolio-1" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261212-contact-1" defer></script>
 
 </body>
 

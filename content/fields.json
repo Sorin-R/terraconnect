@@ -75482,6 +75482,270 @@
       "variants": {
         "v1": "Discuss your project "
       }
+    },
+    "contacts.f0066": {
+      "scope": "contacts",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "What happens after you get in touch",
+      "label": "H2: What happens after you get in touch",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "What happens after you get in touch"
+      }
+    },
+    "contacts.f0067": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No sales team and no auto-replies pretending to be people. Here is what to expect.",
+      "label": "P: No sales team and no auto-replies pretending to be people. Here is what to expec",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No sales team and no auto-replies pretending to be people. Here is what to expect."
+      }
+    },
+    "contacts.f0068": {
+      "scope": "contacts",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "A person reads it",
+      "label": "H3: A person reads it",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "A person reads it"
+      }
+    },
+    "contacts.f0069": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Your message lands in our inbox, not a ticket queue. The person who reads it is someone who builds the work.",
+      "label": "P: Your message lands in our inbox, not a ticket queue. The person who reads it is ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Your message lands in our inbox, not a ticket queue. The person who reads it is someone who builds the work."
+      }
+    },
+    "contacts.f0070": {
+      "scope": "contacts",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "We reply or book a call",
+      "label": "H3: We reply or book a call",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "We reply or book a call"
+      }
+    },
+    "contacts.f0071": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "If the brief is clear, we suggest a free 20-minute video call. If something is missing, we ask a few short questions first.",
+      "label": "P: If the brief is clear, we suggest a free 20-minute video call. If something is m",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "If the brief is clear, we suggest a free 20-minute video call. If something is missing, we ask a few short questions first."
+      }
+    },
+    "contacts.f0072": {
+      "scope": "contacts",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "You get a plan in writing",
+      "label": "H3: You get a plan in writing",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "You get a plan in writing"
+      }
+    },
+    "contacts.f0073": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "After the call you get the scope, a rough timeline and a price range in writing. There is no obligation to go ahead.",
+      "label": "P: After the call you get the scope, a rough timeline and a price range in writing.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "After the call you get the scope, a rough timeline and a price range in writing. There is no obligation to go ahead."
+      }
+    },
+    "contacts.f0074": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Tell us what you want to do, who it is for and when you need it. A rough idea is fine. We will help you shape the rest.",
+      "label": "P: Tell us what you want to do, who it is for and when you need it. A rough idea is",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Tell us what you want to do, who it is for and when you need it. A rough idea is fine. We will help you shape the rest."
+      }
+    },
+    "contacts.f0075": {
+      "scope": "contacts",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Before you get in touch",
+      "label": "H2: Before you get in touch",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Before you get in touch"
+      }
+    },
+    "contacts.f0076": {
+      "scope": "contacts",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Is the first call really free?",
+      "label": "SUMMARY: Is the first call really free?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Is the first call really free?"
+      }
+    },
+    "contacts.f0077": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. The first call is 20 minutes on Zoom, Monday to Friday, and costs nothing. Pick a time with the Book a free call button at the top of this page.",
+      "label": "P: Yes. The first call is 20 minutes on Zoom, Monday to Friday, and costs nothing. ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. The first call is 20 minutes on Zoom, Monday to Friday, and costs nothing. Pick a time with the Book a free call button at the top of this page."
+      }
+    },
+    "contacts.f0078": {
+      "scope": "contacts",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Do you only work with businesses in London?",
+      "label": "SUMMARY: Do you only work with businesses in London?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Do you only work with businesses in London?"
+      }
+    },
+    "contacts.f0079": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No. We are based in London and work with businesses across the UK, by video call or in person in London.",
+      "label": "P: No. We are based in London and work with businesses across the UK, by video call",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No. We are based in London and work with businesses across the UK, by video call or in person in London."
+      }
+    },
+    "contacts.f0080": {
+      "scope": "contacts",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "I only have an idea. Is it too early to get in touch?",
+      "label": "SUMMARY: I only have an idea. Is it too early to get in touch?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "I only have an idea. Is it too early to get in touch?"
+      }
+    },
+    "contacts.f0081": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No. Plenty of projects start as a few sentences. We will help you work out what to build first and what can wait.",
+      "label": "P: No. Plenty of projects start as a few sentences. We will help you work out what ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No. Plenty of projects start as a few sentences. We will help you work out what to build first and what can wait."
+      }
+    },
+    "contacts.f0082": {
+      "scope": "contacts",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "How much does a project cost?",
+      "label": "SUMMARY: How much does a project cost?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How much does a project cost?"
+      }
+    },
+    "contacts.f0083": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It depends on what you need. A small website costs far less than a custom app with accounts and payments. Our <a href=\"/blog/how-much-does-an-app-cost-uk/\">guide to app costs in the UK</a> gives realistic price ranges.",
+      "label": "P: It depends on what you need. A small website costs far less than a custom app wi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It depends on what you need. A small website costs far less than a custom app with accounts and payments. Our <a href=\"/blog/how-much-does-an-app-cost-uk/\">guide to app costs in the UK</a> gives realistic price ranges."
+      }
+    },
+    "contacts.f0084": {
+      "scope": "contacts",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Do you offer IT support or help desk services?",
+      "label": "SUMMARY: Do you offer IT support or help desk services?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Do you offer IT support or help desk services?"
+      }
+    },
+    "contacts.f0085": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No. We build websites, apps, back-end systems and AI tools. We do not provide office IT support such as device repairs or Microsoft 365 admin.",
+      "label": "P: No. We build websites, apps, back-end systems and AI tools. We do not provide of",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No. We build websites, apps, back-end systems and AI tools. We do not provide office IT support such as device repairs or Microsoft 365 admin."
+      }
+    },
+    "contacts.f0086": {
+      "scope": "contacts",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Can I call on a Saturday?",
+      "label": "SUMMARY: Can I call on a Saturday?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Can I call on a Saturday?"
+      }
+    },
+    "contacts.f0087": {
+      "scope": "contacts",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only.",
+      "label": "P: Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and mee",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only."
+      }
     }
   }
 }
