@@ -379,21 +379,22 @@
                     }
                     vec2 samplePoint=p+stir;
                     float flow=fbm(samplePoint*5.+vec2(-t,t*.7));
-                    float curl=fbm(samplePoint*10.+vec2(flow*3.,-t*1.8));
                     vec2 direction=vec2(cos(a),sin(a));
+                    float curl=fbm(samplePoint*10.+vec2(flow*5.,-t*1.8)+direction*1.6);
                     float radius=ringRadius;
                     float d=abs(r-radius);
                     float rim=exp(-d*760.)*(.65+.35*noise(direction*14.+vec2(-t*5.,t)));
                     float halo=exp(-d*60.);
                     float cloud=pow(max(0.,curl*1.6-.3),2.)*exp(-pow((r-(radius-.027))/.14,2.));
                     float wisps=pow(max(0.,flow-curl*.65),2.)*exp(-d*8.);
-                    // Reuse the existing flowing noise to fill the quieter
-                    // right-hand arc, without another noise-sampling pass.
-                    float rightSide=smoothstep(.02,.22,p.x);
-                    float rightBank=(.12+.75*pow(max(0.,flow*1.6-curl*.35-.2),2.))
-                        *exp(-pow((r-radius)/.14,2.));
-                    cloud+=rightSide*rightBank;
-                    wisps*=1.+rightSide*.35;
+                    // Even smoke bank all the way round, broken into drifting
+                    // clumps so it looks chaotic rather than uniform.
+                    float clump=noise(direction*3.+vec2(t*.6,-t*.4))*.9
+                        +noise(direction*7.-vec2(t*.9,t*.3))*.6;
+                    float bank=(.08+.8*pow(max(0.,flow*1.6-curl*.35-.2),2.))
+                        *exp(-pow((r-radius)/.15,2.));
+                    cloud+=bank*(.35+clump*.85);
+                    wisps*=1.+clump*.45;
                     float pointerFog=0.;
                     if(wake>.001)pointerFog=wake*(.3+fbm(samplePoint*15.+vec2(t,-t)));
                     float edge=1.-smoothstep(radius+.053,radius+.283,r);
