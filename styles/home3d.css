@@ -972,8 +972,8 @@ html.home3d-atmosphere #site-header a { text-shadow: 0 2px 8px rgba(25, 15, 65, 
     overflow: visible; pointer-events: none; z-index: -1;
     opacity: 0; animation: home3d-ring-reveal 1.8s ease-out .6s forwards;
 }
-.home3d-puff-core { stop-color: var(--tc-ring-smoke, #a3a5f7); stop-opacity: 1; }
-.home3d-puff-mid { stop-color: var(--tc-ring-smoke, #8789ee); stop-opacity: .7; }
+.home3d-puff-core { stop-color: var(--tc-ring-smoke, #a3a5f7); stop-opacity: .55; }
+.home3d-puff-mid { stop-color: var(--tc-ring-smoke, #8789ee); stop-opacity: .35; }
 .home3d-puff-edge { stop-color: var(--tc-ring-smoke, #7678ed); stop-opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .home3d-hero-ring-smoke { display: none; } }
 .home3d-hero .hero-text { position: static; padding: 0; margin: 0; gap: var(--hero-group-gap, 24px); width: 100%; }

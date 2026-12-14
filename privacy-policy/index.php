@@ -42,10 +42,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-ring-smoke" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-ring-smoke" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/privacy-policy.min.css?v=20261214-ring-smoke" />
+    <link rel="stylesheet" href="/styles/pages/privacy-policy.min.css?v=20261214-less-smog" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -324,7 +324,7 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261214-ring-smoke" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
 </body>
 
 </html>
