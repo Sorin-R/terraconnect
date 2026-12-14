@@ -46,16 +46,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261214-smog-even" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261214-ring-smoke" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-smog-even" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-smog-even" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-ring-smoke" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-ring-smoke" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/about-us.min.css?v=20261214-smog-even" />
+    <link rel="stylesheet" href="/styles/pages/about-us.min.css?v=20261214-ring-smoke" />
 
     <!-- Structured Data - FIXED (Removed extra bracket) -->
     <script type="application/ld+json">
@@ -351,7 +351,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261214-smog-even" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261214-ring-smoke" defer></script>
     <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-fix-1" defer></script>
 
 </body>

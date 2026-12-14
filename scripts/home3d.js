@@ -447,6 +447,7 @@
         // Keep the rim independent of the slower smoke shader on every screen.
         // Its actual SVG radius changes, so it always remains a true circle.
         let ringSvg = null, ringCircle = null, ringBand = null, ringOrigin = null, bandMorph = null;
+        let puffSvg = null, puffOrigin = null, puffScale = null;
         {
             const ns = 'http://www.w3.org/2000/svg';
             ringSvg = document.createElementNS(ns, 'svg');
@@ -470,7 +471,41 @@
             ringCircle = document.createElementNS(ns, 'circle');
             ringSvg.append(ringOrigin, ringCircle);
             presentation.prepend(ringSvg);
+            // Smoke puffs drifting around the ring, drawn in front of it, so
+            // the ring dips in and out of the smog. Unit radius 100, scaled.
+            puffSvg = document.createElementNS(ns, 'svg');
+            puffSvg.classList.add('home3d-hero-ring-smoke');
+            puffSvg.setAttribute('aria-hidden', 'true');
+            puffSvg.setAttribute('focusable', 'false');
+            let puffs = '<defs><radialGradient id="home3d-puff"><stop offset="0" class="home3d-puff-core"/>' +
+                '<stop offset=".45" class="home3d-puff-mid"/><stop offset="1" class="home3d-puff-edge"/></radialGradient></defs>';
+            puffs += '<g class="home3d-puff-origin"><g class="home3d-puff-scale">';
+            const puffSeeds = [[0, 61, 1, 11], [52, 83, -1, 14], [118, 70, 1, 9], [170, 97, -1, 16],
+                [221, 66, 1, 12], [268, 88, -1, 10], [318, 74, 1, 15]];
+            puffSeeds.forEach(([start, dur, dir, fade], i) => {
+                const end = start + dir * 360, d = (i * 2.3).toFixed(1);
+                puffs += '<g transform="rotate(' + start + ')"><animateTransform attributeName="transform" type="rotate" from="' +
+                    start + '" to="' + end + '" dur="' + dur + 's" repeatCount="indefinite"/>' +
+                    '<g opacity="0"><animate attributeName="opacity" values="0;.95;.35;.85;0" dur="' + fade +
+                    's" begin="-' + d + 's" repeatCount="indefinite"/>' +
+                    '<ellipse cx="100" cy="0" rx="' + (24 + i % 3 * 5) + '" ry="' + (12 + i % 2 * 4) + '" fill="url(#home3d-puff)"/>' +
+                    '<ellipse cx="' + (90 + i % 3 * 3) + '" cy="' + (i % 2 ? 6 : -6) + '" rx="16" ry="10" fill="url(#home3d-puff)"/>' +
+                    '<ellipse cx="' + (110 - i % 2 * 4) + '" cy="' + (i % 2 ? -5 : 5) + '" rx="14" ry="10" fill="url(#home3d-puff)"/>' +
+                    '</g></g>';
+            });
+            puffSvg.innerHTML = puffs + '</g></g>';
+            puffOrigin = puffSvg.querySelector('.home3d-puff-origin');
+            puffScale = puffSvg.querySelector('.home3d-puff-scale');
+            ringSvg.after(puffSvg);
         }
+        const syncPuffs = (cx, cy, radius) => {
+            if (!puffSvg) return;
+            if (cx != null) {
+                puffSvg.setAttribute('viewBox', ringSvg.getAttribute('viewBox'));
+                puffOrigin.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+            }
+            if (radius != null) puffScale.setAttribute('transform', 'scale(' + (radius / 100).toFixed(4) + ')');
+        };
         const paintFireBand = radius => {
             // Stationary profiles trade thickness on both opposing axes.
             // Matching cubic commands morph evenly, without rotating the ring.
@@ -534,6 +569,7 @@
             if (ringCircle && !phone.matches) {
                 ringCircle.setAttribute('r', (diameter / 2).toFixed(3));
                 paintFireBand(diameter / 2);
+                syncPuffs(null, null, diameter / 2);
             }
             if (!phone.matches) {
                 hero.style.setProperty('--hero-title-size', titleSize.toFixed(2) + 'px');
@@ -578,6 +614,7 @@
                 ringCircle.setAttribute('cx', cssWidth / 2);
                 ringCircle.setAttribute('cy', ringCenter);
                 ringOrigin.setAttribute('transform', 'translate(' + cssWidth / 2 + ' ' + ringCenter + ')');
+                syncPuffs(cssWidth / 2, ringCenter, null);
             }
             bodySize = phone.matches ? Math.min(16, Math.max(1, availableHeight - 32) * .04) :
                 Math.min(18, Math.max(1, availableHeight - 32) * 18 / 778.12);
@@ -588,6 +625,7 @@
                 ringCircle.setAttribute('r', initialDiameter / 2);
                 ringCircle.setAttribute('cy', baseRingCenter);
                 ringOrigin.setAttribute('transform', 'translate(' + cssWidth / 2 + ' ' + baseRingCenter + ')');
+                syncPuffs(cssWidth / 2, baseRingCenter, initialDiameter / 2);
                 hero.style.setProperty('--hero-ring-center', baseRingCenter + 'px');
                 hero.style.setProperty('--hero-title-size', (initialDiameter * titleFactor).toFixed(2) + 'px');
                 hero.style.setProperty('--hero-title-width', (initialDiameter * .8).toFixed(2) + 'px');
@@ -674,6 +712,7 @@
         ctx.cleanups.push(() => {
             cancelAnimationFrame(frame); observer.disconnect(); size.disconnect(); canvas.remove();
             if (ringSvg) ringSvg.remove();
+            if (puffSvg) puffSvg.remove();
             renderer.destroy();
         });
         measure();
