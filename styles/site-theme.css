@@ -453,6 +453,7 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
 }
 /* Hero smoke in light mode: pale rose-white mist. */
 :root[data-theme="light"] .home3d-hero-smog { filter: hue-rotate(95deg) saturate(.22) brightness(1.9) opacity(.9); }
+:root[data-theme="light"] { --tc-ring-smoke: #f1dde5; }
 
 /* ======================================================================
    Light mode "London at daybreak" (12 Dec)
