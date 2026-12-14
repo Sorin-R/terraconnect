@@ -36,13 +36,13 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261214-ring-smoke" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261214-less-smog" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-ring-smoke" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-ring-smoke" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261214-ring-smoke" />
+    <link rel="stylesheet" href="/styles/pages/portfolio.min.css?v=20261214-less-smog" />
 
     <script type="application/ld+json">
         {
@@ -244,7 +244,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261214-ring-smoke"></script>
+    <script src="/scripts/scripts.min.js?v=20261214-less-smog"></script>
 </body>
 
 </html>

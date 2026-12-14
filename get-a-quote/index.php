@@ -46,16 +46,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261214-ring-smoke" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261214-less-smog" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-ring-smoke" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-ring-smoke" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261214-ring-smoke" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261214-less-smog" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -223,7 +223,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261214-ring-smoke" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
 
 </body>
 

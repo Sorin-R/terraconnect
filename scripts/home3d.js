@@ -404,7 +404,7 @@
                         *(1.-smoothstep(radius*.62,radius*.84,abs(p.y)));
                     copyZone*=1.-smoothstep(radius*.87,radius*.98,r);
                     float readingArea=mix(1.,.12,copyZone);
-                    vec3 light=(vec3(.463,.471,.929)*(cloud*1.9+wisps*.95)
+                    vec3 light=(vec3(.463,.471,.929)*(cloud*.95+wisps*.48)
                         *readingArea
                         +(vec3(.945,.529,.004)*halo*.35+vec3(.969,.722,.004)*rim*1.1)*ringRim)*edge
                         +mix(vec3(.463,.471,.929),vec3(.945,.529,.004),clamp(wake*.3,0.,.3))*pointerFog*3.*max(.3,readingArea);
