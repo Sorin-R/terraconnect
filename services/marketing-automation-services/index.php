@@ -33,12 +33,12 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261212-mobile-logo" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261214-smog-even" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261212-mobile-logo" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261212-mobile-logo" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261214-smog-even" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-smog-even" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/services-marketing-automation-services.min.css?v=20261212-mobile-logo" />
+    <link rel="stylesheet" href="/styles/pages/services-marketing-automation-services.min.css?v=20261214-smog-even" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -184,7 +184,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261212-mobile-logo"></script>
+    <script src="/scripts/scripts.min.js?v=20261214-smog-even"></script>
 </body>
 
 </html>
