@@ -1720,6 +1720,14 @@
         "Email Us"
       ],
       "to": "Email us"
+    },
+    {
+      "id": "2026-12-15-privacy-chat-quote",
+      "field": "privacy-policy.f0061",
+      "from": [
+        "To respond to your enquiries and provide quotations"
+      ],
+      "to": "To respond to your enquiries and provide quotations, including quote requests that you ask our website chat assistant to send to our team by email"
     }
   ]
 }
