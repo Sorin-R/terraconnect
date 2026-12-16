@@ -67267,12 +67267,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "What are you still doing by hand?",
-      "label": "A: What are you still doing by hand?",
+      "seed": "How long does it take to put a brief together?",
+      "label": "A: How long does it take to put a brief together?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "What are you still doing by hand?"
+        "v1": "How long does it take to put a brief together?"
       }
     },
     "services.custom-ai-integration.f0026": {
@@ -67291,12 +67291,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Connecting the software you already use",
-      "label": "A: Connecting the software you already use",
+      "seed": "Which applications can you connect?",
+      "label": "A: Which applications can you connect?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Connecting the software you already use"
+        "v1": "Which applications can you connect?"
       }
     },
     "services.custom-ai-integration.f0028": {
@@ -67315,12 +67315,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "How we’d use Claude and Codex",
-      "label": "A: How we’d use Claude and Codex",
+      "seed": "Where Claude and Codex fit in",
+      "label": "A: Where Claude and Codex fit in",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "How we’d use Claude and Codex"
+        "v1": "Where Claude and Codex fit in"
       }
     },
     "services.custom-ai-integration.f0030": {
@@ -67339,12 +67339,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Which website did the customer mean?",
-      "label": "A: Which website did the customer mean?",
+      "seed": "One customer, two websites",
+      "label": "A: One customer, two websites",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Which website did the customer mean?"
+        "v1": "One customer, two websites"
       }
     },
     "services.custom-ai-integration.f0032": {
@@ -67363,12 +67363,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Trying it out with your team",
-      "label": "A: Trying it out with your team",
+      "seed": "Testing the integration on previous jobs",
+      "label": "A: Testing the integration on previous jobs",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Trying it out with your team"
+        "v1": "Testing the integration on previous jobs"
       }
     },
     "services.custom-ai-integration.f0034": {
@@ -67387,12 +67387,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Access and running costs",
-      "label": "A: Access and running costs",
+      "seed": "What you pay for and who has access",
+      "label": "A: What you pay for and who has access",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Access and running costs"
+        "v1": "What you pay for and who has access"
       }
     },
     "services.custom-ai-integration.f0036": {
@@ -67411,12 +67411,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "What to bring to the first call",
-      "label": "A: What to bring to the first call",
+      "seed": "Which job should we look at first?",
+      "label": "A: Which job should we look at first?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "What to bring to the first call"
+        "v1": "Which job should we look at first?"
       }
     },
     "services.custom-ai-integration.f0038": {
@@ -67435,492 +67435,492 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Questions about AI integration",
-      "label": "A: Questions about AI integration",
+      "seed": "Frequently asked questions",
+      "label": "A: Frequently asked questions",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Questions about AI integration"
+        "v1": "Frequently asked questions"
       }
     },
     "services.custom-ai-integration.f0040": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "What are you still doing by hand?",
-      "label": "H2: What are you still doing by hand?",
+      "seed": "How long does it take to put a brief together?",
+      "label": "H2: How long does it take to put a brief together?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "What are you still doing by hand?"
+        "v1": "How long does it take to put a brief together?"
       }
     },
     "services.custom-ai-integration.f0041": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "A customer emails to ask you to make a change to their website. By the time you’ve gone through the emails, looked up the customer’s details and copied everything your developer needs into a new task, you’ve more or less written the brief yourself.",
-      "label": "P: A customer emails to ask you to make a change to their website. By the time you’",
+      "seed": "A customer emails you a list of changes they’d like you to make to their website. Then they send you a couple of photos. By the time you get round to looking at the job, they’ve sent you another email asking you to use a different photo on the home page.",
+      "label": "P: A customer emails you a list of changes they’d like you to make to their website",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "A customer emails to ask you to make a change to their website. By the time you’ve gone through the emails, looked up the customer’s details and copied everything your developer needs into a new task, you’ve more or less written the brief yourself."
+        "v1": "A customer emails you a list of changes they’d like you to make to their website. Then they send you a couple of photos. By the time you get round to looking at the job, they’ve sent you another email asking you to use a different photo on the home page."
       }
     },
     "services.custom-ai-integration.f0042": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "You might be quite happy with the way Claude writes the brief. What you’d like it to do is go through the emails for you as well.<br><br>We provide custom AI integration services for businesses in London and across the UK. We start by going through a recent job with you to work out which bits are actually taking up your time.",
-      "label": "P: You might be quite happy with the way Claude writes the brief. What you’d like i",
+      "seed": "You could ask Claude to write the brief for your developer. But if you’ve got to go through the emails yourself to work out which photo goes where, you’ve already done a good part of the job.<br><br>We build custom AI integrations for businesses in London and across the UK. We start by going through a job like this with you. In this case, we’d look at whether Claude could pick up the change of instructions and put the right photo alongside the brief for you to check.",
+      "label": "P: You could ask Claude to write the brief for your developer. But if you’ve got to",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "You might be quite happy with the way Claude writes the brief. What you’d like it to do is go through the emails for you as well.<br><br>We provide custom AI integration services for businesses in London and across the UK. We start by going through a recent job with you to work out which bits are actually taking up your time."
+        "v1": "You could ask Claude to write the brief for your developer. But if you’ve got to go through the emails yourself to work out which photo goes where, you’ve already done a good part of the job.<br><br>We build custom AI integrations for businesses in London and across the UK. We start by going through a job like this with you. In this case, we’d look at whether Claude could pick up the change of instructions and put the right photo alongside the brief for you to check."
       }
     },
     "services.custom-ai-integration.f0043": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Connecting the software you already use",
-      "label": "H2: Connecting the software you already use",
+      "seed": "Which applications can you connect?",
+      "label": "H2: Which applications can you connect?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Connecting the software you already use"
+        "v1": "Which applications can you connect?"
       }
     },
     "services.custom-ai-integration.f0044": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "If you keep your customer records in a CRM, we could connect it to your email and the software you use to allocate work. You’d open the task and find a draft brief ready to check, along with the original email and a link to the customer’s record.",
-      "label": "P: If you keep your customer records in a CRM, we could connect it to your email an",
+      "seed": "If you’ve already got a system for keeping track of your jobs, it makes sense to put the brief there as well. We could connect it to your inbox and the CRM you use to keep your customer records. You’d then be able to check the brief against the customer’s emails and see the photos they sent you, all on the same screen.",
+      "label": "P: If you’ve already got a system for keeping track of your jobs, it makes sense to",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If you keep your customer records in a CRM, we could connect it to your email and the software you use to allocate work. You’d open the task and find a draft brief ready to check, along with the original email and a link to the customer’s record."
+        "v1": "If you’ve already got a system for keeping track of your jobs, it makes sense to put the brief there as well. We could connect it to your inbox and the CRM you use to keep your customer records. You’d then be able to check the brief against the customer’s emails and see the photos they sent you, all on the same screen."
       }
     },
     "services.custom-ai-integration.f0045": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "For support enquiries, you might want a draft reply to appear alongside the customer’s question. Or you might just want to look up a procedure from within your own application without having to remember which document it’s in.",
-      "label": "P: For support enquiries, you might want a draft reply to appear alongside the cust",
+      "seed": "If you deal with support enquiries, you might want to look up a procedure and have a draft reply ready to check, all in the application you use to answer customers.",
+      "label": "P: If you deal with support enquiries, you might want to look up a procedure and ha",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "For support enquiries, you might want a draft reply to appear alongside the customer’s question. Or you might just want to look up a procedure from within your own application without having to remember which document it’s in."
+        "v1": "If you deal with support enquiries, you might want to look up a procedure and have a draft reply ready to check, all in the application you use to answer customers."
       }
     },
     "services.custom-ai-integration.f0046": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "We check what each application lets us do and what access your administrator can give us.",
-      "label": "LI: We check what each application lets us do and what access your administrator can",
+      "seed": "First we check what information each application can share and what your administrator will allow us to access.",
+      "label": "LI: First we check what information each application can share and what your adminis",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "We check what each application lets us do and what access your administrator can give us."
+        "v1": "First we check what information each application can share and what your administrator will allow us to access."
       }
     },
     "services.custom-ai-integration.f0047": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’ll check whether we can build one using the application’s API (the way it shares information with other software).",
-      "label": "LI: If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’",
+      "seed": "We’ll use an existing connector if it does what you need. If it doesn’t, we’ll see whether we can build one using the application’s API, which lets other software exchange information with it.",
+      "label": "LI: We’ll use an existing connector if it does what you need. If it doesn’t, we’ll s",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’ll check whether we can build one using the application’s API (the way it shares information with other software)."
+        "v1": "We’ll use an existing connector if it does what you need. If it doesn’t, we’ll see whether we can build one using the application’s API, which lets other software exchange information with it."
       }
     },
     "services.custom-ai-integration.f0048": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up.",
-      "label": "LI: If something goes wrong, your team can check the activity history to see what’s ",
+      "seed": "If a job stops halfway through, the activity history shows your team which steps went through and what still needs doing.",
+      "label": "LI: If a job stops halfway through, the activity history shows your team which steps",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up."
+        "v1": "If a job stops halfway through, the activity history shows your team which steps went through and what still needs doing."
       }
     },
     "services.custom-ai-integration.f0049": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "How we’d use Claude and Codex",
-      "label": "H2: How we’d use Claude and Codex",
+      "seed": "Where Claude and Codex fit in",
+      "label": "H2: Where Claude and Codex fit in",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "How we’d use Claude and Codex"
+        "v1": "Where Claude and Codex fit in"
       }
     },
     "services.custom-ai-integration.f0050": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Claude could go through the correspondence, pull out the relevant bits and put the brief together. If it needs to look up a customer, we can use the Claude Agent SDK to give it access to that particular search. Once you’ve confirmed which record to use, your software can fill in the account number and web address.",
-      "label": "P: Claude could go through the correspondence, pull out the relevant bits and put t",
+      "seed": "The customer’s account number is already in your CRM. Once you’ve picked the right record, your software can just copy it across. Working out that the customer wants you to disregard the photo they sent yesterday is a different matter. That’s where Claude could help. It could go through the correspondence and draft the brief using the latest instructions.<br><br>If you’d like Claude to look up the customer as well, we can use the Claude Agent SDK to give it access to that search.",
+      "label": "P: The customer’s account number is already in your CRM. Once you’ve picked the rig",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Claude could go through the correspondence, pull out the relevant bits and put the brief together. If it needs to look up a customer, we can use the Claude Agent SDK to give it access to that particular search. Once you’ve confirmed which record to use, your software can fill in the account number and web address."
+        "v1": "The customer’s account number is already in your CRM. Once you’ve picked the right record, your software can just copy it across. Working out that the customer wants you to disregard the photo they sent yesterday is a different matter. That’s where Claude could help. It could go through the correspondence and draft the brief using the latest instructions.<br><br>If you’d like Claude to look up the customer as well, we can use the Claude Agent SDK to give it access to that search."
       }
     },
     "services.custom-ai-integration.f0051": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time.",
-      "label": "P: If the job involves changing code, Codex could prepare a change and run the chec",
+      "seed": "Some jobs involve changing the code behind the website. Once you’ve approved the brief, Codex could prepare the change and run the tests your developer has specified. We can use Codex’s non-interactive mode to run those steps from a script. Your developer can then review the proposed change and the test results together.",
+      "label": "P: Some jobs involve changing the code behind the website. Once you’ve approved the",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time."
+        "v1": "Some jobs involve changing the code behind the website. Once you’ve approved the brief, Codex could prepare the change and run the tests your developer has specified. We can use Codex’s non-interactive mode to run those steps from a script. Your developer can then review the proposed change and the test results together."
       }
     },
     "services.custom-ai-integration.f0052": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Which website did the customer mean?",
-      "label": "H2: Which website did the customer mean?",
+      "seed": "One customer, two websites",
+      "label": "H2: One customer, two websites",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Which website did the customer mean?"
+        "v1": "One customer, two websites"
       }
     },
     "services.custom-ai-integration.f0053": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "A customer wants you to change the opening hours on their website for one weekend. They’ve given you the dates and the new hours. The trouble is, you look after two websites for them and they haven’t said which one to change.",
-      "label": "P: A customer wants you to change the opening hours on their website for one weeken",
+      "seed": "A customer asks you to change the opening hours on their website for the weekend. They’ve told you when they’ll be opening and closing on Saturday and Sunday. What they haven’t told you is which of the two websites you look after for them needs changing.",
+      "label": "P: A customer asks you to change the opening hours on their website for the weekend",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "A customer wants you to change the opening hours on their website for one weekend. They’ve given you the dates and the new hours. The trouble is, you look after two websites for them and they haven’t said which one to change."
+        "v1": "A customer asks you to change the opening hours on their website for the weekend. They’ve told you when they’ll be opening and closing on Saturday and Sunday. What they haven’t told you is which of the two websites you look after for them needs changing."
       }
     },
     "services.custom-ai-integration.f0054": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?",
-      "label": "P: The assistant could flag that in the brief. You might still have to get back to ",
+      "seed": "The assistant could put the dates and times in the brief and flag up that there are two web addresses on the customer’s account. You might still have to get back to the customer to find out whether they want the hours changed on one site or both.<br><br>Let’s say it’s just the one. Once you’ve confirmed which one and approved the brief, Codex could prepare the change on a separate branch so it won’t affect the live site. Your developer can then check that the weekend hours appear on the right website, that the other site stays as it is and that the usual hours come back on Monday.",
+      "label": "P: The assistant could put the dates and times in the brief and flag up that there ",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?"
+        "v1": "The assistant could put the dates and times in the brief and flag up that there are two web addresses on the customer’s account. You might still have to get back to the customer to find out whether they want the hours changed on one site or both.<br><br>Let’s say it’s just the one. Once you’ve confirmed which one and approved the brief, Codex could prepare the change on a separate branch so it won’t affect the live site. Your developer can then check that the weekend hours appear on the right website, that the other site stays as it is and that the usual hours come back on Monday."
       }
     },
     "services.custom-ai-integration.f0055": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Trying it out with your team",
-      "label": "H2: Trying it out with your team",
+      "seed": "Testing the integration on previous jobs",
+      "label": "H2: Testing the integration on previous jobs",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Trying it out with your team"
+        "v1": "Testing the integration on previous jobs"
       }
     },
     "services.custom-ai-integration.f0056": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "How much time would you actually save? For the website requests, we could start by timing how long it takes to get a brief ready for your developer. We’d then check what information we can use, build a small prototype and put the same requests through it. The time you spend checking and correcting the drafts counts too.",
-      "label": "P: How much time would you actually save? For the website requests, we could start ",
+      "seed": "If you’ve got to go through the correspondence all over again to check the brief, you may well find you haven’t saved much time at all.<br><br>That’s why we start with a few jobs your team has already dealt with. Once we’ve checked what information we can use, we build a small prototype and put those jobs through it. You can then compare how long it took to prepare the original briefs with the time it takes to get the new ones checked, corrected and ready for your developer.",
+      "label": "P: If you’ve got to go through the correspondence all over again to check the brief",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "How much time would you actually save? For the website requests, we could start by timing how long it takes to get a brief ready for your developer. We’d then check what information we can use, build a small prototype and put the same requests through it. The time you spend checking and correcting the drafts counts too."
+        "v1": "If you’ve got to go through the correspondence all over again to check the brief, you may well find you haven’t saved much time at all.<br><br>That’s why we start with a few jobs your team has already dealt with. Once we’ve checked what information we can use, we build a small prototype and put those jobs through it. You can then compare how long it took to prepare the original briefs with the time it takes to get the new ones checked, corrected and ready for your developer."
       }
     },
     "services.custom-ai-integration.f0057": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration.",
-      "label": "P: We also check what happens if, say, your project management software stops respo",
+      "seed": "We also test what happens if your project management software stops responding halfway through a job. Someone needs to be able to see whether the task was saved and pick up where it stopped without creating the same task twice.<br><br>You can try the prototype before deciding whether to go ahead. If you do, we check who can sign in and how the software deals with missing details. We agree who’ll check the work and give your team written instructions for running the integration.",
+      "label": "P: We also test what happens if your project management software stops responding h",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration."
+        "v1": "We also test what happens if your project management software stops responding halfway through a job. Someone needs to be able to see whether the task was saved and pick up where it stopped without creating the same task twice.<br><br>You can try the prototype before deciding whether to go ahead. If you do, we check who can sign in and how the software deals with missing details. We agree who’ll check the work and give your team written instructions for running the integration."
       }
     },
     "services.custom-ai-integration.f0058": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Access and running costs",
-      "label": "H2: Access and running costs",
+      "seed": "What you pay for and who has access",
+      "label": "H2: What you pay for and who has access",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Access and running costs"
+        "v1": "What you pay for and who has access"
       }
     },
     "services.custom-ai-integration.f0059": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "The assistant might need to read a customer’s record to find their web address. That doesn’t mean it needs permission to change the record. We limit access to the information needed for the job, keep passwords and API keys out of the web page and agree with you when someone needs to approve an action, such as sending a reply.",
-      "label": "P: The assistant might need to read a customer’s record to find their web address. ",
+      "seed": "You pay us to build and test the integration. Your quote shows that cost separately from any subscriptions, hosting, support and charges for using the AI provider’s API.<br><br>What you pay the provider can vary even if you deal with the same number of jobs each month. If you’re charged for the amount of text the assistant reads, it’ll cost more to go through a fortnight’s correspondence than to read one short email.",
+      "label": "P: You pay us to build and test the integration. Your quote shows that cost separat",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "The assistant might need to read a customer’s record to find their web address. That doesn’t mean it needs permission to change the record. We limit access to the information needed for the job, keep passwords and API keys out of the web page and agree with you when someone needs to approve an action, such as sending a reply."
+        "v1": "You pay us to build and test the integration. Your quote shows that cost separately from any subscriptions, hosting, support and charges for using the AI provider’s API.<br><br>What you pay the provider can vary even if you deal with the same number of jobs each month. If you’re charged for the amount of text the assistant reads, it’ll cost more to go through a fortnight’s correspondence than to read one short email."
       }
     },
     "services.custom-ai-integration.f0060": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting.",
-      "label": "P: You pay us to build and test the integration. We show any ongoing costs separate",
+      "seed": "We’ll work out with you which figures you’d like to check, such as the average cost of preparing a brief, and where you can see them. If your provider lets you set a monthly spending limit, you’ll need to decide how to deal with new requests once you reach it. You could, for instance, have someone on your team pick them up straight away.<br><br>You also decide what the assistant can do. We can give it permission to look up a web address without letting it change the customer’s details. Similarly, it could draft an email and leave it for someone to check and send. We limit access to the information needed for the job and keep passwords and API keys out of the web page.",
+      "label": "P: We’ll work out with you which figures you’d like to check, such as the average c",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting."
+        "v1": "We’ll work out with you which figures you’d like to check, such as the average cost of preparing a brief, and where you can see them. If your provider lets you set a monthly spending limit, you’ll need to decide how to deal with new requests once you reach it. You could, for instance, have someone on your team pick them up straight away.<br><br>You also decide what the assistant can do. We can give it permission to look up a web address without letting it change the customer’s details. Similarly, it could draft an email and leave it for someone to check and send. We limit access to the information needed for the job and keep passwords and API keys out of the web page."
       }
     },
     "services.custom-ai-integration.f0061": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "What to bring to the first call",
-      "label": "H2: What to bring to the first call",
+      "seed": "Which job should we look at first?",
+      "label": "H2: Which job should we look at first?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "What to bring to the first call"
+        "v1": "Which job should we look at first?"
       }
     },
     "services.custom-ai-integration.f0062": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "If you’ve got an example of a job you do regularly, talk us through it. For the website changes, it would help to see the original email and the brief you eventually sent to your developer. What did you have to look up in between? That gives us an idea of what we’d need access to and how we could test the integration.<br><br>If you’re unsure where you’d save the most time, an AI readiness audit can help. If the job involves several applications, we can look at one part of the job first and plan the other connections separately.",
-      "label": "P: If you’ve got an example of a job you do regularly, talk us through it. For the ",
+      "seed": "On our first call, talk us through a job you do regularly. If it’s a website request, for instance, it would help to see what the customer asked for and what you actually sent to your developer.<br><br>What did you have to look up in between? Did you end up typing the same details into two different applications? That gives us an idea of which part of the job would be worth automating, what we’d need access to and how we could test it. We can plan any other connections separately.<br><br>If you’ve got several jobs in mind and you’re not sure which would save you the most time, an AI readiness audit can help you decide.",
+      "label": "P: On our first call, talk us through a job you do regularly. If it’s a website req",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If you’ve got an example of a job you do regularly, talk us through it. For the website changes, it would help to see the original email and the brief you eventually sent to your developer. What did you have to look up in between? That gives us an idea of what we’d need access to and how we could test the integration.<br><br>If you’re unsure where you’d save the most time, an AI readiness audit can help. If the job involves several applications, we can look at one part of the job first and plan the other connections separately."
+        "v1": "On our first call, talk us through a job you do regularly. If it’s a website request, for instance, it would help to see what the customer asked for and what you actually sent to your developer.<br><br>What did you have to look up in between? Did you end up typing the same details into two different applications? That gives us an idea of which part of the job would be worth automating, what we’d need access to and how we could test it. We can plan any other connections separately.<br><br>If you’ve got several jobs in mind and you’re not sure which would save you the most time, an AI readiness audit can help you decide."
       }
     },
     "services.custom-ai-integration.f0063": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Before you get started",
-      "label": "P: Before you get started",
+      "seed": "Custom AI integration",
+      "label": "P: Custom AI integration",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Before you get started"
+        "v1": "Custom AI integration"
       }
     },
     "services.custom-ai-integration.f0064": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Questions about AI integration",
-      "label": "H2: Questions about AI integration",
+      "seed": "Frequently asked questions",
+      "label": "H2: Frequently asked questions",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Questions about AI integration"
+        "v1": "Frequently asked questions"
       }
     },
     "services.custom-ai-integration.f0065": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Can you work with software we’ve had for years?",
-      "label": "SUMMARY: Can you work with software we’ve had for years?",
+      "seed": "Will this work with our existing software?",
+      "label": "SUMMARY: Will this work with our existing software?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Can you work with software we’ve had for years?"
+        "v1": "Will this work with our existing software?"
       }
     },
     "services.custom-ai-integration.f0066": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Often, yes. We’ll check how you sign in, whether the software has an API or a connector we can use and what your administrator will allow. If there’s no connector, we may still be able to build one. We’ll go through any limitations with you before we quote.",
-      "label": "P: Often, yes. We’ll check how you sign in, whether the software has an API or a co",
+      "seed": "It may well do, even if you’ve been using the same system for years. We’ll check how you sign in, what access your administrator can give us and whether there’s a connector we can use. If there isn’t, we’ll see what we can do with the software’s API and explain any restrictions before we quote.",
+      "label": "P: It may well do, even if you’ve been using the same system for years. We’ll check",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Often, yes. We’ll check how you sign in, whether the software has an API or a connector we can use and what your administrator will allow. If there’s no connector, we may still be able to build one. We’ll go through any limitations with you before we quote."
+        "v1": "It may well do, even if you’ve been using the same system for years. We’ll check how you sign in, what access your administrator can give us and whether there’s a connector we can use. If there isn’t, we’ll see what we can do with the software’s API and explain any restrictions before we quote."
       }
     },
     "services.custom-ai-integration.f0067": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Do I need to pay for both Claude and Codex?",
-      "label": "SUMMARY: Do I need to pay for both Claude and Codex?",
+      "seed": "We already use Claude. Do we need Codex as well?",
+      "label": "SUMMARY: We already use Claude. Do we need Codex as well?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Do I need to pay for both Claude and Codex?"
+        "v1": "We already use Claude. Do we need Codex as well?"
       }
     },
     "services.custom-ai-integration.f0068": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "No. If all you need is a draft brief, you may well find that one of the tools you already pay for will do the job. We can compare the options with you and, where possible, make it easier to change providers later.",
-      "label": "P: No. If all you need is a draft brief, you may well find that one of the tools yo",
+      "seed": "No. If you just want to turn emails into briefs, we’d look at what you can do with Claude first. If you need help with the code as well, we can go through the options with your developer. Where possible, we’ll set things up so you can change providers later.",
+      "label": "P: No. If you just want to turn emails into briefs, we’d look at what you can do wi",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "No. If all you need is a draft brief, you may well find that one of the tools you already pay for will do the job. We can compare the options with you and, where possible, make it easier to change providers later."
+        "v1": "No. If you just want to turn emails into briefs, we’d look at what you can do with Claude first. If you need help with the code as well, we can go through the options with your developer. Where possible, we’ll set things up so you can change providers later."
       }
     },
     "services.custom-ai-integration.f0069": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Could Codex change my live website without asking me?",
-      "label": "SUMMARY: Could Codex change my live website without asking me?",
+      "seed": "Who decides when a change goes live?",
+      "label": "SUMMARY: Who decides when a change goes live?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Could Codex change my live website without asking me?"
+        "v1": "Who decides when a change goes live?"
       }
     },
     "services.custom-ai-integration.f0070": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "That depends on the permissions you give it. We recommend keeping your usual approval process in place. For instance, you can let Codex prepare a change and run tests while your developer retains control of what goes live. We agree those permissions with you before we build the integration.",
-      "label": "P: That depends on the permissions you give it. We recommend keeping your usual app",
+      "seed": "You do. We agree the permissions with you before we start and recommend keeping your usual checks in place. For example, you could let Codex prepare and test the change to the opening hours and leave it to your developer to review and publish it.",
+      "label": "P: You do. We agree the permissions with you before we start and recommend keeping ",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "That depends on the permissions you give it. We recommend keeping your usual approval process in place. For instance, you can let Codex prepare a change and run tests while your developer retains control of what goes live. We agree those permissions with you before we build the integration."
+        "v1": "You do. We agree the permissions with you before we start and recommend keeping your usual checks in place. For example, you could let Codex prepare and test the change to the opening hours and leave it to your developer to review and publish it."
       }
     },
     "services.custom-ai-integration.f0071": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "What makes one integration more expensive than another?",
-      "label": "SUMMARY: What makes one integration more expensive than another?",
+      "seed": "How do you work out the price?",
+      "label": "SUMMARY: How do you work out the price?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "What makes one integration more expensive than another?"
+        "v1": "How do you work out the price?"
       }
     },
     "services.custom-ai-integration.f0072": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Say you want the assistant to draft a reply about an order. Does it just need to look up your delivery policy, or does it need to check the order with the courier and update your customer records as well? Each connection takes time to build and test. The price also depends on how much of your data needs tidying up, how people sign in and what they need to see on screen.",
-      "label": "P: Say you want the assistant to draft a reply about an order. Does it just need to",
+      "seed": "A customer wants to know how long delivery usually takes. To draft a reply, the assistant might only need to look up your delivery policy. If they want to know where their order is, it may need to check your order system and get an update from the courier as well. We price the work involved in making and testing those connections, preparing your data and setting up how your team signs in and uses the software.",
+      "label": "P: A customer wants to know how long delivery usually takes. To draft a reply, the ",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Say you want the assistant to draft a reply about an order. Does it just need to look up your delivery policy, or does it need to check the order with the courier and update your customer records as well? Each connection takes time to build and test. The price also depends on how much of your data needs tidying up, how people sign in and what they need to see on screen."
+        "v1": "A customer wants to know how long delivery usually takes. To draft a reply, the assistant might only need to look up your delivery policy. If they want to know where their order is, it may need to check your order system and get an update from the courier as well. We price the work involved in making and testing those connections, preparing your data and setting up how your team signs in and uses the software."
       }
     },
     "services.custom-ai-integration.f0073": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Who looks after it once it’s up and running?",
-      "label": "SUMMARY: Who looks after it once it’s up and running?",
+      "seed": "What happens if our software changes?",
+      "label": "SUMMARY: What happens if our software changes?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Who looks after it once it’s up and running?"
+        "v1": "What happens if our software changes?"
       }
     },
     "services.custom-ai-integration.f0074": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?",
-      "label": "P: Before launch we agree who’ll manage the accounts, who’ll deal with any problems",
+      "seed": "If your CRM provider changes its API, one useful check is to put the weekend opening hours request through again. Can you still see both websites? Does the brief show the one you selected? It’s worth checking again if you switch AI models. Before launch, we agree who’ll run those checks, who’ll manage the accounts and what support you’d like from us. We document how the integration works and can train your team to look after it.",
+      "label": "P: If your CRM provider changes its API, one useful check is to put the weekend ope",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?"
+        "v1": "If your CRM provider changes its API, one useful check is to put the weekend opening hours request through again. Can you still see both websites? Does the brief show the one you selected? It’s worth checking again if you switch AI models. Before launch, we agree who’ll run those checks, who’ll manage the accounts and what support you’d like from us. We document how the integration works and can train your team to look after it."
       }
     },
     "services.custom-ai-integration.f0075": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Technical guides for your developer",
-      "label": "P: Technical guides for your developer",
+      "seed": "Further reading for your developer",
+      "label": "P: Further reading for your developer",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Technical guides for your developer"
+        "v1": "Further reading for your developer"
       }
     },
     "services.custom-ai-integration.f0076": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Running Codex from a script in non-interactive mode</a>",
-      "label": "LI: Running Codex from a script in non-interactive mode",
+      "seed": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">How to run Codex in non-interactive mode</a>",
+      "label": "LI: How to run Codex in non-interactive mode",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Running Codex from a script in non-interactive mode</a>"
+        "v1": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">How to run Codex in non-interactive mode</a>"
       }
     },
     "services.custom-ai-integration.f0077": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>",
-      "label": "LI: Giving Claude access to tools with the Claude Agent SDK",
+      "seed": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">How the Claude Agent SDK works</a>",
+      "label": "LI: How the Claude Agent SDK works",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>"
+        "v1": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">How the Claude Agent SDK works</a>"
       }
     },
     "services.custom-ai-integration.f0078": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Related services",
-      "label": "P: Related services",
+      "seed": "AI and automation services",
+      "label": "P: AI and automation services",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Related services"
+        "v1": "AI and automation services"
       }
     },
     "services.custom-ai-integration.f0079": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Other ways we can help",
-      "label": "H2: Other ways we can help",
+      "seed": "What would you like to do next?",
+      "label": "H2: What would you like to do next?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Other ways we can help"
+        "v1": "What would you like to do next?"
       }
     },
     "services.custom-ai-integration.f0080": {
@@ -67939,12 +67939,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "span",
       "kind": "text",
-      "seed": "Find out where to start with an AI readiness audit",
-      "label": "SPAN: Find out where to start with an AI readiness audit",
+      "seed": "Use an AI readiness audit to decide where to start",
+      "label": "SPAN: Use an AI readiness audit to decide where to start",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Find out where to start with an AI readiness audit"
+        "v1": "Use an AI readiness audit to decide where to start"
       }
     },
     "services.custom-ai-integration.f0082": {
@@ -67963,12 +67963,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "span",
       "kind": "text",
-      "seed": "Automate work across several applications",
-      "label": "SPAN: Automate work across several applications",
+      "seed": "Automate handovers between applications",
+      "label": "SPAN: Automate handovers between applications",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Automate work across several applications"
+        "v1": "Automate handovers between applications"
       }
     },
     "services.custom-ai-integration.f0084": {
@@ -67987,12 +67987,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "span",
       "kind": "text",
-      "seed": "Connect your knowledge base to your CRM",
-      "label": "SPAN: Connect your knowledge base to your CRM",
+      "seed": "Find answers in your knowledge base and CRM",
+      "label": "SPAN: Find answers in your knowledge base and CRM",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Connect your knowledge base to your CRM"
+        "v1": "Find answers in your knowledge base and CRM"
       }
     },
     "services.custom-ai-integration.f0086": {
