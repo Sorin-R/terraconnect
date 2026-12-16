@@ -67315,12 +67315,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "How we’d use Claude and Codex",
-      "label": "A: How we’d use Claude and Codex",
+      "seed": "Where Claude and Codex fit in",
+      "label": "A: Where Claude and Codex fit in",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "How we’d use Claude and Codex"
+        "v1": "Where Claude and Codex fit in"
       }
     },
     "services.custom-ai-integration.f0030": {
@@ -67555,36 +67555,36 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "How we’d use Claude and Codex",
-      "label": "H2: How we’d use Claude and Codex",
+      "seed": "Where Claude and Codex fit in",
+      "label": "H2: Where Claude and Codex fit in",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "How we’d use Claude and Codex"
+        "v1": "Where Claude and Codex fit in"
       }
     },
     "services.custom-ai-integration.f0050": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Claude could go through the correspondence, pull out the relevant bits and put the brief together. If it needs to look up a customer, we can use the Claude Agent SDK to give it access to that particular search. Once you’ve confirmed which record to use, your software can fill in the account number and web address.",
-      "label": "P: Claude could go through the correspondence, pull out the relevant bits and put t",
+      "seed": "The customer’s account number is already in your CRM. Once you’ve picked the right record, your software can just copy it across. Working out that the customer wants you to disregard the photo they sent yesterday is a different matter. That’s where Claude could help. It could go through the correspondence and draft the brief using the latest instructions.<br><br>If you’d like Claude to look up the customer as well, we can use the Claude Agent SDK to give it access to that search.",
+      "label": "P: The customer’s account number is already in your CRM. Once you’ve picked the rig",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Claude could go through the correspondence, pull out the relevant bits and put the brief together. If it needs to look up a customer, we can use the Claude Agent SDK to give it access to that particular search. Once you’ve confirmed which record to use, your software can fill in the account number and web address."
+        "v1": "The customer’s account number is already in your CRM. Once you’ve picked the right record, your software can just copy it across. Working out that the customer wants you to disregard the photo they sent yesterday is a different matter. That’s where Claude could help. It could go through the correspondence and draft the brief using the latest instructions.<br><br>If you’d like Claude to look up the customer as well, we can use the Claude Agent SDK to give it access to that search."
       }
     },
     "services.custom-ai-integration.f0051": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time.",
-      "label": "P: If the job involves changing code, Codex could prepare a change and run the chec",
+      "seed": "Some jobs involve changing the code behind the website. Once you’ve approved the brief, Codex could prepare the change and run the tests your developer has specified. We can use Codex’s non-interactive mode to run those steps from a script. Your developer can then review the proposed change and the test results together.",
+      "label": "P: Some jobs involve changing the code behind the website. Once you’ve approved the",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time."
+        "v1": "Some jobs involve changing the code behind the website. Once you’ve approved the brief, Codex could prepare the change and run the tests your developer has specified. We can use Codex’s non-interactive mode to run those steps from a script. Your developer can then review the proposed change and the test results together."
       }
     },
     "services.custom-ai-integration.f0052": {

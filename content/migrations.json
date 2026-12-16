@@ -2240,6 +2240,38 @@
         "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up."
       ],
       "to": "If a job stops halfway through, the activity history shows your team which steps went through and what still needs doing."
+    },
+    {
+      "id": "2026-12-16-ai-edit-3-f0029",
+      "field": "services.custom-ai-integration.f0029",
+      "from": [
+        "How we’d use Claude and Codex"
+      ],
+      "to": "Where Claude and Codex fit in"
+    },
+    {
+      "id": "2026-12-16-ai-edit-3-f0049",
+      "field": "services.custom-ai-integration.f0049",
+      "from": [
+        "How we’d use Claude and Codex"
+      ],
+      "to": "Where Claude and Codex fit in"
+    },
+    {
+      "id": "2026-12-16-ai-edit-3-f0050",
+      "field": "services.custom-ai-integration.f0050",
+      "from": [
+        "Claude could go through the correspondence, pull out the relevant bits and put the brief together. If it needs to look up a customer, we can use the Claude Agent SDK to give it access to that particular search. Once you’ve confirmed which record to use, your software can fill in the account number and web address."
+      ],
+      "to": "The customer’s account number is already in your CRM. Once you’ve picked the right record, your software can just copy it across. Working out that the customer wants you to disregard the photo they sent yesterday is a different matter. That’s where Claude could help. It could go through the correspondence and draft the brief using the latest instructions.<br><br>If you’d like Claude to look up the customer as well, we can use the Claude Agent SDK to give it access to that search."
+    },
+    {
+      "id": "2026-12-16-ai-edit-3-f0051",
+      "field": "services.custom-ai-integration.f0051",
+      "from": [
+        "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time."
+      ],
+      "to": "Some jobs involve changing the code behind the website. Once you’ve approved the brief, Codex could prepare the change and run the tests your developer has specified. We can use Codex’s non-interactive mode to run those steps from a script. Your developer can then review the proposed change and the test results together."
     }
   ]
 }
