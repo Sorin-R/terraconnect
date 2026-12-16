@@ -2336,6 +2336,38 @@
         "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration."
       ],
       "to": "We also test what happens if your project management software stops responding halfway through a job. Someone needs to be able to see whether the task was saved and pick up where it stopped without creating the same task twice.<br><br>You can try the prototype before deciding whether to go ahead. If you do, we check who can sign in and how the software deals with missing details. We agree who’ll check the work and give your team written instructions for running the integration."
+    },
+    {
+      "id": "2026-12-16-ai-edit-6-f0035",
+      "field": "services.custom-ai-integration.f0035",
+      "from": [
+        "Access and running costs"
+      ],
+      "to": "What you pay for and who has access"
+    },
+    {
+      "id": "2026-12-16-ai-edit-6-f0058",
+      "field": "services.custom-ai-integration.f0058",
+      "from": [
+        "Access and running costs"
+      ],
+      "to": "What you pay for and who has access"
+    },
+    {
+      "id": "2026-12-16-ai-edit-6-f0059",
+      "field": "services.custom-ai-integration.f0059",
+      "from": [
+        "The assistant might need to read a customer’s record to find their web address. That doesn’t mean it needs permission to change the record. We limit access to the information needed for the job, keep passwords and API keys out of the web page and agree with you when someone needs to approve an action, such as sending a reply."
+      ],
+      "to": "You pay us to build and test the integration. Your quote shows that cost separately from any subscriptions, hosting, support and charges for using the AI provider’s API.<br><br>What you pay the provider can vary even if you deal with the same number of jobs each month. If you’re charged for the amount of text the assistant reads, it’ll cost more to go through a fortnight’s correspondence than to read one short email."
+    },
+    {
+      "id": "2026-12-16-ai-edit-6-f0060",
+      "field": "services.custom-ai-integration.f0060",
+      "from": [
+        "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting."
+      ],
+      "to": "We’ll work out with you which figures you’d like to check, such as the average cost of preparing a brief, and where you can see them. If your provider lets you set a monthly spending limit, you’ll need to decide how to deal with new requests once you reach it. You could, for instance, have someone on your team pick them up straight away.<br><br>You also decide what the assistant can do. We can give it permission to look up a web address without letting it change the customer’s details. Similarly, it could draft an email and leave it for someone to check and send. We limit access to the information needed for the job and keep passwords and API keys out of the web page."
     }
   ]
 }

@@ -67387,12 +67387,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Access and running costs",
-      "label": "A: Access and running costs",
+      "seed": "What you pay for and who has access",
+      "label": "A: What you pay for and who has access",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Access and running costs"
+        "v1": "What you pay for and who has access"
       }
     },
     "services.custom-ai-integration.f0036": {
@@ -67663,36 +67663,36 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Access and running costs",
-      "label": "H2: Access and running costs",
+      "seed": "What you pay for and who has access",
+      "label": "H2: What you pay for and who has access",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Access and running costs"
+        "v1": "What you pay for and who has access"
       }
     },
     "services.custom-ai-integration.f0059": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "The assistant might need to read a customer’s record to find their web address. That doesn’t mean it needs permission to change the record. We limit access to the information needed for the job, keep passwords and API keys out of the web page and agree with you when someone needs to approve an action, such as sending a reply.",
-      "label": "P: The assistant might need to read a customer’s record to find their web address. ",
+      "seed": "You pay us to build and test the integration. Your quote shows that cost separately from any subscriptions, hosting, support and charges for using the AI provider’s API.<br><br>What you pay the provider can vary even if you deal with the same number of jobs each month. If you’re charged for the amount of text the assistant reads, it’ll cost more to go through a fortnight’s correspondence than to read one short email.",
+      "label": "P: You pay us to build and test the integration. Your quote shows that cost separat",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "The assistant might need to read a customer’s record to find their web address. That doesn’t mean it needs permission to change the record. We limit access to the information needed for the job, keep passwords and API keys out of the web page and agree with you when someone needs to approve an action, such as sending a reply."
+        "v1": "You pay us to build and test the integration. Your quote shows that cost separately from any subscriptions, hosting, support and charges for using the AI provider’s API.<br><br>What you pay the provider can vary even if you deal with the same number of jobs each month. If you’re charged for the amount of text the assistant reads, it’ll cost more to go through a fortnight’s correspondence than to read one short email."
       }
     },
     "services.custom-ai-integration.f0060": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting.",
-      "label": "P: You pay us to build and test the integration. We show any ongoing costs separate",
+      "seed": "We’ll work out with you which figures you’d like to check, such as the average cost of preparing a brief, and where you can see them. If your provider lets you set a monthly spending limit, you’ll need to decide how to deal with new requests once you reach it. You could, for instance, have someone on your team pick them up straight away.<br><br>You also decide what the assistant can do. We can give it permission to look up a web address without letting it change the customer’s details. Similarly, it could draft an email and leave it for someone to check and send. We limit access to the information needed for the job and keep passwords and API keys out of the web page.",
+      "label": "P: We’ll work out with you which figures you’d like to check, such as the average c",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting."
+        "v1": "We’ll work out with you which figures you’d like to check, such as the average cost of preparing a brief, and where you can see them. If your provider lets you set a monthly spending limit, you’ll need to decide how to deal with new requests once you reach it. You could, for instance, have someone on your team pick them up straight away.<br><br>You also decide what the assistant can do. We can give it permission to look up a web address without letting it change the customer’s details. Similarly, it could draft an email and leave it for someone to check and send. We limit access to the information needed for the job and keep passwords and API keys out of the web page."
       }
     },
     "services.custom-ai-integration.f0061": {
