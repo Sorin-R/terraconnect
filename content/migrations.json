@@ -1744,6 +1744,414 @@
         "Explore the service"
       ],
       "to": "See how it works"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0025",
+      "field": "services.custom-ai-integration.f0025",
+      "from": [
+        "Start with a job, not another subscription"
+      ],
+      "to": "What are you still doing by hand?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0027",
+      "field": "services.custom-ai-integration.f0027",
+      "from": [
+        "What we can connect"
+      ],
+      "to": "Connecting the software you already use"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0029",
+      "field": "services.custom-ai-integration.f0029",
+      "from": [
+        "Codex and Claude have different roles"
+      ],
+      "to": "How we’d use Claude and Codex"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0031",
+      "field": "services.custom-ai-integration.f0031",
+      "from": [
+        "Example: turn an internal request into a reviewed change"
+      ],
+      "to": "Which website did the customer mean?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0033",
+      "field": "services.custom-ai-integration.f0033",
+      "from": [
+        "How we take an integration into everyday use"
+      ],
+      "to": "Trying it out with your team"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0035",
+      "field": "services.custom-ai-integration.f0035",
+      "from": [
+        "Keep access and costs understandable"
+      ],
+      "to": "Access and running costs"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0037",
+      "field": "services.custom-ai-integration.f0037",
+      "from": [
+        "A sensible first step"
+      ],
+      "to": "What to bring to the first call"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0039",
+      "field": "services.custom-ai-integration.f0039",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about AI integration"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0040",
+      "field": "services.custom-ai-integration.f0040",
+      "from": [
+        "Start with a job, not another subscription"
+      ],
+      "to": "What are you still doing by hand?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0041",
+      "field": "services.custom-ai-integration.f0041",
+      "from": [
+        "An AI subscription can be useful on its own, but it does not automatically understand your application, follow your operating procedures or update the right records. Those connections need to be designed. Our custom AI integration services begin with the work you want to improve: reviewing a code change, preparing a document, finding information or turning a request into a structured task."
+      ],
+      "to": "A customer emails to ask you to make a change to their website. By the time you’ve gone through the emails, looked up the customer’s details and copied everything your developer needs into a new task, you’ve more or less written the brief yourself."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0042",
+      "field": "services.custom-ai-integration.f0042",
+      "from": [
+        "We work with London businesses, UK teams and founders who want a practical implementation rather than a collection of disconnected experiments. You may already use Codex, Claude or both. We look at what is working, where people still copy information manually and which part of the process would benefit from a reliable connection. The aim is a useful tool with a clear owner."
+      ],
+      "to": "You might be quite happy with the way Claude writes the brief. What you’d like it to do is go through the emails for you as well.<br><br>We provide custom AI integration services for businesses in London and across the UK. We start by going through a recent job with you to work out which bits are actually taking up your time."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0043",
+      "field": "services.custom-ai-integration.f0043",
+      "from": [
+        "What we can connect"
+      ],
+      "to": "Connecting the software you already use"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0044",
+      "field": "services.custom-ai-integration.f0044",
+      "from": [
+        "A typical integration brings together three things: an interface people can use, a controlled source of context and a small set of permitted actions. The interface might sit inside your web application, an internal dashboard or your development pipeline. Context might come from selected documents, a repository, an approved CRM record or an existing API."
+      ],
+      "to": "If you keep your customer records in a CRM, we could connect it to your email and the software you use to allocate work. You’d open the task and find a draft brief ready to check, along with the original email and a link to the customer’s record."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0045",
+      "field": "services.custom-ai-integration.f0045",
+      "from": [
+        "We can build features such as a support-draft assistant, a document preparation workflow, an internal search tool or a coding task queue. The exact design depends on the tools you use, their available APIs and the access your administrators approve. Where an existing connector does the job well, we use it. Where the requirement is specific to your business, we build the missing connection."
+      ],
+      "to": "For support enquiries, you might want a draft reply to appear alongside the customer’s question. Or you might just want to look up a procedure from within your own application without having to remember which document it’s in."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0046",
+      "field": "services.custom-ai-integration.f0046",
+      "from": [
+        "Connect to existing applications and approved information sources."
+      ],
+      "to": "We check what each application lets us do and what access your administrator can give us."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0047",
+      "field": "services.custom-ai-integration.f0047",
+      "from": [
+        "Define the actions an assistant may take and the ones a person must approve."
+      ],
+      "to": "If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’ll check whether we can build one using the application’s API (the way it shares information with other software)."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0048",
+      "field": "services.custom-ai-integration.f0048",
+      "from": [
+        "Add a clear interface, activity history and useful failure messages."
+      ],
+      "to": "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0049",
+      "field": "services.custom-ai-integration.f0049",
+      "from": [
+        "Codex and Claude have different roles"
+      ],
+      "to": "How we’d use Claude and Codex"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0050",
+      "field": "services.custom-ai-integration.f0050",
+      "from": [
+        "Codex can take part in software development tasks, including scripted work through its non-interactive command-line mode. A useful integration might prepare a proposed change, run checks and return the result for review. We design that workflow around your repository and release process; generated code still needs appropriate testing and a responsible decision before it reaches production."
+      ],
+      "to": "Claude could go through the correspondence, pull out the relevant bits and put the brief together. If it needs to look up a customer, we can use the Claude Agent SDK to give it access to that particular search. Once you’ve confirmed which record to use, your software can fill in the account number and web address."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0051",
+      "field": "services.custom-ai-integration.f0051",
+      "from": [
+        "Claude can support document, reasoning and tool-using workflows. The Claude Agent SDK provides a way to build applications around an agent loop and configured tools. We choose an approach against your actual task rather than assuming a particular product is always the answer. Sometimes the right solution combines an AI step with ordinary application logic, rather than letting an agent control the entire process."
+      ],
+      "to": "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0052",
+      "field": "services.custom-ai-integration.f0052",
+      "from": [
+        "Example: turn an internal request into a reviewed change"
+      ],
+      "to": "Which website did the customer mean?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0053",
+      "field": "services.custom-ai-integration.f0053",
+      "from": [
+        "Imagine a team that receives small website requests by email. Today, someone reads the message, asks for missing details, opens a task and passes it to a developer. An integration could extract the request into a consistent brief, identify the affected application and prepare a development task. A person confirms the scope before any code work starts."
+      ],
+      "to": "A customer wants you to change the opening hours on their website for one weekend. They’ve given you the dates and the new hours. The trouble is, you look after two websites for them and they haven’t said which one to change."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0054",
+      "field": "services.custom-ai-integration.f0054",
+      "from": [
+        "For suitable requests, a coding assistant could then propose a change in an isolated branch and run the agreed checks. The developer receives the brief, the change and the test output together. This is an illustrative workflow, not a promise that every request can be automated. Its value comes from clearer handovers and fewer repetitive steps, while retaining normal engineering review."
+      ],
+      "to": "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0055",
+      "field": "services.custom-ai-integration.f0055",
+      "from": [
+        "How we take an integration into everyday use"
+      ],
+      "to": "Trying it out with your team"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0056",
+      "field": "services.custom-ai-integration.f0056",
+      "from": [
+        "We first map the current process and agree a small success measure. We then confirm data access, select the integration points and build a limited prototype. Realistic examples reveal missing context, unclear instructions and exceptions much earlier than a polished demonstration does. You see how the tool behaves before committing to a wider rollout."
+      ],
+      "to": "How much time would you actually save? For the website requests, we could start by timing how long it takes to get a brief ready for your developer. We’d then check what information we can use, build a small prototype and put the same requests through it. The time you spend checking and correcting the drafts counts too."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0057",
+      "field": "services.custom-ai-integration.f0057",
+      "from": [
+        "Once the workflow is useful, we add the application details that make it maintainable: authentication, validation, logs, sensible limits and a route for failed tasks. We test both expected and awkward inputs, agree who approves outputs and document how to operate the integration. Your team receives a handover that explains the accounts, configuration, responsibilities and ongoing checks."
+      ],
+      "to": "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0058",
+      "field": "services.custom-ai-integration.f0058",
+      "from": [
+        "Keep access and costs understandable"
+      ],
+      "to": "Access and running costs"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0059",
+      "field": "services.custom-ai-integration.f0059",
+      "from": [
+        "An assistant should receive the information needed for its task, with access boundaries that match the person or service using it. We separate reading from writing, protect credentials outside the page and define which actions require confirmation. External messages, production changes and sensitive record updates need deliberate treatment rather than being incidental side effects of a prompt."
+      ],
+      "to": "The assistant might need to read a customer’s record to find their web address. That doesn’t mean it needs permission to change the record. We limit access to the information needed for the job, keep passwords and API keys out of the web page and agree with you when someone needs to approve an action, such as sending a reply."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0060",
+      "field": "services.custom-ai-integration.f0060",
+      "from": [
+        "We also make usage visible. The proposal separates implementation work from provider subscriptions, API usage, hosting and support where those apply. Limits and monitoring help your team understand how the integration is being used. If a provider changes a model or a connected API, the workflow should have a clear owner and a practical way to retest the affected behaviour."
+      ],
+      "to": "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0061",
+      "field": "services.custom-ai-integration.f0061",
+      "from": [
+        "A sensible first step"
+      ],
+      "to": "What to bring to the first call"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0062",
+      "field": "services.custom-ai-integration.f0062",
+      "from": [
+        "Bring one repetitive task, an example of its input and the result you want. We can discuss whether an integration is appropriate, what access it would need and how to prove its value with a limited scope. If the process is still unclear, an AI readiness audit can help identify a better starting point. If it crosses several business applications, we can plan the wider orchestration as a separate stage."
+      ],
+      "to": "If you’ve got an example of a job you do regularly, talk us through it. For the website changes, it would help to see the original email and the brief you eventually sent to your developer. What did you have to look up in between? That gives us an idea of what we’d need access to and how we could test the integration.<br><br>If you’re unsure where you’d save the most time, an AI readiness audit can help. If the job involves several applications, we can look at one part of the job first and plan the other connections separately."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0063",
+      "field": "services.custom-ai-integration.f0063",
+      "from": [
+        "A few useful answers"
+      ],
+      "to": "Before you get started"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0064",
+      "field": "services.custom-ai-integration.f0064",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about AI integration"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0065",
+      "field": "services.custom-ai-integration.f0065",
+      "from": [
+        "Can you integrate AI with our existing software?"
+      ],
+      "to": "Can you work with software we’ve had for years?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0066",
+      "field": "services.custom-ai-integration.f0066",
+      "from": [
+        "Often, yes. We first check the application’s supported APIs, authentication, available connectors and your administrator’s permissions. A custom integration may be possible even when there is no ready-made connector, but the discovery stage establishes the practical limits before we propose a build."
+      ],
+      "to": "Often, yes. We’ll check how you sign in, whether the software has an API or a connector we can use and what your administrator will allow. If there’s no connector, we may still be able to build one. We’ll go through any limitations with you before we quote."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0067",
+      "field": "services.custom-ai-integration.f0067",
+      "from": [
+        "Do we need both Codex and Claude?"
+      ],
+      "to": "Do I need to pay for both Claude and Codex?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0068",
+      "field": "services.custom-ai-integration.f0068",
+      "from": [
+        "No. The task determines the tools. A coding workflow, a document assistant and an operational agent have different requirements. We can use an existing tool you already have, compare suitable options or keep the design flexible enough to change providers later."
+      ],
+      "to": "No. If all you need is a draft brief, you may well find that one of the tools you already pay for will do the job. We can compare the options with you and, where possible, make it easier to change providers later."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0069",
+      "field": "services.custom-ai-integration.f0069",
+      "from": [
+        "Can an assistant change our live website automatically?"
+      ],
+      "to": "Could Codex change my live website without asking me?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0070",
+      "field": "services.custom-ai-integration.f0070",
+      "from": [
+        "We recommend a reviewed release process for production changes. An assistant can prepare a proposal and run checks, while your normal approval and deployment controls remain part of the workflow. The exact permissions and review points are agreed during scoping."
+      ],
+      "to": "That depends on the permissions you give it. We recommend keeping your usual approval process in place. For instance, you can let Codex prepare a change and run tests while your developer retains control of what goes live. We agree those permissions with you before we build the integration."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0071",
+      "field": "services.custom-ai-integration.f0071",
+      "from": [
+        "What affects the cost of a custom AI integration?"
+      ],
+      "to": "What makes one integration more expensive than another?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0072",
+      "field": "services.custom-ai-integration.f0072",
+      "from": [
+        "The main factors are the number of systems involved, data preparation, authentication, interface requirements, testing and the actions the assistant may perform. We scope implementation separately from recurring provider, hosting and maintenance costs so the proposal is understandable."
+      ],
+      "to": "Say you want the assistant to draft a reply about an order. Does it just need to look up your delivery policy, or does it need to check the order with the courier and update your customer records as well? Each connection takes time to build and test. The price also depends on how much of your data needs tidying up, how people sign in and what they need to see on screen."
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0073",
+      "field": "services.custom-ai-integration.f0073",
+      "from": [
+        "Will our team be able to manage it afterwards?"
+      ],
+      "to": "Who looks after it once it’s up and running?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0074",
+      "field": "services.custom-ai-integration.f0074",
+      "from": [
+        "The handover can include documentation, configuration notes, operating guidance and training for the people responsible. We agree the ownership of accounts and the ongoing support arrangement before launch, including what to do if a provider or connected system changes."
+      ],
+      "to": "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0075",
+      "field": "services.custom-ai-integration.f0075",
+      "from": [
+        "Further reading"
+      ],
+      "to": "Technical guides for your developer"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0076",
+      "field": "services.custom-ai-integration.f0076",
+      "from": [
+        "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Codex non-interactive mode</a>"
+      ],
+      "to": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Running Codex from a script in non-interactive mode</a>"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0077",
+      "field": "services.custom-ai-integration.f0077",
+      "from": [
+        "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Claude Agent SDK</a>"
+      ],
+      "to": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0078",
+      "field": "services.custom-ai-integration.f0078",
+      "from": [
+        "Connected services"
+      ],
+      "to": "Related services"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0079",
+      "field": "services.custom-ai-integration.f0079",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Other ways we can help"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0081",
+      "field": "services.custom-ai-integration.f0081",
+      "from": [
+        "AI readiness audit"
+      ],
+      "to": "Find out where to start with an AI readiness audit"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0083",
+      "field": "services.custom-ai-integration.f0083",
+      "from": [
+        "Cross-app automation"
+      ],
+      "to": "Automate work across several applications"
+    },
+    {
+      "id": "2026-12-16-ai-sections-f0085",
+      "field": "services.custom-ai-integration.f0085",
+      "from": [
+        "Knowledge & all-in-one CRM"
+      ],
+      "to": "Connect your knowledge base to your CRM"
     }
   ]
 }
