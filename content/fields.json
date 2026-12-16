@@ -67435,12 +67435,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Questions about AI integration",
-      "label": "A: Questions about AI integration",
+      "seed": "Frequently asked questions",
+      "label": "A: Frequently asked questions",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Questions about AI integration"
+        "v1": "Frequently asked questions"
       }
     },
     "services.custom-ai-integration.f0040": {
@@ -67723,144 +67723,144 @@
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Before you get started",
-      "label": "P: Before you get started",
+      "seed": "Custom AI integration",
+      "label": "P: Custom AI integration",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Before you get started"
+        "v1": "Custom AI integration"
       }
     },
     "services.custom-ai-integration.f0064": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Questions about AI integration",
-      "label": "H2: Questions about AI integration",
+      "seed": "Frequently asked questions",
+      "label": "H2: Frequently asked questions",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Questions about AI integration"
+        "v1": "Frequently asked questions"
       }
     },
     "services.custom-ai-integration.f0065": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Can you work with software we’ve had for years?",
-      "label": "SUMMARY: Can you work with software we’ve had for years?",
+      "seed": "Will this work with our existing software?",
+      "label": "SUMMARY: Will this work with our existing software?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Can you work with software we’ve had for years?"
+        "v1": "Will this work with our existing software?"
       }
     },
     "services.custom-ai-integration.f0066": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Often, yes. We’ll check how you sign in, whether the software has an API or a connector we can use and what your administrator will allow. If there’s no connector, we may still be able to build one. We’ll go through any limitations with you before we quote.",
-      "label": "P: Often, yes. We’ll check how you sign in, whether the software has an API or a co",
+      "seed": "It may well do, even if you’ve been using the same system for years. We’ll check how you sign in, what access your administrator can give us and whether there’s a connector we can use. If there isn’t, we’ll see what we can do with the software’s API and explain any restrictions before we quote.",
+      "label": "P: It may well do, even if you’ve been using the same system for years. We’ll check",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Often, yes. We’ll check how you sign in, whether the software has an API or a connector we can use and what your administrator will allow. If there’s no connector, we may still be able to build one. We’ll go through any limitations with you before we quote."
+        "v1": "It may well do, even if you’ve been using the same system for years. We’ll check how you sign in, what access your administrator can give us and whether there’s a connector we can use. If there isn’t, we’ll see what we can do with the software’s API and explain any restrictions before we quote."
       }
     },
     "services.custom-ai-integration.f0067": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Do I need to pay for both Claude and Codex?",
-      "label": "SUMMARY: Do I need to pay for both Claude and Codex?",
+      "seed": "We already use Claude. Do we need Codex as well?",
+      "label": "SUMMARY: We already use Claude. Do we need Codex as well?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Do I need to pay for both Claude and Codex?"
+        "v1": "We already use Claude. Do we need Codex as well?"
       }
     },
     "services.custom-ai-integration.f0068": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "No. If all you need is a draft brief, you may well find that one of the tools you already pay for will do the job. We can compare the options with you and, where possible, make it easier to change providers later.",
-      "label": "P: No. If all you need is a draft brief, you may well find that one of the tools yo",
+      "seed": "No. If you just want to turn emails into briefs, we’d look at what you can do with Claude first. If you need help with the code as well, we can go through the options with your developer. Where possible, we’ll set things up so you can change providers later.",
+      "label": "P: No. If you just want to turn emails into briefs, we’d look at what you can do wi",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "No. If all you need is a draft brief, you may well find that one of the tools you already pay for will do the job. We can compare the options with you and, where possible, make it easier to change providers later."
+        "v1": "No. If you just want to turn emails into briefs, we’d look at what you can do with Claude first. If you need help with the code as well, we can go through the options with your developer. Where possible, we’ll set things up so you can change providers later."
       }
     },
     "services.custom-ai-integration.f0069": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Could Codex change my live website without asking me?",
-      "label": "SUMMARY: Could Codex change my live website without asking me?",
+      "seed": "Who decides when a change goes live?",
+      "label": "SUMMARY: Who decides when a change goes live?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Could Codex change my live website without asking me?"
+        "v1": "Who decides when a change goes live?"
       }
     },
     "services.custom-ai-integration.f0070": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "That depends on the permissions you give it. We recommend keeping your usual approval process in place. For instance, you can let Codex prepare a change and run tests while your developer retains control of what goes live. We agree those permissions with you before we build the integration.",
-      "label": "P: That depends on the permissions you give it. We recommend keeping your usual app",
+      "seed": "You do. We agree the permissions with you before we start and recommend keeping your usual checks in place. For example, you could let Codex prepare and test the change to the opening hours and leave it to your developer to review and publish it.",
+      "label": "P: You do. We agree the permissions with you before we start and recommend keeping ",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "That depends on the permissions you give it. We recommend keeping your usual approval process in place. For instance, you can let Codex prepare a change and run tests while your developer retains control of what goes live. We agree those permissions with you before we build the integration."
+        "v1": "You do. We agree the permissions with you before we start and recommend keeping your usual checks in place. For example, you could let Codex prepare and test the change to the opening hours and leave it to your developer to review and publish it."
       }
     },
     "services.custom-ai-integration.f0071": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "What makes one integration more expensive than another?",
-      "label": "SUMMARY: What makes one integration more expensive than another?",
+      "seed": "How do you work out the price?",
+      "label": "SUMMARY: How do you work out the price?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "What makes one integration more expensive than another?"
+        "v1": "How do you work out the price?"
       }
     },
     "services.custom-ai-integration.f0072": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Say you want the assistant to draft a reply about an order. Does it just need to look up your delivery policy, or does it need to check the order with the courier and update your customer records as well? Each connection takes time to build and test. The price also depends on how much of your data needs tidying up, how people sign in and what they need to see on screen.",
-      "label": "P: Say you want the assistant to draft a reply about an order. Does it just need to",
+      "seed": "A customer wants to know how long delivery usually takes. To draft a reply, the assistant might only need to look up your delivery policy. If they want to know where their order is, it may need to check your order system and get an update from the courier as well. We price the work involved in making and testing those connections, preparing your data and setting up how your team signs in and uses the software.",
+      "label": "P: A customer wants to know how long delivery usually takes. To draft a reply, the ",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Say you want the assistant to draft a reply about an order. Does it just need to look up your delivery policy, or does it need to check the order with the courier and update your customer records as well? Each connection takes time to build and test. The price also depends on how much of your data needs tidying up, how people sign in and what they need to see on screen."
+        "v1": "A customer wants to know how long delivery usually takes. To draft a reply, the assistant might only need to look up your delivery policy. If they want to know where their order is, it may need to check your order system and get an update from the courier as well. We price the work involved in making and testing those connections, preparing your data and setting up how your team signs in and uses the software."
       }
     },
     "services.custom-ai-integration.f0073": {
       "scope": "services.custom-ai-integration",
       "tag": "summary",
       "kind": "text",
-      "seed": "Who looks after it once it’s up and running?",
-      "label": "SUMMARY: Who looks after it once it’s up and running?",
+      "seed": "What happens if our software changes?",
+      "label": "SUMMARY: What happens if our software changes?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Who looks after it once it’s up and running?"
+        "v1": "What happens if our software changes?"
       }
     },
     "services.custom-ai-integration.f0074": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?",
-      "label": "P: Before launch we agree who’ll manage the accounts, who’ll deal with any problems",
+      "seed": "If your CRM provider changes its API, one useful check is to put the weekend opening hours request through again. Can you still see both websites? Does the brief show the one you selected? It’s worth checking again if you switch AI models. Before launch, we agree who’ll run those checks, who’ll manage the accounts and what support you’d like from us. We document how the integration works and can train your team to look after it.",
+      "label": "P: If your CRM provider changes its API, one useful check is to put the weekend ope",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?"
+        "v1": "If your CRM provider changes its API, one useful check is to put the weekend opening hours request through again. Can you still see both websites? Does the brief show the one you selected? It’s worth checking again if you switch AI models. Before launch, we agree who’ll run those checks, who’ll manage the accounts and what support you’d like from us. We document how the integration works and can train your team to look after it."
       }
     },
     "services.custom-ai-integration.f0075": {

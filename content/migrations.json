@@ -2416,6 +2416,110 @@
         "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>"
       ],
       "to": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">How the Claude Agent SDK works</a>"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0039",
+      "field": "services.custom-ai-integration.f0039",
+      "from": [
+        "Questions about AI integration"
+      ],
+      "to": "Frequently asked questions"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0063",
+      "field": "services.custom-ai-integration.f0063",
+      "from": [
+        "Before you get started"
+      ],
+      "to": "Custom AI integration"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0064",
+      "field": "services.custom-ai-integration.f0064",
+      "from": [
+        "Questions about AI integration"
+      ],
+      "to": "Frequently asked questions"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0065",
+      "field": "services.custom-ai-integration.f0065",
+      "from": [
+        "Can you work with software we’ve had for years?"
+      ],
+      "to": "Will this work with our existing software?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0066",
+      "field": "services.custom-ai-integration.f0066",
+      "from": [
+        "Often, yes. We’ll check how you sign in, whether the software has an API or a connector we can use and what your administrator will allow. If there’s no connector, we may still be able to build one. We’ll go through any limitations with you before we quote."
+      ],
+      "to": "It may well do, even if you’ve been using the same system for years. We’ll check how you sign in, what access your administrator can give us and whether there’s a connector we can use. If there isn’t, we’ll see what we can do with the software’s API and explain any restrictions before we quote."
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0067",
+      "field": "services.custom-ai-integration.f0067",
+      "from": [
+        "Do I need to pay for both Claude and Codex?"
+      ],
+      "to": "We already use Claude. Do we need Codex as well?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0068",
+      "field": "services.custom-ai-integration.f0068",
+      "from": [
+        "No. If all you need is a draft brief, you may well find that one of the tools you already pay for will do the job. We can compare the options with you and, where possible, make it easier to change providers later."
+      ],
+      "to": "No. If you just want to turn emails into briefs, we’d look at what you can do with Claude first. If you need help with the code as well, we can go through the options with your developer. Where possible, we’ll set things up so you can change providers later."
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0069",
+      "field": "services.custom-ai-integration.f0069",
+      "from": [
+        "Could Codex change my live website without asking me?"
+      ],
+      "to": "Who decides when a change goes live?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0070",
+      "field": "services.custom-ai-integration.f0070",
+      "from": [
+        "That depends on the permissions you give it. We recommend keeping your usual approval process in place. For instance, you can let Codex prepare a change and run tests while your developer retains control of what goes live. We agree those permissions with you before we build the integration."
+      ],
+      "to": "You do. We agree the permissions with you before we start and recommend keeping your usual checks in place. For example, you could let Codex prepare and test the change to the opening hours and leave it to your developer to review and publish it."
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0071",
+      "field": "services.custom-ai-integration.f0071",
+      "from": [
+        "What makes one integration more expensive than another?"
+      ],
+      "to": "How do you work out the price?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0072",
+      "field": "services.custom-ai-integration.f0072",
+      "from": [
+        "Say you want the assistant to draft a reply about an order. Does it just need to look up your delivery policy, or does it need to check the order with the courier and update your customer records as well? Each connection takes time to build and test. The price also depends on how much of your data needs tidying up, how people sign in and what they need to see on screen."
+      ],
+      "to": "A customer wants to know how long delivery usually takes. To draft a reply, the assistant might only need to look up your delivery policy. If they want to know where their order is, it may need to check your order system and get an update from the courier as well. We price the work involved in making and testing those connections, preparing your data and setting up how your team signs in and uses the software."
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0073",
+      "field": "services.custom-ai-integration.f0073",
+      "from": [
+        "Who looks after it once it’s up and running?"
+      ],
+      "to": "What happens if our software changes?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-8-f0074",
+      "field": "services.custom-ai-integration.f0074",
+      "from": [
+        "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?"
+      ],
+      "to": "If your CRM provider changes its API, one useful check is to put the weekend opening hours request through again. Can you still see both websites? Does the brief show the one you selected? It’s worth checking again if you switch AI models. Before launch, we agree who’ll run those checks, who’ll manage the accounts and what support you’d like from us. We document how the integration works and can train your team to look after it."
     }
   ]
 }
