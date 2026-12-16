@@ -67159,12 +67159,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Custom AI integration connects an AI model or coding assistant to your software, approved data and business processes. Terra Connect plans and builds integrations with Codex and Claude, from a focused internal assistant to a development workflow with review, testing and a documented handover.",
-      "label": "P: Custom AI integration connects an AI model or coding assistant to your software,",
+      "seed": "You may already be using AI to put a document together or help you write a piece of code. But how much time do you actually spend looking for the information you need to give it in the first place?<br><br>We can integrate Codex and Claude with the software you already use, giving them access to the information they need to carry out a particular task. You decide what they’re allowed to do and at what point someone from your team needs to check the work.",
+      "label": "P: You may already be using AI to put a document together or help you write a piece",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Custom AI integration connects an AI model or coding assistant to your software, approved data and business processes. Terra Connect plans and builds integrations with Codex and Claude, from a focused internal assistant to a development workflow with review, testing and a documented handover."
+        "v1": "You may already be using AI to put a document together or help you write a piece of code. But how much time do you actually spend looking for the information you need to give it in the first place?<br><br>We can integrate Codex and Claude with the software you already use, giving them access to the information they need to carry out a particular task. You decide what they’re allowed to do and at what point someone from your team needs to check the work."
       }
     },
     "services.custom-ai-integration.f0017": {
@@ -67207,12 +67207,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a > span",
       "kind": "text",
-      "seed": "Explore the service",
-      "label": "A: Explore the service",
+      "seed": "See how it works",
+      "label": "A: See how it works",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Explore the service "
+        "v1": "See how it works "
       }
     },
     "services.custom-ai-integration.f0021": {
