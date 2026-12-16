@@ -2184,6 +2184,62 @@
         "You might be quite happy with the way Claude writes the brief. What you’d like it to do is go through the emails for you as well.<br><br>We provide custom AI integration services for businesses in London and across the UK. We start by going through a recent job with you to work out which bits are actually taking up your time."
       ],
       "to": "You could ask Claude to write the brief for your developer. But if you’ve got to go through the emails yourself to work out which photo goes where, you’ve already done a good part of the job.<br><br>We build custom AI integrations for businesses in London and across the UK. We start by going through a job like this with you. In this case, we’d look at whether Claude could pick up the change of instructions and put the right photo alongside the brief for you to check."
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0027",
+      "field": "services.custom-ai-integration.f0027",
+      "from": [
+        "Connecting the software you already use"
+      ],
+      "to": "Which applications can you connect?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0043",
+      "field": "services.custom-ai-integration.f0043",
+      "from": [
+        "Connecting the software you already use"
+      ],
+      "to": "Which applications can you connect?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0044",
+      "field": "services.custom-ai-integration.f0044",
+      "from": [
+        "If you keep your customer records in a CRM, we could connect it to your email and the software you use to allocate work. You’d open the task and find a draft brief ready to check, along with the original email and a link to the customer’s record."
+      ],
+      "to": "If you’ve already got a system for keeping track of your jobs, it makes sense to put the brief there as well. We could connect it to your inbox and the CRM you use to keep your customer records. You’d then be able to check the brief against the customer’s emails and see the photos they sent you, all on the same screen."
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0045",
+      "field": "services.custom-ai-integration.f0045",
+      "from": [
+        "For support enquiries, you might want a draft reply to appear alongside the customer’s question. Or you might just want to look up a procedure from within your own application without having to remember which document it’s in."
+      ],
+      "to": "If you deal with support enquiries, you might want to look up a procedure and have a draft reply ready to check, all in the application you use to answer customers."
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0046",
+      "field": "services.custom-ai-integration.f0046",
+      "from": [
+        "We check what each application lets us do and what access your administrator can give us."
+      ],
+      "to": "First we check what information each application can share and what your administrator will allow us to access."
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0047",
+      "field": "services.custom-ai-integration.f0047",
+      "from": [
+        "If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’ll check whether we can build one using the application’s API (the way it shares information with other software)."
+      ],
+      "to": "We’ll use an existing connector if it does what you need. If it doesn’t, we’ll see whether we can build one using the application’s API, which lets other software exchange information with it."
+    },
+    {
+      "id": "2026-12-16-ai-edit-2-f0048",
+      "field": "services.custom-ai-integration.f0048",
+      "from": [
+        "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up."
+      ],
+      "to": "If a job stops halfway through, the activity history shows your team which steps went through and what still needs doing."
     }
   ]
 }

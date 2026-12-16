@@ -67291,12 +67291,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Connecting the software you already use",
-      "label": "A: Connecting the software you already use",
+      "seed": "Which applications can you connect?",
+      "label": "A: Which applications can you connect?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Connecting the software you already use"
+        "v1": "Which applications can you connect?"
       }
     },
     "services.custom-ai-integration.f0028": {
@@ -67483,72 +67483,72 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Connecting the software you already use",
-      "label": "H2: Connecting the software you already use",
+      "seed": "Which applications can you connect?",
+      "label": "H2: Which applications can you connect?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Connecting the software you already use"
+        "v1": "Which applications can you connect?"
       }
     },
     "services.custom-ai-integration.f0044": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "If you keep your customer records in a CRM, we could connect it to your email and the software you use to allocate work. You’d open the task and find a draft brief ready to check, along with the original email and a link to the customer’s record.",
-      "label": "P: If you keep your customer records in a CRM, we could connect it to your email an",
+      "seed": "If you’ve already got a system for keeping track of your jobs, it makes sense to put the brief there as well. We could connect it to your inbox and the CRM you use to keep your customer records. You’d then be able to check the brief against the customer’s emails and see the photos they sent you, all on the same screen.",
+      "label": "P: If you’ve already got a system for keeping track of your jobs, it makes sense to",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If you keep your customer records in a CRM, we could connect it to your email and the software you use to allocate work. You’d open the task and find a draft brief ready to check, along with the original email and a link to the customer’s record."
+        "v1": "If you’ve already got a system for keeping track of your jobs, it makes sense to put the brief there as well. We could connect it to your inbox and the CRM you use to keep your customer records. You’d then be able to check the brief against the customer’s emails and see the photos they sent you, all on the same screen."
       }
     },
     "services.custom-ai-integration.f0045": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "For support enquiries, you might want a draft reply to appear alongside the customer’s question. Or you might just want to look up a procedure from within your own application without having to remember which document it’s in.",
-      "label": "P: For support enquiries, you might want a draft reply to appear alongside the cust",
+      "seed": "If you deal with support enquiries, you might want to look up a procedure and have a draft reply ready to check, all in the application you use to answer customers.",
+      "label": "P: If you deal with support enquiries, you might want to look up a procedure and ha",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "For support enquiries, you might want a draft reply to appear alongside the customer’s question. Or you might just want to look up a procedure from within your own application without having to remember which document it’s in."
+        "v1": "If you deal with support enquiries, you might want to look up a procedure and have a draft reply ready to check, all in the application you use to answer customers."
       }
     },
     "services.custom-ai-integration.f0046": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "We check what each application lets us do and what access your administrator can give us.",
-      "label": "LI: We check what each application lets us do and what access your administrator can",
+      "seed": "First we check what information each application can share and what your administrator will allow us to access.",
+      "label": "LI: First we check what information each application can share and what your adminis",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "We check what each application lets us do and what access your administrator can give us."
+        "v1": "First we check what information each application can share and what your administrator will allow us to access."
       }
     },
     "services.custom-ai-integration.f0047": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’ll check whether we can build one using the application’s API (the way it shares information with other software).",
-      "label": "LI: If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’",
+      "seed": "We’ll use an existing connector if it does what you need. If it doesn’t, we’ll see whether we can build one using the application’s API, which lets other software exchange information with it.",
+      "label": "LI: We’ll use an existing connector if it does what you need. If it doesn’t, we’ll s",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If there’s a ready-made connector that does the job, we’ll use it. Otherwise we’ll check whether we can build one using the application’s API (the way it shares information with other software)."
+        "v1": "We’ll use an existing connector if it does what you need. If it doesn’t, we’ll see whether we can build one using the application’s API, which lets other software exchange information with it."
       }
     },
     "services.custom-ai-integration.f0048": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up.",
-      "label": "LI: If something goes wrong, your team can check the activity history to see what’s ",
+      "seed": "If a job stops halfway through, the activity history shows your team which steps went through and what still needs doing.",
+      "label": "LI: If a job stops halfway through, the activity history shows your team which steps",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If something goes wrong, your team can check the activity history to see what’s been done and where to pick it up."
+        "v1": "If a job stops halfway through, the activity history shows your team which steps went through and what still needs doing."
       }
     },
     "services.custom-ai-integration.f0049": {
