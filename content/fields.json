@@ -67267,12 +67267,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "What are you still doing by hand?",
-      "label": "A: What are you still doing by hand?",
+      "seed": "How long does it take to put a brief together?",
+      "label": "A: How long does it take to put a brief together?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "What are you still doing by hand?"
+        "v1": "How long does it take to put a brief together?"
       }
     },
     "services.custom-ai-integration.f0026": {
@@ -67447,36 +67447,36 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "What are you still doing by hand?",
-      "label": "H2: What are you still doing by hand?",
+      "seed": "How long does it take to put a brief together?",
+      "label": "H2: How long does it take to put a brief together?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "What are you still doing by hand?"
+        "v1": "How long does it take to put a brief together?"
       }
     },
     "services.custom-ai-integration.f0041": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "A customer emails to ask you to make a change to their website. By the time you’ve gone through the emails, looked up the customer’s details and copied everything your developer needs into a new task, you’ve more or less written the brief yourself.",
-      "label": "P: A customer emails to ask you to make a change to their website. By the time you’",
+      "seed": "A customer emails you a list of changes they’d like you to make to their website. Then they send you a couple of photos. By the time you get round to looking at the job, they’ve sent you another email asking you to use a different photo on the home page.",
+      "label": "P: A customer emails you a list of changes they’d like you to make to their website",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "A customer emails to ask you to make a change to their website. By the time you’ve gone through the emails, looked up the customer’s details and copied everything your developer needs into a new task, you’ve more or less written the brief yourself."
+        "v1": "A customer emails you a list of changes they’d like you to make to their website. Then they send you a couple of photos. By the time you get round to looking at the job, they’ve sent you another email asking you to use a different photo on the home page."
       }
     },
     "services.custom-ai-integration.f0042": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "You might be quite happy with the way Claude writes the brief. What you’d like it to do is go through the emails for you as well.<br><br>We provide custom AI integration services for businesses in London and across the UK. We start by going through a recent job with you to work out which bits are actually taking up your time.",
-      "label": "P: You might be quite happy with the way Claude writes the brief. What you’d like i",
+      "seed": "You could ask Claude to write the brief for your developer. But if you’ve got to go through the emails yourself to work out which photo goes where, you’ve already done a good part of the job.<br><br>We build custom AI integrations for businesses in London and across the UK. We start by going through a job like this with you. In this case, we’d look at whether Claude could pick up the change of instructions and put the right photo alongside the brief for you to check.",
+      "label": "P: You could ask Claude to write the brief for your developer. But if you’ve got to",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "You might be quite happy with the way Claude writes the brief. What you’d like it to do is go through the emails for you as well.<br><br>We provide custom AI integration services for businesses in London and across the UK. We start by going through a recent job with you to work out which bits are actually taking up your time."
+        "v1": "You could ask Claude to write the brief for your developer. But if you’ve got to go through the emails yourself to work out which photo goes where, you’ve already done a good part of the job.<br><br>We build custom AI integrations for businesses in London and across the UK. We start by going through a job like this with you. In this case, we’d look at whether Claude could pick up the change of instructions and put the right photo alongside the brief for you to check."
       }
     },
     "services.custom-ai-integration.f0043": {
