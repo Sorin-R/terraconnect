@@ -2520,6 +2520,46 @@
         "Before launch we agree who’ll manage the accounts, who’ll deal with any problems and what support you’d like from us. We document how it’s set up and what to check. We can also provide training. If your CRM provider changes its API or you switch AI models, try the opening hours request again. Does the brief still flag that the customer has two websites? Once you’ve confirmed which one they mean, does the right web address appear in the task?"
       ],
       "to": "If your CRM provider changes its API, one useful check is to put the weekend opening hours request through again. Can you still see both websites? Does the brief show the one you selected? It’s worth checking again if you switch AI models. Before launch, we agree who’ll run those checks, who’ll manage the accounts and what support you’d like from us. We document how the integration works and can train your team to look after it."
+    },
+    {
+      "id": "2026-12-16-ai-edit-9-f0078",
+      "field": "services.custom-ai-integration.f0078",
+      "from": [
+        "Related services"
+      ],
+      "to": "AI and automation services"
+    },
+    {
+      "id": "2026-12-16-ai-edit-9-f0079",
+      "field": "services.custom-ai-integration.f0079",
+      "from": [
+        "Other ways we can help"
+      ],
+      "to": "What would you like to do next?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-9-f0081",
+      "field": "services.custom-ai-integration.f0081",
+      "from": [
+        "Find out where to start with an AI readiness audit"
+      ],
+      "to": "Use an AI readiness audit to decide where to start"
+    },
+    {
+      "id": "2026-12-16-ai-edit-9-f0083",
+      "field": "services.custom-ai-integration.f0083",
+      "from": [
+        "Automate work across several applications"
+      ],
+      "to": "Automate handovers between applications"
+    },
+    {
+      "id": "2026-12-16-ai-edit-9-f0085",
+      "field": "services.custom-ai-integration.f0085",
+      "from": [
+        "Connect your knowledge base to your CRM"
+      ],
+      "to": "Find answers in your knowledge base and CRM"
     }
   ]
 }

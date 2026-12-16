@@ -67903,24 +67903,24 @@
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Related services",
-      "label": "P: Related services",
+      "seed": "AI and automation services",
+      "label": "P: AI and automation services",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Related services"
+        "v1": "AI and automation services"
       }
     },
     "services.custom-ai-integration.f0079": {
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Other ways we can help",
-      "label": "H2: Other ways we can help",
+      "seed": "What would you like to do next?",
+      "label": "H2: What would you like to do next?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Other ways we can help"
+        "v1": "What would you like to do next?"
       }
     },
     "services.custom-ai-integration.f0080": {
@@ -67939,12 +67939,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "span",
       "kind": "text",
-      "seed": "Find out where to start with an AI readiness audit",
-      "label": "SPAN: Find out where to start with an AI readiness audit",
+      "seed": "Use an AI readiness audit to decide where to start",
+      "label": "SPAN: Use an AI readiness audit to decide where to start",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Find out where to start with an AI readiness audit"
+        "v1": "Use an AI readiness audit to decide where to start"
       }
     },
     "services.custom-ai-integration.f0082": {
@@ -67963,12 +67963,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "span",
       "kind": "text",
-      "seed": "Automate work across several applications",
-      "label": "SPAN: Automate work across several applications",
+      "seed": "Automate handovers between applications",
+      "label": "SPAN: Automate handovers between applications",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Automate work across several applications"
+        "v1": "Automate handovers between applications"
       }
     },
     "services.custom-ai-integration.f0084": {
@@ -67987,12 +67987,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "span",
       "kind": "text",
-      "seed": "Connect your knowledge base to your CRM",
-      "label": "SPAN: Connect your knowledge base to your CRM",
+      "seed": "Find answers in your knowledge base and CRM",
+      "label": "SPAN: Find answers in your knowledge base and CRM",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Connect your knowledge base to your CRM"
+        "v1": "Find answers in your knowledge base and CRM"
       }
     },
     "services.custom-ai-integration.f0086": {
