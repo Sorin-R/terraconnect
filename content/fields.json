@@ -67411,12 +67411,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "What to bring to the first call",
-      "label": "A: What to bring to the first call",
+      "seed": "Which job should we look at first?",
+      "label": "A: Which job should we look at first?",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "What to bring to the first call"
+        "v1": "Which job should we look at first?"
       }
     },
     "services.custom-ai-integration.f0038": {
@@ -67699,24 +67699,24 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "What to bring to the first call",
-      "label": "H2: What to bring to the first call",
+      "seed": "Which job should we look at first?",
+      "label": "H2: Which job should we look at first?",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "What to bring to the first call"
+        "v1": "Which job should we look at first?"
       }
     },
     "services.custom-ai-integration.f0062": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "If you’ve got an example of a job you do regularly, talk us through it. For the website changes, it would help to see the original email and the brief you eventually sent to your developer. What did you have to look up in between? That gives us an idea of what we’d need access to and how we could test the integration.<br><br>If you’re unsure where you’d save the most time, an AI readiness audit can help. If the job involves several applications, we can look at one part of the job first and plan the other connections separately.",
-      "label": "P: If you’ve got an example of a job you do regularly, talk us through it. For the ",
+      "seed": "On our first call, talk us through a job you do regularly. If it’s a website request, for instance, it would help to see what the customer asked for and what you actually sent to your developer.<br><br>What did you have to look up in between? Did you end up typing the same details into two different applications? That gives us an idea of which part of the job would be worth automating, what we’d need access to and how we could test it. We can plan any other connections separately.<br><br>If you’ve got several jobs in mind and you’re not sure which would save you the most time, an AI readiness audit can help you decide.",
+      "label": "P: On our first call, talk us through a job you do regularly. If it’s a website req",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "If you’ve got an example of a job you do regularly, talk us through it. For the website changes, it would help to see the original email and the brief you eventually sent to your developer. What did you have to look up in between? That gives us an idea of what we’d need access to and how we could test the integration.<br><br>If you’re unsure where you’d save the most time, an AI readiness audit can help. If the job involves several applications, we can look at one part of the job first and plan the other connections separately."
+        "v1": "On our first call, talk us through a job you do regularly. If it’s a website request, for instance, it would help to see what the customer asked for and what you actually sent to your developer.<br><br>What did you have to look up in between? Did you end up typing the same details into two different applications? That gives us an idea of which part of the job would be worth automating, what we’d need access to and how we could test it. We can plan any other connections separately.<br><br>If you’ve got several jobs in mind and you’re not sure which would save you the most time, an AI readiness audit can help you decide."
       }
     },
     "services.custom-ai-integration.f0063": {
@@ -67867,36 +67867,36 @@
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "Technical guides for your developer",
-      "label": "P: Technical guides for your developer",
+      "seed": "Further reading for your developer",
+      "label": "P: Further reading for your developer",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Technical guides for your developer"
+        "v1": "Further reading for your developer"
       }
     },
     "services.custom-ai-integration.f0076": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Running Codex from a script in non-interactive mode</a>",
-      "label": "LI: Running Codex from a script in non-interactive mode",
+      "seed": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">How to run Codex in non-interactive mode</a>",
+      "label": "LI: How to run Codex in non-interactive mode",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Running Codex from a script in non-interactive mode</a>"
+        "v1": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">How to run Codex in non-interactive mode</a>"
       }
     },
     "services.custom-ai-integration.f0077": {
       "scope": "services.custom-ai-integration",
       "tag": "li",
       "kind": "rich",
-      "seed": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>",
-      "label": "LI: Giving Claude access to tools with the Claude Agent SDK",
+      "seed": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">How the Claude Agent SDK works</a>",
+      "label": "LI: How the Claude Agent SDK works",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>"
+        "v1": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">How the Claude Agent SDK works</a>"
       }
     },
     "services.custom-ai-integration.f0078": {

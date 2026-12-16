@@ -2368,6 +2368,54 @@
         "You pay us to build and test the integration. We show any ongoing costs separately in your quote. These can include subscriptions, hosting, support and fees for using the AI provider’s API. If the provider charges by the amount of text it processes, a long email thread can cost more to read than a single message.<br><br>We’ll agree which figures you want to keep an eye on, such as the cost per brief, and where you can check them. If your provider lets you set a monthly spending limit, what would you like to happen when you reach it? You might want new requests to go straight to your team so that customers aren’t left waiting."
       ],
       "to": "We’ll work out with you which figures you’d like to check, such as the average cost of preparing a brief, and where you can see them. If your provider lets you set a monthly spending limit, you’ll need to decide how to deal with new requests once you reach it. You could, for instance, have someone on your team pick them up straight away.<br><br>You also decide what the assistant can do. We can give it permission to look up a web address without letting it change the customer’s details. Similarly, it could draft an email and leave it for someone to check and send. We limit access to the information needed for the job and keep passwords and API keys out of the web page."
+    },
+    {
+      "id": "2026-12-16-ai-edit-7-f0037",
+      "field": "services.custom-ai-integration.f0037",
+      "from": [
+        "What to bring to the first call"
+      ],
+      "to": "Which job should we look at first?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-7-f0061",
+      "field": "services.custom-ai-integration.f0061",
+      "from": [
+        "What to bring to the first call"
+      ],
+      "to": "Which job should we look at first?"
+    },
+    {
+      "id": "2026-12-16-ai-edit-7-f0062",
+      "field": "services.custom-ai-integration.f0062",
+      "from": [
+        "If you’ve got an example of a job you do regularly, talk us through it. For the website changes, it would help to see the original email and the brief you eventually sent to your developer. What did you have to look up in between? That gives us an idea of what we’d need access to and how we could test the integration.<br><br>If you’re unsure where you’d save the most time, an AI readiness audit can help. If the job involves several applications, we can look at one part of the job first and plan the other connections separately."
+      ],
+      "to": "On our first call, talk us through a job you do regularly. If it’s a website request, for instance, it would help to see what the customer asked for and what you actually sent to your developer.<br><br>What did you have to look up in between? Did you end up typing the same details into two different applications? That gives us an idea of which part of the job would be worth automating, what we’d need access to and how we could test it. We can plan any other connections separately.<br><br>If you’ve got several jobs in mind and you’re not sure which would save you the most time, an AI readiness audit can help you decide."
+    },
+    {
+      "id": "2026-12-16-ai-edit-7-f0075",
+      "field": "services.custom-ai-integration.f0075",
+      "from": [
+        "Technical guides for your developer"
+      ],
+      "to": "Further reading for your developer"
+    },
+    {
+      "id": "2026-12-16-ai-edit-7-f0076",
+      "field": "services.custom-ai-integration.f0076",
+      "from": [
+        "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">Running Codex from a script in non-interactive mode</a>"
+      ],
+      "to": "<a href=\"https://learn.chatgpt.com/docs/non-interactive-mode\">How to run Codex in non-interactive mode</a>"
+    },
+    {
+      "id": "2026-12-16-ai-edit-7-f0077",
+      "field": "services.custom-ai-integration.f0077",
+      "from": [
+        "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">Giving Claude access to tools with the Claude Agent SDK</a>"
+      ],
+      "to": "<a href=\"https://code.claude.com/docs/en/agent-sdk/overview\">How the Claude Agent SDK works</a>"
     }
   ]
 }
