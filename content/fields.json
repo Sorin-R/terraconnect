@@ -67339,12 +67339,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Which website did the customer mean?",
-      "label": "A: Which website did the customer mean?",
+      "seed": "One customer, two websites",
+      "label": "A: One customer, two websites",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Which website did the customer mean?"
+        "v1": "One customer, two websites"
       }
     },
     "services.custom-ai-integration.f0032": {
@@ -67591,36 +67591,36 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Which website did the customer mean?",
-      "label": "H2: Which website did the customer mean?",
+      "seed": "One customer, two websites",
+      "label": "H2: One customer, two websites",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Which website did the customer mean?"
+        "v1": "One customer, two websites"
       }
     },
     "services.custom-ai-integration.f0053": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "A customer wants you to change the opening hours on their website for one weekend. They’ve given you the dates and the new hours. The trouble is, you look after two websites for them and they haven’t said which one to change.",
-      "label": "P: A customer wants you to change the opening hours on their website for one weeken",
+      "seed": "A customer asks you to change the opening hours on their website for the weekend. They’ve told you when they’ll be opening and closing on Saturday and Sunday. What they haven’t told you is which of the two websites you look after for them needs changing.",
+      "label": "P: A customer asks you to change the opening hours on their website for the weekend",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "A customer wants you to change the opening hours on their website for one weekend. They’ve given you the dates and the new hours. The trouble is, you look after two websites for them and they haven’t said which one to change."
+        "v1": "A customer asks you to change the opening hours on their website for the weekend. They’ve told you when they’ll be opening and closing on Saturday and Sunday. What they haven’t told you is which of the two websites you look after for them needs changing."
       }
     },
     "services.custom-ai-integration.f0054": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?",
-      "label": "P: The assistant could flag that in the brief. You might still have to get back to ",
+      "seed": "The assistant could put the dates and times in the brief and flag up that there are two web addresses on the customer’s account. You might still have to get back to the customer to find out whether they want the hours changed on one site or both.<br><br>Let’s say it’s just the one. Once you’ve confirmed which one and approved the brief, Codex could prepare the change on a separate branch so it won’t affect the live site. Your developer can then check that the weekend hours appear on the right website, that the other site stays as it is and that the usual hours come back on Monday.",
+      "label": "P: The assistant could put the dates and times in the brief and flag up that there ",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?"
+        "v1": "The assistant could put the dates and times in the brief and flag up that there are two web addresses on the customer’s account. You might still have to get back to the customer to find out whether they want the hours changed on one site or both.<br><br>Let’s say it’s just the one. Once you’ve confirmed which one and approved the brief, Codex could prepare the change on a separate branch so it won’t affect the live site. Your developer can then check that the weekend hours appear on the right website, that the other site stays as it is and that the usual hours come back on Monday."
       }
     },
     "services.custom-ai-integration.f0055": {

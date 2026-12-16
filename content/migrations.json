@@ -2272,6 +2272,38 @@
         "If the job involves changing code, Codex could prepare a change and run the checks your developer would normally use. Once someone has approved the brief, a script can start Codex in non-interactive mode. That saves your developer having to type out the same instructions each time."
       ],
       "to": "Some jobs involve changing the code behind the website. Once you’ve approved the brief, Codex could prepare the change and run the tests your developer has specified. We can use Codex’s non-interactive mode to run those steps from a script. Your developer can then review the proposed change and the test results together."
+    },
+    {
+      "id": "2026-12-16-ai-edit-4-f0031",
+      "field": "services.custom-ai-integration.f0031",
+      "from": [
+        "Which website did the customer mean?"
+      ],
+      "to": "One customer, two websites"
+    },
+    {
+      "id": "2026-12-16-ai-edit-4-f0052",
+      "field": "services.custom-ai-integration.f0052",
+      "from": [
+        "Which website did the customer mean?"
+      ],
+      "to": "One customer, two websites"
+    },
+    {
+      "id": "2026-12-16-ai-edit-4-f0053",
+      "field": "services.custom-ai-integration.f0053",
+      "from": [
+        "A customer wants you to change the opening hours on their website for one weekend. They’ve given you the dates and the new hours. The trouble is, you look after two websites for them and they haven’t said which one to change."
+      ],
+      "to": "A customer asks you to change the opening hours on their website for the weekend. They’ve told you when they’ll be opening and closing on Saturday and Sunday. What they haven’t told you is which of the two websites you look after for them needs changing."
+    },
+    {
+      "id": "2026-12-16-ai-edit-4-f0054",
+      "field": "services.custom-ai-integration.f0054",
+      "from": [
+        "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?"
+      ],
+      "to": "The assistant could put the dates and times in the brief and flag up that there are two web addresses on the customer’s account. You might still have to get back to the customer to find out whether they want the hours changed on one site or both.<br><br>Let’s say it’s just the one. Once you’ve confirmed which one and approved the brief, Codex could prepare the change on a separate branch so it won’t affect the live site. Your developer can then check that the weekend hours appear on the right website, that the other site stays as it is and that the usual hours come back on Monday."
     }
   ]
 }
