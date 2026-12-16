@@ -67363,12 +67363,12 @@
       "scope": "services.custom-ai-integration",
       "tag": "a",
       "kind": "text",
-      "seed": "Trying it out with your team",
-      "label": "A: Trying it out with your team",
+      "seed": "Testing the integration on previous jobs",
+      "label": "A: Testing the integration on previous jobs",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Trying it out with your team"
+        "v1": "Testing the integration on previous jobs"
       }
     },
     "services.custom-ai-integration.f0034": {
@@ -67627,36 +67627,36 @@
       "scope": "services.custom-ai-integration",
       "tag": "h2",
       "kind": "text",
-      "seed": "Trying it out with your team",
-      "label": "H2: Trying it out with your team",
+      "seed": "Testing the integration on previous jobs",
+      "label": "H2: Testing the integration on previous jobs",
       "max": 1500,
       "attribute": "",
       "variants": {
-        "v1": "Trying it out with your team"
+        "v1": "Testing the integration on previous jobs"
       }
     },
     "services.custom-ai-integration.f0056": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "How much time would you actually save? For the website requests, we could start by timing how long it takes to get a brief ready for your developer. We’d then check what information we can use, build a small prototype and put the same requests through it. The time you spend checking and correcting the drafts counts too.",
-      "label": "P: How much time would you actually save? For the website requests, we could start ",
+      "seed": "If you’ve got to go through the correspondence all over again to check the brief, you may well find you haven’t saved much time at all.<br><br>That’s why we start with a few jobs your team has already dealt with. Once we’ve checked what information we can use, we build a small prototype and put those jobs through it. You can then compare how long it took to prepare the original briefs with the time it takes to get the new ones checked, corrected and ready for your developer.",
+      "label": "P: If you’ve got to go through the correspondence all over again to check the brief",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "How much time would you actually save? For the website requests, we could start by timing how long it takes to get a brief ready for your developer. We’d then check what information we can use, build a small prototype and put the same requests through it. The time you spend checking and correcting the drafts counts too."
+        "v1": "If you’ve got to go through the correspondence all over again to check the brief, you may well find you haven’t saved much time at all.<br><br>That’s why we start with a few jobs your team has already dealt with. Once we’ve checked what information we can use, we build a small prototype and put those jobs through it. You can then compare how long it took to prepare the original briefs with the time it takes to get the new ones checked, corrected and ready for your developer."
       }
     },
     "services.custom-ai-integration.f0057": {
       "scope": "services.custom-ai-integration",
       "tag": "p",
       "kind": "rich",
-      "seed": "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration.",
-      "label": "P: We also check what happens if, say, your project management software stops respo",
+      "seed": "We also test what happens if your project management software stops responding halfway through a job. Someone needs to be able to see whether the task was saved and pick up where it stopped without creating the same task twice.<br><br>You can try the prototype before deciding whether to go ahead. If you do, we check who can sign in and how the software deals with missing details. We agree who’ll check the work and give your team written instructions for running the integration.",
+      "label": "P: We also test what happens if your project management software stops responding h",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration."
+        "v1": "We also test what happens if your project management software stops responding halfway through a job. Someone needs to be able to see whether the task was saved and pick up where it stopped without creating the same task twice.<br><br>You can try the prototype before deciding whether to go ahead. If you do, we check who can sign in and how the software deals with missing details. We agree who’ll check the work and give your team written instructions for running the integration."
       }
     },
     "services.custom-ai-integration.f0058": {

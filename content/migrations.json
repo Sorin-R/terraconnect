@@ -2304,6 +2304,38 @@
         "The assistant could flag that in the brief. You might still have to get back to the customer, but you’d know exactly what to ask. Once someone has confirmed the site and checked the brief, Codex could prepare the change on a separate branch, away from the live website.<br><br>Your developer could then go through the request, the proposed change and the test results together. Do the new hours appear on the right site on Saturday? And do the usual hours come back on Monday?"
       ],
       "to": "The assistant could put the dates and times in the brief and flag up that there are two web addresses on the customer’s account. You might still have to get back to the customer to find out whether they want the hours changed on one site or both.<br><br>Let’s say it’s just the one. Once you’ve confirmed which one and approved the brief, Codex could prepare the change on a separate branch so it won’t affect the live site. Your developer can then check that the weekend hours appear on the right website, that the other site stays as it is and that the usual hours come back on Monday."
+    },
+    {
+      "id": "2026-12-16-ai-edit-5-f0033",
+      "field": "services.custom-ai-integration.f0033",
+      "from": [
+        "Trying it out with your team"
+      ],
+      "to": "Testing the integration on previous jobs"
+    },
+    {
+      "id": "2026-12-16-ai-edit-5-f0055",
+      "field": "services.custom-ai-integration.f0055",
+      "from": [
+        "Trying it out with your team"
+      ],
+      "to": "Testing the integration on previous jobs"
+    },
+    {
+      "id": "2026-12-16-ai-edit-5-f0056",
+      "field": "services.custom-ai-integration.f0056",
+      "from": [
+        "How much time would you actually save? For the website requests, we could start by timing how long it takes to get a brief ready for your developer. We’d then check what information we can use, build a small prototype and put the same requests through it. The time you spend checking and correcting the drafts counts too."
+      ],
+      "to": "If you’ve got to go through the correspondence all over again to check the brief, you may well find you haven’t saved much time at all.<br><br>That’s why we start with a few jobs your team has already dealt with. Once we’ve checked what information we can use, we build a small prototype and put those jobs through it. You can then compare how long it took to prepare the original briefs with the time it takes to get the new ones checked, corrected and ready for your developer."
+    },
+    {
+      "id": "2026-12-16-ai-edit-5-f0057",
+      "field": "services.custom-ai-integration.f0057",
+      "from": [
+        "We also check what happens if, say, your project management software stops responding just as the assistant creates a task. Has it saved the task? If someone tries again, will your developer end up with two copies?<br><br>You can try the prototype before deciding whether to go ahead. If you do, we test who can sign in, how the software deals with missing details and how someone can pick up a failed job. We agree who checks the work and give your team written instructions for running the integration."
+      ],
+      "to": "We also test what happens if your project management software stops responding halfway through a job. Someone needs to be able to see whether the task was saved and pick up where it stopped without creating the same task twice.<br><br>You can try the prototype before deciding whether to go ahead. If you do, we check who can sign in and how the software deals with missing details. We agree who’ll check the work and give your team written instructions for running the integration."
     }
   ]
 }
