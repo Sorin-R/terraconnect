@@ -79,7 +79,8 @@ check(tc_cms_return_url('https://evil.test') === '/admin/' && tc_cms_return_url(
 $migrations = json_decode(file_get_contents(TC_CMS_ROOT . '/content/migrations.json'), true)['migrations'];
 $h1 = null; $edited = null;
 foreach ($migrations as $m) {
-    if (!$h1 && tc_cms_field($m['field'])['tag'] === 'h1') $h1 = $m;
+    // Pick an H1 that no later migration changes again, so its 'to' is the final value.
+    if (!$h1 && tc_cms_field($m['field'])['tag'] === 'h1' && count(array_filter($migrations, fn($o) => $o['field'] === $m['field'])) === 1) $h1 = $m;
     if (!$edited && tc_cms_field($m['field'])['tag'] === 'title' && $m['field'] !== ($h1['field'] ?? '')) $edited = $m;
 }
 $web = tc_cms_state(tc_cms_field($h1['field'])['scope'], $uid);
