@@ -2560,6 +2560,126 @@
         "Connect your knowledge base to your CRM"
       ],
       "to": "Find answers in your knowledge base and CRM"
+    },
+    {
+      "id": "2026-12-17-gsc-title-backend.f0001",
+      "field": "backend-development.f0001",
+      "from": [
+        "Backend Development London: APIs & Databases | Terra Connect",
+        "Backend Development Services — Terra Connect | London Backend Development"
+      ],
+      "to": "Custom Backend Development Services London | Terra Connect"
+    },
+    {
+      "id": "2026-12-17-gsc-title-backend.f0003",
+      "field": "backend-development.f0003",
+      "from": [
+        "Backend Development London: APIs & Databases | Terra Connect",
+        "Backend Development Services — Terra Connect London"
+      ],
+      "to": "Custom Backend Development Services London | Terra Connect"
+    },
+    {
+      "id": "2026-12-17-gsc-title-backend.f0005",
+      "field": "backend-development.f0005",
+      "from": [
+        "Backend Development London: APIs & Databases | Terra Connect",
+        "Backend Development Services — Terra Connect London"
+      ],
+      "to": "Custom Backend Development Services London | Terra Connect"
+    },
+    {
+      "id": "2026-12-17-gsc-h1-backend",
+      "field": "backend-development.f0009",
+      "from": [
+        "Backend Development Services"
+      ],
+      "to": "Custom Backend Development Services in London"
+    },
+    {
+      "id": "2026-12-17-gsc-desc-backend.f0002",
+      "field": "backend-development.f0002",
+      "from": [
+        "Professional backend development services in London. We build secure, scalable backend systems, databases, APIs, and server infrastructure for UK businesses."
+      ],
+      "to": "Custom backend development services in London. We build secure, scalable APIs, databases and server systems for UK startups and growing businesses."
+    },
+    {
+      "id": "2026-12-17-gsc-desc-backend.f0004",
+      "field": "backend-development.f0004",
+      "from": [
+        "Professional backend development services in London. We build secure, scalable backend systems, databases, and APIs."
+      ],
+      "to": "Custom backend development services in London. We build secure, scalable APIs, databases and server systems for UK startups and growing businesses."
+    },
+    {
+      "id": "2026-12-17-gsc-desc-backend.f0006",
+      "field": "backend-development.f0006",
+      "from": [
+        "Professional backend development services in London. We build secure, scalable backend systems, databases, and APIs."
+      ],
+      "to": "Custom backend development services in London. We build secure, scalable APIs, databases and server systems for UK startups and growing businesses."
+    },
+    {
+      "id": "2026-12-17-gsc-title-ai-consulting.f0001",
+      "field": "services.ai-consulting-strategy.f0001",
+      "from": [
+        "AI Consulting London: AI Strategy & Roadmaps | Terra Connect",
+        "AI Consulting Services — Terra Connect"
+      ],
+      "to": "AI Consulting Services & Strategy in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-17-gsc-title-ai-consulting.f0003",
+      "field": "services.ai-consulting-strategy.f0003",
+      "from": [
+        "AI Consulting London: AI Strategy & Roadmaps | Terra Connect",
+        "AI Consulting Services — Terra Connect"
+      ],
+      "to": "AI Consulting Services & Strategy in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-17-gsc-title-ai-consulting.f0005",
+      "field": "services.ai-consulting-strategy.f0005",
+      "from": [
+        "AI Consulting London: AI Strategy & Roadmaps | Terra Connect",
+        "AI Consulting Services — Terra Connect"
+      ],
+      "to": "AI Consulting Services & Strategy in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-17-gsc-h1-ai-consulting",
+      "field": "services.ai-consulting-strategy.f0009",
+      "from": [
+        "AI Consulting & Strategy in London",
+        "AI Consulting &amp; Strategy in London",
+        "AI Consulting and Strategy Services"
+      ],
+      "to": "AI Consulting Services & Strategy in London"
+    },
+    {
+      "id": "2026-12-17-gsc-home-anchor.f0079",
+      "field": "home.f0079",
+      "from": [
+        "Read More..."
+      ],
+      "to": "Front-end development services"
+    },
+    {
+      "id": "2026-12-17-gsc-home-anchor.f0085",
+      "field": "home.f0085",
+      "from": [
+        "Read More..."
+      ],
+      "to": "Backend development services"
+    },
+    {
+      "id": "2026-12-17-gsc-home-anchor.f0091",
+      "field": "home.f0091",
+      "from": [
+        "Read More..."
+      ],
+      "to": "AI automation agency"
     }
   ]
 }
