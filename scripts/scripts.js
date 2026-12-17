@@ -1188,7 +1188,46 @@ async function sendTerraQuote(form) {
     tcTrack('generate_lead', { form_type: 'Quote request', page_path: window.location.pathname });
 }
 
+// Check publication before collecting visitor details. The status endpoint
+// returns only a boolean and requires no cookies or visitor information.
+async function checkQuoteAvailability(form) {
+    const controls = Array.from(form.elements).filter(control => !control.disabled);
+    controls.forEach(control => { control.disabled = true; });
+    const notice = document.createElement('p');
+    notice.setAttribute('role', 'status');
+    notice.textContent = 'Checking quote form availability…';
+    form.prepend(notice);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    let paused = false;
+    try {
+        const endpoint = new URL(form.dataset.terraForm);
+        endpoint.searchParams.set('status', '1');
+        const response = await fetch(endpoint, {
+            credentials: 'omit', cache: 'no-store', signal: controller.signal,
+        });
+        if (!response.ok) throw new Error();
+        const state = await response.json();
+        if (state.available === true) {
+            notice.remove();
+            controls.forEach(control => { control.disabled = false; });
+            return;
+        }
+        paused = state.available === false;
+    } catch {
+        // Keep the form disabled if the receiver cannot be reached.
+    } finally {
+        clearTimeout(timeout);
+    }
+    notice.textContent = paused ? 'Online quotes are paused. Please email ' : 'Online quotes are temporarily unavailable. Please email ';
+    const link = document.createElement('a');
+    link.href = 'mailto:hello@terraconnect.co.uk';
+    link.textContent = 'hello@terraconnect.co.uk';
+    notice.append(link, '.');
+}
+
 document.querySelectorAll('.contact-form').forEach(contactForm => {
+    if (contactForm.dataset.terraForm) void checkQuoteAvailability(contactForm);
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
 

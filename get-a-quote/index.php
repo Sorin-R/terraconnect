@@ -213,7 +213,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261217-terra-quote" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261217-quote-availability" defer></script>
 
 </body>
 
