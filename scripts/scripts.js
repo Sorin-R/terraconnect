@@ -1129,6 +1129,65 @@ function updateEmailJsMetadata(form) {
     }
 }
 
+// The quote page keeps its own layout. Terra Forms delivers both the Desk
+// enquiry and the notification, so this path must never also call EmailJS.
+const quoteAttempts = new WeakMap();
+async function sendTerraQuote(form) {
+    if (form.querySelector('button[type="submit"]').disabled) return;
+    const fields = new FormData(form);
+    const answers = {};
+    for (const [source, key] of Object.entries({
+        firstName: 'first_name', lastName: 'last_name', email: 'email',
+        phone: 'phone', company: 'company', message: 'details',
+    })) {
+        const value = String(fields.get(source) || '').trim();
+        if (value) answers[key] = value;
+    }
+    for (const key of ['service', 'budget', 'timeline']) {
+        const select = form.elements.namedItem(key);
+        if (select.value) answers[key] = select.selectedOptions[0].textContent.trim();
+    }
+    if (!answers.first_name || !answers.last_name || !answers.email || !answers.details) {
+        setFormStatus(form, 'Please fill in all required fields.', 'error');
+        return;
+    }
+    const fallback = 'We could not confirm delivery. Please try again or email hello@terraconnect.co.uk.';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    setSubmitState(form, true);
+    setFormStatus(form, 'Sending...', 'pending');
+    try {
+        // Reuse the ID on a retry if the browser lost the server response.
+        const signature = JSON.stringify(answers);
+        let attempt = quoteAttempts.get(form);
+        if (!attempt || attempt.signature !== signature) {
+            attempt = { signature, submissionId: crypto.randomUUID() };
+            quoteAttempts.set(form, attempt);
+        }
+        const response = await fetch(form.dataset.terraForm, {
+            method: 'POST', credentials: 'omit', redirect: 'error',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ submissionId: attempt.submissionId, answers }),
+            signal: controller.signal,
+        });
+        const result = await response.json();
+        if (!response.ok || result.received !== true) {
+            setFormStatus(form, response.status === 422 && result.error ? result.error : fallback, 'error');
+            return;
+        }
+    } catch {
+        setFormStatus(form, fallback, 'error');
+        return;
+    } finally {
+        clearTimeout(timer);
+        setSubmitState(form, false);
+    }
+    quoteAttempts.delete(form);
+    form.reset();
+    setFormStatus(form, form.dataset.successMessage, 'success');
+    tcTrack('generate_lead', { form_type: 'Quote request', page_path: window.location.pathname });
+}
+
 document.querySelectorAll('.contact-form').forEach(contactForm => {
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1136,6 +1195,11 @@ document.querySelectorAll('.contact-form').forEach(contactForm => {
         if (!this.checkValidity()) {
             this.reportValidity();
             setFormStatus(this, 'Please fill in all required fields.', 'error');
+            return;
+        }
+
+        if (this.dataset.terraForm) {
+            void sendTerraQuote(this);
             return;
         }
 

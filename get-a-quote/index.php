@@ -85,7 +85,7 @@
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com;
         font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com;
         img-src 'self' data: https:;
-        connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com https://api.emailjs.com;
+        connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec;
         frame-src https://www.google.com;
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
@@ -112,18 +112,9 @@
                     </ul>
                     <p class="quote-book">Prefer to talk it through first? <?= tc_booking_button('quote-book-link') ?></p>
                     <form id="quote-form" class="contact-form" action="#" method="POST" aria-labelledby="contact-form-title"
-                        data-emailjs-service="service_pkq52m8" data-emailjs-template="template_dlwb3sa"
-                        data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
+                        data-terra-form="https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec"
                         data-success-message="Quote request sent. We will get back to you soon.">
                         <input type="hidden" name="formType" value="Quote request">
-                        <input type="hidden" name="subject" value="">
-                        <input type="hidden" name="title" value="">
-                        <input type="hidden" name="name" value="">
-                        <input type="hidden" name="from_name" value="">
-                        <input type="hidden" name="reply_to" value="">
-                        <input type="hidden" name="time" value="">
-                        <input type="hidden" name="pageUrl" value="">
-                        <input type="hidden" name="submittedAt" value="">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="firstName"<?= tc_cms_attrs('get-a-quote.f0010', 'v1') ?>><?= tc_cms_content('get-a-quote.f0010', 'v1') ?></label>
@@ -222,8 +213,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261217-terra-quote" defer></script>
 
 </body>
 
