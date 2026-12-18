@@ -77030,6 +77030,1338 @@
       "variants": {
         "v1": "Get my AI automation estimate"
       }
+    },
+    "backend-development.f0089": {
+      "scope": "backend-development",
+      "tag": "img",
+      "kind": "text",
+      "seed": "A Terra Connect developer builds secure, scalable backend systems with cloud, database and security layers",
+      "label": "Image description: A Terra Connect developer builds secure, scalable backend systems with",
+      "max": 20000,
+      "attribute": "alt",
+      "variants": {
+        "v1": "A Terra Connect developer builds secure, scalable backend systems with cloud, database and security layers"
+      }
+    },
+    "backend-development.f0090": {
+      "scope": "backend-development",
+      "tag": "figcaption",
+      "kind": "rich",
+      "seed": "Service 02 &middot; Back-end development",
+      "label": "FIGCAPTION: Service 02 · Back-end development",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Service 02 &middot; Back-end development"
+      }
+    },
+    "backend-development.f0091": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Backend development services we offer",
+      "label": "H2: Backend development services we offer",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Backend development services we offer"
+      }
+    },
+    "backend-development.f0092": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We design, build and look after the server side of websites, web apps and mobile apps for UK businesses: the APIs, databases, business logic and integrations your users never see but rely on every time they sign in, pay or book.",
+      "label": "P: We design, build and look after the server side of websites, web apps and mobile",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We design, build and look after the server side of websites, web apps and mobile apps for UK businesses: the APIs, databases, business logic and integrations your users never see but rely on every time they sign in, pay or book."
+      }
+    },
+    "backend-development.f0093": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Custom APIs",
+      "label": "H3: Custom APIs",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Custom APIs"
+      }
+    },
+    "backend-development.f0094": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "REST APIs for your website, mobile app or partners, documented so other developers can use them.",
+      "label": "P: REST APIs for your website, mobile app or partners, documented so other develope",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "REST APIs for your website, mobile app or partners, documented so other developers can use them."
+      }
+    },
+    "backend-development.f0095": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Databases",
+      "label": "H3: Databases",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Databases"
+      }
+    },
+    "backend-development.f0096": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Database design, migrations and query tuning, so data stays consistent and pages load quickly.",
+      "label": "P: Database design, migrations and query tuning, so data stays consistent and pages",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Database design, migrations and query tuning, so data stays consistent and pages load quickly."
+      }
+    },
+    "backend-development.f0097": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Integrations",
+      "label": "H3: Integrations",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Integrations"
+      }
+    },
+    "backend-development.f0098": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Connections to payment providers, CRMs, booking tools, email services and other third-party APIs.",
+      "label": "P: Connections to payment providers, CRMs, booking tools, email services and other ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connections to payment providers, CRMs, booking tools, email services and other third-party APIs."
+      }
+    },
+    "backend-development.f0099": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Sign-in and payments",
+      "label": "H3: Sign-in and payments",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Sign-in and payments"
+      }
+    },
+    "backend-development.f0100": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Secure accounts, roles and permissions, subscriptions and payment flows.",
+      "label": "P: Secure accounts, roles and permissions, subscriptions and payment flows.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Secure accounts, roles and permissions, subscriptions and payment flows."
+      }
+    },
+    "backend-development.f0101": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Admin panels and dashboards",
+      "label": "H3: Admin panels and dashboards",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Admin panels and dashboards"
+      }
+    },
+    "backend-development.f0102": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Internal tools for your team to manage content, orders, bookings and reports.",
+      "label": "P: Internal tools for your team to manage content, orders, bookings and reports.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Internal tools for your team to manage content, orders, bookings and reports."
+      }
+    },
+    "backend-development.f0103": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI features",
+      "label": "H3: AI features",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI features"
+      }
+    },
+    "backend-development.f0104": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Back ends that call AI models safely, for search, summaries or <a href=\"/ai-automation-agency/\">AI automation</a>.",
+      "label": "P: Back ends that call AI models safely, for search, summaries or AI automation.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Back ends that call AI models safely, for search, summaries or <a href=\"/ai-automation-agency/\">AI automation</a>."
+      }
+    },
+    "backend-development.f0105": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Already have a backend that's hard to change?",
+      "label": "H2: Already have a backend that's hard to change?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Already have a backend that's hard to change?"
+      }
+    },
+    "backend-development.f0106": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Many projects start with code that works but that nobody wants to touch: no documentation, no tests and a developer who has moved on. We can take it over without a risky rewrite.",
+      "label": "P: Many projects start with code that works but that nobody wants to touch: no docu",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Many projects start with code that works but that nobody wants to touch: no documentation, no tests and a developer who has moved on. We can take it over without a risky rewrite."
+      }
+    },
+    "backend-development.f0107": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Review.</strong> We read the code, the database and the hosting set-up, and write down how it actually works.",
+      "label": "LI: Review. We read the code, the database and the hosting set-up, and write down ho",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Review.</strong> We read the code, the database and the hosting set-up, and write down how it actually works."
+      }
+    },
+    "backend-development.f0108": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Make it safe to change.</strong> We add version control, backups and tests around the parts that matter most.",
+      "label": "LI: Make it safe to change. We add version control, backups and tests around the par",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Make it safe to change.</strong> We add version control, backups and tests around the parts that matter most."
+      }
+    },
+    "backend-development.f0109": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Fix in small steps.</strong> We fix the urgent problems first, then improve the rest gradually while the system stays live.",
+      "label": "LI: Fix in small steps. We fix the urgent problems first, then improve the rest grad",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Fix in small steps.</strong> We fix the urgent problems first, then improve the rest gradually while the system stays live."
+      }
+    },
+    "backend-development.f0110": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Hand over clearly.</strong> You get documentation your next developer can use, whether that's us or someone else.",
+      "label": "LI: Hand over clearly. You get documentation your next developer can use, whether th",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Hand over clearly.</strong> You get documentation your next developer can use, whether that's us or someone else."
+      }
+    },
+    "backend-development.f0111": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Technology we use",
+      "label": "H2: Technology we use",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Technology we use"
+      }
+    },
+    "backend-development.f0112": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We choose the stack to suit your project and your team, not the other way round.",
+      "label": "P: We choose the stack to suit your project and your team, not the other way round.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We choose the stack to suit your project and your team, not the other way round."
+      }
+    },
+    "backend-development.f0113": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Languages:</strong> PHP, Node.js and Python.",
+      "label": "LI: Languages: PHP, Node.js and Python.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Languages:</strong> PHP, Node.js and Python."
+      }
+    },
+    "backend-development.f0114": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Databases:</strong> MySQL and other SQL databases.",
+      "label": "LI: Databases: MySQL and other SQL databases.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Databases:</strong> MySQL and other SQL databases."
+      }
+    },
+    "backend-development.f0115": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>APIs:</strong> REST APIs and webhooks for connecting systems.",
+      "label": "LI: APIs: REST APIs and webhooks for connecting systems.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>APIs:</strong> REST APIs and webhooks for connecting systems."
+      }
+    },
+    "backend-development.f0116": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Delivery:</strong> Git, automated tests and automated deployments.",
+      "label": "LI: Delivery: Git, automated tests and automated deployments.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Delivery:</strong> Git, automated tests and automated deployments."
+      }
+    },
+    "backend-development.f0117": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Not sure which technology you need? We explain the options in plain English during <a href=\"/process/optimal-solutions/\">solution planning</a>.",
+      "label": "P: Not sure which technology you need? We explain the options in plain English duri",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Not sure which technology you need? We explain the options in plain English during <a href=\"/process/optimal-solutions/\">solution planning</a>."
+      }
+    },
+    "backend-development.f0118": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "How we keep your backend secure",
+      "label": "H2: How we keep your backend secure",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How we keep your backend secure"
+      }
+    },
+    "backend-development.f0119": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Passwords hashed, never stored in plain text.</strong> Sign-ins are rate limited against guessing.",
+      "label": "LI: Passwords hashed, never stored in plain text. Sign-ins are rate limited against ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Passwords hashed, never stored in plain text.</strong> Sign-ins are rate limited against guessing."
+      }
+    },
+    "backend-development.f0120": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Every request checked.</strong> Input is validated and permissions are checked on the server, not just in the browser.",
+      "label": "LI: Every request checked. Input is validated and permissions are checked on the ser",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Every request checked.</strong> Input is validated and permissions are checked on the server, not just in the browser."
+      }
+    },
+    "backend-development.f0121": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Least access.</strong> Each part of the system only gets the database and API access it needs.",
+      "label": "LI: Least access. Each part of the system only gets the database and API access it n",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Least access.</strong> Each part of the system only gets the database and API access it needs."
+      }
+    },
+    "backend-development.f0122": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Secrets kept out of code.</strong> API keys and passwords live in private configuration, not in your repository.",
+      "label": "LI: Secrets kept out of code. API keys and passwords live in private configuration, ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Secrets kept out of code.</strong> API keys and passwords live in private configuration, not in your repository."
+      }
+    },
+    "backend-development.f0123": {
+      "scope": "backend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Backups and HTTPS.</strong> Data is backed up and every connection is encrypted.",
+      "label": "LI: Backups and HTTPS. Data is backed up and every connection is encrypted.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Backups and HTTPS.</strong> Data is backed up and every connection is encrypted."
+      }
+    },
+    "backend-development.f0124": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "See our <a href=\"/security-policy/\">security policy</a> for more detail.",
+      "label": "P: See our security policy for more detail.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "See our <a href=\"/security-policy/\">security policy</a> for more detail."
+      }
+    },
+    "backend-development.f0125": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "An example: the back end behind this website",
+      "label": "H2: An example: the back end behind this website",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "An example: the back end behind this website"
+      }
+    },
+    "backend-development.f0126": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "This website runs on a content management system we built ourselves in PHP with a MySQL database. It saves private drafts, keeps a revision history you can roll back, publishes changes without slowing the public pages down, and runs an automated test against a separate database before every deployment.",
+      "label": "P: This website runs on a content management system we built ourselves in PHP with ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "This website runs on a content management system we built ourselves in PHP with a MySQL database. It saves private drafts, keeps a revision history you can roll back, publishes changes without slowing the public pages down, and runs an automated test against a separate database before every deployment."
+      }
+    },
+    "backend-development.f0127": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "For more of our work, including a keyword-tracking web app and a demo online shop, see our <a href=\"/portfolio/\">portfolio</a>.",
+      "label": "P: For more of our work, including a keyword-tracking web app and a demo online sho",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "For more of our work, including a keyword-tracking web app and a demo online shop, see our <a href=\"/portfolio/\">portfolio</a>."
+      }
+    },
+    "backend-development.f0128": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "How a backend project works",
+      "label": "H2: How a backend project works",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How a backend project works"
+      }
+    },
+    "backend-development.f0129": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "1. Consultation and scope",
+      "label": "H3: 1. Consultation and scope",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "1. Consultation and scope"
+      }
+    },
+    "backend-development.f0130": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We agree what the system must do, who uses it and what it connects to.",
+      "label": "P: We agree what the system must do, who uses it and what it connects to.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We agree what the system must do, who uses it and what it connects to."
+      }
+    },
+    "backend-development.f0131": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/initial-consultation/",
+      "label": "Link URL: /process/initial-consultation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/initial-consultation/"
+      }
+    },
+    "backend-development.f0132": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "About the first call",
+      "label": "A: About the first call",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About the first call"
+      }
+    },
+    "backend-development.f0133": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "2. Architecture",
+      "label": "H3: 2. Architecture",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "2. Architecture"
+      }
+    },
+    "backend-development.f0134": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We plan the data model, APIs and hosting, and explain the trade-offs.",
+      "label": "P: We plan the data model, APIs and hosting, and explain the trade-offs.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We plan the data model, APIs and hosting, and explain the trade-offs."
+      }
+    },
+    "backend-development.f0135": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/optimal-solutions/",
+      "label": "Link URL: /process/optimal-solutions/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/optimal-solutions/"
+      }
+    },
+    "backend-development.f0136": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we choose solutions",
+      "label": "A: How we choose solutions",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we choose solutions"
+      }
+    },
+    "backend-development.f0137": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "3. Build in sprints",
+      "label": "H3: 3. Build in sprints",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "3. Build in sprints"
+      }
+    },
+    "backend-development.f0138": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "You see working features every couple of weeks, not just at the end.",
+      "label": "P: You see working features every couple of weeks, not just at the end.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "You see working features every couple of weeks, not just at the end."
+      }
+    },
+    "backend-development.f0139": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/agile-development/",
+      "label": "Link URL: /process/agile-development/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/agile-development/"
+      }
+    },
+    "backend-development.f0140": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we build",
+      "label": "A: How we build",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we build"
+      }
+    },
+    "backend-development.f0141": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "4. Test",
+      "label": "H3: 4. Test",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "4. Test"
+      }
+    },
+    "backend-development.f0142": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Automated and manual tests for logic, security and load.",
+      "label": "P: Automated and manual tests for logic, security and load.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Automated and manual tests for logic, security and load."
+      }
+    },
+    "backend-development.f0143": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/quality-assurance/",
+      "label": "Link URL: /process/quality-assurance/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/quality-assurance/"
+      }
+    },
+    "backend-development.f0144": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we test",
+      "label": "A: How we test",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we test"
+      }
+    },
+    "backend-development.f0145": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "5. Launch",
+      "label": "H3: 5. Launch",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "5. Launch"
+      }
+    },
+    "backend-development.f0146": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A planned go-live with backups and a way to roll back.",
+      "label": "P: A planned go-live with backups and a way to roll back.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A planned go-live with backups and a way to roll back."
+      }
+    },
+    "backend-development.f0147": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/launch-product/",
+      "label": "Link URL: /process/launch-product/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/launch-product/"
+      }
+    },
+    "backend-development.f0148": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "About launch",
+      "label": "A: About launch",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About launch"
+      }
+    },
+    "backend-development.f0149": {
+      "scope": "backend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "6. Support",
+      "label": "H3: 6. Support",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "6. Support"
+      }
+    },
+    "backend-development.f0150": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Monitoring, updates and new features once you're live.",
+      "label": "P: Monitoring, updates and new features once you're live.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Monitoring, updates and new features once you're live."
+      }
+    },
+    "backend-development.f0151": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/support-updates/",
+      "label": "Link URL: /process/support-updates/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/support-updates/"
+      }
+    },
+    "backend-development.f0152": {
+      "scope": "backend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Support and updates",
+      "label": "A: Support and updates",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Support and updates"
+      }
+    },
+    "backend-development.f0153": {
+      "scope": "backend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Backend vs frontend in one minute",
+      "label": "H2: Backend vs frontend in one minute",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Backend vs frontend in one minute"
+      }
+    },
+    "backend-development.f0154": {
+      "scope": "backend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "The frontend is what people see and click: pages, buttons and forms. The backend is what makes it work behind the scenes: it stores the data, checks who is signed in, takes payments and talks to other systems. Most projects need both, and we build both. See our <a href=\"/frontend-development/\">front-end development services</a>.",
+      "label": "P: The frontend is what people see and click: pages, buttons and forms. The backend",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "The frontend is what people see and click: pages, buttons and forms. The backend is what makes it work behind the scenes: it stores the data, checks who is signed in, takes payments and talks to other systems. Most projects need both, and we build both. See our <a href=\"/frontend-development/\">front-end development services</a>."
+      }
+    },
+    "our-services.f0253": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-customer-support/",
+      "label": "Link URL: /services/ai-customer-support/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-customer-support/"
+      }
+    },
+    "our-services.f0254": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI customer support and reception",
+      "label": "H3: AI customer support and reception",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI customer support and reception"
+      }
+    },
+    "our-services.f0255": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Enquiries, FAQs and appointment requests, with a human handover.",
+      "label": "P: Enquiries, FAQs and appointment requests, with a human handover.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Enquiries, FAQs and appointment requests, with a human handover."
+      }
+    },
+    "our-services.f0256": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0257": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-agents-back-office/",
+      "label": "Link URL: /services/ai-agents-back-office/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-agents-back-office/"
+      }
+    },
+    "our-services.f0258": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Back-office AI agents",
+      "label": "H3: Back-office AI agents",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Back-office AI agents"
+      }
+    },
+    "our-services.f0259": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Triage requests, prepare documents and route work between systems.",
+      "label": "P: Triage requests, prepare documents and route work between systems.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Triage requests, prepare documents and route work between systems."
+      }
+    },
+    "our-services.f0260": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0261": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-operations-automation/",
+      "label": "Link URL: /services/ai-operations-automation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-operations-automation/"
+      }
+    },
+    "our-services.f0262": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI operations automation",
+      "label": "H3: AI operations automation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI operations automation"
+      }
+    },
+    "our-services.f0263": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Connect the requests, checks and handovers between your tools.",
+      "label": "P: Connect the requests, checks and handovers between your tools.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connect the requests, checks and handovers between your tools."
+      }
+    },
+    "our-services.f0264": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0265": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/cross-app-agentic-automation/",
+      "label": "Link URL: /services/cross-app-agentic-automation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/cross-app-agentic-automation/"
+      }
+    },
+    "our-services.f0266": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Cross-app agentic automation",
+      "label": "H3: Cross-app agentic automation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Cross-app agentic automation"
+      }
+    },
+    "our-services.f0267": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Move work between apps with approvals and clear ownership.",
+      "label": "P: Move work between apps with approvals and clear ownership.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Move work between apps with approvals and clear ownership."
+      }
+    },
+    "our-services.f0268": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0269": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-knowledge-base-crm/",
+      "label": "Link URL: /services/ai-knowledge-base-crm/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-knowledge-base-crm/"
+      }
+    },
+    "our-services.f0270": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI knowledge base and CRM",
+      "label": "H3: AI knowledge base and CRM",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI knowledge base and CRM"
+      }
+    },
+    "our-services.f0271": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Company knowledge and customer records in one place.",
+      "label": "P: Company knowledge and customer records in one place.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Company knowledge and customer records in one place."
+      }
+    },
+    "our-services.f0272": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0273": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-outbound-marketing/",
+      "label": "Link URL: /services/ai-outbound-marketing/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-outbound-marketing/"
+      }
+    },
+    "our-services.f0274": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI outbound marketing",
+      "label": "H3: AI outbound marketing",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI outbound marketing"
+      }
+    },
+    "our-services.f0275": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Research, lead qualification and reviewed outreach.",
+      "label": "P: Research, lead qualification and reviewed outreach.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Research, lead qualification and reviewed outreach."
+      }
+    },
+    "our-services.f0276": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0277": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/custom-ai-integration/",
+      "label": "Link URL: /services/custom-ai-integration/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/custom-ai-integration/"
+      }
+    },
+    "our-services.f0278": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Custom AI integration",
+      "label": "H3: Custom AI integration",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Custom AI integration"
+      }
+    },
+    "our-services.f0279": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Connect Claude and Codex to your business software.",
+      "label": "P: Connect Claude and Codex to your business software.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connect Claude and Codex to your business software."
+      }
+    },
+    "our-services.f0280": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0281": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-readiness-audit/",
+      "label": "Link URL: /services/ai-readiness-audit/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-readiness-audit/"
+      }
+    },
+    "our-services.f0282": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI readiness audit",
+      "label": "H3: AI readiness audit",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI readiness audit"
+      }
+    },
+    "our-services.f0283": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Find where AI will actually help your business.",
+      "label": "P: Find where AI will actually help your business.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Find where AI will actually help your business."
+      }
+    },
+    "our-services.f0284": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "our-services.f0285": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Guides and free tools",
+      "label": "H3: Guides and free tools",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Guides and free tools"
+      }
+    },
+    "our-services.f0286": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/blog/how-to-add-a-free-ai-chat-to-your-website/",
+      "label": "Link URL: /blog/how-to-add-a-free-ai-chat-to-your-website/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/blog/how-to-add-a-free-ai-chat-to-your-website/"
+      }
+    },
+    "our-services.f0287": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "How to add a free AI chat to your website",
+      "label": "H3: How to add a free AI chat to your website",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How to add a free AI chat to your website"
+      }
+    },
+    "our-services.f0288": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A step-by-step guide for small business websites.",
+      "label": "P: A step-by-step guide for small business websites.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A step-by-step guide for small business websites."
+      }
+    },
+    "our-services.f0289": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Read more",
+      "label": "SPAN: Read more",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Read more"
+      }
+    },
+    "our-services.f0290": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/blog/how-much-does-an-app-cost-uk/",
+      "label": "Link URL: /blog/how-much-does-an-app-cost-uk/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/blog/how-much-does-an-app-cost-uk/"
+      }
+    },
+    "our-services.f0291": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "How much does an app cost in the UK?",
+      "label": "H3: How much does an app cost in the UK?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How much does an app cost in the UK?"
+      }
+    },
+    "our-services.f0292": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Typical price ranges and what drives them.",
+      "label": "P: Typical price ranges and what drives them.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Typical price ranges and what drives them."
+      }
+    },
+    "our-services.f0293": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Read more",
+      "label": "SPAN: Read more",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Read more"
+      }
+    },
+    "our-services.f0294": {
+      "scope": "our-services",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/ai-automation-checklist/",
+      "label": "Link URL: /ai-automation-checklist/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/ai-automation-checklist/"
+      }
+    },
+    "our-services.f0295": {
+      "scope": "our-services",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Free AI automation checklist",
+      "label": "H3: Free AI automation checklist",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Free AI automation checklist"
+      }
+    },
+    "our-services.f0296": {
+      "scope": "our-services",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Check which of your tasks are ready to automate.",
+      "label": "P: Check which of your tasks are ready to automate.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Check which of your tasks are ready to automate."
+      }
+    },
+    "our-services.f0297": {
+      "scope": "our-services",
+      "tag": "span",
+      "kind": "text",
+      "seed": "Read more",
+      "label": "SPAN: Read more",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Read more"
+      }
     }
   }
 }

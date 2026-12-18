@@ -2704,6 +2704,70 @@
         "KNOW MORE"
       ],
       "to": "See what we automate"
+    },
+    {
+      "id": "2026-12-18-mas-desc.f0002",
+      "field": "marketing-automation-services.f0002",
+      "from": [
+        "Marketing automation services in London. Terra Connect builds AI-powered email, lead nurturing, segmentation, campaign automation, and reporting workflows."
+      ],
+      "to": "Marketing automation agency in London. We set up AI-powered email, lead nurturing, lead scoring, campaign automation and reporting for UK businesses."
+    },
+    {
+      "id": "2026-12-18-mas-desc.f0004",
+      "field": "marketing-automation-services.f0004",
+      "from": [
+        "Scale your marketing with intelligent automation for campaigns, segmentation, and lifecycle messaging."
+      ],
+      "to": "Marketing automation agency in London. We set up AI-powered email, lead nurturing, lead scoring, campaign automation and reporting for UK businesses."
+    },
+    {
+      "id": "2026-12-18-mas-desc.f0006",
+      "field": "marketing-automation-services.f0006",
+      "from": [
+        "Scale your marketing with intelligent automation for campaigns, segmentation, and lifecycle messaging."
+      ],
+      "to": "Marketing automation agency in London. We set up AI-powered email, lead nurturing, lead scoring, campaign automation and reporting for UK businesses."
+    },
+    {
+      "id": "2026-12-18-mas-h1",
+      "field": "marketing-automation-services.f0009",
+      "from": [
+        "Marketing Automation Services"
+      ],
+      "to": "Marketing Automation Agency in London"
+    },
+    {
+      "id": "2026-12-18-mas-hero",
+      "field": "marketing-automation-services.f0010",
+      "from": [
+        "\n                            Build predictable growth with smart marketing automation.<br>We automate lead capture, nurturing, campaign execution, and reporting.<br>Your team focuses on strategy and revenue growth.\n                        "
+      ],
+      "to": "We're a marketing automation agency in London.<br>We automate lead capture, nurturing, campaign execution and reporting,<br>so your team can focus on strategy and revenue."
+    },
+    {
+      "id": "2026-12-18-mas-home-anchor.f0103",
+      "field": "home.f0103",
+      "from": [
+        "Read More..."
+      ],
+      "to": "Marketing automation agency"
+    },
+    {
+      "id": "2026-12-18-be-hero-btn.f0013",
+      "field": "backend-development.f0013",
+      "from": [
+        "/about-us/"
+      ],
+      "to": "#what-we-build"
+    },
+    {
+      "id": "2026-12-18-be-hero-btn.f0014",
+      "field": "backend-development.f0014",
+      "from": [
+        "Learn More"
+      ],
+      "to": "See what we build"
     }
   ]
 }
