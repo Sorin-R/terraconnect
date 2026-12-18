@@ -78362,6 +78362,1158 @@
       "variants": {
         "v1": "Read more"
       }
+    },
+    "services.ai-consulting-strategy.f0192": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "AI consultancy services we offer",
+      "label": "H2: AI consultancy services we offer",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI consultancy services we offer"
+      }
+    },
+    "services.ai-consulting-strategy.f0193": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "You can start with one focused review or ask us for a full AI strategy. Every piece of AI consulting ends with clear next steps, and we can build them for you.",
+      "label": "P: You can start with one focused review or ask us for a full AI strategy. Every pi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "You can start with one focused review or ask us for a full AI strategy. Every piece of AI consulting ends with clear next steps, and we can build them for you."
+      }
+    },
+    "services.ai-consulting-strategy.f0194": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-readiness-audit/",
+      "label": "Link URL: /services/ai-readiness-audit/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-readiness-audit/"
+      }
+    },
+    "services.ai-consulting-strategy.f0195": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI readiness audit",
+      "label": "H3: AI readiness audit",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI readiness audit"
+      }
+    },
+    "services.ai-consulting-strategy.f0196": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A quick check of your processes, data and tools to see where AI will actually help.",
+      "label": "P: A quick check of your processes, data and tools to see where AI will actually he",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A quick check of your processes, data and tools to see where AI will actually help."
+      }
+    },
+    "services.ai-consulting-strategy.f0197": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "services.ai-consulting-strategy.f0198": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#deliverables",
+      "label": "Link URL: #deliverables",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#deliverables"
+      }
+    },
+    "services.ai-consulting-strategy.f0199": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI strategy and roadmap",
+      "label": "H3: AI strategy and roadmap",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI strategy and roadmap"
+      }
+    },
+    "services.ai-consulting-strategy.f0200": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A prioritised plan with costs, expected savings, tool choices and quick wins.",
+      "label": "P: A prioritised plan with costs, expected savings, tool choices and quick wins.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A prioritised plan with costs, expected savings, tool choices and quick wins."
+      }
+    },
+    "services.ai-consulting-strategy.f0201": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "span",
+      "kind": "text",
+      "seed": "What you get",
+      "label": "SPAN: What you get",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "What you get"
+      }
+    },
+    "services.ai-consulting-strategy.f0202": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/ai-automation-agency/",
+      "label": "Link URL: /ai-automation-agency/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/ai-automation-agency/"
+      }
+    },
+    "services.ai-consulting-strategy.f0203": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI automation consulting",
+      "label": "H3: AI automation consulting",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI automation consulting"
+      }
+    },
+    "services.ai-consulting-strategy.f0204": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We pick the repetitive jobs worth automating, then build the agents and workflows.",
+      "label": "P: We pick the repetitive jobs worth automating, then build the agents and workflow",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We pick the repetitive jobs worth automating, then build the agents and workflows."
+      }
+    },
+    "services.ai-consulting-strategy.f0205": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "services.ai-consulting-strategy.f0206": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/custom-ai-integration/",
+      "label": "Link URL: /services/custom-ai-integration/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/custom-ai-integration/"
+      }
+    },
+    "services.ai-consulting-strategy.f0207": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI tool selection and integration",
+      "label": "H3: AI tool selection and integration",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI tool selection and integration"
+      }
+    },
+    "services.ai-consulting-strategy.f0208": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Choosing between OpenAI, Claude, Google and open models, and connecting them to your software.",
+      "label": "P: Choosing between OpenAI, Claude, Google and open models, and connecting them to ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Choosing between OpenAI, Claude, Google and open models, and connecting them to your software."
+      }
+    },
+    "services.ai-consulting-strategy.f0209": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "services.ai-consulting-strategy.f0210": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-chatbot-development/",
+      "label": "Link URL: /services/ai-chatbot-development/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-chatbot-development/"
+      }
+    },
+    "services.ai-consulting-strategy.f0211": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI chatbots and assistants",
+      "label": "H3: AI chatbots and assistants",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI chatbots and assistants"
+      }
+    },
+    "services.ai-consulting-strategy.f0212": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Assistants that answer customers or staff from your own knowledge.",
+      "label": "P: Assistants that answer customers or staff from your own knowledge.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Assistants that answer customers or staff from your own knowledge."
+      }
+    },
+    "services.ai-consulting-strategy.f0213": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "span",
+      "kind": "text",
+      "seed": "View service",
+      "label": "SPAN: View service",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "View service"
+      }
+    },
+    "services.ai-consulting-strategy.f0214": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "a",
+      "kind": "url",
+      "seed": "#responsible-ai",
+      "label": "Link URL: #responsible-ai",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "#responsible-ai"
+      }
+    },
+    "services.ai-consulting-strategy.f0215": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI policy and staff training",
+      "label": "H3: AI policy and staff training",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI policy and staff training"
+      }
+    },
+    "services.ai-consulting-strategy.f0216": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A simple AI usage policy, a data protection review and training for your team.",
+      "label": "P: A simple AI usage policy, a data protection review and training for your team.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A simple AI usage policy, a data protection review and training for your team."
+      }
+    },
+    "services.ai-consulting-strategy.f0217": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "span",
+      "kind": "text",
+      "seed": "How we keep AI safe",
+      "label": "SPAN: How we keep AI safe",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we keep AI safe"
+      }
+    },
+    "services.ai-consulting-strategy.f0218": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "What is the difference between AI consulting and AI automation?",
+      "label": "SUMMARY: What is the difference between AI consulting and AI automation?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "What is the difference between AI consulting and AI automation?"
+      }
+    },
+    "services.ai-consulting-strategy.f0219": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "AI consulting decides what is worth doing: which tasks, which tools, what it costs and what the risks are. AI automation is building it, for example an agent that sorts enquiries or prepares documents. We do both, so the plan and the build come from the same team. See our <a href=\"/ai-automation-agency/\">AI automation agency</a> page.",
+      "label": "P: AI consulting decides what is worth doing: which tasks, which tools, what it cos",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "AI consulting decides what is worth doing: which tasks, which tools, what it costs and what the risks are. AI automation is building it, for example an agent that sorts enquiries or prepares documents. We do both, so the plan and the build come from the same team. See our <a href=\"/ai-automation-agency/\">AI automation agency</a> page."
+      }
+    },
+    "services.ai-consulting-strategy.f0220": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Do you only work with businesses in London?",
+      "label": "SUMMARY: Do you only work with businesses in London?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Do you only work with businesses in London?"
+      }
+    },
+    "services.ai-consulting-strategy.f0221": {
+      "scope": "services.ai-consulting-strategy",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "No. We are based in London and work with businesses across the UK.",
+      "label": "P: No. We are based in London and work with businesses across the UK.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "No. We are based in London and work with businesses across the UK."
+      }
+    },
+    "frontend-development.f0075": {
+      "scope": "frontend-development",
+      "tag": "img",
+      "kind": "text",
+      "seed": "A Terra Connect front-end developer builds a responsive website with HTML, CSS, JavaScript, React and TypeScript",
+      "label": "Image description: A Terra Connect front-end developer builds a responsive website with H",
+      "max": 20000,
+      "attribute": "alt",
+      "variants": {
+        "v1": "A Terra Connect front-end developer builds a responsive website with HTML, CSS, JavaScript, React and TypeScript"
+      }
+    },
+    "frontend-development.f0076": {
+      "scope": "frontend-development",
+      "tag": "figcaption",
+      "kind": "rich",
+      "seed": "Service 01 &middot; Front-end development",
+      "label": "FIGCAPTION: Service 01 · Front-end development",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Service 01 &middot; Front-end development"
+      }
+    },
+    "frontend-development.f0077": {
+      "scope": "frontend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Front-end development services we offer",
+      "label": "H2: Front-end development services we offer",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Front-end development services we offer"
+      }
+    },
+    "frontend-development.f0078": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We're a London front-end development company. We build the part of your website or web app that people see and use: pages, forms, dashboards and checkouts that load fast, work on every device and are easy for everyone to use.",
+      "label": "P: We're a London front-end development company. We build the part of your website ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We're a London front-end development company. We build the part of your website or web app that people see and use: pages, forms, dashboards and checkouts that load fast, work on every device and are easy for everyone to use."
+      }
+    },
+    "frontend-development.f0079": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Business websites",
+      "label": "H3: Business websites",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Business websites"
+      }
+    },
+    "frontend-development.f0080": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Fast, search-friendly websites that explain what you do and turn visitors into enquiries.",
+      "label": "P: Fast, search-friendly websites that explain what you do and turn visitors into e",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Fast, search-friendly websites that explain what you do and turn visitors into enquiries."
+      }
+    },
+    "frontend-development.f0081": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Web app interfaces",
+      "label": "H3: Web app interfaces",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Web app interfaces"
+      }
+    },
+    "frontend-development.f0082": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Customer portals, booking systems and dashboards. See <a href=\"/services/web-app-development/\">web app development</a>.",
+      "label": "P: Customer portals, booking systems and dashboards. See web app development.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Customer portals, booking systems and dashboards. See <a href=\"/services/web-app-development/\">web app development</a>."
+      }
+    },
+    "frontend-development.f0083": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Online shop front ends",
+      "label": "H3: Online shop front ends",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Online shop front ends"
+      }
+    },
+    "frontend-development.f0084": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Shopify, WooCommerce and custom shop pages. See <a href=\"/services/ecommerce-development/\">ecommerce development</a>.",
+      "label": "P: Shopify, WooCommerce and custom shop pages. See ecommerce development.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Shopify, WooCommerce and custom shop pages. See <a href=\"/services/ecommerce-development/\">ecommerce development</a>."
+      }
+    },
+    "frontend-development.f0085": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Design to code",
+      "label": "H3: Design to code",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Design to code"
+      }
+    },
+    "frontend-development.f0086": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We turn your Figma or other designs into clean, responsive pages that match them closely.",
+      "label": "P: We turn your Figma or other designs into clean, responsive pages that match them",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We turn your Figma or other designs into clean, responsive pages that match them closely."
+      }
+    },
+    "frontend-development.f0087": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Speed and Core Web Vitals",
+      "label": "H3: Speed and Core Web Vitals",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Speed and Core Web Vitals"
+      }
+    },
+    "frontend-development.f0088": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We find what slows your pages down and fix it, so they pass Google's page experience checks.",
+      "label": "P: We find what slows your pages down and fix it, so they pass Google's page experi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We find what slows your pages down and fix it, so they pass Google's page experience checks."
+      }
+    },
+    "frontend-development.f0089": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Accessibility fixes",
+      "label": "H3: Accessibility fixes",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Accessibility fixes"
+      }
+    },
+    "frontend-development.f0090": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Keyboard support, colour contrast, labels and screen reader checks against WCAG guidelines.",
+      "label": "P: Keyboard support, colour contrast, labels and screen reader checks against WCAG ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Keyboard support, colour contrast, labels and screen reader checks against WCAG guidelines."
+      }
+    },
+    "frontend-development.f0091": {
+      "scope": "frontend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Technology we use",
+      "label": "H2: Technology we use",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Technology we use"
+      }
+    },
+    "frontend-development.f0092": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We pick the simplest tools that do the job well, so your site stays fast and easy to maintain.",
+      "label": "P: We pick the simplest tools that do the job well, so your site stays fast and eas",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We pick the simplest tools that do the job well, so your site stays fast and easy to maintain."
+      }
+    },
+    "frontend-development.f0093": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Core:</strong> HTML, CSS, JavaScript and TypeScript.",
+      "label": "LI: Core: HTML, CSS, JavaScript and TypeScript.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Core:</strong> HTML, CSS, JavaScript and TypeScript."
+      }
+    },
+    "frontend-development.f0094": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Web apps:</strong> React and Next.js for interactive products.",
+      "label": "LI: Web apps: React and Next.js for interactive products.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Web apps:</strong> React and Next.js for interactive products."
+      }
+    },
+    "frontend-development.f0095": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Shops and content sites:</strong> Shopify and WordPress with WooCommerce.",
+      "label": "LI: Shops and content sites: Shopify and WordPress with WooCommerce.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Shops and content sites:</strong> Shopify and WordPress with WooCommerce."
+      }
+    },
+    "frontend-development.f0096": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Back end:</strong> the APIs and databases behind the interface, from our <a href=\"/backend-development/\">backend development</a> team.",
+      "label": "LI: Back end: the APIs and databases behind the interface, from our backend developm",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Back end:</strong> the APIs and databases behind the interface, from our <a href=\"/backend-development/\">backend development</a> team."
+      }
+    },
+    "frontend-development.f0097": {
+      "scope": "frontend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "What every front end we build includes",
+      "label": "H2: What every front end we build includes",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "What every front end we build includes"
+      }
+    },
+    "frontend-development.f0098": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Responsive layouts.</strong> Tested on phones, tablets and desktops, in the main browsers.",
+      "label": "LI: Responsive layouts. Tested on phones, tablets and desktops, in the main browsers",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Responsive layouts.</strong> Tested on phones, tablets and desktops, in the main browsers."
+      }
+    },
+    "frontend-development.f0099": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Fast loading.</strong> Compressed images, lean code and no scripts you don't need.",
+      "label": "LI: Fast loading. Compressed images, lean code and no scripts you don't need.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Fast loading.</strong> Compressed images, lean code and no scripts you don't need."
+      }
+    },
+    "frontend-development.f0100": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Accessibility.</strong> Built with WCAG guidelines in mind, so people with disabilities can use it.",
+      "label": "LI: Accessibility. Built with WCAG guidelines in mind, so people with disabilities c",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Accessibility.</strong> Built with WCAG guidelines in mind, so people with disabilities can use it."
+      }
+    },
+    "frontend-development.f0101": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Search basics.</strong> Clean headings, titles, descriptions and structured data so Google understands each page.",
+      "label": "LI: Search basics. Clean headings, titles, descriptions and structured data so Googl",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Search basics.</strong> Clean headings, titles, descriptions and structured data so Google understands each page."
+      }
+    },
+    "frontend-development.f0102": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Privacy and security.</strong> Cookie consent, HTTPS and safe handling of forms.",
+      "label": "LI: Privacy and security. Cookie consent, HTTPS and safe handling of forms.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Privacy and security.</strong> Cookie consent, HTTPS and safe handling of forms."
+      }
+    },
+    "frontend-development.f0103": {
+      "scope": "frontend-development",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Easy edits.</strong> Where you need it, a content editor so your team can change text without a developer.",
+      "label": "LI: Easy edits. Where you need it, a content editor so your team can change text wit",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Easy edits.</strong> Where you need it, a content editor so your team can change text without a developer."
+      }
+    },
+    "frontend-development.f0104": {
+      "scope": "frontend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "An example: this website",
+      "label": "H2: An example: this website",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "An example: this website"
+      }
+    },
+    "frontend-development.f0105": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We built this website's front end ourselves. It's hand-written HTML, CSS and JavaScript on PHP, with responsive layouts, a light and dark mode, an accessible menu and a built-in content editor. It scores in the high 90s for both mobile and desktop in Google's PageSpeed Insights.",
+      "label": "P: We built this website's front end ourselves. It's hand-written HTML, CSS and Jav",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We built this website's front end ourselves. It's hand-written HTML, CSS and JavaScript on PHP, with responsive layouts, a light and dark mode, an accessible menu and a built-in content editor. It scores in the high 90s for both mobile and desktop in Google's PageSpeed Insights."
+      }
+    },
+    "frontend-development.f0106": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "For more of our work, see our <a href=\"/portfolio/\">portfolio</a>.",
+      "label": "P: For more of our work, see our portfolio.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "For more of our work, see our <a href=\"/portfolio/\">portfolio</a>."
+      }
+    },
+    "frontend-development.f0107": {
+      "scope": "frontend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "How a front-end project works",
+      "label": "H2: How a front-end project works",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How a front-end project works"
+      }
+    },
+    "frontend-development.f0108": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "1. Consultation",
+      "label": "H3: 1. Consultation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "1. Consultation"
+      }
+    },
+    "frontend-development.f0109": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We agree the goals, pages, features and budget.",
+      "label": "P: We agree the goals, pages, features and budget.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We agree the goals, pages, features and budget."
+      }
+    },
+    "frontend-development.f0110": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/initial-consultation/",
+      "label": "Link URL: /process/initial-consultation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/initial-consultation/"
+      }
+    },
+    "frontend-development.f0111": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "About the first call",
+      "label": "A: About the first call",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About the first call"
+      }
+    },
+    "frontend-development.f0112": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "2. Design",
+      "label": "H3: 2. Design",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "2. Design"
+      }
+    },
+    "frontend-development.f0113": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Layouts and a clickable design you approve before we code.",
+      "label": "P: Layouts and a clickable design you approve before we code.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Layouts and a clickable design you approve before we code."
+      }
+    },
+    "frontend-development.f0114": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/design-user-interface/",
+      "label": "Link URL: /process/design-user-interface/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/design-user-interface/"
+      }
+    },
+    "frontend-development.f0115": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we design",
+      "label": "A: How we design",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we design"
+      }
+    },
+    "frontend-development.f0116": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "3. Prototype",
+      "label": "H3: 3. Prototype",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "3. Prototype"
+      }
+    },
+    "frontend-development.f0117": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A working version early, so you can try it and give feedback.",
+      "label": "P: A working version early, so you can try it and give feedback.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A working version early, so you can try it and give feedback."
+      }
+    },
+    "frontend-development.f0118": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/working-prototype/",
+      "label": "Link URL: /process/working-prototype/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/working-prototype/"
+      }
+    },
+    "frontend-development.f0119": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "About prototypes",
+      "label": "A: About prototypes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About prototypes"
+      }
+    },
+    "frontend-development.f0120": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "4. Build in sprints",
+      "label": "H3: 4. Build in sprints",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "4. Build in sprints"
+      }
+    },
+    "frontend-development.f0121": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "You see real progress every couple of weeks.",
+      "label": "P: You see real progress every couple of weeks.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "You see real progress every couple of weeks."
+      }
+    },
+    "frontend-development.f0122": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/agile-development/",
+      "label": "Link URL: /process/agile-development/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/agile-development/"
+      }
+    },
+    "frontend-development.f0123": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we build",
+      "label": "A: How we build",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we build"
+      }
+    },
+    "frontend-development.f0124": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "5. Test and launch",
+      "label": "H3: 5. Test and launch",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "5. Test and launch"
+      }
+    },
+    "frontend-development.f0125": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Device, browser, speed and accessibility checks, then go live.",
+      "label": "P: Device, browser, speed and accessibility checks, then go live.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Device, browser, speed and accessibility checks, then go live."
+      }
+    },
+    "frontend-development.f0126": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/quality-assurance/",
+      "label": "Link URL: /process/quality-assurance/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/quality-assurance/"
+      }
+    },
+    "frontend-development.f0127": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we test",
+      "label": "A: How we test",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we test"
+      }
+    },
+    "frontend-development.f0128": {
+      "scope": "frontend-development",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "6. Support",
+      "label": "H3: 6. Support",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "6. Support"
+      }
+    },
+    "frontend-development.f0129": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Updates, fixes and improvements after launch.",
+      "label": "P: Updates, fixes and improvements after launch.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Updates, fixes and improvements after launch."
+      }
+    },
+    "frontend-development.f0130": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/support-updates/",
+      "label": "Link URL: /process/support-updates/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/support-updates/"
+      }
+    },
+    "frontend-development.f0131": {
+      "scope": "frontend-development",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Support and updates",
+      "label": "A: Support and updates",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Support and updates"
+      }
+    },
+    "frontend-development.f0132": {
+      "scope": "frontend-development",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Front-end development FAQs",
+      "label": "H2: Front-end development FAQs",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Front-end development FAQs"
+      }
+    },
+    "frontend-development.f0133": {
+      "scope": "frontend-development",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "What does a front-end developer do?",
+      "label": "SUMMARY: What does a front-end developer do?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "What does a front-end developer do?"
+      }
+    },
+    "frontend-development.f0134": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A front-end developer builds the part of a website or app that people see and click: the layout, buttons, forms and menus. They make it fast, responsive and accessible, and connect it to the back end that stores data and handles sign-ins and payments.",
+      "label": "P: A front-end developer builds the part of a website or app that people see and cl",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A front-end developer builds the part of a website or app that people see and click: the layout, buttons, forms and menus. They make it fast, responsive and accessible, and connect it to the back end that stores data and handles sign-ins and payments."
+      }
+    },
+    "frontend-development.f0135": {
+      "scope": "frontend-development",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Should I hire a freelance front-end developer or an agency?",
+      "label": "SUMMARY: Should I hire a freelance front-end developer or an agency?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Should I hire a freelance front-end developer or an agency?"
+      }
+    },
+    "frontend-development.f0136": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A freelancer can suit a small, well-defined task. An agency like ours suits projects that also need design, a back end, testing and support afterwards, because one team covers all of it.",
+      "label": "P: A freelancer can suit a small, well-defined task. An agency like ours suits proj",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A freelancer can suit a small, well-defined task. An agency like ours suits projects that also need design, a back end, testing and support afterwards, because one team covers all of it."
+      }
+    },
+    "frontend-development.f0137": {
+      "scope": "frontend-development",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Can you improve our existing website instead of rebuilding it?",
+      "label": "SUMMARY: Can you improve our existing website instead of rebuilding it?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Can you improve our existing website instead of rebuilding it?"
+      }
+    },
+    "frontend-development.f0138": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. We often start by fixing speed, mobile layout and accessibility problems on an existing site, then improve it in stages.",
+      "label": "P: Yes. We often start by fixing speed, mobile layout and accessibility problems on",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. We often start by fixing speed, mobile layout and accessibility problems on an existing site, then improve it in stages."
+      }
+    },
+    "frontend-development.f0139": {
+      "scope": "frontend-development",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Do you work with businesses outside London?",
+      "label": "SUMMARY: Do you work with businesses outside London?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Do you work with businesses outside London?"
+      }
+    },
+    "frontend-development.f0140": {
+      "scope": "frontend-development",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. We are based in London and work with businesses across the UK.",
+      "label": "P: Yes. We are based in London and work with businesses across the UK.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. We are based in London and work with businesses across the UK."
+      }
     }
   }
 }

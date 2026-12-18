@@ -94,6 +94,19 @@
                     <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0098', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0098', 'v1') ?></p>
                 </section>
 
+                <section class="content-section" id="services-offered" aria-labelledby="heading-offered">
+                    <h2 class="section-title" id="heading-offered"<?= tc_cms_attrs('services.ai-consulting-strategy.f0192', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0192', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0193', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0193', 'v1') ?></p>
+                    <div class="sv-cards sv-cards-3">
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0194') ?>"<?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0194']) ?>><h3<?= tc_cms_attrs('services.ai-consulting-strategy.f0195', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0195', 'v1') ?></h3><p<?= tc_cms_attrs('services.ai-consulting-strategy.f0196', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0196', 'v1') ?></p><span class="sv-more"<?= tc_cms_attrs('services.ai-consulting-strategy.f0197', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0197', 'v1') ?></span></a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0198') ?>"<?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0198']) ?>><h3<?= tc_cms_attrs('services.ai-consulting-strategy.f0199', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0199', 'v1') ?></h3><p<?= tc_cms_attrs('services.ai-consulting-strategy.f0200', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0200', 'v1') ?></p><span class="sv-more"<?= tc_cms_attrs('services.ai-consulting-strategy.f0201', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0201', 'v1') ?></span></a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0202') ?>"<?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0202']) ?>><h3<?= tc_cms_attrs('services.ai-consulting-strategy.f0203', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0203', 'v1') ?></h3><p<?= tc_cms_attrs('services.ai-consulting-strategy.f0204', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0204', 'v1') ?></p><span class="sv-more"<?= tc_cms_attrs('services.ai-consulting-strategy.f0205', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0205', 'v1') ?></span></a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0206') ?>"<?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0206']) ?>><h3<?= tc_cms_attrs('services.ai-consulting-strategy.f0207', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0207', 'v1') ?></h3><p<?= tc_cms_attrs('services.ai-consulting-strategy.f0208', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0208', 'v1') ?></p><span class="sv-more"<?= tc_cms_attrs('services.ai-consulting-strategy.f0209', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0209', 'v1') ?></span></a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0210') ?>"<?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0210']) ?>><h3<?= tc_cms_attrs('services.ai-consulting-strategy.f0211', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0211', 'v1') ?></h3><p<?= tc_cms_attrs('services.ai-consulting-strategy.f0212', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0212', 'v1') ?></p><span class="sv-more"<?= tc_cms_attrs('services.ai-consulting-strategy.f0213', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0213', 'v1') ?></span></a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0214') ?>"<?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0214']) ?>><h3<?= tc_cms_attrs('services.ai-consulting-strategy.f0215', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0215', 'v1') ?></h3><p<?= tc_cms_attrs('services.ai-consulting-strategy.f0216', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0216', 'v1') ?></p><span class="sv-more"<?= tc_cms_attrs('services.ai-consulting-strategy.f0217', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0217', 'v1') ?></span></a>
+                    </div>
+                </section>
+
                 <section class="content-section" id="use-cases">
                     <h2 class="section-title"<?= tc_cms_attrs('services.ai-consulting-strategy.f0099', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0099', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0100', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0100', 'v1') ?></p>
@@ -242,6 +255,18 @@
                             <summary<?= tc_cms_attrs('services.ai-consulting-strategy.f0171', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0171', 'v1') ?></summary>
                             <div>
                                 <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0172', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0172', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.ai-consulting-strategy.f0218', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0218', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0219', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0219', 'v1') ?></p>
+                            </div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('services.ai-consulting-strategy.f0220', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0220', 'v1') ?></summary>
+                            <div>
+                                <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0221', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0221', 'v1') ?></p>
                             </div>
                         </details>
                     </div>

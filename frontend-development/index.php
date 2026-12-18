@@ -58,6 +58,7 @@
 
     <link rel="stylesheet" href="/styles/pages/frontend-development.min.css?v=20261214-less-smog" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261214-less-smog" />
 
     <!-- Structured Data for Service Page -->
     <script type="application/ld+json">
@@ -76,8 +77,17 @@
                 "height": 60
             }
         },
-        "description": "Professional frontend development services including responsive web design, user interface development, and performance optimization.",
-        "areaServed": "United Kingdom",
+        "description": "Front-end web development services in London: business websites, web app interfaces, online shop front ends, speed and accessibility for UK businesses.",
+        "url": "https://terraconnect.co.uk/frontend-development/",
+        "areaServed": [
+            { "@type": "City", "name": "London" },
+            { "@type": "Country", "name": "United Kingdom" }
+        ],
+        "offers": {
+            "@type": "Offer",
+            "priceCurrency": "GBP",
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": 250, "priceCurrency": "GBP" }
+        },
         "serviceType": "Web Development"
     }
     </script>
@@ -116,22 +126,22 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('frontend-development.f0013') ?>"<?= tc_cms_attrs('frontend-development.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0013']) ?>><?= tc_cms_content('frontend-development.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/services/frontend-development.webp" srcset="/images/img-webp/services/frontend-development-720.webp 720w, /images/img-webp/services/frontend-development.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect front-end developer builds a responsive website with HTML, CSS, JavaScript, React and TypeScript" fetchpriority="high" decoding="async" />
-                    <figcaption>Service 01 &middot; Front-end development</figcaption>
+                    <img src="/images/img-webp/services/frontend-development.webp" srcset="/images/img-webp/services/frontend-development-720.webp 720w, /images/img-webp/services/frontend-development.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('frontend-development.f0075') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'frontend-development.f0075']) ?>/>
+                    <figcaption<?= tc_cms_attrs('frontend-development.f0076', 'v1') ?>><?= tc_cms_content('frontend-development.f0076', 'v1') ?></figcaption>
                 </figure>
             </section>
 
             <div class="content-container">
-                <!-- Introduction -->
-                <section class="content-section">
-                    <div class="section-content">
-                        <p<?= tc_cms_attrs('frontend-development.f0015', 'v1') ?>><?= tc_cms_content('frontend-development.f0015', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0016', 'v1') ?>><?= tc_cms_content('frontend-development.f0016', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0017', 'v1') ?>><?= tc_cms_content('frontend-development.f0017', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0018', 'v1') ?>><?= tc_cms_content('frontend-development.f0018', 'v1') ?></p>
+                <section class="content-section" id="what-we-build" aria-labelledby="heading-build">
+                    <h2 class="section-title" id="heading-build"<?= tc_cms_attrs('frontend-development.f0077', 'v1') ?>><?= tc_cms_content('frontend-development.f0077', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('frontend-development.f0078', 'v1') ?>><?= tc_cms_content('frontend-development.f0078', 'v1') ?></p>
+                    <div class="sv-cards sv-cards-3">
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0079', 'v1') ?>><?= tc_cms_content('frontend-development.f0079', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0080', 'v1') ?>><?= tc_cms_content('frontend-development.f0080', 'v1') ?></p></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0081', 'v1') ?>><?= tc_cms_content('frontend-development.f0081', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0082', 'v1') ?>><?= tc_cms_content('frontend-development.f0082', 'v1') ?></p></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0083', 'v1') ?>><?= tc_cms_content('frontend-development.f0083', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0084', 'v1') ?>><?= tc_cms_content('frontend-development.f0084', 'v1') ?></p></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0085', 'v1') ?>><?= tc_cms_content('frontend-development.f0085', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0086', 'v1') ?>><?= tc_cms_content('frontend-development.f0086', 'v1') ?></p></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0087', 'v1') ?>><?= tc_cms_content('frontend-development.f0087', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0088', 'v1') ?>><?= tc_cms_content('frontend-development.f0088', 'v1') ?></p></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0089', 'v1') ?>><?= tc_cms_content('frontend-development.f0089', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0090', 'v1') ?>><?= tc_cms_content('frontend-development.f0090', 'v1') ?></p></div>
                     </div>
                 </section>
 
@@ -147,119 +157,66 @@
                     </figure>
                 </section>
 
-                <!-- Why Your Business Needs a Strong Digital Partner -->
-                <section class="content-section">
-                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0021', 'v1') ?>><?= tc_cms_content('frontend-development.f0021', 'v1') ?></h2>
-                    <div class="section-content">
-                        <p<?= tc_cms_attrs('frontend-development.f0022', 'v1') ?>><?= tc_cms_content('frontend-development.f0022', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0023', 'v1') ?>><?= tc_cms_content('frontend-development.f0023', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0024', 'v1') ?>><?= tc_cms_content('frontend-development.f0024', 'v1') ?></p>
-                    </div>
-
+                <section class="content-section" id="technology" aria-labelledby="heading-tech">
+                    <h2 class="section-title" id="heading-tech"<?= tc_cms_attrs('frontend-development.f0091', 'v1') ?>><?= tc_cms_content('frontend-development.f0091', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('frontend-development.f0092', 'v1') ?>><?= tc_cms_content('frontend-development.f0092', 'v1') ?></p>
                     <ul class="feature-list">
-                        <li<?= tc_cms_attrs('frontend-development.f0025', 'v1') ?>><?= tc_cms_content('frontend-development.f0025', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0026', 'v1') ?>><?= tc_cms_content('frontend-development.f0026', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0027', 'v1') ?>><?= tc_cms_content('frontend-development.f0027', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0028', 'v1') ?>><?= tc_cms_content('frontend-development.f0028', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0029', 'v1') ?>><?= tc_cms_content('frontend-development.f0029', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0093', 'v1') ?>><?= tc_cms_content('frontend-development.f0093', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0094', 'v1') ?>><?= tc_cms_content('frontend-development.f0094', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0095', 'v1') ?>><?= tc_cms_content('frontend-development.f0095', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0096', 'v1') ?>><?= tc_cms_content('frontend-development.f0096', 'v1') ?></li>
                     </ul>
-
-                    <div class="highlight-box">
-                        <h3<?= tc_cms_attrs('frontend-development.f0030', 'v1') ?>><?= tc_cms_content('frontend-development.f0030', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('frontend-development.f0031', 'v1') ?>><?= tc_cms_content('frontend-development.f0031', 'v1') ?></p>
-                    </div>
                 </section>
 
-                <!-- Our Role as a Web Development Leader -->
-                <section class="content-section" id="our-approach">
-                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0032', 'v1') ?>><?= tc_cms_content('frontend-development.f0032', 'v1') ?></h2>
-                    <div class="section-content">
-                        <p<?= tc_cms_attrs('frontend-development.f0033', 'v1') ?>><?= tc_cms_content('frontend-development.f0033', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0034', 'v1') ?>><?= tc_cms_content('frontend-development.f0034', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0035', 'v1') ?>><?= tc_cms_content('frontend-development.f0035', 'v1') ?></p>
-                    </div>
-
-                    <div class="process-grid">
-                        <div class="process-step">
-                            <div class="step-number">1</div>
-                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0036', 'v1') ?>><?= tc_cms_content('frontend-development.f0036', 'v1') ?></h3>
-                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0037', 'v1') ?>><?= tc_cms_content('frontend-development.f0037', 'v1') ?></p>
-                        </div>
-
-                        <div class="process-step">
-                            <div class="step-number">2</div>
-                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0038', 'v1') ?>><?= tc_cms_content('frontend-development.f0038', 'v1') ?></h3>
-                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0039', 'v1') ?>><?= tc_cms_content('frontend-development.f0039', 'v1') ?></p>
-                        </div>
-
-                        <div class="process-step">
-                            <div class="step-number">3</div>
-                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0040', 'v1') ?>><?= tc_cms_content('frontend-development.f0040', 'v1') ?></h3>
-                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0041', 'v1') ?>><?= tc_cms_content('frontend-development.f0041', 'v1') ?></p>
-                        </div>
-
-                        <div class="process-step">
-                            <div class="step-number">4</div>
-                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0042', 'v1') ?>><?= tc_cms_content('frontend-development.f0042', 'v1') ?></h3>
-                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0043', 'v1') ?>><?= tc_cms_content('frontend-development.f0043', 'v1') ?></p>
-                        </div>
-
-                        <div class="process-step">
-                            <div class="step-number">5</div>
-                            <h3 class="step-title"<?= tc_cms_attrs('frontend-development.f0044', 'v1') ?>><?= tc_cms_content('frontend-development.f0044', 'v1') ?></h3>
-                            <p class="step-description"<?= tc_cms_attrs('frontend-development.f0045', 'v1') ?>><?= tc_cms_content('frontend-development.f0045', 'v1') ?></p>
-                        </div>
-                    </div>
-
-                    <div class="section-content">
-                        <p<?= tc_cms_attrs('frontend-development.f0046', 'v1') ?>><?= tc_cms_content('frontend-development.f0046', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0047', 'v1') ?>><?= tc_cms_content('frontend-development.f0047', 'v1') ?></p>
-                    </div>
-                </section>
-
-                <!-- Building Beyond Expectations -->
-                <section class="content-section">
-                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0048', 'v1') ?>><?= tc_cms_content('frontend-development.f0048', 'v1') ?></h2>
-                    <div class="section-content">
-                        <p<?= tc_cms_attrs('frontend-development.f0049', 'v1') ?>><?= tc_cms_content('frontend-development.f0049', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0050', 'v1') ?>><?= tc_cms_content('frontend-development.f0050', 'v1') ?></p>
-                    </div>
-
+                <section class="content-section" id="standards" aria-labelledby="heading-standards">
+                    <h2 class="section-title" id="heading-standards"<?= tc_cms_attrs('frontend-development.f0097', 'v1') ?>><?= tc_cms_content('frontend-development.f0097', 'v1') ?></h2>
                     <ul class="feature-list">
-                        <li<?= tc_cms_attrs('frontend-development.f0051', 'v1') ?>><?= tc_cms_content('frontend-development.f0051', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0052', 'v1') ?>><?= tc_cms_content('frontend-development.f0052', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0053', 'v1') ?>><?= tc_cms_content('frontend-development.f0053', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0054', 'v1') ?>><?= tc_cms_content('frontend-development.f0054', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0055', 'v1') ?>><?= tc_cms_content('frontend-development.f0055', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0056', 'v1') ?>><?= tc_cms_content('frontend-development.f0056', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('frontend-development.f0057', 'v1') ?>><?= tc_cms_content('frontend-development.f0057', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0098', 'v1') ?>><?= tc_cms_content('frontend-development.f0098', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0099', 'v1') ?>><?= tc_cms_content('frontend-development.f0099', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0100', 'v1') ?>><?= tc_cms_content('frontend-development.f0100', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0101', 'v1') ?>><?= tc_cms_content('frontend-development.f0101', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0102', 'v1') ?>><?= tc_cms_content('frontend-development.f0102', 'v1') ?></li>
+                        <li<?= tc_cms_attrs('frontend-development.f0103', 'v1') ?>><?= tc_cms_content('frontend-development.f0103', 'v1') ?></li>
                     </ul>
+                </section>
 
-                    <div class="highlight-box">
-                        <h3<?= tc_cms_attrs('frontend-development.f0058', 'v1') ?>><?= tc_cms_content('frontend-development.f0058', 'v1') ?></h3>
-                        <p<?= tc_cms_attrs('frontend-development.f0059', 'v1') ?>><?= tc_cms_content('frontend-development.f0059', 'v1') ?></p>
+                <section class="content-section" id="example" aria-labelledby="heading-example">
+                    <h2 class="section-title" id="heading-example"<?= tc_cms_attrs('frontend-development.f0104', 'v1') ?>><?= tc_cms_content('frontend-development.f0104', 'v1') ?></h2>
+                    <p<?= tc_cms_attrs('frontend-development.f0105', 'v1') ?>><?= tc_cms_content('frontend-development.f0105', 'v1') ?></p>
+                    <p<?= tc_cms_attrs('frontend-development.f0106', 'v1') ?>><?= tc_cms_content('frontend-development.f0106', 'v1') ?></p>
+                </section>
+
+                <section class="content-section" id="process" aria-labelledby="heading-process">
+                    <h2 class="section-title" id="heading-process"<?= tc_cms_attrs('frontend-development.f0107', 'v1') ?>><?= tc_cms_content('frontend-development.f0107', 'v1') ?></h2>
+                    <div class="sv-cards sv-cards-3">
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0108', 'v1') ?>><?= tc_cms_content('frontend-development.f0108', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0109', 'v1') ?>><?= tc_cms_content('frontend-development.f0109', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0110') ?>"<?= tc_cms_attrs('frontend-development.f0111', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0110']) ?>><?= tc_cms_content('frontend-development.f0111', 'v1') ?></a></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0112', 'v1') ?>><?= tc_cms_content('frontend-development.f0112', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0113', 'v1') ?>><?= tc_cms_content('frontend-development.f0113', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0114') ?>"<?= tc_cms_attrs('frontend-development.f0115', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0114']) ?>><?= tc_cms_content('frontend-development.f0115', 'v1') ?></a></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0116', 'v1') ?>><?= tc_cms_content('frontend-development.f0116', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0117', 'v1') ?>><?= tc_cms_content('frontend-development.f0117', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0118') ?>"<?= tc_cms_attrs('frontend-development.f0119', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0118']) ?>><?= tc_cms_content('frontend-development.f0119', 'v1') ?></a></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0120', 'v1') ?>><?= tc_cms_content('frontend-development.f0120', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0121', 'v1') ?>><?= tc_cms_content('frontend-development.f0121', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0122') ?>"<?= tc_cms_attrs('frontend-development.f0123', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0122']) ?>><?= tc_cms_content('frontend-development.f0123', 'v1') ?></a></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0124', 'v1') ?>><?= tc_cms_content('frontend-development.f0124', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0125', 'v1') ?>><?= tc_cms_content('frontend-development.f0125', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0126') ?>"<?= tc_cms_attrs('frontend-development.f0127', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0126']) ?>><?= tc_cms_content('frontend-development.f0127', 'v1') ?></a></div>
+                        <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0128', 'v1') ?>><?= tc_cms_content('frontend-development.f0128', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0129', 'v1') ?>><?= tc_cms_content('frontend-development.f0129', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0130') ?>"<?= tc_cms_attrs('frontend-development.f0131', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0130']) ?>><?= tc_cms_content('frontend-development.f0131', 'v1') ?></a></div>
                     </div>
                 </section>
 
-                <!-- Why Front End Web Developers Matter -->
-                <section class="content-section">
-                    <h2 class="section-title"<?= tc_cms_attrs('frontend-development.f0060', 'v1') ?>><?= tc_cms_content('frontend-development.f0060', 'v1') ?></h2>
-                    <div class="section-content">
-                        <p<?= tc_cms_attrs('frontend-development.f0061', 'v1') ?>><?= tc_cms_content('frontend-development.f0061', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0062', 'v1') ?>><?= tc_cms_content('frontend-development.f0062', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0063', 'v1') ?>><?= tc_cms_content('frontend-development.f0063', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0064', 'v1') ?>><?= tc_cms_content('frontend-development.f0064', 'v1') ?></p>
-
-                        <p<?= tc_cms_attrs('frontend-development.f0065', 'v1') ?>><?= tc_cms_content('frontend-development.f0065', 'v1') ?></p>
+                <section class="content-section" id="faq" aria-labelledby="heading-faq">
+                    <h2 class="section-title" id="heading-faq"<?= tc_cms_attrs('frontend-development.f0132', 'v1') ?>><?= tc_cms_content('frontend-development.f0132', 'v1') ?></h2>
+                    <div class="sv-faq">
+                        <details>
+                            <summary<?= tc_cms_attrs('frontend-development.f0133', 'v1') ?>><?= tc_cms_content('frontend-development.f0133', 'v1') ?></summary>
+                            <div><p<?= tc_cms_attrs('frontend-development.f0134', 'v1') ?>><?= tc_cms_content('frontend-development.f0134', 'v1') ?></p></div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('frontend-development.f0135', 'v1') ?>><?= tc_cms_content('frontend-development.f0135', 'v1') ?></summary>
+                            <div><p<?= tc_cms_attrs('frontend-development.f0136', 'v1') ?>><?= tc_cms_content('frontend-development.f0136', 'v1') ?></p></div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('frontend-development.f0137', 'v1') ?>><?= tc_cms_content('frontend-development.f0137', 'v1') ?></summary>
+                            <div><p<?= tc_cms_attrs('frontend-development.f0138', 'v1') ?>><?= tc_cms_content('frontend-development.f0138', 'v1') ?></p></div>
+                        </details>
+                        <details>
+                            <summary<?= tc_cms_attrs('frontend-development.f0139', 'v1') ?>><?= tc_cms_content('frontend-development.f0139', 'v1') ?></summary>
+                            <div><p<?= tc_cms_attrs('frontend-development.f0140', 'v1') ?>><?= tc_cms_content('frontend-development.f0140', 'v1') ?></p></div>
+                        </details>
                     </div>
                 </section>
 

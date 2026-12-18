@@ -2768,6 +2768,22 @@
         "Learn More"
       ],
       "to": "See what we build"
+    },
+    {
+      "id": "2026-12-18-fe-hero-btn.f0013",
+      "field": "frontend-development.f0013",
+      "from": [
+        "/about-us/"
+      ],
+      "to": "#what-we-build"
+    },
+    {
+      "id": "2026-12-18-fe-hero-btn.f0014",
+      "field": "frontend-development.f0014",
+      "from": [
+        "Learn More"
+      ],
+      "to": "See what we build"
     }
   ]
 }
