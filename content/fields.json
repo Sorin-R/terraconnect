@@ -75746,6 +75746,1290 @@
       "variants": {
         "v1": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only."
       }
+    },
+    "ai-automation-agency.f0238": {
+      "scope": "ai-automation-agency",
+      "tag": "img",
+      "kind": "text",
+      "seed": "A Terra Connect specialist connects CRM, email, Slack and financial systems through an AI automation hub",
+      "label": "Image description: A Terra Connect specialist connects CRM, email, Slack and financial sy",
+      "max": 20000,
+      "attribute": "alt",
+      "variants": {
+        "v1": "A Terra Connect specialist connects CRM, email, Slack and financial systems through an AI automation hub"
+      }
+    },
+    "ai-automation-agency.f0239": {
+      "scope": "ai-automation-agency",
+      "tag": "figcaption",
+      "kind": "rich",
+      "seed": "Service 04 &middot; AI &amp; automation",
+      "label": "FIGCAPTION: Service 04 · AI & automation",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Service 04 &middot; AI &amp; automation"
+      }
+    },
+    "ai-automation-agency.f0240": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "What we automate",
+      "label": "H2: What we automate",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "What we automate"
+      }
+    },
+    "ai-automation-agency.f0241": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We're a London AI automation agency working with small and growing UK businesses. Most projects start with one job that eats hours every week. We automate that job first, then build from there.",
+      "label": "P: We're a London AI automation agency working with small and growing UK businesses",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We're a London AI automation agency working with small and growing UK businesses. Most projects start with one job that eats hours every week. We automate that job first, then build from there."
+      }
+    },
+    "ai-automation-agency.f0242": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-chatbot-development/",
+      "label": "Link URL: /services/ai-chatbot-development/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-chatbot-development/"
+      }
+    },
+    "ai-automation-agency.f0243": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI chatbots",
+      "label": "H3: AI chatbots",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI chatbots"
+      }
+    },
+    "ai-automation-agency.f0244": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Answer customers from your own content, capture leads and hand over to your team.",
+      "label": "P: Answer customers from your own content, capture leads and hand over to your team",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Answer customers from your own content, capture leads and hand over to your team."
+      }
+    },
+    "ai-automation-agency.f0245": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-customer-support/",
+      "label": "Link URL: /services/ai-customer-support/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-customer-support/"
+      }
+    },
+    "ai-automation-agency.f0246": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI customer support and reception",
+      "label": "H3: AI customer support and reception",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI customer support and reception"
+      }
+    },
+    "ai-automation-agency.f0247": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Handle enquiries, FAQs and appointment requests, with a human handover.",
+      "label": "P: Handle enquiries, FAQs and appointment requests, with a human handover.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Handle enquiries, FAQs and appointment requests, with a human handover."
+      }
+    },
+    "ai-automation-agency.f0248": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-agents-back-office/",
+      "label": "Link URL: /services/ai-agents-back-office/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-agents-back-office/"
+      }
+    },
+    "ai-automation-agency.f0249": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Back-office AI agents",
+      "label": "H3: Back-office AI agents",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Back-office AI agents"
+      }
+    },
+    "ai-automation-agency.f0250": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Triage requests, prepare documents and route work between your inbox, CRM and databases.",
+      "label": "P: Triage requests, prepare documents and route work between your inbox, CRM and da",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Triage requests, prepare documents and route work between your inbox, CRM and databases."
+      }
+    },
+    "ai-automation-agency.f0251": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-operations-automation/",
+      "label": "Link URL: /services/ai-operations-automation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-operations-automation/"
+      }
+    },
+    "ai-automation-agency.f0252": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Operations automation",
+      "label": "H3: Operations automation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Operations automation"
+      }
+    },
+    "ai-automation-agency.f0253": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Connect the requests, checks and handovers that happen between your systems.",
+      "label": "P: Connect the requests, checks and handovers that happen between your systems.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connect the requests, checks and handovers that happen between your systems."
+      }
+    },
+    "ai-automation-agency.f0254": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/cross-app-agentic-automation/",
+      "label": "Link URL: /services/cross-app-agentic-automation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/cross-app-agentic-automation/"
+      }
+    },
+    "ai-automation-agency.f0255": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Cross-app agentic automation",
+      "label": "H3: Cross-app agentic automation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Cross-app agentic automation"
+      }
+    },
+    "ai-automation-agency.f0256": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Move work between apps with approvals, error handling and clear ownership.",
+      "label": "P: Move work between apps with approvals, error handling and clear ownership.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Move work between apps with approvals, error handling and clear ownership."
+      }
+    },
+    "ai-automation-agency.f0257": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-knowledge-base-crm/",
+      "label": "Link URL: /services/ai-knowledge-base-crm/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-knowledge-base-crm/"
+      }
+    },
+    "ai-automation-agency.f0258": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI knowledge base and CRM",
+      "label": "H3: AI knowledge base and CRM",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI knowledge base and CRM"
+      }
+    },
+    "ai-automation-agency.f0259": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "One place for company knowledge and customer records, with source-backed answers.",
+      "label": "P: One place for company knowledge and customer records, with source-backed answers",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "One place for company knowledge and customer records, with source-backed answers."
+      }
+    },
+    "ai-automation-agency.f0260": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/ai-outbound-marketing/",
+      "label": "Link URL: /services/ai-outbound-marketing/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/ai-outbound-marketing/"
+      }
+    },
+    "ai-automation-agency.f0261": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "AI outbound marketing",
+      "label": "H3: AI outbound marketing",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI outbound marketing"
+      }
+    },
+    "ai-automation-agency.f0262": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Research, lead qualification, reviewed outreach and CRM follow-up.",
+      "label": "P: Research, lead qualification, reviewed outreach and CRM follow-up.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Research, lead qualification, reviewed outreach and CRM follow-up."
+      }
+    },
+    "ai-automation-agency.f0263": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/services/custom-ai-integration/",
+      "label": "Link URL: /services/custom-ai-integration/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/services/custom-ai-integration/"
+      }
+    },
+    "ai-automation-agency.f0264": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "Custom AI integration",
+      "label": "H3: Custom AI integration",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Custom AI integration"
+      }
+    },
+    "ai-automation-agency.f0265": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Connect Claude and Codex to your business software in a controlled way.",
+      "label": "P: Connect Claude and Codex to your business software in a controlled way.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connect Claude and Codex to your business software in a controlled way."
+      }
+    },
+    "ai-automation-agency.f0266": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Not sure where to start? An <a href=\"/services/ai-readiness-audit/\">AI readiness audit</a> or an <a href=\"/services/ai-consulting-strategy/\">AI consulting</a> session finds the jobs worth automating first.",
+      "label": "P: Not sure where to start? An AI readiness audit or an AI consulting session finds",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Not sure where to start? An <a href=\"/services/ai-readiness-audit/\">AI readiness audit</a> or an <a href=\"/services/ai-consulting-strategy/\">AI consulting</a> session finds the jobs worth automating first."
+      }
+    },
+    "ai-automation-agency.f0267": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Jobs businesses ask us to automate",
+      "label": "H2: Jobs businesses ask us to automate",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Jobs businesses ask us to automate"
+      }
+    },
+    "ai-automation-agency.f0268": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "These are typical requests, the kind of everyday work that is repetitive but still needs to be done well.",
+      "label": "P: These are typical requests, the kind of everyday work that is repetitive but sti",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "These are typical requests, the kind of everyday work that is repetitive but still needs to be done well."
+      }
+    },
+    "ai-automation-agency.f0269": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Replying to website and email enquiries out of hours, and booking calls into your calendar",
+      "label": "LI: Replying to website and email enquiries out of hours, and booking calls into you",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Replying to website and email enquiries out of hours, and booking calls into your calendar"
+      }
+    },
+    "ai-automation-agency.f0270": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Sorting an inbox and passing each request to the right person",
+      "label": "LI: Sorting an inbox and passing each request to the right person",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Sorting an inbox and passing each request to the right person"
+      }
+    },
+    "ai-automation-agency.f0271": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Turning a form, call note or email into a quote, proposal or onboarding pack",
+      "label": "LI: Turning a form, call note or email into a quote, proposal or onboarding pack",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Turning a form, call note or email into a quote, proposal or onboarding pack"
+      }
+    },
+    "ai-automation-agency.f0272": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Keeping the CRM up to date after calls and emails",
+      "label": "LI: Keeping the CRM up to date after calls and emails",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Keeping the CRM up to date after calls and emails"
+      }
+    },
+    "ai-automation-agency.f0273": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Answering staff questions from policies, price lists and past work",
+      "label": "LI: Answering staff questions from policies, price lists and past work",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Answering staff questions from policies, price lists and past work"
+      }
+    },
+    "ai-automation-agency.f0274": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "Chasing unpaid invoices or missing documents with reviewed reminders",
+      "label": "LI: Chasing unpaid invoices or missing documents with reviewed reminders",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Chasing unpaid invoices or missing documents with reviewed reminders"
+      }
+    },
+    "ai-automation-agency.f0275": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "How an AI automation project works",
+      "label": "H2: How an AI automation project works",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How an AI automation project works"
+      }
+    },
+    "ai-automation-agency.f0276": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "1. Free consultation",
+      "label": "H3: 1. Free consultation",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "1. Free consultation"
+      }
+    },
+    "ai-automation-agency.f0277": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We look at your goals and the work that takes the most time.",
+      "label": "P: We look at your goals and the work that takes the most time.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We look at your goals and the work that takes the most time."
+      }
+    },
+    "ai-automation-agency.f0278": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/initial-consultation/",
+      "label": "Link URL: /process/initial-consultation/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/initial-consultation/"
+      }
+    },
+    "ai-automation-agency.f0279": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "About the first call",
+      "label": "A: About the first call",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About the first call"
+      }
+    },
+    "ai-automation-agency.f0280": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "2. Pick the first job",
+      "label": "H3: 2. Pick the first job",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "2. Pick the first job"
+      }
+    },
+    "ai-automation-agency.f0281": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We choose one workflow with a clear before and after, and agree how success is measured.",
+      "label": "P: We choose one workflow with a clear before and after, and agree how success is m",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We choose one workflow with a clear before and after, and agree how success is measured."
+      }
+    },
+    "ai-automation-agency.f0282": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/optimal-solutions/",
+      "label": "Link URL: /process/optimal-solutions/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/optimal-solutions/"
+      }
+    },
+    "ai-automation-agency.f0283": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we choose solutions",
+      "label": "A: How we choose solutions",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we choose solutions"
+      }
+    },
+    "ai-automation-agency.f0284": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "3. Working prototype",
+      "label": "H3: 3. Working prototype",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "3. Working prototype"
+      }
+    },
+    "ai-automation-agency.f0285": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "You see the automation running on real examples before anything goes live.",
+      "label": "P: You see the automation running on real examples before anything goes live.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "You see the automation running on real examples before anything goes live."
+      }
+    },
+    "ai-automation-agency.f0286": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/working-prototype/",
+      "label": "Link URL: /process/working-prototype/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/working-prototype/"
+      }
+    },
+    "ai-automation-agency.f0287": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "About prototypes",
+      "label": "A: About prototypes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "About prototypes"
+      }
+    },
+    "ai-automation-agency.f0288": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "4. Build and connect",
+      "label": "H3: 4. Build and connect",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "4. Build and connect"
+      }
+    },
+    "ai-automation-agency.f0289": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We connect it to your tools, such as your CRM, email, calendar and documents, with permissions kept to what it needs.",
+      "label": "P: We connect it to your tools, such as your CRM, email, calendar and documents, wi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We connect it to your tools, such as your CRM, email, calendar and documents, with permissions kept to what it needs."
+      }
+    },
+    "ai-automation-agency.f0290": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/agile-development/",
+      "label": "Link URL: /process/agile-development/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/agile-development/"
+      }
+    },
+    "ai-automation-agency.f0291": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we build",
+      "label": "A: How we build",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we build"
+      }
+    },
+    "ai-automation-agency.f0292": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "5. Test with your team",
+      "label": "H3: 5. Test with your team",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "5. Test with your team"
+      }
+    },
+    "ai-automation-agency.f0293": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We check accuracy, edge cases and the human handover.",
+      "label": "P: We check accuracy, edge cases and the human handover.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We check accuracy, edge cases and the human handover."
+      }
+    },
+    "ai-automation-agency.f0294": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/quality-assurance/",
+      "label": "Link URL: /process/quality-assurance/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/quality-assurance/"
+      }
+    },
+    "ai-automation-agency.f0295": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "How we test",
+      "label": "A: How we test",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How we test"
+      }
+    },
+    "ai-automation-agency.f0296": {
+      "scope": "ai-automation-agency",
+      "tag": "h3",
+      "kind": "text",
+      "seed": "6. Launch and support",
+      "label": "H3: 6. Launch and support",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "6. Launch and support"
+      }
+    },
+    "ai-automation-agency.f0297": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We monitor it, fix issues and add the next workflow when you're ready.",
+      "label": "P: We monitor it, fix issues and add the next workflow when you're ready.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We monitor it, fix issues and add the next workflow when you're ready."
+      }
+    },
+    "ai-automation-agency.f0298": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/process/support-updates/",
+      "label": "Link URL: /process/support-updates/",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/process/support-updates/"
+      }
+    },
+    "ai-automation-agency.f0299": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Support and updates",
+      "label": "A: Support and updates",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Support and updates"
+      }
+    },
+    "ai-automation-agency.f0300": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "How we keep automation safe",
+      "label": "H2: How we keep automation safe",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "How we keep automation safe"
+      }
+    },
+    "ai-automation-agency.f0301": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>A person stays in charge.</strong> Anything that sends, pays or deletes can wait for a person's approval.",
+      "label": "LI: A person stays in charge. Anything that sends, pays or deletes can wait for a pe",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>A person stays in charge.</strong> Anything that sends, pays or deletes can wait for a person's approval."
+      }
+    },
+    "ai-automation-agency.f0302": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Your knowledge, your data.</strong> Assistants answer from your own content and say when they don't know.",
+      "label": "LI: Your knowledge, your data. Assistants answer from your own content and say when ",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Your knowledge, your data.</strong> Assistants answer from your own content and say when they don't know."
+      }
+    },
+    "ai-automation-agency.f0303": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Least access.</strong> Each agent only gets the permissions its job needs.",
+      "label": "LI: Least access. Each agent only gets the permissions its job needs.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Least access.</strong> Each agent only gets the permissions its job needs."
+      }
+    },
+    "ai-automation-agency.f0304": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>Logs you can check.</strong> Every action is recorded, so you can see what happened and why.",
+      "label": "LI: Logs you can check. Every action is recorded, so you can see what happened and w",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>Logs you can check.</strong> Every action is recorded, so you can see what happened and why."
+      }
+    },
+    "ai-automation-agency.f0305": {
+      "scope": "ai-automation-agency",
+      "tag": "li",
+      "kind": "rich",
+      "seed": "<strong>UK GDPR in mind.</strong> We agree data processing terms (see our <a href=\"/data-processing-agreement/\">Data Processing Agreement</a>) and the AI providers in use (see our <a href=\"/subprocessor-list/\">Subprocessor List</a>) before launch.",
+      "label": "LI: UK GDPR in mind. We agree data processing terms (see our Data Processing Agreeme",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "<strong>UK GDPR in mind.</strong> We agree data processing terms (see our <a href=\"/data-processing-agreement/\">Data Processing Agreement</a>) and the AI providers in use (see our <a href=\"/subprocessor-list/\">Subprocessor List</a>) before launch."
+      }
+    },
+    "ai-automation-agency.f0306": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Agency, off-the-shelf tool or in-house?",
+      "label": "H2: Agency, off-the-shelf tool or in-house?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Agency, off-the-shelf tool or in-house?"
+      }
+    },
+    "ai-automation-agency.f0307": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Question",
+      "label": "TH: Question",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Question"
+      }
+    },
+    "ai-automation-agency.f0308": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Off-the-shelf tool",
+      "label": "TH: Off-the-shelf tool",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Off-the-shelf tool"
+      }
+    },
+    "ai-automation-agency.f0309": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Hiring in-house",
+      "label": "TH: Hiring in-house",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Hiring in-house"
+      }
+    },
+    "ai-automation-agency.f0310": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "AI automation agency",
+      "label": "TH: AI automation agency",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "AI automation agency"
+      }
+    },
+    "ai-automation-agency.f0311": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Fits your process",
+      "label": "TH: Fits your process",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Fits your process"
+      }
+    },
+    "ai-automation-agency.f0312": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "You adapt to the tool",
+      "label": "TD: You adapt to the tool",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "You adapt to the tool"
+      }
+    },
+    "ai-automation-agency.f0313": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Yes",
+      "label": "TD: Yes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes"
+      }
+    },
+    "ai-automation-agency.f0314": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Yes, built around it",
+      "label": "TD: Yes, built around it",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes, built around it"
+      }
+    },
+    "ai-automation-agency.f0315": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Connects your systems",
+      "label": "TH: Connects your systems",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Connects your systems"
+      }
+    },
+    "ai-automation-agency.f0316": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Only listed integrations",
+      "label": "TD: Only listed integrations",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Only listed integrations"
+      }
+    },
+    "ai-automation-agency.f0317": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Yes",
+      "label": "TD: Yes",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes"
+      }
+    },
+    "ai-automation-agency.f0318": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Yes, including custom APIs",
+      "label": "TD: Yes, including custom APIs",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes, including custom APIs"
+      }
+    },
+    "ai-automation-agency.f0319": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Time to first result",
+      "label": "TH: Time to first result",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Time to first result"
+      }
+    },
+    "ai-automation-agency.f0320": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Fast for simple jobs",
+      "label": "TD: Fast for simple jobs",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Fast for simple jobs"
+      }
+    },
+    "ai-automation-agency.f0321": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Months to hire",
+      "label": "TD: Months to hire",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Months to hire"
+      }
+    },
+    "ai-automation-agency.f0322": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Weeks for a first workflow",
+      "label": "TD: Weeks for a first workflow",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Weeks for a first workflow"
+      }
+    },
+    "ai-automation-agency.f0323": {
+      "scope": "ai-automation-agency",
+      "tag": "th",
+      "kind": "rich",
+      "seed": "Ongoing cost",
+      "label": "TH: Ongoing cost",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Ongoing cost"
+      }
+    },
+    "ai-automation-agency.f0324": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Monthly subscription",
+      "label": "TD: Monthly subscription",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Monthly subscription"
+      }
+    },
+    "ai-automation-agency.f0325": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Salary",
+      "label": "TD: Salary",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Salary"
+      }
+    },
+    "ai-automation-agency.f0326": {
+      "scope": "ai-automation-agency",
+      "tag": "td",
+      "kind": "rich",
+      "seed": "Project price plus optional support",
+      "label": "TD: Project price plus optional support",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Project price plus optional support"
+      }
+    },
+    "ai-automation-agency.f0327": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "An off-the-shelf tool is often the right answer for one simple job, and we'll tell you if it is.",
+      "label": "P: An off-the-shelf tool is often the right answer for one simple job, and we'll te",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "An off-the-shelf tool is often the right answer for one simple job, and we'll tell you if it is."
+      }
+    },
+    "ai-automation-agency.f0328": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Looking for marketing automation?",
+      "label": "H2: Looking for marketing automation?",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Looking for marketing automation?"
+      }
+    },
+    "ai-automation-agency.f0329": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "If you need email campaigns, lead nurturing and CRM sequences, see our <a href=\"/marketing-automation-services/\">marketing automation services</a>. This page covers AI agents and automation across the wider business.",
+      "label": "P: If you need email campaigns, lead nurturing and CRM sequences, see our marketing",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "If you need email campaigns, lead nurturing and CRM sequences, see our <a href=\"/marketing-automation-services/\">marketing automation services</a>. This page covers AI agents and automation across the wider business."
+      }
+    },
+    "ai-automation-agency.f0330": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "AI automation FAQs",
+      "label": "H2: AI automation FAQs",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "AI automation FAQs"
+      }
+    },
+    "ai-automation-agency.f0331": {
+      "scope": "ai-automation-agency",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "What does an AI automation agency do?",
+      "label": "SUMMARY: What does an AI automation agency do?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "What does an AI automation agency do?"
+      }
+    },
+    "ai-automation-agency.f0332": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "It finds repetitive work in your business and builds AI agents, chatbots and automated workflows to handle it, connected to the tools you already use. We also test, launch and support what we build.",
+      "label": "P: It finds repetitive work in your business and builds AI agents, chatbots and aut",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "It finds repetitive work in your business and builds AI agents, chatbots and automated workflows to handle it, connected to the tools you already use. We also test, launch and support what we build."
+      }
+    },
+    "ai-automation-agency.f0333": {
+      "scope": "ai-automation-agency",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "How much does AI automation cost?",
+      "label": "SUMMARY: How much does AI automation cost?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How much does AI automation cost?"
+      }
+    },
+    "ai-automation-agency.f0334": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Projects start from &pound;250 for one chatbot or one automated workflow. Most small projects cost &pound;5k to &pound;15k, and larger projects that span several teams cost more. You get a fixed scope and price before work starts.",
+      "label": "P: Projects start from £250 for one chatbot or one automated workflow. Most small p",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Projects start from &pound;250 for one chatbot or one automated workflow. Most small projects cost &pound;5k to &pound;15k, and larger projects that span several teams cost more. You get a fixed scope and price before work starts."
+      }
+    },
+    "ai-automation-agency.f0335": {
+      "scope": "ai-automation-agency",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "How long does it take?",
+      "label": "SUMMARY: How long does it take?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "How long does it take?"
+      }
+    },
+    "ai-automation-agency.f0336": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "A simple chatbot usually takes 2 to 4 weeks. A connected set of automations across several systems usually takes 2 to 6 months.",
+      "label": "P: A simple chatbot usually takes 2 to 4 weeks. A connected set of automations acro",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "A simple chatbot usually takes 2 to 4 weeks. A connected set of automations across several systems usually takes 2 to 6 months."
+      }
+    },
+    "ai-automation-agency.f0337": {
+      "scope": "ai-automation-agency",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Will AI replace my staff?",
+      "label": "SUMMARY: Will AI replace my staff?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Will AI replace my staff?"
+      }
+    },
+    "ai-automation-agency.f0338": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "That's not the aim. Automation takes on repetitive steps such as sorting, drafting and updating records, so your team spends more time on customers and decisions. Important actions can wait for a person's approval.",
+      "label": "P: That's not the aim. Automation takes on repetitive steps such as sorting, drafti",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "That's not the aim. Automation takes on repetitive steps such as sorting, drafting and updating records, so your team spends more time on customers and decisions. Important actions can wait for a person's approval."
+      }
+    },
+    "ai-automation-agency.f0339": {
+      "scope": "ai-automation-agency",
+      "tag": "summary",
+      "kind": "text",
+      "seed": "Is AI automation suitable for a small business?",
+      "label": "SUMMARY: Is AI automation suitable for a small business?",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Is AI automation suitable for a small business?"
+      }
+    },
+    "ai-automation-agency.f0340": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "Yes. Small teams often benefit most, because a few hours saved each week is a bigger share of their time. Starting with one workflow keeps the cost low.",
+      "label": "P: Yes. Small teams often benefit most, because a few hours saved each week is a bi",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Yes. Small teams often benefit most, because a few hours saved each week is a bigger share of their time. Starting with one workflow keeps the cost low."
+      }
+    },
+    "ai-automation-agency.f0341": {
+      "scope": "ai-automation-agency",
+      "tag": "h2",
+      "kind": "text",
+      "seed": "Tell us which job takes the most time",
+      "label": "H2: Tell us which job takes the most time",
+      "max": 1500,
+      "attribute": "",
+      "variants": {
+        "v1": "Tell us which job takes the most time"
+      }
+    },
+    "ai-automation-agency.f0342": {
+      "scope": "ai-automation-agency",
+      "tag": "p",
+      "kind": "rich",
+      "seed": "We'll show you whether it can be automated, how, and what it would cost.",
+      "label": "P: We'll show you whether it can be automated, how, and what it would cost.",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "We'll show you whether it can be automated, how, and what it would cost."
+      }
+    },
+    "ai-automation-agency.f0343": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "url",
+      "seed": "/get-a-quote/?service=ai-integration",
+      "label": "Link URL: /get-a-quote/?service=ai-integration",
+      "max": 2048,
+      "attribute": "href",
+      "variants": {
+        "v1": "/get-a-quote/?service=ai-integration"
+      }
+    },
+    "ai-automation-agency.f0344": {
+      "scope": "ai-automation-agency",
+      "tag": "a",
+      "kind": "text",
+      "seed": "Get my AI automation estimate",
+      "label": "A: Get my AI automation estimate",
+      "max": 20000,
+      "attribute": "",
+      "variants": {
+        "v1": "Get my AI automation estimate"
+      }
     }
   }
 }

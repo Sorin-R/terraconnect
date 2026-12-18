@@ -56,35 +56,39 @@
 
     <link rel="stylesheet" href="/styles/pages/ai-automation-agency.min.css?v=20261214-less-smog" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261214-less-smog" />
 
-    <!-- Structured Data for Article -->
+    <!-- Structured Data: Service -->
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": "AI Automation Agency Guide: How AI Chatbots Drive Marketing Success",
-            "description": "Discover how AI automation agencies use chatbots and AI marketing strategies to boost business efficiency by 85% and reduce costs by 60%.",
-            "author": {
-                "@type": "Person",
-                "name": "S Rotaru"
-            },
-            "publisher": {
+            "@type": "Service",
+            "name": "AI automation agency services",
+            "serviceType": "AI automation",
+            "url": "https://terraconnect.co.uk/ai-automation-agency/",
+            "description": "AI agents, chatbots and automated workflows for UK businesses, built around your own knowledge and connected to the tools you already use.",
+            "provider": {
                 "@type": "Organization",
                 "name": "Terra Connect Ltd",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://terraconnect.co.uk/images/img-png/logo/logo.png",
-                    "width": 200,
-                    "height": 60
-                }
+                "url": "https://terraconnect.co.uk/"
             },
-            "datePublished": "2025-09-14",
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "https://terraconnect.co.uk/ai-automation-agency/"
+            "areaServed": [
+                { "@type": "City", "name": "London" },
+                { "@type": "Country", "name": "United Kingdom" }
+            ],
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "GBP",
+                "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 250,
+                    "priceCurrency": "GBP"
+                }
             }
         }
     </script>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
     <!-- Security (UPDATED CSP to allow GTM and other external resources) -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -121,432 +125,105 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('ai-automation-agency.f0013') ?>"<?= tc_cms_attrs('ai-automation-agency.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0013']) ?>><?= tc_cms_content('ai-automation-agency.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/services/ai-automation.webp" srcset="/images/img-webp/services/ai-automation-720.webp 720w, /images/img-webp/services/ai-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect specialist connects CRM, email, Slack and financial systems through an AI automation hub" fetchpriority="high" decoding="async" />
-                    <figcaption>Service 04 &middot; AI &amp; automation</figcaption>
+                    <img src="/images/img-webp/services/ai-automation.webp" srcset="/images/img-webp/services/ai-automation-720.webp 720w, /images/img-webp/services/ai-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="<?= tc_cms_attribute('ai-automation-agency.f0238') ?>" fetchpriority="high" decoding="async" <?= tc_cms_bindings(['alt' => 'ai-automation-agency.f0238']) ?>/>
+                    <figcaption<?= tc_cms_attrs('ai-automation-agency.f0239', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0239', 'v1') ?></figcaption>
                 </figure>
             </section>
             <div class="content-container">
 
-            <!-- Notes Section -->
-            <section class="content-section">
-                <div class="notes-section">
-                    <p<?= tc_cms_attrs('ai-automation-agency.f0015', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0015', 'v1') ?></p>
-                    <p><span<?= tc_cms_attrs('ai-automation-agency.f0016', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0016', 'v1') ?></span><time datetime="2023-09-14"<?= tc_cms_attrs('ai-automation-agency.f0017', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0017', 'v1') ?></time></p>
+            <section class="content-section" id="what-we-automate" aria-labelledby="heading-automate">
+                <h2 class="section-title" id="heading-automate"<?= tc_cms_attrs('ai-automation-agency.f0240', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0240', 'v1') ?></h2>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0241', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0241', 'v1') ?></p>
+                <div class="sv-cards">
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0242') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0242']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0243', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0243', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0244', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0244', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0245') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0245']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0246', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0246', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0247', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0247', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0248') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0248']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0249', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0249', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0250', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0250', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0251') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0251']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0252', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0252', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0253', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0253', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0254') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0254']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0255', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0255', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0256', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0256', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0257') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0257']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0258', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0258', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0259', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0259', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0260') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0260']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0261', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0261', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0262', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0262', 'v1') ?></p></a>
+                    <a class="sv-card" href="<?= tc_cms_attribute('ai-automation-agency.f0263') ?>"<?= tc_cms_bindings(['href' => 'ai-automation-agency.f0263']) ?>><h3<?= tc_cms_attrs('ai-automation-agency.f0264', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0264', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0265', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0265', 'v1') ?></p></a>
+                </div>
+                <aside class="highlight-box" aria-label="Where to start">
+                    <p<?= tc_cms_attrs('ai-automation-agency.f0266', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0266', 'v1') ?></p>
+                </aside>
+            </section>
+
+            <section class="content-section" id="jobs" aria-labelledby="heading-jobs">
+                <h2 class="section-title" id="heading-jobs"<?= tc_cms_attrs('ai-automation-agency.f0267', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0267', 'v1') ?></h2>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0268', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0268', 'v1') ?></p>
+                <ul class="feature-list">
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0269', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0269', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0270', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0270', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0271', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0271', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0272', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0272', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0273', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0273', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0274', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0274', 'v1') ?></li>
+                </ul>
+            </section>
+
+            <section class="content-section" id="process" aria-labelledby="heading-process">
+                <h2 class="section-title" id="heading-process"<?= tc_cms_attrs('ai-automation-agency.f0275', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0275', 'v1') ?></h2>
+                <div class="sv-cards sv-cards-3">
+                    <div class="sv-card"><h3<?= tc_cms_attrs('ai-automation-agency.f0276', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0276', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0277', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0277', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('ai-automation-agency.f0278') ?>"<?= tc_cms_attrs('ai-automation-agency.f0279', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0278']) ?>><?= tc_cms_content('ai-automation-agency.f0279', 'v1') ?></a></div>
+                    <div class="sv-card"><h3<?= tc_cms_attrs('ai-automation-agency.f0280', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0280', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0281', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0281', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('ai-automation-agency.f0282') ?>"<?= tc_cms_attrs('ai-automation-agency.f0283', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0282']) ?>><?= tc_cms_content('ai-automation-agency.f0283', 'v1') ?></a></div>
+                    <div class="sv-card"><h3<?= tc_cms_attrs('ai-automation-agency.f0284', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0284', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0285', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0285', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('ai-automation-agency.f0286') ?>"<?= tc_cms_attrs('ai-automation-agency.f0287', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0286']) ?>><?= tc_cms_content('ai-automation-agency.f0287', 'v1') ?></a></div>
+                    <div class="sv-card"><h3<?= tc_cms_attrs('ai-automation-agency.f0288', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0288', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0289', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0289', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('ai-automation-agency.f0290') ?>"<?= tc_cms_attrs('ai-automation-agency.f0291', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0290']) ?>><?= tc_cms_content('ai-automation-agency.f0291', 'v1') ?></a></div>
+                    <div class="sv-card"><h3<?= tc_cms_attrs('ai-automation-agency.f0292', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0292', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0293', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0293', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('ai-automation-agency.f0294') ?>"<?= tc_cms_attrs('ai-automation-agency.f0295', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0294']) ?>><?= tc_cms_content('ai-automation-agency.f0295', 'v1') ?></a></div>
+                    <div class="sv-card"><h3<?= tc_cms_attrs('ai-automation-agency.f0296', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0296', 'v1') ?></h3><p<?= tc_cms_attrs('ai-automation-agency.f0297', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0297', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('ai-automation-agency.f0298') ?>"<?= tc_cms_attrs('ai-automation-agency.f0299', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0298']) ?>><?= tc_cms_content('ai-automation-agency.f0299', 'v1') ?></a></div>
                 </div>
             </section>
 
-            <!-- Main Content -->
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0018', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0018', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0019', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0019', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0020', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0020', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0021', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0021', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0022', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0022', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0023', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0023', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0024', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0024', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0025', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0025', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0026', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0026', 'v1') ?></p>
-            </section>
-
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0027', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0027', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0028', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0028', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0029', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0029', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0030', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0030', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0031', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0031', 'v1') ?></h3>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0032', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0032', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0033', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0033', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0034', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0034', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0035', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0035', 'v1') ?></li>
+            <section class="content-section" id="safety" aria-labelledby="heading-safety">
+                <h2 class="section-title" id="heading-safety"<?= tc_cms_attrs('ai-automation-agency.f0300', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0300', 'v1') ?></h2>
+                <ul class="feature-list">
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0301', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0301', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0302', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0302', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0303', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0303', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0304', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0304', 'v1') ?></li>
+                    <li<?= tc_cms_attrs('ai-automation-agency.f0305', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0305', 'v1') ?></li>
                 </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0036', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0036', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0037', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0037', 'v1') ?></p>
             </section>
 
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0038', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0038', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0039', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0039', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0040', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0040', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0041', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0041', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0042', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0042', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0043', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0043', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0044', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0044', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0045', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0045', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0046', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0046', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0047', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0047', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0048', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0048', 'v1') ?></p>
-            </section>
-
-            <!-- Benefits Section with Animated Counters -->
-            <section class="benefits-section" id="benefits">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0049', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0049', 'v1') ?></h2>
-
-                <div class="content-section">
-                    <p<?= tc_cms_attrs('ai-automation-agency.f0050', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0050', 'v1') ?></p>
-
-                    <p<?= tc_cms_attrs('ai-automation-agency.f0051', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0051', 'v1') ?></p>
-
-                    <h3<?= tc_cms_attrs('ai-automation-agency.f0052', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0052', 'v1') ?></h3>
-                    <ul>
-                        <li<?= tc_cms_attrs('ai-automation-agency.f0053', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0053', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('ai-automation-agency.f0054', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0054', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('ai-automation-agency.f0055', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0055', 'v1') ?></li>
-                        <li<?= tc_cms_attrs('ai-automation-agency.f0056', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0056', 'v1') ?></li>
-                    </ul>
-
-                    <p<?= tc_cms_attrs('ai-automation-agency.f0057', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0057', 'v1') ?></p>
-
-                    <p<?= tc_cms_attrs('ai-automation-agency.f0058', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0058', 'v1') ?></p>
+            <section class="content-section" id="compare" aria-labelledby="heading-compare">
+                <h2 class="section-title" id="heading-compare"<?= tc_cms_attrs('ai-automation-agency.f0306', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0306', 'v1') ?></h2>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr><th scope="col"<?= tc_cms_attrs('ai-automation-agency.f0307', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0307', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('ai-automation-agency.f0308', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0308', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('ai-automation-agency.f0309', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0309', 'v1') ?></th><th scope="col"<?= tc_cms_attrs('ai-automation-agency.f0310', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0310', 'v1') ?></th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row"<?= tc_cms_attrs('ai-automation-agency.f0311', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0311', 'v1') ?></th><td<?= tc_cms_attrs('ai-automation-agency.f0312', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0312', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0313', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0313', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0314', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0314', 'v1') ?></td></tr>
+                            <tr><th scope="row"<?= tc_cms_attrs('ai-automation-agency.f0315', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0315', 'v1') ?></th><td<?= tc_cms_attrs('ai-automation-agency.f0316', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0316', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0317', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0317', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0318', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0318', 'v1') ?></td></tr>
+                            <tr><th scope="row"<?= tc_cms_attrs('ai-automation-agency.f0319', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0319', 'v1') ?></th><td<?= tc_cms_attrs('ai-automation-agency.f0320', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0320', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0321', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0321', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0322', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0322', 'v1') ?></td></tr>
+                            <tr><th scope="row"<?= tc_cms_attrs('ai-automation-agency.f0323', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0323', 'v1') ?></th><td<?= tc_cms_attrs('ai-automation-agency.f0324', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0324', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0325', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0325', 'v1') ?></td><td<?= tc_cms_attrs('ai-automation-agency.f0326', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0326', 'v1') ?></td></tr>
+                        </tbody>
+                    </table>
                 </div>
-
-                <div class="benefits-grid">
-                    <div class="benefit-card" id="increase-efficiency">
-                        <div class="benefit-counter" data-target="85">0%</div>
-                        <div class="benefit-label"><a href="<?= tc_cms_attribute('ai-automation-agency.f0059') ?>"<?= tc_cms_attrs('ai-automation-agency.f0060', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0059']) ?>><?= tc_cms_content('ai-automation-agency.f0060', 'v1') ?></a></div>
-                        <div class="benefit-description"><span<?= tc_cms_attrs('ai-automation-agency.f0061', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0061', 'v1') ?></span></div>
-                    </div>
-                    <div class="benefit-card" id="reduce-costs">
-                        <div class="benefit-counter" data-target="60">0%</div>
-                        <div class="benefit-label"><a href="<?= tc_cms_attribute('ai-automation-agency.f0062') ?>"<?= tc_cms_attrs('ai-automation-agency.f0063', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0062']) ?>><?= tc_cms_content('ai-automation-agency.f0063', 'v1') ?></a></div>
-                        <div class="benefit-description"><span<?= tc_cms_attrs('ai-automation-agency.f0064', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0064', 'v1') ?></span></div>
-                    </div>
-                    <div class="benefit-card" id="competitive-advantages">
-                        <div class="benefit-counter" data-target="95">0%</div>
-                        <div class="benefit-label"><a href="<?= tc_cms_attribute('ai-automation-agency.f0065') ?>"<?= tc_cms_attrs('ai-automation-agency.f0066', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0065']) ?>><?= tc_cms_content('ai-automation-agency.f0066', 'v1') ?></a></div>
-                        <div class="benefit-description"><span<?= tc_cms_attrs('ai-automation-agency.f0067', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0067', 'v1') ?></span></div>
-                    </div>
-                </div>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0327', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0327', 'v1') ?></p>
             </section>
 
-            <section class="content-section">
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0068', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0068', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0069', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0069', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0070', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0070', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0071', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0071', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0072', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0072', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0073', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0073', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0074', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0074', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0075', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0075', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0076', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0076', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0077', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0077', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0078', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0078', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0079', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0079', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0080', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0080', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0081', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0081', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0082', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0082', 'v1') ?></p>
+            <section class="content-section" id="marketing" aria-labelledby="heading-marketing">
+                <h2 class="section-title" id="heading-marketing"<?= tc_cms_attrs('ai-automation-agency.f0328', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0328', 'v1') ?></h2>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0329', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0329', 'v1') ?></p>
             </section>
 
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0083', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0083', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0084', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0084', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0085', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0085', 'v1') ?></h3>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0086', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0086', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0087', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0087', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0088', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0088', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0089', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0089', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0090', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0090', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0091', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0091', 'v1') ?></p>
-
-                <h3 id="ai-chatbots"<?= tc_cms_attrs('ai-automation-agency.f0092', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0092', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0093', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0093', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0094', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0094', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0095', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0095', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0096', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0096', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0097', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0097', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0098', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0098', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0099', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0099', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0100', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0100', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0101', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0101', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0102', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0102', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0103', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0103', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0104', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0104', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0105', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0105', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0106', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0106', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0107', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0107', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0108', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0108', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0109', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0109', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0110', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0110', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0111', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0111', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0112', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0112', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0113', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0113', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0114', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0114', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0115', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0115', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0116', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0116', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0117', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0117', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0118', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0118', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0119', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0119', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0120', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0120', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0121', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0121', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0122', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0122', 'v1') ?></p>
-            </section>
-
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0123', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0123', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0124', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0124', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0125', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0125', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0126', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0126', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0127', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0127', 'v1') ?></h3>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0128', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0128', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0129', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0129', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0130', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0130', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0131', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0131', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0132', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0132', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0133', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0133', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0134', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0134', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0135', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0135', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0136', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0136', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0137', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0137', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0138', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0138', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0139', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0139', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0140', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0140', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0141', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0141', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0142', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0142', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0143', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0143', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0144', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0144', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0145', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0145', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0146', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0146', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0147', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0147', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0148', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0148', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0149', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0149', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0150', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0150', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0151', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0151', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0152', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0152', 'v1') ?></p>
-            </section>
-
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0153', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0153', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0154', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0154', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0155', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0155', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0156', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0156', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0157', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0157', 'v1') ?></h3>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0158', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0158', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0159', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0159', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0160', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0160', 'v1') ?></li>
-                </ul>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0161', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0161', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0162', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0162', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0163', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0163', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0164', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0164', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0165', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0165', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0166', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0166', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0167', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0167', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0168', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0168', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0169', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0169', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0170', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0170', 'v1') ?></p>
-            </section>
-
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0171', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0171', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0172', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0172', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0173', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0173', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0174', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0174', 'v1') ?></h3>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0175', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0175', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0176', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0176', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0177', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0177', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0178', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0178', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0179', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0179', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0180', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0180', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0181', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0181', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0182', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0182', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0183', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0183', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0184', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0184', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0185', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0185', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0186', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0186', 'v1') ?></p>
-
-                <h3<?= tc_cms_attrs('ai-automation-agency.f0187', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0187', 'v1') ?></h3>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0188', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0188', 'v1') ?></p>
-
-                <h4<?= tc_cms_attrs('ai-automation-agency.f0189', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0189', 'v1') ?></h4>
-                <ul>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0190', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0190', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0191', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0191', 'v1') ?></li>
-                    <li<?= tc_cms_attrs('ai-automation-agency.f0192', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0192', 'v1') ?></li>
-                </ul>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0193', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0193', 'v1') ?></p>
-            </section>
-
-            <section class="content-section">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0194', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0194', 'v1') ?></h2>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0195', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0195', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0196', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0196', 'v1') ?></p>
-
-                <p<?= tc_cms_attrs('ai-automation-agency.f0197', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0197', 'v1') ?></p>
-            </section>
-
-            <!-- FAQ Section -->
-            <section class="faq-section" id="faq">
-                <h2<?= tc_cms_attrs('ai-automation-agency.f0198', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0198', 'v1') ?></h2>
-
-                <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0199', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0199', 'v1') ?></span><span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p<?= tc_cms_attrs('ai-automation-agency.f0200', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0200', 'v1') ?></p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0201', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0201', 'v1') ?></span><span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p<?= tc_cms_attrs('ai-automation-agency.f0202', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0202', 'v1') ?></p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0203', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0203', 'v1') ?></span><span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p<?= tc_cms_attrs('ai-automation-agency.f0204', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0204', 'v1') ?></p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0205', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0205', 'v1') ?></span><span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p<?= tc_cms_attrs('ai-automation-agency.f0206', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0206', 'v1') ?></p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('ai-automation-agency.f0207', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0207', 'v1') ?></span><span class="faq-icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p<?= tc_cms_attrs('ai-automation-agency.f0208', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0208', 'v1') ?></p>
-                    </div>
-                </div>
+            <section class="content-section" id="faq" aria-labelledby="faq-heading">
+                <h2 class="section-title" id="faq-heading"<?= tc_cms_attrs('ai-automation-agency.f0330', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0330', 'v1') ?></h2>
+                <div class="sv-faq"><?php tc_sv_faq_start(); ?><details><summary<?= tc_cms_attrs('ai-automation-agency.f0331', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0331', 'v1') ?></summary><div><p<?= tc_cms_attrs('ai-automation-agency.f0332', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0332', 'v1') ?></p></div></details>
+<details><summary<?= tc_cms_attrs('ai-automation-agency.f0333', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0333', 'v1') ?></summary><div><p<?= tc_cms_attrs('ai-automation-agency.f0334', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0334', 'v1') ?></p></div></details>
+<details><summary<?= tc_cms_attrs('ai-automation-agency.f0335', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0335', 'v1') ?></summary><div><p<?= tc_cms_attrs('ai-automation-agency.f0336', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0336', 'v1') ?></p></div></details>
+<details><summary<?= tc_cms_attrs('ai-automation-agency.f0337', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0337', 'v1') ?></summary><div><p<?= tc_cms_attrs('ai-automation-agency.f0338', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0338', 'v1') ?></p></div></details>
+<details><summary<?= tc_cms_attrs('ai-automation-agency.f0339', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0339', 'v1') ?></summary><div><p<?= tc_cms_attrs('ai-automation-agency.f0340', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0340', 'v1') ?></p></div></details><?php tc_sv_faq_end(); ?></div>
             </section>
 
             <!-- Contact Form -->
             <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-automation', false); ?>
+            <section class="content-section cta-section" aria-labelledby="closing-heading">
+                <h2 class="section-title" id="closing-heading"<?= tc_cms_attrs('ai-automation-agency.f0341', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0341', 'v1') ?></h2>
+                <p<?= tc_cms_attrs('ai-automation-agency.f0342', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0342', 'v1') ?></p>
+                <div class="hero-cta"><a class="btn focus-ring" href="<?= tc_cms_attribute('ai-automation-agency.f0343') ?>"<?= tc_cms_attrs('ai-automation-agency.f0344', 'v1') ?><?= tc_cms_bindings(['href' => 'ai-automation-agency.f0343']) ?>><?= tc_cms_content('ai-automation-agency.f0344', 'v1') ?></a> <?= tc_booking_button() ?></div>
+            </section>
             <section class="contact-section">
                 <div class="form-section">
                     <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('ai-automation-agency.f0209', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0209', 'v1') ?></h2>

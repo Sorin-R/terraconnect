@@ -2680,6 +2680,30 @@
         "Read More..."
       ],
       "to": "AI automation agency"
+    },
+    {
+      "id": "2026-12-17-aaa-rewrite-hero.f0010",
+      "field": "ai-automation-agency.f0010",
+      "from": [
+        "\n                            \"We design and develop AI agents, chatbots, and websites<br>\n                            plus mobile apps and backend systems<br>\n                            that help your business grow and scale.\"\n                        "
+      ],
+      "to": "We build AI agents, chatbots and automations that take repetitive work off your team: answering enquiries, qualifying leads, preparing documents and moving information between the tools you already use. Every automation is built around your own knowledge, with a person in charge of it."
+    },
+    {
+      "id": "2026-12-17-aaa-rewrite-hero.f0013",
+      "field": "ai-automation-agency.f0013",
+      "from": [
+        "/about-us/"
+      ],
+      "to": "#what-we-automate"
+    },
+    {
+      "id": "2026-12-17-aaa-rewrite-hero.f0014",
+      "field": "ai-automation-agency.f0014",
+      "from": [
+        "KNOW MORE"
+      ],
+      "to": "See what we automate"
     }
   ]
 }
