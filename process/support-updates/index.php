@@ -11,6 +11,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.support-updates.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0002']) ?>/>
     <meta name="keywords" content="software maintenance London, ongoing IT support UK, website maintenance services, application support and updates, managed IT services London, software update services, technical support agency UK, post-launch support London" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/support-updates/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/support-updates/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/support-updates/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.support-updates.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.support-updates.f0003']) ?>/>

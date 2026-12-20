@@ -28,6 +28,8 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://terraconnect.co.uk/mobile-applications/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/mobile-applications/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/mobile-applications/" />
 
     <!-- Stylesheets -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>

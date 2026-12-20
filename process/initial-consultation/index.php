@@ -9,6 +9,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.initial-consultation.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.initial-consultation.f0002']) ?>/>
     <meta name="keywords" content="project consultation London, software project scoping, IT consultation services UK, project requirements gathering, digital project planning, business needs analysis, project discovery phase, technology consultation London" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/initial-consultation/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/initial-consultation/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/initial-consultation/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.initial-consultation.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.initial-consultation.f0003']) ?>/>

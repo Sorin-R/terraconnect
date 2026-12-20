@@ -14,6 +14,8 @@
         content="AI workflow automation, business process automation, workflow automation agency London, Make automation, n8n automation, CRM automation" />
 
     <link rel="canonical" href="https://terraconnect.co.uk/ai-workflow-automation/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/ai-workflow-automation/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/ai-workflow-automation/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/ai-workflow-automation/" />
     <meta property="og:title" content="<?= tc_cms_attribute('ai-workflow-automation.f0003') ?>" <?= tc_cms_bindings(['content' => 'ai-workflow-automation.f0003']) ?>/>

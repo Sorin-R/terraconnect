@@ -1,4 +1,4 @@
-"""Check rendered descriptions, and optionally search titles and canonical URLs."""
+"""Check rendered descriptions, search titles, canonical URLs and language alternates."""
 
 import argparse
 import json
@@ -19,6 +19,7 @@ class SnippetParser(HTMLParser):
         self.descriptions = []
         self.titles = []
         self.canonicals = []
+        self.alternates = {}
         self.in_title = False
         self.in_head = False
 
@@ -30,8 +31,14 @@ class SnippetParser(HTMLParser):
         attributes = dict(attrs)
         if tag == "meta" and (attributes.get("name") or "").lower() == "description":
             self.descriptions.append(attributes.get("content") or "")
-        if tag == "link" and "canonical" in (attributes.get("rel") or "").lower().split():
-            self.canonicals.append(attributes.get("href") or "")
+        if tag == "link":
+            rel = (attributes.get("rel") or "").lower().split()
+            href = attributes.get("href") or ""
+            if "canonical" in rel:
+                self.canonicals.append(href)
+            if "alternate" in rel and "hreflang" in attributes:
+                language = (attributes["hreflang"] or "").lower()
+                self.alternates.setdefault(language, []).append(href)
         if tag == "title":
             self.titles.append("")
             self.in_title = True
@@ -47,8 +54,8 @@ class SnippetParser(HTMLParser):
             self.in_head = False
 
 
-def page_urls(local, snippets):
-    if local and not snippets:
+def page_urls(local, include_variants):
+    if local and not include_variants:
         catalog = Path(__file__).resolve().parents[1] / "content" / "catalog.json"
         pages = json.loads(catalog.read_text(encoding="utf-8"))["pages"]
         return [local + page["path"] for page in pages.values()]
@@ -62,20 +69,37 @@ def page_urls(local, snippets):
     for url in urls:
         if not url.startswith(SITE + "/") or urlsplit(url).query or urlsplit(url).fragment:
             raise SystemExit(f"Unexpected sitemap URL: {url}")
-    if snippets:
+    if include_variants:
         if SITE + QUOTE not in urls:
             raise SystemExit("Missing canonical quote page in sitemap")
         urls.extend(SITE + QUOTE + "?service=" + service for service in SERVICES)
     return [local + url[len(SITE):] for url in urls] if local else urls
 
 
-def check(url, snippets, seen):
+def check_alternates(parser, canonical):
+    issues = []
+    for language in ("en-gb", "x-default"):
+        targets = parser.alternates.get(language, [])
+        if targets != [canonical]:
+            issues.append(f"{language} expected once at {canonical}, found {targets}")
+    return ", ".join(issues)
+
+
+def check(url, snippets, seen, hreflang=False):
     with urlopen(url, timeout=20) as response:
         if response.url != url:
             return f"redirected to {response.url}"
         parser = SnippetParser()
         parser.feed(response.read().decode("utf-8"))
         parser.close()
+    page = urlsplit(url)
+    if snippets or hreflang:
+        canonical = SITE + page.path
+        if parser.canonicals != [canonical]:
+            return f"unexpected canonical links: {parser.canonicals}"
+        issue = check_alternates(parser, canonical)
+        if issue or not snippets:
+            return issue
     if len(parser.descriptions) != 1:
         return f"found {len(parser.descriptions)} description tags"
     description = parser.descriptions[0]
@@ -88,9 +112,6 @@ def check(url, snippets, seen):
     title = " ".join(parser.titles[0].split())
     if not 40 <= len(title) <= 60:
         return f"title has {len(title)} characters"
-    page = urlsplit(url)
-    if parser.canonicals != [SITE + page.path]:
-        return f"unexpected canonical links: {parser.canonicals}"
     # Service links select a form option and share the base page's search result.
     for label, value in (("title", title), ("description", description)):
         key = (label, value.casefold())
@@ -106,14 +127,15 @@ def check(url, snippets, seen):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local", metavar="ORIGIN", help="Check a local PHP server instead of production")
-    parser.add_argument("--snippets", action="store_true", help="Check sitemap titles (40-60), uniqueness, canonical links and quote variants")
+    parser.add_argument("--hreflang", action="store_true", help="Check canonical URLs, en-GB and x-default including quote variants")
+    parser.add_argument("--snippets", action="store_true", help="Check sitemap titles (40-60), uniqueness, canonical links, hreflang and quote variants")
     args = parser.parse_args()
-    urls = page_urls((args.local or "").rstrip("/"), args.snippets)
+    urls = page_urls((args.local or "").rstrip("/"), args.snippets or args.hreflang)
     failures = 0
     seen = {}
     for url in urls:
         try:
-            issue = check(url, args.snippets, seen)
+            issue = check(url, args.snippets, seen, args.hreflang)
         except (OSError, UnicodeError) as error:
             issue = str(error)
         if issue:

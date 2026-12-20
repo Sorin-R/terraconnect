@@ -9,6 +9,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.working-prototype.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.working-prototype.f0002']) ?>/>
     <meta name="keywords" content="software prototyping London, MVP development services UK, rapid prototyping agency, proof of concept development, prototype testing services, minimum viable product London, interactive prototype development, software prototype consulting" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/working-prototype/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/working-prototype/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/working-prototype/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.working-prototype.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.working-prototype.f0003']) ?>/>

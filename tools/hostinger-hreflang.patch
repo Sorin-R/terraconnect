@@ -1,0 +1,24 @@
+diff --git a/terra-forms/index.php b/terra-forms/index.php
+--- a/terra-forms/index.php
++++ b/terra-forms/index.php
+@@ -14,2 +14,4 @@
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-forms/" />
++    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/terra-forms/" />
++    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/terra-forms/" />
+     <meta property="og:type" content="website" />
+diff --git a/terra-desk/index.php b/terra-desk/index.php
+--- a/terra-desk/index.php
++++ b/terra-desk/index.php
+@@ -14,2 +14,4 @@
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-desk/" />
++    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/terra-desk/" />
++    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/terra-desk/" />
+     <meta property="og:type" content="website" />
+diff --git a/terra-desk/docs/index.php b/terra-desk/docs/index.php
+--- a/terra-desk/docs/index.php
++++ b/terra-desk/docs/index.php
+@@ -14,2 +14,4 @@
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-desk/docs/" />
++    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/terra-desk/docs/" />
++    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/terra-desk/docs/" />
+     <meta property="og:type" content="website" />

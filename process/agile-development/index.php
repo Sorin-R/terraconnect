@@ -11,6 +11,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.agile-development.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.agile-development.f0002']) ?>/>
     <meta name="keywords" content="agile software development London, agile development services UK, scrum development agency, iterative software development, agile project management London, sprint-based development, agile methodology consulting, continuous integration London" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/agile-development/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/agile-development/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/agile-development/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.agile-development.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.agile-development.f0003']) ?>/>

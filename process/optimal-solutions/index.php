@@ -9,6 +9,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.optimal-solutions.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.optimal-solutions.f0002']) ?>/>
     <meta name="keywords" content="technology stack selection, software architecture London, optimal technology solutions UK, IT solution architecture, technology evaluation consulting, software platform selection, tech stack consulting London, digital solution strategy" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/optimal-solutions/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/optimal-solutions/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/optimal-solutions/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.optimal-solutions.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.optimal-solutions.f0003']) ?>/>

@@ -11,6 +11,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.launch-product.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.launch-product.f0002']) ?>/>
     <meta name="keywords" content="software launch services London, website deployment UK, product launch strategy, application deployment services, go-live planning London, software release management, website launch support UK, digital product launch agency" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/launch-product/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/launch-product/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/launch-product/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.launch-product.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.launch-product.f0003']) ?>/>

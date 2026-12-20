@@ -13,6 +13,8 @@
         content="marketing automation services, AI marketing automation, lead nurturing automation, email automation agency London, CRM marketing workflows" />
 
     <link rel="canonical" href="https://terraconnect.co.uk/marketing-automation-services/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/marketing-automation-services/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/marketing-automation-services/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/marketing-automation-services/" />
     <meta property="og:title" content="<?= tc_cms_attribute('marketing-automation-services.f0003') ?>" <?= tc_cms_bindings(['content' => 'marketing-automation-services.f0003']) ?>/>

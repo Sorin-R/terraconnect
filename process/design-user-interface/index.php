@@ -9,6 +9,8 @@
     <meta name="description" content="<?= tc_cms_attribute('process.design-user-interface.f0002') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0002']) ?>/>
     <meta name="keywords" content="UI design services London, user interface design UK, UX/UI design agency, responsive web design London, mobile-first design services, user experience design, wireframing and prototyping London, web design consultation UK" />
     <link rel="canonical" href="https://terraconnect.co.uk/process/design-user-interface/" />
+    <link rel="alternate" hreflang="en-GB" href="https://terraconnect.co.uk/process/design-user-interface/" />
+    <link rel="alternate" hreflang="x-default" href="https://terraconnect.co.uk/process/design-user-interface/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<?= tc_cms_attribute('process.design-user-interface.f0003') ?>" <?= tc_cms_bindings(['content' => 'process.design-user-interface.f0003']) ?>/>
