@@ -112,6 +112,16 @@ foreach ($cardMigrations as $m) {
     check($afterCards[$m['field']] === ($m['field'] === $customLink ? '/contacts/' : $m['to']), 'Dedicated card URL migration failed.');
 }
 check($afterCards['home.f0042'] === 'Owner written AI card title', 'Card link migration changed owner-written copy.');
+// Check both the fallback text and the values published by the deployment migrations.
+$published = tc_cms_documents($pdo);
+foreach (tc_cms_registry()['fields'] as $id => $field) {
+    if ($field['tag'] !== 'meta' || $field['label'] !== 'description') continue;
+    $value = $published[$field['scope']]['values'][$id] ?? $field['seed'];
+    foreach ([$field['seed'], $value] as $description) {
+        $length = preg_match_all('/./us', $description);
+        check($length >= 70 && $length <= 160, "$id must have a 70-160 character description, found $length.");
+    }
+}
 check(tc_cms_apply_migrations($pdo) === [], 'Migrations must run only once.');
 $_SERVER['REMOTE_ADDR'] = '192.0.2.1';
 for ($i = 0; $i < 8; $i++) rejects(fn() => tc_cms_login('wrong@example.test', 'invalid password'), 401);

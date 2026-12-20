@@ -2207,12 +2207,12 @@
       "scope": "ai-automation-agency",
       "tag": "meta",
       "kind": "text",
-      "seed": "Discover how AI automation agencies use chatbots and AI marketing \n    strategies to boost business efficiency by 85% and reduce costs by \n    60%. Get expert guidance on choosing the right AI partner in the UK.",
+      "seed": "AI automation agency in London. We build AI agents and automations that qualify leads, handle admin and connect your tools, trained on your own knowledge.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Discover how AI automation agencies use chatbots and AI marketing \n    strategies to boost business efficiency by 85% and reduce costs by \n    60%. Get expert guidance on choosing the right AI partner in the UK."
+        "v1": "AI automation agency in London. We build AI agents and automations that qualify leads, handle admin and connect your tools, trained on your own knowledge."
       }
     },
     "ai-automation-agency.f0003": {
@@ -14039,12 +14039,12 @@
       "scope": "get-a-quote",
       "tag": "meta",
       "kind": "text",
-      "seed": "Get a free quote for AI development services from Terra Connect. Request pricing for web development, AI chatbots, app development, and automation solutions in London.",
+      "seed": "Get a free quote from Terra Connect in London for a website, mobile app, AI chatbot or business automation project. Tell us what you need and your budget.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Get a free quote for AI development services from Terra Connect. Request pricing for web development, AI chatbots, app development, and automation solutions in London."
+        "v1": "Get a free quote from Terra Connect in London for a website, mobile app, AI chatbot or business automation project. Tell us what you need and your budget."
       }
     },
     "get-a-quote.f0003": {
@@ -22435,12 +22435,12 @@
       "scope": "privacy-policy",
       "tag": "meta",
       "kind": "text",
-      "seed": "Privacy Policy for Terra Connect Ltd. Learn how we collect, use, and protect your personal data in compliance with UK GDPR, the Data Protection Act 2018, and PECR.",
+      "seed": "Read the Terra Connect Ltd privacy policy to learn what personal data we collect, how we use it and how to exercise your rights under UK GDPR.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Privacy Policy for Terra Connect Ltd. Learn how we collect, use, and protect your personal data in compliance with UK GDPR, the Data Protection Act 2018, and PECR."
+        "v1": "Read the Terra Connect Ltd privacy policy to learn what personal data we collect, how we use it and how to exercise your rights under UK GDPR."
       }
     },
     "privacy-policy.f0003": {
@@ -24511,12 +24511,12 @@
       "scope": "process.agile-development",
       "tag": "meta",
       "kind": "text",
-      "seed": "Agile software development services in London. We use iterative sprints, continuous integration, and collaborative workflows to deliver high-quality software on time.",
+      "seed": "See how our London team builds software in short sprints. Review working features, give feedback and set priorities for the next release.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Agile software development services in London. We use iterative sprints, continuous integration, and collaborative workflows to deliver high-quality software on time."
+        "v1": "See how our London team builds software in short sprints. Review working features, give feedback and set priorities for the next release."
       }
     },
     "process.agile-development.f0003": {
@@ -25531,12 +25531,12 @@
       "scope": "process.design-user-interface",
       "tag": "meta",
       "kind": "text",
-      "seed": "Professional UI/UX design services in London. We create intuitive, responsive user interfaces that engage visitors and drive conversions for businesses across the UK.",
+      "seed": "Explore our UI/UX design process in London, from user research and wireframes to interactive prototypes and responsive designs for mobile and desktop.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Professional UI/UX design services in London. We create intuitive, responsive user interfaces that engage visitors and drive conversions for businesses across the UK."
+        "v1": "Explore our UI/UX design process in London, from user research and wireframes to interactive prototypes and responsive designs for mobile and desktop."
       }
     },
     "process.design-user-interface.f0003": {
@@ -26503,12 +26503,12 @@
       "scope": "process.initial-consultation",
       "tag": "meta",
       "kind": "text",
-      "seed": "Expert project consultation and scoping services in London. We analyse your business needs, define project requirements, and create a roadmap for digital success.",
+      "seed": "Plan your software project with Terra Connect in London. We help you define requirements, agree on a budget and set a realistic timeline.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Expert project consultation and scoping services in London. We analyse your business needs, define project requirements, and create a roadmap for digital success."
+        "v1": "Plan your software project with Terra Connect in London. We help you define requirements, agree on a budget and set a realistic timeline."
       }
     },
     "process.initial-consultation.f0003": {
@@ -27451,12 +27451,12 @@
       "scope": "process.launch-product",
       "tag": "meta",
       "kind": "text",
-      "seed": "Professional software deployment and product launch services in London. We ensure smooth go-live transitions with zero-downtime deployment and comprehensive launch support.",
+      "seed": "Plan your software launch with Terra Connect in London. See how we prepare for deployment, monitor performance and roll back changes if needed.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Professional software deployment and product launch services in London. We ensure smooth go-live transitions with zero-downtime deployment and comprehensive launch support."
+        "v1": "Plan your software launch with Terra Connect in London. See how we prepare for deployment, monitor performance and roll back changes if needed."
       }
     },
     "process.launch-product.f0003": {
@@ -28447,12 +28447,12 @@
       "scope": "process.optimal-solutions",
       "tag": "meta",
       "kind": "text",
-      "seed": "We evaluate and recommend the best technology solutions for your project. Expert technology stack selection and architecture planning from London's trusted IT partner.",
+      "seed": "Choose a technology stack for your software project. Our London team compares costs, scalability and maintenance needs before recommending an architecture.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "We evaluate and recommend the best technology solutions for your project. Expert technology stack selection and architecture planning from London's trusted IT partner."
+        "v1": "Choose a technology stack for your software project. Our London team compares costs, scalability and maintenance needs before recommending an architecture."
       }
     },
     "process.optimal-solutions.f0003": {
@@ -29395,12 +29395,12 @@
       "scope": "process.quality-assurance",
       "tag": "meta",
       "kind": "text",
-      "seed": "Comprehensive quality assurance and software testing services in London. We deliver bug-free, high-performance applications through rigorous manual and automated testing.",
+      "seed": "Our London team combines manual and automated software testing to find bugs, check performance and test your app across browsers and devices.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Comprehensive quality assurance and software testing services in London. We deliver bug-free, high-performance applications through rigorous manual and automated testing."
+        "v1": "Our London team combines manual and automated software testing to find bugs, check performance and test your app across browsers and devices."
       }
     },
     "process.quality-assurance.f0003": {
@@ -30499,12 +30499,12 @@
       "scope": "process.support-updates",
       "tag": "meta",
       "kind": "text",
-      "seed": "Reliable ongoing software maintenance and support services in London. We provide continuous updates, performance monitoring, and technical support to keep your applications running smoothly.",
+      "seed": "Get ongoing software support from Terra Connect in London. We monitor uptime, apply security patches and investigate issues with your application.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Reliable ongoing software maintenance and support services in London. We provide continuous updates, performance monitoring, and technical support to keep your applications running smoothly."
+        "v1": "Get ongoing software support from Terra Connect in London. We monitor uptime, apply security patches and investigate issues with your application."
       }
     },
     "process.support-updates.f0003": {
@@ -42871,12 +42871,12 @@
       "scope": "subprocessor-list",
       "tag": "meta",
       "kind": "text",
-      "seed": "Sub-processor List for Terra Connect Ltd. A transparent list of all third-party processors we use to deliver our services, in compliance with UK GDPR Article 28.",
+      "seed": "See which sub-processors Terra Connect Ltd uses, what data they handle, where they process it and which safeguards apply to international transfers.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Sub-processor List for Terra Connect Ltd. A transparent list of all third-party processors we use to deliver our services, in compliance with UK GDPR Article 28."
+        "v1": "See which sub-processors Terra Connect Ltd uses, what data they handle, where they process it and which safeguards apply to international transfers."
       }
     },
     "subprocessor-list.f0003": {
@@ -60211,12 +60211,12 @@
       "scope": "free-tools",
       "tag": "meta",
       "kind": "text",
-      "seed": "Free tools from Terra Connect. Terraconnect Chat is a free, self-hosted AI live chat for your website: AI answers from your own knowledge, hands over to a person, and your data stays on your server.",
+      "seed": "Explore free tools from Terra Connect, including self-hosted AI chat that answers questions using your own content and passes enquiries to your team.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "Free tools from Terra Connect. Terraconnect Chat is a free, self-hosted AI live chat for your website: AI answers from your own knowledge, hands over to a person, and your data stays on your server."
+        "v1": "Explore free tools from Terra Connect, including self-hosted AI chat that answers questions using your own content and passes enquiries to your team."
       }
     },
     "free-tools.f0003": {
@@ -61711,12 +61711,12 @@
       "scope": "blog.how-to-add-a-free-ai-chat-to-your-website",
       "tag": "meta",
       "kind": "text",
-      "seed": "How to add a free AI chat to your website in about 20 minutes: what free really costs, three options compared, and step-by-step setup that works on WordPress, Shopify, Wix and more.",
+      "seed": "Compare three ways to add free AI chat to your website, check the running costs and follow our step-by-step guide to setting up a self-hosted chatbot.",
       "label": "description",
       "max": 20000,
       "attribute": "content",
       "variants": {
-        "v1": "How to add a free AI chat to your website in about 20 minutes: what free really costs, three options compared, and step-by-step setup that works on WordPress, Shopify, Wix and more."
+        "v1": "Compare three ways to add free AI chat to your website, check the running costs and follow our step-by-step guide to setting up a self-hosted chatbot."
       }
     },
     "blog.how-to-add-a-free-ai-chat-to-your-website.f0003": {
