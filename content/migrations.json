@@ -2880,6 +2880,182 @@
         "Free tools from Terra Connect. Terraconnect Chat is a free, self-hosted AI live chat for your website: AI answers from your own knowledge, hands over to a person, and your data stays on your server."
       ],
       "to": "Explore free tools from Terra Connect, including self-hosted AI chat that answers questions using your own content and passes enquiries to your team."
+    },
+    {
+      "id": "2026-12-20-snippet-get-a-quote",
+      "field": "get-a-quote.f0001",
+      "from": [
+        "Get a Quote — Terra Connect | AI Agency in London"
+      ],
+      "to": "Get a Free Web, App or AI Project Quote | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.initial-consultation",
+      "field": "process.initial-consultation.f0001",
+      "from": [
+        "Initial Consultation & Project Scoping — Terra Connect | London IT Agency"
+      ],
+      "to": "Software Project Scoping in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.optimal-solutions",
+      "field": "process.optimal-solutions.f0001",
+      "from": [
+        "Identify Optimal Solutions — Terra Connect | Technology Consulting London"
+      ],
+      "to": "Technology Stack Selection in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.quality-assurance",
+      "field": "process.quality-assurance.f0001",
+      "from": [
+        "Quality Assurance Testing — Terra Connect | Software QA Services London"
+      ],
+      "to": "Software Testing and QA in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.support-updates",
+      "field": "process.support-updates.f0001",
+      "from": [
+        "Support & Updates — Terra Connect | Ongoing Software Maintenance London"
+      ],
+      "to": "Software Support and Maintenance in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.agile-development",
+      "field": "process.agile-development.f0001",
+      "from": [
+        "Implement Agile Development — Terra Connect | Agile Software Development London"
+      ],
+      "to": "Agile Software Development in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.design-user-interface",
+      "field": "process.design-user-interface.f0001",
+      "from": [
+        "Design User Interface — Terra Connect | UI/UX Design Services London"
+      ],
+      "to": "UI/UX Design Services in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.launch-product",
+      "field": "process.launch-product.f0001",
+      "from": [
+        "Launch the Product — Terra Connect | Software Deployment Services London"
+      ],
+      "to": "Software Deployment and Launch in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-chat-guide",
+      "field": "blog.how-to-add-a-free-ai-chat-to-your-website.f0001",
+      "from": [
+        "How to Add a Free AI Chat to Your Website: Step-by-Step Guide | Terra Connect"
+      ],
+      "to": "How to Add Free AI Chat to Your Website | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-privacy-policy",
+      "field": "privacy-policy.f0001",
+      "from": [
+        "Privacy Policy — Terra Connect Ltd"
+      ],
+      "to": "Privacy Policy and Your UK GDPR Rights | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-terms-of-service",
+      "field": "terms-of-service.f0001",
+      "from": [
+        "Terms of Service — Terra Connect Ltd"
+      ],
+      "to": "Terms of Service and Website Use | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-cookie-policy",
+      "field": "cookie-policy.f0001",
+      "from": [
+        "Cookie Policy — Terra Connect Ltd"
+      ],
+      "to": "Cookie Policy and How to Manage Consent | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-anti-spam-policy",
+      "field": "anti-spam-policy.f0001",
+      "from": [
+        "Anti-Spam Policy — Terra Connect Ltd"
+      ],
+      "to": "Anti-Spam and Email Marketing Policy | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-subprocessor-list",
+      "field": "subprocessor-list.f0001",
+      "from": [
+        "Sub-processor List — Terra Connect Ltd"
+      ],
+      "to": "Sub-processor List and Data Locations | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-security-policy",
+      "field": "security-policy.f0001",
+      "from": [
+        "Security Policy — Terra Connect Ltd"
+      ],
+      "to": "Security Policy and Data Breach Response | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-process.working-prototype",
+      "field": "process.working-prototype.f0001",
+      "from": [
+        "Create a Working Prototype — Terra Connect | MVP Development London"
+      ],
+      "to": "Software Prototyping and MVPs in London | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-blog",
+      "field": "blog.f0001",
+      "from": [
+        "Blog: Practical Guides to AI, Apps and Websites | Terra Connect"
+      ],
+      "to": "AI, App and Web Development Guides | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-blog.how-much-does-an-app-cost-uk",
+      "field": "blog.how-much-does-an-app-cost-uk.f0001",
+      "from": [
+        "How Much Does an App Cost in the UK? 2026 Price Guide | Terra Connect"
+      ],
+      "to": "How Much Does an App Cost in the UK in 2026? | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-free-tools",
+      "field": "free-tools.f0001",
+      "from": [
+        "Free Business Tools for Forms, Chat and Sales | Terra Connect"
+      ],
+      "to": "Free Tools for Forms, Chat and Sales | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-services.ai-chatbot-development",
+      "field": "services.ai-chatbot-development.f0001",
+      "from": [
+        "AI Chatbot Development UK: Chatbots for Business | Terra Connect"
+      ],
+      "to": "AI Chatbot Development for UK Businesses | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-ai-automation-checklist",
+      "field": "ai-automation-checklist.f0001",
+      "from": [
+        "Free AI Automation Checklist for UK Businesses | Terra Connect"
+      ],
+      "to": "Free AI Automation Checklist for UK Teams | Terra Connect"
+    },
+    {
+      "id": "2026-12-20-snippet-services.web-app-development",
+      "field": "services.web-app-development.f0001",
+      "from": [
+        "Web App Development London: SaaS & Dashboards | Terra Connect"
+      ],
+      "to": "Web App Development in London | Terra Connect"
     }
   ]
 }

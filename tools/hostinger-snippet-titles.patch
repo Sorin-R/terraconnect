@@ -1,0 +1,14 @@
+diff --git a/terra-chat/index.php b/terra-chat/index.php
+--- a/terra-chat/index.php
++++ b/terra-chat/index.php
+@@ -9,2 +9,2 @@
+-    <title>Terraconnect Chat | Free Live Chat for Your Website | Terra Connect</title>
++    <title>Terraconnect Chat | Free Self-Hosted Website Chat</title>
+     <meta name="description" content="Add live chat to your website on your own server. Answer questions from your knowledge base and hand conversations to your team. Get the free installer." />
+diff --git a/terra-desk/docs/index.php b/terra-desk/docs/index.php
+--- a/terra-desk/docs/index.php
++++ b/terra-desk/docs/index.php
+@@ -12,2 +12,2 @@
+-    <title>Terra Desk Documentation | Setup and User Guide | Terra Connect</title>
++    <title>Terra Desk Setup and User Guide | Terra Connect</title>
+     <meta name="description" content="Install Terra Desk locally or on a VPS. Explore the sample inbox, set up secure sign-in and backups, connect your channels and manage sales enquiries." />

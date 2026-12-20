@@ -102,6 +102,10 @@ foreach ($cardMigrations as $m) {
     $newFields = tc_cms_state($newScope, $uid)['fields'];
     check(count(array_filter($newFields, fn($f) => $f['scope'] === $newScope && $f['tag'] === 'summary')) === 5, 'New service FAQs must be editable.');
 }
+// Exercise the current production tools directory, which has a newer title than the seed.
+tc_cms_publish('free-tools', $uid, [
+    'free-tools.f0001' => 'Free Business Tools for Forms, Chat and Sales | Terra Connect',
+], tc_cms_state('free-tools', $uid)['bases']);
 $report = tc_cms_apply_migrations($pdo);
 tc_cms_write_snapshot($pdo);
 check(($report[$h1['id']] ?? '') === 'applied' && ($report[$edited['id']] ?? '') === 'skipped', 'Migrations must apply only over expected values.');
@@ -114,6 +118,15 @@ foreach ($cardMigrations as $m) {
 check($afterCards['home.f0042'] === 'Owner written AI card title', 'Card link migration changed owner-written copy.');
 // Check both the fallback text and the values published by the deployment migrations.
 $published = tc_cms_documents($pdo);
+foreach ($migrations as $migration) {
+    if (!str_starts_with($migration['id'], '2026-12-20-snippet-')) continue;
+    $id = $migration['field'];
+    $field = tc_cms_field($id);
+    $length = preg_match_all('/./us', $migration['to']);
+    check($field['tag'] === 'title' && $length >= 40 && $length <= 60, "Invalid search title for $id.");
+    check(($report[$migration['id']] ?? '') === 'applied', "Title migration failed for $id.");
+    check($published[$field['scope']]['values'][$id] === $migration['to'], "Wrong published title for $id.");
+}
 foreach (tc_cms_registry()['fields'] as $id => $field) {
     if ($field['tag'] !== 'meta' || $field['label'] !== 'description') continue;
     $value = $published[$field['scope']]['values'][$id] ?? $field['seed'];
