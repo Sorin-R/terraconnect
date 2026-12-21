@@ -1,4 +1,4 @@
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('our-services'); ?>
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/cms/bootstrap.php'; tc_cms_boot('our-services'); require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; ?>
 <!DOCTYPE html>
 <html lang="en-GB">
 
@@ -79,7 +79,7 @@
             <div class="content-container">
                 <section class="content-section sv-facts-section" aria-label="Key facts">
                     <ul class="sv-facts">
-                        <li><strong<?= tc_cms_attrs('our-services.f0096', 'v1') ?>><?= tc_cms_content('our-services.f0096', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0097', 'v1') ?>><?= tc_cms_content('our-services.f0097', 'v1') ?></span></li>
+                        <li><strong><?= count(tc_pricing_services()) ?> services</strong> <span<?= tc_cms_attrs('our-services.f0097', 'v1') ?>><?= tc_cms_content('our-services.f0097', 'v1') ?></span></li>
                         <li><strong<?= tc_cms_attrs('our-services.f0098', 'v1') ?>><?= tc_cms_content('our-services.f0098', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0099', 'v1') ?>><?= tc_cms_content('our-services.f0099', 'v1') ?></span></li>
                         <li><strong<?= tc_cms_attrs('our-services.f0100', 'v1') ?>><?= tc_cms_content('our-services.f0100', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0101', 'v1') ?>><?= tc_cms_content('our-services.f0101', 'v1') ?></span></li>
                         <li><strong<?= tc_cms_attrs('our-services.f0102', 'v1') ?>><?= tc_cms_content('our-services.f0102', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0103', 'v1') ?>><?= tc_cms_content('our-services.f0103', 'v1') ?></span></li>

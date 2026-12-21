@@ -6,6 +6,12 @@ RewriteCond %{HTTP_HOST} !^terraconnect\.co\.uk$ [NC]
 RewriteRule ^ https://terraconnect.co.uk%{REQUEST_URI} [L,R=301,NE]
 
 DirectoryIndex index.php index.html
+ErrorDocument 404 /404.php
+
+# Keep these legacy routes explicit. Retired shop and checkout URLs stay 404.
+RewriteRule ^pages/contacts/?$ /contacts/ [R=301,L]
+RewriteRule ^favicon\.ico$ /icon/favicon.ico [R=301,L]
+RewriteRule ^images/img-png/mobile-application-development-(intro|process|aso|tech-stack)\.png$ /images/img-webp/services/mobile-application-development-$1.webp [R=301,L]
 
 # Never cache an authenticated editor response or index private admin pages.
 <IfModule mod_setenvif.c>
@@ -167,6 +173,10 @@ AddCharset utf-8 .txt .md .json
     Header set Access-Control-Allow-Origin "*"
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
+  <Files "404.php">
+    Header unset X-Robots-Tag
+    Header always set X-Robots-Tag "noindex, follow"
+  </Files>
   <Files "llms.txt">
     Header set Cache-Control "max-age=3600, public"
     Header set Access-Control-Allow-Origin "*"

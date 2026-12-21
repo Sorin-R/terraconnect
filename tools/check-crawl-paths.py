@@ -1,0 +1,101 @@
+"""Read-only production regression check for site links, anchors and legacy URLs."""
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from urllib.error import HTTPError
+from urllib.parse import urldefrag, urljoin, unquote
+from urllib.request import build_opener, HTTPRedirectHandler
+from xml.etree import ElementTree
+
+SITE = "https://terraconnect.co.uk"
+MOVED = {
+    "/pages/contacts": "/contacts/",
+    "/pages/contacts/": "/contacts/",
+    "/favicon.ico": "/icon/favicon.ico",
+    "/process/": "/process/initial-consultation/",
+    "/services/": "/our-services/",
+}
+for part in ("intro", "process", "aso", "tech-stack"):
+    filename = "mobile-application-development-" + part
+    MOVED[f"/images/img-png/{filename}.png"] = f"/images/img-webp/services/{filename}.webp"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def fetch(url):
+    if not url.startswith(SITE + "/"):
+        raise ValueError("Unexpected host in sitemap")
+    try:
+        with build_opener(NoRedirect).open(url, timeout=20) as response:
+            kind = response.headers.get_content_type()
+            body = response.read() if kind in ("text/html", "application/xml", "text/xml") else b""
+            return response.status, kind, body
+    except HTTPError as error:
+        with error:
+            return error.code, error.headers.get("Location", ""), error.read(8192)
+
+
+class Links(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.page = page
+        self.ids = set()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag != "a" or not attrs.get("href"):
+            return
+        dest, anchor = urldefrag(urljoin(self.page, attrs["href"]))
+        if dest == SITE:
+            dest += "/"
+        if dest.startswith(SITE + "/"):
+            self.links.add((dest, unquote(anchor)))
+
+
+def main():
+    status, _, raw = fetch(SITE + "/sitemap.xml")
+    if status != 200:
+        raise SystemExit(f"Sitemap returned {status}")
+    pages = {n.text for n in ElementTree.fromstring(raw).findall("{*}url/{*}loc")}
+    if SITE + "/" not in pages:
+        raise SystemExit("Missing homepage in sitemap")
+    problems = []
+    parsed = {}
+    targets = {SITE + path for path in MOVED.values()}
+    with ThreadPoolExecutor(4) as pool:
+        for url, (status, kind, raw) in zip(sorted(pages), pool.map(fetch, sorted(pages))):
+            if status != 200 or kind != "text/html":
+                problems.append(f"{url} returned {status} {kind}")
+                continue
+            page = Links(url)
+            page.feed(raw.decode("utf-8"))
+            parsed[url] = page
+            targets.update(dest for dest, _ in page.links)
+        extra = sorted(targets - pages)
+        for url, (status, kind, _) in zip(extra, pool.map(fetch, extra)):
+            if status != 200:
+                problems.append(f"Linked resource {url} returned {status} {kind}")
+        for source, page in parsed.items():
+            for dest, anchor in page.links:
+                if anchor and dest in parsed and anchor not in parsed[dest].ids:
+                    problems.append(f"{source} links to missing {dest}#{anchor}")
+        for old, new in MOVED.items():
+            status, location, _ = fetch(SITE + old)
+            if status != 301 or urljoin(SITE + old, location) != SITE + new:
+                problems.append(f"{old} expected 301 to {new}, got {status} {location}")
+    status, _, raw = fetch(SITE + "/missing-page-crawl-check/")
+    if status != 404 or b"Page not found" not in raw or b'href="/contacts/"' not in raw:
+        problems.append(f"Missing URL did not serve the site's 404 page ({status})")
+    print(f"{len(parsed)} sitemap pages, {len(targets)} destinations, {len(MOVED)} redirects, {len(problems)} failures")
+    for problem in sorted(problems):
+        print(problem)
+    return int(bool(problems))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -65,7 +65,14 @@
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com;
         " />
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <style>
+        .pf-enquiries { margin: clamp(44px,7vw,90px) 0; padding-top: 2.5rem; border-top: 1px solid var(--pf-rule) }
+        .pf-enquiries > h2 { font-size: clamp(1.8rem,3.2vw,3rem); line-height: 1.15; letter-spacing: -.03em }
+        .pf-enquiries > p { max-width: 76ch; margin: 1.4rem 0; line-height: 1.65; color: var(--tc-muted,#d9dcf0) }
+        .pf-enquiries > p a { color: inherit; text-decoration: underline; text-underline-offset: .22em }
+    </style>
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('portfolio.f0007') ?>"<?= tc_cms_attrs('portfolio.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'portfolio.f0007']) ?>><?= tc_cms_content('portfolio.f0008', 'v1') ?></a>
@@ -221,6 +228,29 @@
                         </div>
                     </article>
                 </div>
+
+                <section class="pf-enquiries" id="enquiry-workflow" aria-labelledby="enquiry-heading">
+                    <h2 id="enquiry-heading">How an enquiry reaches Terra Desk</h2>
+                    <p>A visitor asks for a quote. The team needs the job details, the original message and a way to remember the next step. Here is how our own tools handle that task, with a fictional repair booking you can use to test the setup.</p>
+                    <div class="tc-projects">
+                        <article>
+                            <h3>1. Collect the details</h3>
+                            <p>In Terra Forms, ask which repair the visitor needs. If they choose an appliance, show a question about the model. Send the enquiry to email, Terra Desk or both.</p>
+                            <a class="focus-ring" href="/terra-forms/">Explore Terra Forms</a>
+                        </article>
+                        <article>
+                            <h3>2. Check the handover</h3>
+                            <p>For visitors who prefer chat, try asking about a repair and then requesting a person. Check that the next person can see the original question without asking for it again.</p>
+                            <a class="focus-ring" href="/terra-chat/">Try Terraconnect Chat</a>
+                        </article>
+                        <article>
+                            <h3>3. Track the next step</h3>
+                            <p>In Terra Desk, open a sample enquiry, record the follow-up and reopen the conversation. Check that a teammate can tell what was promised and when to reply.</p>
+                            <a class="focus-ring" href="/terra-desk/docs/#inbox">Follow the sample enquiry</a>
+                        </article>
+                    </div>
+                    <p><strong>When is email enough?</strong> A mailbox can be enough if one person handles every reply. If several people share quotes, test whether a colleague can pick up an open enquiry without messaging the original handler. <a href="/blog/how-to-install-terra-desk-with-docker/">Run the local Terra Desk trial</a> with sample data before connecting a real mailbox.</p>
+                </section>
 
                 <section class="portfolio-cta" aria-label="Portfolio call to action">
                     <div class="pf-cta__head">

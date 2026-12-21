@@ -102,6 +102,25 @@
 
             <div class="content-container">
 
+                <section class="content-section" id="choose-a-test">
+                    <h2 class="section-title">Proof of concept, prototype or MVP?</h2>
+                    <div class="section-content">
+                        <p>Choose a proof of concept to test whether a system can work, a prototype to test whether people can use it, or a minimum viable product (MVP) to see whether people use a working service. Start with the question that could change your decision to build.</p>
+                        <p>Imagine a repair company wants customers to book a visit online. Each approach tests a different risk.</p>
+                    </div>
+                    <ul class="feature-list">
+                        <li><strong>Proof of concept.</strong> Connect a test calendar and send two requests for the same appointment. Check that only one booking succeeds and that a retry creates no duplicate.</li>
+                        <li><strong>Clickable prototype.</strong> Ask someone to pick a visit, change the date and find the revised time. Watch where they hesitate. Use sample slots so the test creates no real booking.</li>
+                        <li><strong>MVP.</strong> Offer one type of repair in one postcode area. Let customers book real visits. Count completed bookings, cancellations and calls for help before expanding.</li>
+                    </ul>
+                    <div class="highlight-box">
+                        <h3>A booking test you can run on paper</h3>
+                        <p>Draw three screens showing available times, booking details and confirmation. Give the tester this task. &ldquo;Book Tuesday morning. Now move the visit to Thursday and tell me when the engineer will arrive.&rdquo; Record the final time they report, any help they needed and the first step they repeated.</p>
+                        <p>If they still expect the Tuesday visit, try showing the old and new dates together on the confirmation screen. Repeat the same task with a new tester. A successful walkthrough still leaves the calendar integration to test separately.</p>
+                        <p><a href="/blog/how-much-does-an-app-cost-uk/#price-table">Compare UK app budgets for prototypes and MVPs</a></p>
+                    </div>
+                </section>
+
                 <!-- Section 1: The Value of Prototyping -->
                 <section class="content-section">
                     <h2 class="section-title"<?= tc_cms_attrs('process.working-prototype.f0031', 'v1') ?>><?= tc_cms_content('process.working-prototype.f0031', 'v1') ?></h2>

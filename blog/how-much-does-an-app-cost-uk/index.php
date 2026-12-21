@@ -151,6 +151,7 @@
 
                 <section class="content-section" id="save-money">
                     <h2 class="section-title"<?= tc_cms_attrs('blog.how-much-does-an-app-cost-uk.f0065', 'v1') ?>><?= tc_cms_content('blog.how-much-does-an-app-cost-uk.f0065', 'v1') ?></h2>
+                    <p>Before you pay for a working app, decide what you need to learn. If customers struggle to change a booking, test the screens first. If two people can reserve the same slot, test the calendar connection. <a href="/process/working-prototype/#choose-a-test">Compare a proof of concept, a prototype and an MVP</a> using the same booking task.</p>
                     <ul class="ft-list">
                         <li<?= tc_cms_attrs('blog.how-much-does-an-app-cost-uk.f0066', 'v1') ?>><?= tc_cms_content('blog.how-much-does-an-app-cost-uk.f0066', 'v1') ?></li>
                         <li<?= tc_cms_attrs('blog.how-much-does-an-app-cost-uk.f0067', 'v1') ?>><?= tc_cms_content('blog.how-much-does-an-app-cost-uk.f0067', 'v1') ?></li>
