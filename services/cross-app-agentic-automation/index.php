@@ -19,10 +19,7 @@
  <meta property="og:image:alt" content="Illustrated engineer supervising connected mail, stock, invoice and team applications with a human approval checkpoint." />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <meta name="twitter:card" content="summary_large_image" />
- <meta name="twitter:title" content="<?= tc_cms_attribute('services.cross-app-agentic-automation.f0005') ?>" <?= tc_cms_bindings(['content' => 'services.cross-app-agentic-automation.f0005']) ?>/>
- <meta name="twitter:description" content="<?= tc_cms_attribute('services.cross-app-agentic-automation.f0006') ?>" <?= tc_cms_bindings(['content' => 'services.cross-app-agentic-automation.f0006']) ?>/>
- <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-crossapp.webp" />
+ <?php tc_social_card('/images/img-webp/services/ai-crossapp.webp', 'Illustrated engineer supervising connected mail, stock, invoice and team applications with a human approval checkpoint.'); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
@@ -110,7 +107,7 @@
     <section class="content-section" id="related-services" aria-labelledby="related-heading"><p class="sv-updated"<?= tc_cms_attrs('services.cross-app-agentic-automation.f0079', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0079', 'v1') ?></p><h2 class="section-title" id="related-heading"<?= tc_cms_attrs('services.cross-app-agentic-automation.f0080', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0080', 'v1') ?></h2><div class="sv-cards sv-cards-3"><a class="sv-card" href="<?= tc_cms_attribute('services.cross-app-agentic-automation.f0081') ?>"<?= tc_cms_bindings(['href' => 'services.cross-app-agentic-automation.f0081']) ?>><h3><span<?= tc_cms_attrs('services.cross-app-agentic-automation.f0082', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0082', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.cross-app-agentic-automation.f0083') ?>"<?= tc_cms_bindings(['href' => 'services.cross-app-agentic-automation.f0083']) ?>><h3><span<?= tc_cms_attrs('services.cross-app-agentic-automation.f0084', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0084', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.cross-app-agentic-automation.f0085') ?>"<?= tc_cms_bindings(['href' => 'services.cross-app-agentic-automation.f0085']) ?>><h3><span<?= tc_cms_attrs('services.cross-app-agentic-automation.f0086', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0086', 'v1') ?></span></h3></a></div></section>
-    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-workflow', false); ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-workflow', false, 'cross-app automation'); ?>
     <section class="content-section cta-section" aria-labelledby="closing-heading">
      <p class="sv-updated"<?= tc_cms_attrs('services.cross-app-agentic-automation.f0087', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0087', 'v1') ?></p>
      <h2 class="section-title" id="closing-heading"<?= tc_cms_attrs('services.cross-app-agentic-automation.f0088', 'v1') ?>><?= tc_cms_content('services.cross-app-agentic-automation.f0088', 'v1') ?></h2>

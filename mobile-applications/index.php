@@ -22,6 +22,7 @@
     <!-- Social & OG Tags -->
     <meta property="og:title" content="<?= tc_cms_attribute('mobile-applications.f0003') ?>" <?= tc_cms_bindings(['content' => 'mobile-applications.f0003']) ?>/>
     <meta property="og:description" content="<?= tc_cms_attribute('mobile-applications.f0004') ?>" <?= tc_cms_bindings(['content' => 'mobile-applications.f0004']) ?>/>
+    <?php tc_social_card('/images/img-webp/services/mobile-applications.webp', 'A developer designing apps for iOS and Android'); ?>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/mobile-applications/" />
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/mobile-intro-placeholder.png" />

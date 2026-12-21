@@ -22,9 +22,7 @@
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<?= tc_cms_attribute('services.marketing-automation-services.f0005') ?>" <?= tc_cms_bindings(['content' => 'services.marketing-automation-services.f0005']) ?>/>
-    <meta name="twitter:description" content="<?= tc_cms_attribute('services.marketing-automation-services.f0006') ?>" <?= tc_cms_bindings(['content' => 'services.marketing-automation-services.f0006']) ?>/>
+    <?php tc_social_card('/images/img-webp/services/marketing-automation.webp', 'Planning an automated marketing campaign'); ?>
 
     <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

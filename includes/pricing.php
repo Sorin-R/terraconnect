@@ -42,7 +42,7 @@ function tc_price(int $amount): string {
     return $amount >= 1000 ? '£' . rtrim(rtrim(number_format($amount / 1000, 1), '0'), '.') . 'k' : '£' . $amount;
 }
 
-function tc_pricing_section(string $key, bool $withFaq = true): void {
+function tc_pricing_section(string $key, bool $withFaq = true, ?string $pricingTopic = null): void {
     $service = tc_pricing_services()[$key] ?? null;
     if (!$service) return;
     [$name, $thing, $examples] = $service;
@@ -64,7 +64,7 @@ function tc_pricing_section(string $key, bool $withFaq = true): void {
 .tc-pricing{width:min(1200px,92%);margin:48px auto;color:var(--tc-text,#fbfaff)}
 .tc-pricing{text-align:left}
 section.tc-pricing h2,section.tc-pricing h3,section.tc-pricing p,section.tc-pricing summary{opacity:1!important;filter:none!important;transform:none!important;text-align:left!important}
-section.tc-pricing h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px;color:#fbfaff!important;-webkit-text-fill-color:#fbfaff;background:none}
+section.tc-pricing h2,section.tc-pricing .tc-faq h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px;color:#fbfaff!important;-webkit-text-fill-color:#fbfaff;background:none}
 section.tc-pricing .tc-pricing-lead{margin:0 0 24px;color:#dcdbf3!important;max-width:760px}
 .tc-pricing-lead strong{color:var(--tc-yellow,#f7b801)}
 .tc-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0;padding:0;list-style:none}
@@ -81,7 +81,7 @@ section.tc-pricing .tc-pricing-lead{margin:0 0 24px;color:#dcdbf3!important;max-
 </style>
 <?php } ?>
 <section class="tc-pricing" aria-labelledby="tc-pricing-<?= $key ?>">
-    <h2 id="tc-pricing-<?= $key ?>">How much does <?= htmlspecialchars($name) ?> cost?</h2>
+    <h2 id="tc-pricing-<?= $key ?>">How much does <?= htmlspecialchars($pricingTopic ?? $name) ?> cost?</h2>
     <p class="tc-pricing-lead">Projects start from <strong><?= $from ?></strong>. The price depends on the size of the project. Here is a guide to what each budget usually covers.</p>
     <ul class="tc-tiers">
 <?php foreach (TC_PRICE_TIERS as $i => [$tier, $min, $max]): ?>
@@ -95,7 +95,7 @@ section.tc-pricing .tc-pricing-lead{margin:0 0 24px;color:#dcdbf3!important;max-
     <p class="tc-pricing-note">Guide prices only. Your exact price comes in a written proposal after a free consultation. <a href="/get-a-quote/">Get a quote</a> or call <a href="tel:+447537988738">07537 988738</a>.</p>
 <?php if ($withFaq): ?>
     <div class="tc-faq">
-        <h2>Cost FAQ</h2>
+        <h3>Questions about <?= htmlspecialchars($name) ?> costs</h3>
 <?php foreach ($faq as [$q, $a]): ?>
         <details>
             <summary><?= htmlspecialchars($q) ?></summary>

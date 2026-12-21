@@ -19,10 +19,7 @@
  <meta property="og:image:alt" content="An illustrated software engineer connecting Codex and Claude to a business application at a blue and amber workspace" />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <meta name="twitter:card" content="summary_large_image" />
- <meta name="twitter:title" content="<?= tc_cms_attribute('services.custom-ai-integration.f0005') ?>" <?= tc_cms_bindings(['content' => 'services.custom-ai-integration.f0005']) ?>/>
- <meta name="twitter:description" content="<?= tc_cms_attribute('services.custom-ai-integration.f0006') ?>" <?= tc_cms_bindings(['content' => 'services.custom-ai-integration.f0006']) ?>/>
- <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-integration.webp" />
+ <?php tc_social_card('/images/img-webp/services/ai-integration.webp', 'An illustrated software engineer connecting Codex and Claude to a business application at a blue and amber workspace'); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
@@ -109,7 +106,7 @@
     <section class="content-section" id="related-services" aria-labelledby="related-heading"><p class="sv-updated"<?= tc_cms_attrs('services.custom-ai-integration.f0078', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0078', 'v1') ?></p><h2 class="section-title" id="related-heading"<?= tc_cms_attrs('services.custom-ai-integration.f0079', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0079', 'v1') ?></h2><div class="sv-cards sv-cards-3"><a class="sv-card" href="<?= tc_cms_attribute('services.custom-ai-integration.f0080') ?>"<?= tc_cms_bindings(['href' => 'services.custom-ai-integration.f0080']) ?>><h3><span<?= tc_cms_attrs('services.custom-ai-integration.f0081', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0081', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.custom-ai-integration.f0082') ?>"<?= tc_cms_bindings(['href' => 'services.custom-ai-integration.f0082']) ?>><h3><span<?= tc_cms_attrs('services.custom-ai-integration.f0083', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0083', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.custom-ai-integration.f0084') ?>"<?= tc_cms_bindings(['href' => 'services.custom-ai-integration.f0084']) ?>><h3><span<?= tc_cms_attrs('services.custom-ai-integration.f0085', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0085', 'v1') ?></span></h3></a></div></section>
-    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-automation', false); ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-automation', false, 'custom AI integration'); ?>
     <section class="content-section cta-section" aria-labelledby="closing-heading">
      <p class="sv-updated"<?= tc_cms_attrs('services.custom-ai-integration.f0086', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0086', 'v1') ?></p>
      <h2 class="section-title" id="closing-heading"<?= tc_cms_attrs('services.custom-ai-integration.f0087', 'v1') ?>><?= tc_cms_content('services.custom-ai-integration.f0087', 'v1') ?></h2>

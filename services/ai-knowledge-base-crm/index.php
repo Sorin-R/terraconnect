@@ -19,10 +19,7 @@
  <meta property="og:image:alt" content="An illustrated business analyst using searchable company knowledge and customer records in a unified workspace" />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <meta name="twitter:card" content="summary_large_image" />
- <meta name="twitter:title" content="<?= tc_cms_attribute('services.ai-knowledge-base-crm.f0005') ?>" <?= tc_cms_bindings(['content' => 'services.ai-knowledge-base-crm.f0005']) ?>/>
- <meta name="twitter:description" content="<?= tc_cms_attribute('services.ai-knowledge-base-crm.f0006') ?>" <?= tc_cms_bindings(['content' => 'services.ai-knowledge-base-crm.f0006']) ?>/>
- <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-knowledge.webp" />
+ <?php tc_social_card('/images/img-webp/services/ai-knowledge.webp', 'An illustrated business analyst using searchable company knowledge and customer records in a unified workspace'); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
@@ -108,7 +105,7 @@
     <section class="content-section" id="related-services" aria-labelledby="related-heading"><p class="sv-updated"<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0075', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0075', 'v1') ?></p><h2 class="section-title" id="related-heading"<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0076', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0076', 'v1') ?></h2><div class="sv-cards sv-cards-3"><a class="sv-card" href="<?= tc_cms_attribute('services.ai-knowledge-base-crm.f0077') ?>"<?= tc_cms_bindings(['href' => 'services.ai-knowledge-base-crm.f0077']) ?>><h3><span<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0078', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0078', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.ai-knowledge-base-crm.f0079') ?>"<?= tc_cms_bindings(['href' => 'services.ai-knowledge-base-crm.f0079']) ?>><h3><span<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0080', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0080', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.ai-knowledge-base-crm.f0081') ?>"<?= tc_cms_bindings(['href' => 'services.ai-knowledge-base-crm.f0081']) ?>><h3><span<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0082', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0082', 'v1') ?></span></h3></a></div></section>
-    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-automation', false); ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-automation', false, 'an AI knowledge base and CRM'); ?>
     <section class="content-section cta-section" aria-labelledby="closing-heading">
      <p class="sv-updated"<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0083', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0083', 'v1') ?></p>
      <h2 class="section-title" id="closing-heading"<?= tc_cms_attrs('services.ai-knowledge-base-crm.f0084', 'v1') ?>><?= tc_cms_content('services.ai-knowledge-base-crm.f0084', 'v1') ?></h2>

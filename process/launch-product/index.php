@@ -21,10 +21,7 @@
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<?= tc_cms_attribute('process.launch-product.f0005') ?>" <?= tc_cms_bindings(['content' => 'process.launch-product.f0005']) ?>/>
-    <meta name="twitter:description" content="<?= tc_cms_attribute('process.launch-product.f0006') ?>" <?= tc_cms_bindings(['content' => 'process.launch-product.f0006']) ?>/>
-    <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
+    <?php tc_social_card('/images/img-webp/process/launch-product.webp', tc_cms_value('process.launch-product.f0084')); ?>
 
     <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

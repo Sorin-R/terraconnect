@@ -5,6 +5,7 @@ if (!defined('TC_CMS_ROOT')) define('TC_CMS_ROOT', dirname(__DIR__, 2));
 require_once __DIR__ . '/store.php';
 require_once __DIR__ . '/sanitize.php';
 require_once __DIR__ . '/security.php';
+require_once dirname(__DIR__) . '/social-card.php';
 require_once dirname(__DIR__) . '/agent/agent.php';
 
 function tc_cms_boot(string $page): void {

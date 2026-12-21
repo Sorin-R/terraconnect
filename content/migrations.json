@@ -3056,6 +3056,454 @@
         "Web App Development London: SaaS & Dashboards | Terra Connect"
       ],
       "to": "Web App Development in London | Terra Connect"
+    },
+    {
+      "id": "20261220-h2-s.custom-ai-integration-f0064",
+      "field": "services.custom-ai-integration.f0064",
+      "from": [
+        "Frequently asked questions"
+      ],
+      "to": "Questions about custom AI integrations"
+    },
+    {
+      "id": "20261220-h2-s.custom-ai-integration-f0087",
+      "field": "services.custom-ai-integration.f0087",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "Which tools do you want to connect?"
+    },
+    {
+      "id": "20261220-h2-s.ai-agents-back-office-f0064",
+      "field": "services.ai-agents-back-office.f0064",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about back-office AI agents"
+    },
+    {
+      "id": "20261220-h2-s.ai-agents-back-office-f0078",
+      "field": "services.ai-agents-back-office.f0078",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Tools for routing work between teams"
+    },
+    {
+      "id": "20261220-h2-s.ai-agents-back-office-f0086",
+      "field": "services.ai-agents-back-office.f0086",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "Which requests slow your team down?"
+    },
+    {
+      "id": "20261220-h2-s.ai-operations-automation-f0064",
+      "field": "services.ai-operations-automation.f0064",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Workflow automation questions"
+    },
+    {
+      "id": "20261220-h2-s.ai-operations-automation-f0076",
+      "field": "services.ai-operations-automation.f0076",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Other ways to automate operations"
+    },
+    {
+      "id": "20261220-h2-s.ai-operations-automation-f0084",
+      "field": "services.ai-operations-automation.f0084",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "Walk us through a manual workflow"
+    },
+    {
+      "id": "20261220-h2-s.ai-outbound-marketing-f0064",
+      "field": "services.ai-outbound-marketing.f0064",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about AI outreach"
+    },
+    {
+      "id": "20261220-h2-s.ai-outbound-marketing-f0078",
+      "field": "services.ai-outbound-marketing.f0078",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Planning your next outreach campaign"
+    },
+    {
+      "id": "20261220-h2-s.ai-outbound-marketing-f0086",
+      "field": "services.ai-outbound-marketing.f0086",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "How do you follow up with leads?"
+    },
+    {
+      "id": "20261220-h2-s.ai-customer-support-f0064",
+      "field": "services.ai-customer-support.f0064",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about AI customer support"
+    },
+    {
+      "id": "20261220-h2-s.ai-customer-support-f0076",
+      "field": "services.ai-customer-support.f0076",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Connecting support to your other systems"
+    },
+    {
+      "id": "20261220-h2-s.ai-customer-support-f0084",
+      "field": "services.ai-customer-support.f0084",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "What do customers ask most often?"
+    },
+    {
+      "id": "20261220-h2-s.ai-knowledge-base-crm-f0064",
+      "field": "services.ai-knowledge-base-crm.f0064",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about AI search and CRM"
+    },
+    {
+      "id": "20261220-h2-s.ai-knowledge-base-crm-f0076",
+      "field": "services.ai-knowledge-base-crm.f0076",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Ways to use customer records"
+    },
+    {
+      "id": "20261220-h2-s.ai-knowledge-base-crm-f0084",
+      "field": "services.ai-knowledge-base-crm.f0084",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "What should your team be able to find?"
+    },
+    {
+      "id": "20261220-h2-s.ai-readiness-audit-f0066",
+      "field": "services.ai-readiness-audit.f0066",
+      "from": [
+        "Common questions"
+      ],
+      "to": "AI readiness audit questions"
+    },
+    {
+      "id": "20261220-h2-s.ai-readiness-audit-f0078",
+      "field": "services.ai-readiness-audit.f0078",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "Options after your readiness audit"
+    },
+    {
+      "id": "20261220-h2-s.ai-readiness-audit-f0086",
+      "field": "services.ai-readiness-audit.f0086",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "Which process should we assess first?"
+    },
+    {
+      "id": "20261220-h2-s.cross-app-agentic-automation-f0066",
+      "field": "services.cross-app-agentic-automation.f0066",
+      "from": [
+        "Common questions"
+      ],
+      "to": "Questions about cross-app automation"
+    },
+    {
+      "id": "20261220-h2-s.cross-app-agentic-automation-f0080",
+      "field": "services.cross-app-agentic-automation.f0080",
+      "from": [
+        "Where to go next"
+      ],
+      "to": "More ways to connect your apps"
+    },
+    {
+      "id": "20261220-h2-s.cross-app-agentic-automation-f0088",
+      "field": "services.cross-app-agentic-automation.f0088",
+      "from": [
+        "Bring us the process.<br />We'll help shape the next step."
+      ],
+      "to": "Where does work get stuck between apps?"
+    },
+    {
+      "id": "20261220-h2-s.ai-consulting-strategy-f0173",
+      "field": "services.ai-consulting-strategy.f0173",
+      "from": [
+        "Related services"
+      ],
+      "to": "Putting your AI strategy into practice"
+    },
+    {
+      "id": "20261220-h2-s.ai-chatbot-development-f0103",
+      "field": "services.ai-chatbot-development.f0103",
+      "from": [
+        "Related services"
+      ],
+      "to": "From live chat to automated workflows"
+    },
+    {
+      "id": "20261220-h2-s.android-app-development-f0156",
+      "field": "services.android-app-development.f0156",
+      "from": [
+        "Related services"
+      ],
+      "to": "Other ways to build a mobile app"
+    },
+    {
+      "id": "20261220-h2-s.cross-platform-app-development-f0119",
+      "field": "services.cross-platform-app-development.f0119",
+      "from": [
+        "Related services"
+      ],
+      "to": "Compare mobile and web development options"
+    },
+    {
+      "id": "20261220-h2-s.custom-software-development-f0181",
+      "field": "services.custom-software-development.f0181",
+      "from": [
+        "Related services"
+      ],
+      "to": "Building blocks for custom software"
+    },
+    {
+      "id": "20261220-h2-s.ecommerce-development-f0178",
+      "field": "services.ecommerce-development.f0178",
+      "from": [
+        "Related services"
+      ],
+      "to": "More ways to grow your online shop"
+    },
+    {
+      "id": "20261220-h2-s.ios-app-development-f0159",
+      "field": "services.ios-app-development.f0159",
+      "from": [
+        "Related services"
+      ],
+      "to": "Development options beyond iOS"
+    },
+    {
+      "id": "20261220-h2-s.react-native-app-development-f0175",
+      "field": "services.react-native-app-development.f0175",
+      "from": [
+        "Related services"
+      ],
+      "to": "Services for your React Native project"
+    },
+    {
+      "id": "20261220-h2-s.web-app-development-f0174",
+      "field": "services.web-app-development.f0174",
+      "from": [
+        "Related services"
+      ],
+      "to": "Services for your web application"
+    },
+    {
+      "id": "20261220-h2-process.initial-consultation-f0082",
+      "field": "process.initial-consultation.f0082",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Projects we can scope with you"
+    },
+    {
+      "id": "20261220-h2-process.optimal-solutions-f0082",
+      "field": "process.optimal-solutions.f0082",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Choosing technology for different projects"
+    },
+    {
+      "id": "20261220-h2-process.working-prototype-f0082",
+      "field": "process.working-prototype.f0082",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Projects that benefit from prototyping"
+    },
+    {
+      "id": "20261220-h2-process.agile-development-f0088",
+      "field": "process.agile-development.f0088",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "What we build in sprints"
+    },
+    {
+      "id": "20261220-h2-process.design-user-interface-f0084",
+      "field": "process.design-user-interface.f0084",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Where we apply UI and UX design"
+    },
+    {
+      "id": "20261220-h2-process.launch-product-f0086",
+      "field": "process.launch-product.f0086",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Products we help you launch"
+    },
+    {
+      "id": "20261220-h2-process.quality-assurance-f0095",
+      "field": "process.quality-assurance.f0095",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Software we test before release"
+    },
+    {
+      "id": "20261220-h2-process.support-updates-f0099",
+      "field": "process.support-updates.f0099",
+      "from": [
+        "Services that use this stage"
+      ],
+      "to": "Applications we maintain after launch"
+    },
+    {
+      "id": "20261220-h2-mobile-applications-f0186",
+      "field": "mobile-applications.f0186",
+      "from": [
+        "Frequently Asked Questions"
+      ],
+      "to": "Mobile app development FAQs"
+    },
+    {
+      "id": "20261220-h2-our-services-f0232",
+      "field": "our-services.f0232",
+      "from": [
+        "Frequently asked questions"
+      ],
+      "to": "Questions about our development services"
+    },
+    {
+      "id": "20261220-h2-our-services-f0194",
+      "field": "our-services.f0194",
+      "from": [
+        "How we work"
+      ],
+      "to": "How we deliver your project"
+    },
+    {
+      "id": "20261220-h2-accessibility-statement-f0010",
+      "field": "accessibility-statement.f0010",
+      "from": [
+        "1. Our Commitment"
+      ],
+      "to": "1. Our commitment to accessibility"
+    },
+    {
+      "id": "20261220-h2-anti-spam-policy-f0009",
+      "field": "anti-spam-policy.f0009",
+      "from": [
+        "1. Our Commitment"
+      ],
+      "to": "1. Our approach to email marketing"
+    },
+    {
+      "id": "20261220-h2-complaints-policy-f0009",
+      "field": "complaints-policy.f0009",
+      "from": [
+        "1. Our Commitment"
+      ],
+      "to": "1. How we handle complaints"
+    },
+    {
+      "id": "20261220-h2-ai-workflow-automation-f0015",
+      "field": "ai-workflow-automation.f0015",
+      "from": [
+        "What We Automate"
+      ],
+      "to": "Workflows we automate"
+    },
+    {
+      "id": "20261220-h2-ai-automation-agency-f0209",
+      "field": "ai-automation-agency.f0209",
+      "from": [
+        "Send Us a Message"
+      ],
+      "to": "Ask about an AI automation project"
+    },
+    {
+      "id": "20261220-h2-mobile-applications-f0199",
+      "field": "mobile-applications.f0199",
+      "from": [
+        "Send Us a Message"
+      ],
+      "to": "Tell us about your mobile app"
+    },
+    {
+      "id": "20261220-h2-backend-development-f0111",
+      "field": "backend-development.f0111",
+      "from": [
+        "Technology we use"
+      ],
+      "to": "Our back-end technology stack"
+    },
+    {
+      "id": "20261220-h2-frontend-development-f0091",
+      "field": "frontend-development.f0091",
+      "from": [
+        "Technology we use"
+      ],
+      "to": "Front-end tools and frameworks"
+    },
+    {
+      "id": "20261220-h2-cancellation-policy-f0009",
+      "field": "cancellation-policy.f0009",
+      "from": [
+        "1. Overview"
+      ],
+      "to": "1. When this cancellation policy applies"
+    },
+    {
+      "id": "20261220-h2-intellectual-property-policy-f0009",
+      "field": "intellectual-property-policy.f0009",
+      "from": [
+        "1. Overview"
+      ],
+      "to": "1. Scope of this intellectual property policy"
+    },
+    {
+      "id": "20261220-h2-chat-guide-f0014",
+      "field": "blog.how-to-add-a-free-ai-chat-to-your-website.f0014",
+      "from": [
+        "The short answer"
+      ],
+      "to": "Can you add AI chat to a website for free?"
+    },
+    {
+      "id": "20261220-h2-blog.how-much-does-an-app-cost-uk-f0014",
+      "field": "blog.how-much-does-an-app-cost-uk.f0014",
+      "from": [
+        "The short answer"
+      ],
+      "to": "UK app costs at a glance"
+    },
+    {
+      "id": "20261220-h2-s.web-app-development-f0153",
+      "field": "services.web-app-development.f0153",
+      "from": [
+        "Why businesses choose Terra Connect"
+      ],
+      "to": "Why teams choose us for web apps"
     }
   ]
 }

@@ -1,0 +1,124 @@
+diff --git a/terra-chat/index.php b/terra-chat/index.php
+--- a/terra-chat/index.php
++++ b/terra-chat/index.php
+@@ -8,4 +8,8 @@
+
+-    <title>Terraconnect Chat | Free Self-Hosted Website Chat</title>
+-    <meta name="description" content="Add live chat to your website on your own server. Answer questions from your knowledge base and hand conversations to your team. Get the free installer." />
++    <?php
++    $pageTitle = 'Terraconnect Chat | Free Self-Hosted Website Chat';
++    $pageDescription = 'Add live chat to your website on your own server. Answer questions from your knowledge base and hand conversations to your team. Get the free installer.';
++    ?>
++    <title><?= tc_cms_escape($pageTitle) ?></title>
++    <meta name="description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-chat/" />
+@@ -14,3 +18,3 @@
+     <meta property="og:title" content="Terraconnect Chat | Free Live Chat for Your Website | Terra Connect" />
+-    <meta property="og:description" content="Add live chat to your website on your own server. Answer questions from your knowledge base and hand conversations to your team. Get the free installer." />
++    <meta property="og:description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <meta property="og:url" content="https://terraconnect.co.uk/terra-chat/" />
+@@ -20,3 +24,3 @@
+     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
+-    <meta name="twitter:card" content="summary" />
++    <?php tc_social_card('/images/img-webp/services/ai-support.webp', 'AI assistance for website visitors', $pageTitle, $pageDescription); ?>
+     <meta name="theme-color" content="#4657ed" />
+diff --git a/terra-forms/index.php b/terra-forms/index.php
+--- a/terra-forms/index.php
++++ b/terra-forms/index.php
+@@ -11,4 +11,8 @@
+
+-    <title>Terra Forms | Free Website Form Builder | Terra Connect</title>
+-    <meta name="description" content="Build a contact, quote or payment form for free. Download a PHP or Node.js package, or request a professional installation quote from Terra Connect." />
++    <?php
++    $pageTitle = 'Terra Forms | Free Website Form Builder | Terra Connect';
++    $pageDescription = 'Build a contact, quote or payment form for free. Download a PHP or Node.js package, or request a professional installation quote from Terra Connect.';
++    ?>
++    <title><?= tc_cms_escape($pageTitle) ?></title>
++    <meta name="description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-forms/" />
+@@ -19,7 +23,7 @@
+     <meta property="og:locale" content="en_GB" />
+-    <meta property="og:title" content="Terra Forms | Free Website Form Builder | Terra Connect" />
+-    <meta property="og:description" content="Build a contact, quote or payment form for free. Download a PHP or Node.js package, or request a professional installation quote from Terra Connect." />
++    <meta property="og:title" content="<?= tc_cms_escape($pageTitle) ?>" />
++    <meta property="og:description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <meta property="og:url" content="https://terraconnect.co.uk/terra-forms/" />
+     <meta property="og:image" content="https://terraconnect.co.uk/terra-forms/builder.png" />
+-    <meta name="twitter:card" content="summary_large_image" />
++    <?php tc_social_card('/terra-forms/builder.png', 'The Terra Forms website form builder', $pageTitle, $pageDescription); ?>
+     <meta name="theme-color" content="#4657ed" />
+@@ -90,3 +94,3 @@
+                 <section class="content-section tc-setup" id="installation" aria-labelledby="setup-heading">
+-                    <h2 class="section-title" id="setup-heading">Professional installation</h2>
++                    <h2 class="section-title" id="setup-heading">Terra Forms installation service</h2>
+                     <div class="tc-setup-grid">
+diff --git a/terra-desk/index.php b/terra-desk/index.php
+--- a/terra-desk/index.php
++++ b/terra-desk/index.php
+@@ -11,4 +11,8 @@
+
+-    <title>Terra Desk | Free Self-Hosted Inbox | Terra Connect</title>
+-    <meta name="description" content="Try Terra Desk, a free, self-hosted inbox and sales dashboard for email, forms and social messages. Get the source or request professional installation." />
++    <?php
++    $pageTitle = 'Terra Desk | Free Self-Hosted Inbox | Terra Connect';
++    $pageDescription = 'Try Terra Desk, a free, self-hosted inbox and sales dashboard for email, forms and social messages. Get the source or request professional installation.';
++    ?>
++    <title><?= tc_cms_escape($pageTitle) ?></title>
++    <meta name="description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-desk/" />
+@@ -19,10 +23,7 @@
+     <meta property="og:locale" content="en_GB" />
+-    <meta property="og:title" content="Terra Desk | Free Self-Hosted Inbox | Terra Connect" />
+-    <meta property="og:description" content="Try Terra Desk, a free, self-hosted inbox and sales dashboard for email, forms and social messages. Get the source or request professional installation." />
++    <meta property="og:title" content="<?= tc_cms_escape($pageTitle) ?>" />
++    <meta property="og:description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <meta property="og:url" content="https://terraconnect.co.uk/terra-desk/" />
+     <meta property="og:image" content="https://terraconnect.co.uk/terra-desk/dashboard.png" />
+-    <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Terra Desk | Free Self-Hosted Inbox | Terra Connect" />
+-    <meta name="twitter:description" content="Try Terra Desk, a free, self-hosted inbox and sales dashboard for email, forms and social messages. Get the source or request professional installation." />
+-    <meta name="twitter:image" content="https://terraconnect.co.uk/terra-desk/dashboard.png" />
++    <?php tc_social_card('/terra-desk/dashboard.png', 'Terra Desk dashboard with a sample enquiry', $pageTitle, $pageDescription); ?>
+     <meta name="theme-color" content="#4657ed" />
+@@ -94,3 +95,3 @@
+                 <section class="content-section tc-setup" id="installation" aria-labelledby="setup-heading">
+-                    <h2 class="section-title" id="setup-heading">Professional installation</h2>
++                    <h2 class="section-title" id="setup-heading">Terra Desk installation service</h2>
+                     <div class="tc-setup-grid">
+diff --git a/terra-desk/docs/index.php b/terra-desk/docs/index.php
+--- a/terra-desk/docs/index.php
++++ b/terra-desk/docs/index.php
+@@ -11,4 +11,8 @@
+
+-    <title>Terra Desk Setup and User Guide | Terra Connect</title>
+-    <meta name="description" content="Install Terra Desk locally or on a VPS. Explore the sample inbox, set up secure sign-in and backups, connect your channels and manage sales enquiries." />
++    <?php
++    $pageTitle = 'Terra Desk Setup and User Guide | Terra Connect';
++    $pageDescription = 'Install Terra Desk locally or on a VPS. Explore the sample inbox, set up secure sign-in and backups, connect your channels and manage sales enquiries.';
++    ?>
++    <title><?= tc_cms_escape($pageTitle) ?></title>
++    <meta name="description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <link rel="canonical" href="https://terraconnect.co.uk/terra-desk/docs/" />
+@@ -20,9 +24,6 @@
+     <meta property="og:title" content="Terra Desk Documentation | Setup and User Guide | Terra Connect" />
+-    <meta property="og:description" content="Install Terra Desk locally or on a VPS. Explore the sample inbox, set up secure sign-in and backups, connect your channels and manage sales enquiries." />
++    <meta property="og:description" content="<?= tc_cms_escape($pageDescription) ?>" />
+     <meta property="og:url" content="https://terraconnect.co.uk/terra-desk/docs/" />
+     <meta property="og:image" content="https://terraconnect.co.uk/terra-desk/dashboard.png" />
+-    <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:title" content="Terra Desk Documentation | Setup and User Guide | Terra Connect" />
+-    <meta name="twitter:description" content="Install Terra Desk locally or on a VPS. Explore the sample inbox, set up secure sign-in and backups, connect your channels and manage sales enquiries." />
+-    <meta name="twitter:image" content="https://terraconnect.co.uk/terra-desk/dashboard.png" />
++    <?php tc_social_card('/terra-desk/dashboard.png', 'Terra Desk dashboard with a sample enquiry', $pageTitle, $pageDescription); ?>
+     <meta name="theme-color" content="#4657ed" />
+diff --git a/blog/how-to-install-terra-desk-with-docker/index.php b/blog/how-to-install-terra-desk-with-docker/index.php
+--- a/blog/how-to-install-terra-desk-with-docker/index.php
++++ b/blog/how-to-install-terra-desk-with-docker/index.php
+@@ -25,6 +25,3 @@
+ <meta property="article:modified_time" content="2026-12-19"/>
+-<meta name="twitter:card" content="summary_large_image"/>
+-<meta name="twitter:title" content="<?= tc_cms_attribute('blog.how-to-install-terra-desk-with-docker.f0001') ?>"/>
+-<meta name="twitter:description" content="<?= tc_cms_attribute('blog.how-to-install-terra-desk-with-docker.f0002') ?>"/>
+-<meta name="twitter:image" content="https://terraconnect.co.uk/terra-desk/dashboard.png"/>
++    <?php tc_social_card('/terra-desk/dashboard.png', 'Terra Desk dashboard with a sample enquiry', tc_cms_value('blog.how-to-install-terra-desk-with-docker.f0001'), tc_cms_value('blog.how-to-install-terra-desk-with-docker.f0002')); ?>
+     <meta name="theme-color" content="#4657ed" />

@@ -18,8 +18,7 @@
     <meta property="og:image:alt" content="Terra Connect logo" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
+    <?php tc_social_card(); ?>
     <meta name="theme-color" content="#4657ed" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>

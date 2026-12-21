@@ -19,10 +19,7 @@
  <meta property="og:image:alt" content="Illustrated consultant and business owner reviewing software connections and an AI implementation roadmap at a studio desk." />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <meta name="twitter:card" content="summary_large_image" />
- <meta name="twitter:title" content="<?= tc_cms_attribute('services.ai-readiness-audit.f0005') ?>" <?= tc_cms_bindings(['content' => 'services.ai-readiness-audit.f0005']) ?>/>
- <meta name="twitter:description" content="<?= tc_cms_attribute('services.ai-readiness-audit.f0006') ?>" <?= tc_cms_bindings(['content' => 'services.ai-readiness-audit.f0006']) ?>/>
- <meta name="twitter:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-audit.webp" />
+ <?php tc_social_card('/images/img-webp/services/ai-audit.webp', 'Illustrated consultant and business owner reviewing software connections and an AI implementation roadmap at a studio desk.'); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
@@ -109,7 +106,7 @@
     <section class="content-section" id="related-services" aria-labelledby="related-heading"><p class="sv-updated"<?= tc_cms_attrs('services.ai-readiness-audit.f0077', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0077', 'v1') ?></p><h2 class="section-title" id="related-heading"<?= tc_cms_attrs('services.ai-readiness-audit.f0078', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0078', 'v1') ?></h2><div class="sv-cards sv-cards-3"><a class="sv-card" href="<?= tc_cms_attribute('services.ai-readiness-audit.f0079') ?>"<?= tc_cms_bindings(['href' => 'services.ai-readiness-audit.f0079']) ?>><h3><span<?= tc_cms_attrs('services.ai-readiness-audit.f0080', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0080', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.ai-readiness-audit.f0081') ?>"<?= tc_cms_bindings(['href' => 'services.ai-readiness-audit.f0081']) ?>><h3><span<?= tc_cms_attrs('services.ai-readiness-audit.f0082', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0082', 'v1') ?></span></h3></a>
 <a class="sv-card" href="<?= tc_cms_attribute('services.ai-readiness-audit.f0083') ?>"<?= tc_cms_bindings(['href' => 'services.ai-readiness-audit.f0083']) ?>><h3><span<?= tc_cms_attrs('services.ai-readiness-audit.f0084', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0084', 'v1') ?></span></h3></a></div></section>
-    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-consulting', false); ?>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('ai-consulting', false, 'an AI readiness audit'); ?>
     <section class="content-section cta-section" aria-labelledby="closing-heading">
      <p class="sv-updated"<?= tc_cms_attrs('services.ai-readiness-audit.f0085', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0085', 'v1') ?></p>
      <h2 class="section-title" id="closing-heading"<?= tc_cms_attrs('services.ai-readiness-audit.f0086', 'v1') ?>><?= tc_cms_content('services.ai-readiness-audit.f0086', 'v1') ?></h2>

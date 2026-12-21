@@ -31,12 +31,7 @@
     <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/logo/logo.png" />
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@terraconnect" />
-    <meta name="twitter:creator" content="@terraconnect" />
-    <meta name="twitter:title" content="<?= tc_cms_attribute('home.f0005') ?>" <?= tc_cms_bindings(['content' => 'home.f0005']) ?>/>
-    <meta name="twitter:description"
-        content="<?= tc_cms_attribute('home.f0006') ?>" <?= tc_cms_bindings(['content' => 'home.f0006']) ?>/>
+    <?php tc_social_card('/images/img-webp/services/our-services-hero.webp', 'Terra Connect web, app and AI development services'); ?>
 
     <!-- App / Theme -->
     <meta name="theme-color" content="#4657ed" />

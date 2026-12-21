@@ -22,9 +22,7 @@
     <meta property="og:site_name" content="Terra Connect Ltd" />
     <meta property="og:locale" content="en_GB" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<?= tc_cms_attribute('blog.how-to-add-a-free-ai-chat-to-your-website.f0005') ?>" <?= tc_cms_bindings(['content' => 'blog.how-to-add-a-free-ai-chat-to-your-website.f0005']) ?>/>
-    <meta name="twitter:description" content="<?= tc_cms_attribute('blog.how-to-add-a-free-ai-chat-to-your-website.f0006') ?>" <?= tc_cms_bindings(['content' => 'blog.how-to-add-a-free-ai-chat-to-your-website.f0006']) ?>/>
+    <?php tc_social_card('/images/img-webp/services/ai-support.webp', 'AI assistance for customer support'); ?>
 
     <meta name="theme-color" content="#4657ed" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
