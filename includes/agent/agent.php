@@ -117,10 +117,17 @@ function tc_agent_html_to_markdown(string $html, string $url): array {
     $body = preg_replace(["/[ \t]+\n/", "/^[ \t]+/m", "/ {2,}/"], ["\n", "", " "], $body);
     $body = trim(preg_replace("/\n{3,}/", "\n\n", $body));
 
+    // Mirror the HTML discovery tags in Markdown. JSON strings are valid quoted YAML scalars.
+    $discovery = [];
+    foreach (['instructions', 'endpoint', 'method', 'documentation'] as $field) {
+        $value = trim((string)$xp->evaluate('string(//meta[@name="agent:' . $field . '"]/@content)'));
+        if ($value !== '') $discovery[] = '  ' . $field . ': ' . json_encode($value, JSON_UNESCAPED_SLASHES);
+    }
+    $frontMatter = count($discovery) === 4 ? "---\nagent:\n" . implode("\n", $discovery) . "\n---\n\n" : '';
     $md = '# ' . ($title ?: 'Terra Connect') . "\n\n";
     if ($description !== '') $md .= '> ' . $description . "\n\n";
     $md .= 'Source: ' . $url . "\n\n" . $body . "\n";
-    return ['title' => $title, 'description' => $description, 'url' => $url, 'markdown' => $md];
+    return ['title' => $title, 'description' => $description, 'url' => $url, 'markdown' => $md, 'frontMatter' => $frontMatter];
 }
 
 function tc_agent_md_children(DOMNode $node): string {

@@ -69,7 +69,16 @@ def check_representations():
                        for line in res.headers.get_all('Link', []))
             content = res.read().strip()
             if mime == 'text/markdown':
-                assert content.startswith(b'# ') and int(res.headers.get('X-Markdown-Tokens', 0)) > 0
+                front, separator, page = content.partition(b'\n---\n\n')
+                assert separator and front.startswith(b'---\nagent:\n') and page.startswith(b'# ')
+                discovery = {}
+                for line in front.decode().splitlines()[2:]:
+                    key, value = line.strip().split(': ', 1)
+                    discovery[key] = json.loads(value)
+                assert discovery['endpoint'] == ORIGIN + '/.well-known/search?q={query}'
+                assert discovery['method'] == 'GET' and discovery['instructions']
+                assert discovery['documentation'] == ORIGIN + '/agent/guide.md'
+                assert int(res.headers.get('X-Markdown-Tokens', 0)) > 0
                 assert b'<html' not in content.lower()
             else:
                 assert b'<html' in content.lower() and b'<main' in content.lower()

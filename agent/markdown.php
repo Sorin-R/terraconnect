@@ -26,5 +26,6 @@ header('Cache-Control: no-cache, max-age=0, must-revalidate');
 header('Link: <' . $page['url'] . '>; rel="canonical"; type="text/html"', false);
 header('Link: </llms.txt>; rel="describedby"; type="text/plain"', false);
 header('Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"', false);
-header('X-Markdown-Tokens: ' . (int)ceil(strlen($page['markdown']) / 4));
-echo $page['markdown'];
+$markdown = $page['frontMatter'] . $page['markdown'];
+header('X-Markdown-Tokens: ' . (int)ceil(strlen($markdown) / 4));
+echo $markdown;
