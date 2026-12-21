@@ -34,6 +34,10 @@ RewriteRule ^sitemap\.xml$ /sitemap.php [L]
 RewriteRule ^sitemap_index\.xml$ /sitemap.php?index=1 [L]
 RewriteRule ^mcp/?$ /agent/mcp.php [L]
 RewriteRule ^mcp/server-card/?$ /.well-known/mcp/server-card.json [L]
+RewriteRule ^\.well-known/search$ /agent/search.php [L]
+RewriteRule ^\.well-known/api-catalog$ /agent/catalog.php [L]
+RewriteRule ^\.well-known/oauth-authorization-server$ /agent/metadata.php [L]
+RewriteRule ^\.well-known/oauth-protected-resource(/agent/export\.php)?$ /agent/metadata.php [L]
 
 # Serve a Markdown version of any page when the client asks for it.
 RewriteCond %{HTTP:Accept} text/markdown [NC]
@@ -155,7 +159,14 @@ AddType application/octet-stream .webmanifest
 # Agent discovery files
 # ----------------------------------------------------------------------
 AddCharset utf-8 .txt .md .json
+<FilesMatch "^(auth|guide|SKILL)\.md$">
+  ForceType text/markdown
+</FilesMatch>
 <IfModule mod_headers.c>
+  <FilesMatch "^(agent-card\.json|ai-catalog\.json|poppy\.json|SKILL\.md|guide\.md|openapi\.json|auth\.md)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
   <Files "llms.txt">
     Header set Cache-Control "max-age=3600, public"
     Header set Access-Control-Allow-Origin "*"

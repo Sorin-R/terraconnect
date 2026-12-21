@@ -1,0 +1,21 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Terra Connect website search", "version": "1.0.0"},
+  "servers": [{"url": "https://terraconnect.co.uk"}],
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchTerraConnect",
+        "summary": "Search public page metadata or get instructions when q is omitted",
+        "parameters": [
+          {"in": "query", "name": "q", "description": "Keywords up to 256 UTF-8 bytes", "schema": {"type": "string", "minLength": 1, "maxLength": 256}},
+          {"in": "query", "name": "limit", "schema": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}}
+        ],
+        "responses": {
+          "200": {"description": "Matching links and summaries or usage instructions", "content": {"text/markdown": {"schema": {"type": "string"}}}},
+          "400": {"description": "Invalid query or result count"}
+        }
+      }
+    }
+  }
+}

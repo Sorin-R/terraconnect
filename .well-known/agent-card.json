@@ -1,0 +1,19 @@
+{
+  "name": "Terra Connect website search",
+  "description": "Find public Terra Connect services, guides and policies by keyword. Returns up to five page summaries with source links.",
+  "version": "1.0.0",
+  "provider": {"organization": "Terra Connect Ltd", "url": "https://terraconnect.co.uk/"},
+  "supportedInterfaces": [
+    {"url": "https://terraconnect.co.uk/agent/a2a.php", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+  ],
+  "capabilities": {"streaming": false, "pushNotifications": false},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/markdown"],
+  "skills": [{
+    "id": "search-public-pages",
+    "name": "Search public pages",
+    "description": "Rank public pages by how well their headings and descriptions match the search terms.",
+    "tags": ["search", "services", "guides"],
+    "examples": ["mobile app costs", "workflow automation", "privacy policy"]
+  }]
+}

@@ -74,6 +74,8 @@ function tc_agent_html_headers(string $path): void {
     header('Vary: Accept', false);
     header('Link: <' . TC_AGENT_ORIGIN . $path . '>; rel="alternate"; type="text/markdown"', false);
     header('Link: </llms.txt>; rel="describedby"; type="text/plain"', false);
+    header('Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"', false);
+    header('Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"', false);
     header('Link: </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"', false);
 }
 

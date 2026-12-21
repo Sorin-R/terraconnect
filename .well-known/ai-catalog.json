@@ -1,0 +1,22 @@
+{
+  "specVersion": "1.0",
+  "host": {"displayName": "Terra Connect Ltd", "url": "https://terraconnect.co.uk/"},
+  "entries": [
+    {
+      "identifier": "urn:air:terraconnect.co.uk:website:search",
+      "displayName": "Terra Connect website search",
+      "type": "application/json",
+      "url": "https://terraconnect.co.uk/.well-known/agent-card.json",
+      "description": "Find services, articles and policies on the public website by keyword.",
+      "representativeQueries": ["What mobile app services are available?", "Where can I read about workflow automation?"]
+    },
+    {
+      "identifier": "urn:air:terraconnect.co.uk:website:reader",
+      "displayName": "Terra Connect MCP reader",
+      "type": "application/json",
+      "url": "https://terraconnect.co.uk/.well-known/mcp/server-card.json",
+      "description": "Read company information or a public page in Markdown.",
+      "representativeQueries": ["How can I contact Terra Connect?", "Which software services does Terra Connect offer?"]
+    }
+  ]
+}

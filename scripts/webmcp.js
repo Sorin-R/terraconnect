@@ -37,6 +37,22 @@
         var readOnly = { readOnlyHint: true };
         return [
             {
+                name: 'search_terra_connect',
+                description: 'Find Terra Connect services, articles and policies using public keywords only.',
+                inputSchema: {
+                    type: 'object', properties: { query: { type: 'string', minLength: 1, maxLength: 256 } },
+                    required: ['query'], additionalProperties: false
+                },
+                annotations: readOnly,
+                execute: async function (input) {
+                    var response = await fetch('/.well-known/search?q=' + encodeURIComponent(input.query), {
+                        credentials: 'omit', redirect: 'error'
+                    });
+                    if (!response.ok) throw new Error('Search failed (' + response.status + ')');
+                    return reply(await response.text());
+                }
+            },
+            {
                 name: 'get_company_info',
                 description: 'Get Terra Connect contact details, location, opening hours and key links (contact, quote, services).',
                 inputSchema: { type: 'object', properties: {} },
@@ -92,9 +108,14 @@
         if (!context) return;
         var list = tools(!modern);
         if (typeof context.registerTool === 'function') {
+            var lifetime = new AbortController();
+            window.addEventListener('pagehide', function (event) {
+                if (!event.persisted) lifetime.abort();
+            });
+            var registerTool = (modern && window.tcRegisterTool) || context.registerTool.bind(context);
             list.forEach(function (tool) {
                 try {
-                    var result = context.registerTool(tool);
+                    var result = registerTool(tool, { signal: lifetime.signal });
                     if (result && typeof result.catch === 'function') result.catch(function () {});
                 } catch (e) { /* already registered or unsupported */ }
             });

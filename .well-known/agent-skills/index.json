@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [{
+    "name": "terra-connect-search",
+    "type": "skill-md",
+    "description": "Find public Terra Connect services, guides and policies and cite the matching pages.",
+    "url": "https://terraconnect.co.uk/.well-known/agent-skills/terra-connect-search/SKILL.md",
+    "digest": "sha256:9d80eb7c803cc3ff469fd877856c25d7bc8a37b279542beb73d87fc767541ec9"
+  }]
+}
