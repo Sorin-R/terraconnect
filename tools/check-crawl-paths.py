@@ -74,6 +74,14 @@ def main():
                 continue
             page = Links(url)
             page.feed(raw.decode("utf-8"))
+            if url == SITE + "/contacts/" and not all(time in raw for time in (b"9:30 am", b"5:30 am", b"1 am")):
+                problems.append("Contact hours differ from the current public schedule")
+            if url in (SITE + "/blog/how-to-add-a-free-ai-chat-to-your-website/",
+                       SITE + "/services/ai-chatbot-development/"):
+                if (SITE + "/terra-chat/", "") not in page.links:
+                    problems.append(f"{url} has no direct chat product link")
+                if "/blog/" in url and (SITE + "/terra-chat/", "get-chat") not in page.links:
+                    problems.append(f"{url} is missing the chat signup link")
             parsed[url] = page
             targets.update(dest for dest, _ in page.links)
         extra = sorted(targets - pages)

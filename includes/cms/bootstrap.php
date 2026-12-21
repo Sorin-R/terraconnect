@@ -27,7 +27,25 @@ function tc_cms_boot(string $page): void {
 function tc_cms_value(string $id): string {
     $field = tc_cms_field($id);
     if (array_key_exists($id, $GLOBALS['tc_cms_preview'] ?? [])) return $GLOBALS['tc_cms_preview'][$id];
-    return tc_cms_public_snapshot()['documents'][$field['scope']]['values'][$id] ?? $field['seed'];
+    $published = tc_cms_public_snapshot()['documents'][$field['scope']]['values'][$id] ?? null;
+    if ($published === null) return $field['seed'];
+
+    // Some published snapshots pin former defaults. Only replace those exact
+    // values, leaving custom copy, the stored document and editor previews intact.
+    if (in_array($id, [
+        'blog.how-to-add-a-free-ai-chat-to-your-website.f0049',
+        'blog.how-to-add-a-free-ai-chat-to-your-website.f0123',
+        'services.ai-chatbot-development.f0063',
+    ], true)) {
+        return str_replace('/free-tools/', '/terra-chat/', $published) === $field['seed']
+            ? $field['seed'] : $published;
+    }
+    if ($id === 'contacts.f0022' && $published === 'Mon - Fri: 9:00 AM - 6:00 PM') return $field['seed'];
+    if ($id === 'contacts.f0024' && preg_replace('/\s+/', ' ', $published) ===
+        'Monday - Friday: 9:00 AM - 6:00 PM<br> Saturday: 10:00 AM - 4:00 PM<br> Sunday: Closed') {
+        return $field['seed'];
+    }
+    return $published;
 }
 
 function tc_cms_content(string $id, string $variant = ''): string {
