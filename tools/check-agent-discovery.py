@@ -55,6 +55,30 @@ def document(path, **kw):
     return json.loads(request(path, **kw))
 
 
+def check_representations():
+    # Alternate representations on the same URL also catch cache contamination.
+    policy = next(line.partition(':')[2].strip() for line in request('/robots.txt').decode().splitlines()
+                  if line.startswith('Content-Signal:'))
+    for accept in ('text/html', 'text/markdown', '*/*'):
+        with client.open(Request(base + '/', headers={'Accept': accept}), timeout=20) as res:
+            mime = 'text/markdown' if accept == 'text/markdown' else 'text/html'
+            assert res.status == 200 and res.headers.get_content_type() == mime, (accept, res.status, res.headers)
+            assert 'accept' in [token.strip().lower() for field in res.headers.get_all('Vary', []) for token in field.split(',')]
+            assert res.headers.get('Content-Signal') == policy
+            assert any('/.well-known/search>' in line and 'rel="search"' in line
+                       for line in res.headers.get_all('Link', []))
+            content = res.read().strip()
+            if mime == 'text/markdown':
+                assert content.startswith(b'# ') and int(res.headers.get('X-Markdown-Tokens', 0)) > 0
+                assert b'<html' not in content.lower()
+            else:
+                assert b'<html' in content.lower() and b'<main' in content.lower()
+    print('HTML default, Markdown, Vary, search link and content signals OK')
+
+
+if not args.local:  # The PHP development server does not apply .htaccess.
+    check_representations()
+
 home = request('/')
 assert b'document.modelContext.registerTool(' in home and b'agent:endpoint' in home
 search = '/.well-known/search'

@@ -68,10 +68,17 @@ function tc_agent_company(): array {
     ];
 }
 
+/** Same usage preferences as robots.txt for both public representations. */
+function tc_agent_representation_headers(): void {
+    header('Vary: Accept', false);
+    header('Content-Signal: search=yes, ai-input=yes, ai-train=no');
+    header('Link: <' . TC_AGENT_ORIGIN . '/.well-known/search>; rel="search"; type="text/markdown"', false);
+}
+
 /** Discovery headers for HTML pages (RFC 8288 Link + Vary for content negotiation). */
 function tc_agent_html_headers(string $path): void {
     if (headers_sent() || defined('TC_AGENT_MARKDOWN')) return;
-    header('Vary: Accept', false);
+    tc_agent_representation_headers();
     header('Link: <' . TC_AGENT_ORIGIN . $path . '>; rel="alternate"; type="text/markdown"', false);
     header('Link: </llms.txt>; rel="describedby"; type="text/plain"', false);
     header('Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"', false);

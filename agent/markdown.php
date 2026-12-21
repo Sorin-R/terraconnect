@@ -13,7 +13,7 @@ if (substr($path, -1) !== '/') $path .= '/';
 
 $page = in_array($path, array_keys(tc_agent_catalog()), true) ? tc_agent_render($path) : null;
 if (!headers_sent()) header_remove('Link');
-header('Vary: Accept');
+tc_agent_representation_headers();
 header('X-Robots-Tag: noindex');
 if (!$page) {
     http_response_code(404);
@@ -23,9 +23,8 @@ if (!$page) {
 }
 header('Content-Type: text/markdown; charset=utf-8');
 header('Cache-Control: no-cache, max-age=0, must-revalidate');
-header('Link: <' . $page['url'] . '>; rel="canonical"; type="text/html"');
+header('Link: <' . $page['url'] . '>; rel="canonical"; type="text/html"', false);
 header('Link: </llms.txt>; rel="describedby"; type="text/plain"', false);
-header('Link: </.well-known/search>; rel="search"; type="text/markdown"', false);
 header('Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"', false);
 header('X-Markdown-Tokens: ' . (int)ceil(strlen($page['markdown']) / 4));
 echo $page['markdown'];
