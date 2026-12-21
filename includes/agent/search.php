@@ -42,7 +42,8 @@ function tc_agent_search(string $query, int $limit): string {
         if ($score) $ranked[] = [$score, $row];
     }
     usort($ranked, static fn($a, $b) => $b[0] <=> $a[0]);
-    $out = "# Terra Connect search results\n\n";
+    // Identify GET results to agents without reflecting untrusted query text in Markdown.
+    $out = "# Search results\n\n";
     if (!$ranked) return $out . "No matching pages. Try a service name or see [all services](" . TC_AGENT_ORIGIN . "/our-services/).\n";
     foreach (array_slice($ranked, 0, $limit) as [, $row]) {
         $title = addcslashes($row['title'], '[]\\');

@@ -1,6 +1,6 @@
 # Terra Connect website search
 
-Search the headings, titles and summaries of published pages at https://terraconnect.co.uk/.well-known/search?q=workflow%20automation&limit=3. Use GET with q set to public keywords of up to 256 UTF-8 bytes. The optional limit is 1 to 10 and defaults to 5. Results are Markdown with links to source pages. Invalid parameters return HTTP 400. Keep private information out of URLs.
+Search the headings, titles and summaries of published pages at https://terraconnect.co.uk/.well-known/search?q=workflow%20automation&limit=3. Use GET with q set to public keywords of up to 256 UTF-8 bytes. The optional limit is 1 to 10 and defaults to 5. Successful queries return `text/markdown` beginning with `# Search results`, followed by links to source pages or a no-match message. A GET without q returns usage instructions. Invalid parameters return HTTP 400. Keep private information out of URLs.
 
 For a full page, request the source link with the Accept header set to text/markdown. The [MCP card](/.well-known/mcp/server-card.json) describes the page reader. The [A2A card](/.well-known/agent-card.json) describes synchronous keyword search with JSON-RPC SendMessage and a single text reply. These services require no account.
 

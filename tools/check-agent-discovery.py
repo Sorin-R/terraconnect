@@ -82,7 +82,18 @@ if not args.local:  # The PHP development server does not apply .htaccess.
 home = request('/')
 assert b'document.modelContext.registerTool(' in home and b'agent:endpoint' in home
 search = '/.well-known/search'
-assert b'about-us/' in request(search + '?q=about&limit=1', mime='text/markdown')
+# A 200 Markdown page alone is not sufficient to identify search results.
+for query in ('about', 'zzzxynonexistenttest'):
+    url = base + search + '?' + urlencode({'q': query, 'limit': 1})
+    with client.open(Request(url, headers={'Accept': 'text/markdown'}), timeout=18) as res:
+        assert res.status == 200 and res.headers.get_content_type() == 'text/markdown'
+        results = res.read()
+        assert results.startswith(b'# Search results\n\n'), results[:80]
+        if query == 'about':
+            assert b'/about-us/' in results and results.count(b'## [') == 1
+        else:
+            assert b'No matching pages.' in results
+assert request(search, mime='text/markdown').startswith(b'# Search Terra Connect')
 request(search + '?q[]=bad', 400)
 request(search + '?q=ai&limit=11', 400)
 links = document('/.well-known/api-catalog', mime='application/linkset+json')['linkset']
