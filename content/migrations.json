@@ -3504,6 +3504,270 @@
         "Why businesses choose Terra Connect"
       ],
       "to": "Why teams choose us for web apps"
+    },
+    {
+      "id": "20261221-s.custom-ai-integration.f0021",
+      "field": "services.custom-ai-integration.f0021",
+      "from": [
+        "An illustrated software engineer connecting Codex and Claude to a business application at a blue and amber workspace"
+      ],
+      "to": "Software engineer connecting Claude and Codex to a business application"
+    },
+    {
+      "id": "20261221-s.ai-agents-back-office.f0021",
+      "field": "services.ai-agents-back-office.f0021",
+      "from": [
+        "An illustrated operations specialist supervising document, email and CRM routing at an organised desk"
+      ],
+      "to": "Operations specialist routing documents and emails to a CRM"
+    },
+    {
+      "id": "20261221-s.ai-operations-automation.f0021",
+      "field": "services.ai-operations-automation.f0021",
+      "from": [
+        "Two illustrated colleagues planning a request-to-completion business workflow with monitors and a physical process board"
+      ],
+      "to": "Two colleagues mapping the steps from a customer request to completion"
+    },
+    {
+      "id": "20261221-s.ai-outbound-marketing.f0021",
+      "field": "services.ai-outbound-marketing.f0021",
+      "from": [
+        "An illustrated marketing professional reviewing prospect research, an email draft and a meeting calendar in a warm blue studio"
+      ],
+      "to": "Marketer reviewing prospect research, an email draft and a meeting calendar"
+    },
+    {
+      "id": "20261221-s.ai-customer-support.f0021",
+      "field": "services.ai-customer-support.f0021",
+      "from": [
+        "A friendly illustrated receptionist with a headset managing customer questions and an appointment calendar"
+      ],
+      "to": "Receptionist wearing a headset and checking an appointment calendar"
+    },
+    {
+      "id": "20261221-s.ai-knowledge-base-crm.f0021",
+      "field": "services.ai-knowledge-base-crm.f0021",
+      "from": [
+        "An illustrated business analyst using searchable company knowledge and customer records in a unified workspace"
+      ],
+      "to": "Analyst searching company documents and customer records in one workspace"
+    },
+    {
+      "id": "20261221-s.ai-readiness-audit.f0021",
+      "field": "services.ai-readiness-audit.f0021",
+      "from": [
+        "Illustrated consultant and business owner reviewing software connections and an AI implementation roadmap at a studio desk."
+      ],
+      "to": "Consultant and business owner reviewing software connections and an AI rollout plan"
+    },
+    {
+      "id": "20261221-s.cross-app-agentic-automation.f0021",
+      "field": "services.cross-app-agentic-automation.f0021",
+      "from": [
+        "Illustrated engineer supervising connected mail, stock, invoice and team applications with a human approval checkpoint."
+      ],
+      "to": "Engineer checking approvals between email, inventory, invoicing and team apps"
+    },
+    {
+      "id": "20261221-ai-automation-agency.f0238",
+      "field": "ai-automation-agency.f0238",
+      "from": [
+        "A Terra Connect specialist connects CRM, email, Slack and financial systems through an AI automation hub"
+      ],
+      "to": "Automation hub connecting a CRM, email, Slack and finance systems"
+    },
+    {
+      "id": "20261221-backend-development.f0089",
+      "field": "backend-development.f0089",
+      "from": [
+        "A Terra Connect developer builds secure, scalable backend systems with cloud, database and security layers"
+      ],
+      "to": "Developer connecting cloud infrastructure, databases and security services"
+    },
+    {
+      "id": "20261221-frontend-development.f0075",
+      "field": "frontend-development.f0075",
+      "from": [
+        "A Terra Connect front-end developer builds a responsive website with HTML, CSS, JavaScript, React and TypeScript"
+      ],
+      "to": "Front-end developer building a responsive website with React and TypeScript"
+    },
+    {
+      "id": "20261221-marketing-automation-services.f0054",
+      "field": "marketing-automation-services.f0054",
+      "from": [
+        "Marketing automation funnel showing lead capture, nurturing, scoring, and conversion stages with AI optimization"
+      ],
+      "to": "Marketing funnel showing lead capture, nurturing, scoring and conversion"
+    },
+    {
+      "id": "20261221-mobile-applications.f0014",
+      "field": "mobile-applications.f0014",
+      "from": [
+        "Mobile application development process showing iOS and Android app interfaces connecting with business growth metrics and charts."
+      ],
+      "to": "iOS and Android app screens beside charts tracking business growth"
+    },
+    {
+      "id": "20261221-mobile-applications.f0030",
+      "field": "mobile-applications.f0030",
+      "from": [
+        "Mobile application development process infographic showing 6 steps: Discovery, Design, Development, Testing, Launch, and Support."
+      ],
+      "to": "Six stages of app development from discovery and design to coding, testing, launch and support"
+    },
+    {
+      "id": "20261221-mobile-applications.f0102",
+      "field": "mobile-applications.f0102",
+      "from": [
+        "Technology logos for mobile application development including Swift, Kotlin, React Native, Flutter, Node.js, and AWS."
+      ],
+      "to": "Logos for Swift, Kotlin, React Native, Flutter, Node.js and AWS"
+    },
+    {
+      "id": "20261221-mobile-applications.f0150",
+      "field": "mobile-applications.f0150",
+      "from": [
+        "Mobile application development app store optimization breakdown showing app title, icon, screenshots, and user ratings."
+      ],
+      "to": "App store listing with the app name, icon, screenshots and user ratings"
+    },
+    {
+      "id": "20261221-process.agile-development.f0086",
+      "field": "process.agile-development.f0086",
+      "from": [
+        "The Terra Connect team plans sprints on an agile board with backlog, in progress, review and done columns"
+      ],
+      "to": "Team planning a sprint on a board with backlog, in progress, review and done columns"
+    },
+    {
+      "id": "20261221-process.initial-consultation.f0080",
+      "field": "process.initial-consultation.f0080",
+      "from": [
+        "Initial consultation and project scoping: a Terra Connect consultant talks through goals, requirements, scope and timeline with two clients"
+      ],
+      "to": "Consultant discussing project goals, scope and timelines with two clients"
+    },
+    {
+      "id": "20261221-process.launch-product.f0084",
+      "field": "process.launch-product.f0084",
+      "from": [
+        "A Terra Connect developer celebrates a product launch, with the launch plan and early user growth on screen"
+      ],
+      "to": "Developer celebrating a software launch with early user growth shown on screen"
+    },
+    {
+      "id": "20261221-process.quality-assurance.f0093",
+      "field": "process.quality-assurance.f0093",
+      "from": [
+        "A Terra Connect tester runs functional, performance, security and user acceptance tests until they pass"
+      ],
+      "to": "Tester checking functionality, performance, security and user acceptance"
+    },
+    {
+      "id": "20261221-ai-automation-agency.f0009",
+      "field": "ai-automation-agency.f0009",
+      "from": [
+        "AI Automation Agency in London: AI Agents and Automation for Your Business"
+      ],
+      "to": "AI Automation Agency in London"
+    },
+    {
+      "id": "20261221-mobile-applications.f0007",
+      "field": "mobile-applications.f0007",
+      "from": [
+        "\n                        Mobile Application Development <br /> That Engages Users & <br /> Drives Business Growth\n                    "
+      ],
+      "to": "Mobile App Development in London for iOS and Android"
+    },
+    {
+      "id": "20261221-blog.f0011",
+      "field": "blog.f0011",
+      "from": [
+        "Plain-English guides for small and growing UK businesses, written by the team that builds this work every day. No hype, just what to do and what it costs."
+      ],
+      "to": "Practical advice for UK businesses planning a website, an app or a new way to handle customer enquiries. Each guide walks through a real decision, from setting a budget to testing software before you put it in front of customers."
+    },
+    {
+      "id": "20261221-blog.f0029",
+      "field": "blog.f0029",
+      "from": [
+        "Price ranges from £250 to £100k+, what drives the cost, running costs after launch, and how to spend less."
+      ],
+      "to": "What can you build for £5,000, and when might you need £40,000? Compare UK prices for prototypes, first releases and larger apps. See how payments, integrations and the choice of platform affect your budget, including what you’ll pay after launch."
+    },
+    {
+      "id": "20261221-blog.f0017",
+      "field": "blog.f0017",
+      "from": [
+        "What \"free\" really costs, the three main ways to add an AI chat, and a step-by-step setup that works on WordPress, Shopify, Wix and more."
+      ],
+      "to": "Compare three ways to add AI chat to your site, including what you may still pay for hosting and AI usage. Follow the setup steps, then test the answers with questions from your own customers before going live."
+    },
+    {
+      "id": "20261221-blog.f0020",
+      "field": "blog.f0020",
+      "from": [
+        "If there's something about AI, apps or websites you'd like explained, ask us. The best questions become the next guide."
+      ],
+      "to": "What are you trying to do, and where did you get stuck? Tell us which tools you already use and what you’ve tried so far. We use readers’ questions to choose topics for upcoming guides."
+    },
+    {
+      "id": "20261221-get-a-quote.f0046",
+      "field": "get-a-quote.f0046",
+      "from": [
+        "<strong>We read your brief</strong> and reply within one working day, usually with a few questions."
+      ],
+      "to": "<strong>We review your brief.</strong> Tell us who will use the product, what they need to do and which tools you already use. For example, a booking enquiry might need to check your calendar, take a deposit and send a confirmation. We’ll reply within one working day with any questions."
+    },
+    {
+      "id": "20261221-get-a-quote.f0047",
+      "field": "get-a-quote.f0047",
+      "from": [
+        "<strong>Free consultation.</strong> A short call or video meeting to understand your goals, users and budget."
+      ],
+      "to": "<strong>Free consultation.</strong> We’ll discuss your budget and deadline, agree which features you need for launch and identify what can wait. If you already have a website, a link and a short description of what you want to change are enough to start."
+    },
+    {
+      "id": "20261221-get-a-quote.f0048",
+      "field": "get-a-quote.f0048",
+      "from": [
+        "<strong>Written proposal.</strong> You receive the scope, timeline and a fixed price, so you can decide with no pressure."
+      ],
+      "to": "<strong>Written proposal.</strong> You’ll get a clear scope, timeline and fixed price. Check that the proposal covers the features you discussed and ask us about any changes before you decide whether to go ahead."
+    },
+    {
+      "id": "20261221-home.f0009",
+      "field": "home.f0009",
+      "from": [
+        "Ai Agency & Digital"
+      ],
+      "to": "AI Agency in London"
+    },
+    {
+      "id": "20261221-home.f0010",
+      "field": "home.f0010",
+      "from": [
+        "Solutions that"
+      ],
+      "to": "for Web Apps,"
+    },
+    {
+      "id": "20261221-home.f0011",
+      "field": "home.f0011",
+      "from": [
+        "Drive Growth for"
+      ],
+      "to": "Mobile Apps"
+    },
+    {
+      "id": "20261221-home.f0012",
+      "field": "home.f0012",
+      "from": [
+        "Startups & Businesses"
+      ],
+      "to": "and AI Automation"
     }
   ]
 }

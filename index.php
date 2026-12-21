@@ -314,7 +314,7 @@
                 <div class="hero-content">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1">
-                        <span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0009', 'v1') ?>><?= tc_cms_content('home.f0009', 'v1') ?></span><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0010', 'v1') ?>><?= tc_cms_content('home.f0010', 'v1') ?></span><br /><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0011', 'v1') ?>><?= tc_cms_content('home.f0011', 'v1') ?></span><br /><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0012', 'v1') ?>><?= tc_cms_content('home.f0012', 'v1') ?></span>
+                        <span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0009', 'v1') ?>><?= tc_cms_content('home.f0009', 'v1') ?></span> <span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0010', 'v1') ?>><?= tc_cms_content('home.f0010', 'v1') ?></span> <br /><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0011', 'v1') ?>><?= tc_cms_content('home.f0011', 'v1') ?></span> <br /><span class="home3d-hero-title-line"<?= tc_cms_attrs('home.f0012', 'v1') ?>><?= tc_cms_content('home.f0012', 'v1') ?></span>
                     </h1>
                     <div class="hero-p-background">
                         <p class="hero-p"<?= tc_cms_attrs('home.f0013', 'v1') ?>><?= tc_cms_content('home.f0013', 'v1') ?></p>

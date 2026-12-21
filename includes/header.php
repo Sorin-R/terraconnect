@@ -1,29 +1,3 @@
-<style id="tc-header-call-css">
-.header-call{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--tc-lavender,#7678ed);border-radius:999px;color:var(--tc-text,#fbfaff);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none;background:rgba(61,52,139,.18);transition:background-color 180ms,border-color 180ms}
-.header-call:hover{border-color:var(--tc-yellow,#f7b801);background:rgba(118,120,237,.2)}
-.header-call svg{flex:0 0 18px;color:var(--tc-yellow,#f7b801)}
-@media (max-width:1024px){.header-call{width:44px;height:44px;padding:0;justify-content:center;margin-right:8px}.header-call-number{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-@media (max-width:400px){.header-call{width:40px;height:40px;margin-right:6px}#site-header .logo-header{width:170px;height:auto}}
-.header-book{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--tc-yellow,#f7b801);border-radius:999px;color:var(--tc-text,#fbfaff);font-size:15px;font-weight:600;line-height:1.4;white-space:nowrap;text-decoration:none;background:rgba(247,184,1,.12);transition:background-color 180ms}
-.header-book:hover{background:rgba(247,184,1,.24)}
-.header-book svg{flex:0 0 18px;color:var(--tc-yellow,#f7b801)}
-@media (max-width:1180px){.header-book{display:none}}
-.tc-book{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.hero-cta .tc-book{padding-left:16px;padding-right:16px}.tc-book svg{flex:0 0 18px}
-/* While the menu is open, the Book and Call buttons fade out so the panel edge never cuts through them; the same actions sit at the bottom of the panel. */
-
-.header-book,.header-call{transition:opacity 200ms,visibility 0s linear 0s}
-body.nav-open .header-book,body.nav-open .header-call{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 150ms,visibility 0s linear 150ms}
-#navMenu .menu-contact{display:none}
-#site-header #navMenu.active .menu-contact,#site-header #navMenu .menu-contact{display:flex;flex-direction:column;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(118,120,237,.25);opacity:0;transform:translate3d(0,10px,0);transition:opacity 250ms,transform 350ms cubic-bezier(.22,.8,.25,1)}
-#site-header #navMenu.active .menu-contact{opacity:1;transform:none;transition-delay:320ms}
-#navMenu .menu-contact-title{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a9a6dc}
-#navMenu .menu-contact a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 16px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;color:var(--tc-text,#fbfaff);border:1px solid var(--tc-lavender,#7678ed);background:rgba(61,52,139,.18);transition:background-color 180ms,border-color 180ms}
-#navMenu .menu-contact a:hover{border-color:var(--tc-yellow,#f7b801)}
-#navMenu .menu-contact a.menu-book{color:#1b1446;background:var(--tc-yellow,#f7b801);border-color:var(--tc-yellow,#f7b801)}
-#navMenu .menu-contact a.menu-book:hover{background:#ffc93a}
-#navMenu .menu-contact svg{flex:0 0 18px}
-#navMenu .menu-contact a:not(.menu-book) svg{color:var(--tc-yellow,#f7b801)}
-</style>
 <header id="site-header">
     <a href="<?= tc_cms_attribute('global.header.f0001') ?>" class="logo-link" aria-label="Terra Connect Home"<?= tc_cms_bindings(['href' => 'global.header.f0001']) ?>>
         <img class="logo-header" src="/images/img-svg/logo.svg?v=20261205-vector2" alt="<?= tc_cms_attribute('global.header.f0002') ?>" width="200" height="50"
@@ -34,7 +8,7 @@ body.nav-open .header-book,body.nav-open .header-call{opacity:0;visibility:hidde
     <div class="header-actions">
         <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
         <a class="header-book focus-ring" href="<?= TC_BOOKING_URL ?>" target="_blank" rel="noopener" data-book-call><?= tc_booking_icon() ?><span>Book a free call</span></a>
-        <a class="header-call focus-ring" href="tel:+447537988738" aria-label="Call Terra Connect on 07537 988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="header-call-number">07537 988738</span></a>
+        <a class="header-call focus-ring" href="tel:+447537988738" aria-label="Call Terra Connect on 07537 988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#phone"></use></svg><span class="header-call-number">07537 988738</span></a>
         <a class="header-explore-3d focus-ring" href="/metaverse/#<?= htmlspecialchars($tc3dPath, ENT_QUOTES, 'UTF-8') ?>"<?= tc_cms_attrs('global.header.f0003', 'v1') ?>><?= tc_cms_content('global.header.f0003', 'v1') ?></a>
         <button type="button" class="tc-theme-toggle" aria-label="Switch to light mode" title="Switch to light mode" hidden>
             <span class="tc-theme-thumb" aria-hidden="true">
@@ -64,7 +38,7 @@ body.nav-open .header-book,body.nav-open .header-call{opacity:0;visibility:hidde
         <div class="menu-contact">
             <p class="menu-contact-title">Talk to us</p>
             <a class="menu-book focus-ring" href="<?= TC_BOOKING_URL ?>" target="_blank" rel="noopener" data-book-call><?= tc_booking_icon() ?><span>Book a free 20-minute call</span></a>
-            <a class="focus-ring" href="tel:+447537988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call 07537 988738</span></a>
+            <a class="focus-ring" href="tel:+447537988738"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#phone"></use></svg><span>Call 07537 988738</span></a>
         </div>
     </nav>
 </header>

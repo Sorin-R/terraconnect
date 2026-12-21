@@ -16,10 +16,10 @@
  <meta property="og:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-knowledge.webp" />
  <meta property="og:image:width" content="1536" />
  <meta property="og:image:height" content="1024" />
- <meta property="og:image:alt" content="An illustrated business analyst using searchable company knowledge and customer records in a unified workspace" />
+ <meta property="og:image:alt" content="<?= tc_cms_attribute('services.ai-knowledge-base-crm.f0021') ?>" />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <?php tc_social_card('/images/img-webp/services/ai-knowledge.webp', 'An illustrated business analyst using searchable company knowledge and customer records in a unified workspace'); ?>
+ <?php tc_social_card('/images/img-webp/services/ai-knowledge.webp', tc_cms_value('services.ai-knowledge-base-crm.f0021')); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>

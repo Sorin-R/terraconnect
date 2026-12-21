@@ -16,10 +16,10 @@
  <meta property="og:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-agents.webp" />
  <meta property="og:image:width" content="1536" />
  <meta property="og:image:height" content="1024" />
- <meta property="og:image:alt" content="An illustrated operations specialist supervising document, email and CRM routing at an organised desk" />
+ <meta property="og:image:alt" content="<?= tc_cms_attribute('services.ai-agents-back-office.f0021') ?>" />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <?php tc_social_card('/images/img-webp/services/ai-agents.webp', 'An illustrated operations specialist supervising document, email and CRM routing at an organised desk'); ?>
+ <?php tc_social_card('/images/img-webp/services/ai-agents.webp', tc_cms_value('services.ai-agents-back-office.f0021')); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>

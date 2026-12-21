@@ -16,10 +16,10 @@
  <meta property="og:image" content="https://terraconnect.co.uk/images/img-webp/services/ai-operations.webp" />
  <meta property="og:image:width" content="1536" />
  <meta property="og:image:height" content="1024" />
- <meta property="og:image:alt" content="Two illustrated colleagues planning a request-to-completion business workflow with monitors and a physical process board" />
+ <meta property="og:image:alt" content="<?= tc_cms_attribute('services.ai-operations-automation.f0021') ?>" />
  <meta property="og:site_name" content="Terra Connect Ltd" />
  <meta property="og:locale" content="en_GB" />
- <?php tc_social_card('/images/img-webp/services/ai-operations.webp', 'Two illustrated colleagues planning a request-to-completion business workflow with monitors and a physical process board'); ?>
+ <?php tc_social_card('/images/img-webp/services/ai-operations.webp', tc_cms_value('services.ai-operations-automation.f0021')); ?>
  <meta name="theme-color" content="#4657ed" />
  <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
  <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>

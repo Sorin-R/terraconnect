@@ -6,7 +6,7 @@ if (!defined('TC_BOOKING_URL')) {
 
     function tc_booking_icon(): string
     {
-        return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm4 9 2 2 4-4"/></svg>';
+        return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#calendar"></use></svg>';
     }
 
     function tc_booking_button(string $class = 'btn secondary', string $label = 'Book a free 20-minute call'): string

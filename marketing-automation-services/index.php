@@ -90,7 +90,7 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('marketing-automation-services.f0013') ?>"<?= tc_cms_attrs('marketing-automation-services.f0014', 'v1') ?><?= tc_cms_bindings(['href' => 'marketing-automation-services.f0013']) ?>><?= tc_cms_content('marketing-automation-services.f0014', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <img src="/images/img-webp/services/marketing-automation.webp" srcset="/images/img-webp/services/marketing-automation-720.webp 720w, /images/img-webp/services/marketing-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="A Terra Connect marketer runs an AI-optimised funnel: lead capture, nurturing, lead scoring and conversion" fetchpriority="high" decoding="async" />
+                    <img src="/images/img-webp/services/marketing-automation.webp" srcset="/images/img-webp/services/marketing-automation-720.webp 720w, /images/img-webp/services/marketing-automation.webp 1200w" sizes="(max-width: 1024px) 92vw, 560px" width="1200" height="800" alt="Marketer monitoring leads from first contact through to conversion" fetchpriority="high" decoding="async" />
                     <figcaption>Service 06 &middot; Marketing automation</figcaption>
                 </figure>
             </section>

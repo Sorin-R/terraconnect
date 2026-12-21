@@ -25,7 +25,10 @@
     <?php tc_social_card('/images/img-webp/services/mobile-applications.webp', 'A developer designing apps for iOS and Android'); ?>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://terraconnect.co.uk/mobile-applications/" />
-    <meta property="og:image" content="https://terraconnect.co.uk/images/img-png/mobile-intro-placeholder.png" />
+    <meta property="og:site_name" content="Terra Connect Ltd" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://terraconnect.co.uk/images/img-webp/services/mobile-applications.webp" />
+    <meta property="og:image:alt" content="A developer designing apps for iOS and Android" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://terraconnect.co.uk/mobile-applications/" />
