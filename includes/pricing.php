@@ -16,25 +16,169 @@ const TC_PRICE_TIERS = [
 ];
 
 function tc_pricing_services(): array {
-    $app = ['A simple app or prototype with a few screens', 'An MVP with sign-in, a database and core features', 'A full app with payments, admin panel and integrations', 'A complex product with many user roles and real-time features', 'An enterprise platform with high scale and compliance needs'];
-    $web = ['A landing page, small website or quick fix', 'A business website or a simple web tool', 'A custom web app or customer portal', 'A SaaS platform or a complex dashboard', 'An enterprise system with many integrations'];
-    $ai = ['One chatbot or one automated workflow', 'A set of connected automations or an AI assistant on your data', 'AI agents linked to your CRM, email and internal tools', 'Company-wide AI automation across several teams', 'An enterprise AI programme with custom models and governance'];
+    // Each row describes the five existing budget bands in order. Keep amounts in TC_PRICE_TIERS.
     return [
-        'ai-consulting' => ['AI consulting', 'AI consulting', $ai],
-        'ai-chatbot' => ['AI chatbot development', 'an AI chatbot', ['A website chatbot that answers FAQs from your own content', 'A chatbot with lead capture, handover to staff and CRM sync', 'A multi-channel assistant (website, WhatsApp, email) with bookings', 'A customer service AI linked to orders, accounts and several systems', 'An enterprise assistant with custom models, governance and SLAs']],
-        'ai-automation' => ['AI automation', 'an AI automation project', $ai],
-        'ai-workflow' => ['workflow automation', 'a workflow automation project', $ai],
-        'marketing-automation' => ['marketing automation', 'a marketing automation setup', $ai],
-        'web-app' => ['web app development', 'a web app', $web],
-        'custom-software' => ['custom software development', 'custom software', $web],
-        'ecommerce' => ['ecommerce development', 'an online shop', ['Setting up a simple shop on Shopify or WooCommerce', 'A branded shop with custom design and payments', 'A custom store with integrations, stock and shipping rules', 'A large catalogue or multi-vendor marketplace', 'An enterprise ecommerce platform']],
-        'frontend' => ['front-end development', 'a front-end project', $web],
-        'backend' => ['back-end development', 'a back-end project', ['A small API or a database fix', 'An API with sign-in and a database for one app', 'A back end with several integrations and admin tools', 'A scalable platform with queues, caching and monitoring', 'An enterprise back end with high availability needs']],
-        'mobile' => ['mobile app development', 'a mobile app', $app],
-        'ios' => ['iOS app development', 'an iOS app', $app],
-        'android' => ['Android app development', 'an Android app', $app],
-        'react-native' => ['React Native app development', 'a React Native app', $app],
-        'cross-platform' => ['cross-platform app development', 'a cross-platform app', $app],
+        'ai-consulting' => ['AI consulting', 'an AI consulting engagement', [
+            'A workshop to choose one process worth testing',
+            'Interviews with a team, a shortlist of use cases and a pilot plan',
+            'A working pilot with an evaluation against your current process',
+            'Trials across departments with training and a rollout plan',
+            'An organisation-wide programme with ongoing evaluation and governance',
+        ]],
+        'ai-chatbot' => ['AI chatbot development', 'an AI chatbot', [
+            'A website chatbot that answers common questions from your existing FAQs',
+            'Lead capture, staff handover and a connection to your CRM',
+            'A booking assistant across your website, WhatsApp and email',
+            'A support assistant connected to order and account systems',
+            'A multilingual service with access controls, monitoring and support agreements',
+        ]],
+        'ai-automation' => ['AI automation', 'an AI automation project', [
+            'A single step such as sorting incoming enquiries by topic',
+            'Extracting enquiry details, drafting replies and routing them for approval',
+            'An assistant that checks your CRM and prepares follow-up tasks',
+            'Shared workflows for sales, operations and support with audit logs',
+            'Multiple business units with separate permissions, evaluations and controls',
+        ]],
+        'ai-workflow' => ['workflow automation', 'a workflow automation project', [
+            'Sending a form submission to a spreadsheet with an email alert',
+            'Validating leads, removing duplicates and assigning follow-ups',
+            'A multi-step approval process with reminders and exception handling',
+            'Linked workflows with retry queues and a dashboard for failed runs',
+            'A shared automation platform with change controls and recovery procedures',
+        ]],
+        'marketing-automation' => ['marketing automation', 'a marketing automation setup', [
+            'A welcome sequence for a single sign-up form',
+            'Segmented campaigns with CRM events and suppression rules',
+            'Email and SMS journeys with conversion tracking across channels',
+            'Multiple brands with shared contact preferences and revenue reporting',
+            'A multi-market platform with data warehouse integration and regional controls',
+        ]],
+        'back-office' => ['back-office AI agents', 'a back-office AI agent', [
+            'A prototype that classifies one type of incoming document',
+            'An inbox assistant that extracts order details for staff review',
+            'Routing approved requests into your CRM and finance tools',
+            'Multiple queues with escalation rules and traceable approvals',
+            'A shared processing service with access controls across business units',
+        ]],
+        'customer-support' => ['AI customer support', 'a support assistant', [
+            'An FAQ assistant that passes unanswered questions to a person',
+            'A receptionist that collects booking requests and creates tickets',
+            'Live calendar availability, booking confirmation and ticket updates',
+            'An assistant that checks order status across several support channels',
+            'Multilingual support with regional policies and quality monitoring',
+        ]],
+        'knowledge-crm' => ['AI knowledge bases and CRM', 'a knowledge base and CRM', [
+            'Search across a small collection of approved documents',
+            'A searchable staff guide with links to source documents',
+            'Answers based on customer records and permission-aware document search',
+            'A custom CRM with data migration, record matching and team permissions',
+            'A governed knowledge platform across departments and data sources',
+        ]],
+        'operations' => ['operations automation', 'an operations workflow', [
+            'An alert for a delayed job or missing order detail',
+            'A job tracker that updates staff when an order changes',
+            'Synchronising orders, stock and dispatch with exception handling',
+            'Multi-site scheduling with capacity checks and manual overrides',
+            'An operations platform across sites with recovery and reconciliation tools',
+        ]],
+        'outreach' => ['AI outreach automation', 'an outreach workflow', [
+            'A draft follow-up for staff to review after a sales call',
+            'A review queue with CRM context and duplicate-contact checks',
+            'Account research and draft sequences with approval and opt-out controls',
+            'Multiple sales teams with territory rules and campaign reporting',
+            'An outreach platform with regional permissions and central audit records',
+        ]],
+        'readiness' => ['AI readiness assessment', 'an AI readiness audit', [
+            'A focused review of one process and the data it needs',
+            'Team interviews, a data inventory and a prioritised pilot brief',
+            'A departmental assessment with integration mapping and pilot testing',
+            'Multi-team discovery with a cost model and phased implementation plan',
+            'A wider transformation programme including pilots and ongoing oversight',
+        ]],
+        'cross-app' => ['cross-app automation', 'a cross-app automation', [
+            'Passing a new form enquiry into one team tool',
+            'Connecting your CRM to task management with duplicate checks',
+            'Coordinating updates across sales, billing and support with approvals',
+            'Two-way synchronisation with conflict handling and replay tools',
+            'Shared integration infrastructure with versioned APIs and monitoring',
+        ]],
+        'integration' => ['custom AI integration', 'an AI integration', [
+            'Testing one model against a sample of approved content',
+            'Connecting an internal tool to one model with a review screen',
+            'Document retrieval and structured output inside your existing application',
+            'Routing requests between providers with cost controls and fallback rules',
+            'A shared AI gateway with tenant isolation, evaluations and usage reporting',
+        ]],
+        'web-app' => ['web app development', 'a web app', [
+            'A clickable prototype of one browser-based task',
+            'A small web app with accounts and a database',
+            'A customer portal with payments and an admin dashboard',
+            'A subscription product with team roles and connected services',
+            'A multi-tenant platform with dedicated infrastructure and monitoring',
+        ]],
+        'custom-software' => ['custom software development', 'custom software', [
+            'A small utility to replace one spreadsheet calculation',
+            'A bespoke internal tool with a shared database',
+            'A business system with approvals, reports and a data import',
+            'Replacing a legacy system in stages while keeping records in sync',
+            'A multi-site rollout with complex migration and long-term support',
+        ]],
+        'ecommerce' => ['ecommerce development', 'an online shop', [
+            'Setting up a small Shopify or WooCommerce shop',
+            'A branded shop with a product catalogue and payments',
+            'A custom storefront with stock and shipping rules',
+            'A large catalogue with supplier feeds or a multi-vendor marketplace',
+            'A multi-region store with warehouse integration and high-volume checkout',
+        ]],
+        'frontend' => ['front-end development', 'a front-end project', [
+            'A responsive landing page or a targeted layout fix',
+            'A set of reusable components for a small website',
+            'An interactive dashboard connected to your existing API',
+            'A design system and accessible components across several products',
+            'A phased rebuild of a large interface across multiple brands',
+        ]],
+        'backend' => ['back-end development', 'a back-end project', [
+            'A small API change or a database query fix',
+            'An API with sign-in and a database for one app',
+            'Several integrations with admin tools and permissions',
+            'Background queues, caching and monitoring for busy services',
+            'A distributed system with failover and data recovery testing',
+        ]],
+        'mobile' => ['mobile app development', 'a mobile app', [
+            'A prototype to test the main screens on a phone',
+            'A first release with sign-in and one core customer journey',
+            'A booking or shopping app with payments and an admin panel',
+            'A product with offline sync, notifications and multiple user roles',
+            'A large mobile platform with complex integrations and release management',
+        ]],
+        'ios' => ['iOS app development', 'an iOS app', [
+            'A SwiftUI prototype for one iPhone interaction',
+            'An iPhone app with sign-in and a TestFlight build',
+            'An App Store release with Apple Pay and push notifications',
+            'An iPhone and iPad product with offline data and device integrations',
+            'A suite of native apps with shared Swift packages and automated releases',
+        ]],
+        'android' => ['Android app development', 'an Android app', [
+            'A Kotlin prototype for one Android screen flow',
+            'An Android MVP with account access and internal Play testing',
+            'A Play Store release with notifications and payment integration',
+            'An offline field app tested across phones, tablets and scanners',
+            'A managed device fleet with custom hardware and phased releases',
+        ]],
+        'react-native' => ['React Native app development', 'a React Native app', [
+            'A React Native screen or a proof of concept for one device feature',
+            'A shared JavaScript codebase for the main iOS and Android journey',
+            'A two-store release with payments and native notifications',
+            'Custom native modules and offline sync for a complex product',
+            'A shared React Native platform supporting several branded apps',
+        ]],
+        'cross-platform' => ['cross-platform app development', 'a cross-platform app', [
+            'Testing the same interaction on iOS and Android',
+            'A shared mobile prototype with one connected workflow',
+            'A shared app with device-specific layouts and store submissions',
+            'A product spanning mobile and tablet with platform-specific integrations',
+            'Multiple apps with shared libraries, automated device testing and releases',
+        ]],
     ];
 }
 
@@ -47,15 +191,21 @@ function tc_pricing_section(string $key, bool $withFaq = true, ?string $pricingT
     if (!$service) return;
     [$name, $thing, $examples] = $service;
     $from = tc_price(TC_PRICE_TIERS[0][1]);
+    $costs = [
+        'ai-workflow' => ['how often the workflow runs and how many steps need human approval', 'Automation platforms can charge per run. Allow for failed runs and changes to connected APIs.', 'the starting trigger, the apps you use and the monthly number of runs'],
+        'marketing-automation' => ['audience size, the number of campaigns and consent rules across channels', 'Email and SMS costs depend on list size and send volume. CRM subscriptions may be separate.', 'your contact count, monthly sends and current marketing tools'],
+        'frontend' => ['the number of layouts, interactions and devices to test', 'Budget for browser testing and design changes. Hosting costs depend on where the site runs.', 'your designs or current site, key page layouts and supported devices'],
+        'backend' => ['data volume, external APIs, permissions and recovery requirements', 'Database storage, backups and monitoring vary with traffic and retention periods.', 'the systems to connect, expected traffic and how much data needs moving'],
+    ];
+    [$drivers, $running, $brief] = $costs[$key] ?? ['the features and integrations you need', 'Allow for hosting, provider fees and maintenance.', 'your goals, existing systems and timeline'];
     $faq = [
         ['How much does ' . $name . ' cost in the UK?',
-         'Our ' . $name . ' projects start from ' . $from . '. Most small projects cost ' . tc_price(5000) . ' to ' . tc_price(15000) . ', medium projects ' . tc_price(15000) . ' to ' . tc_price(40000) . ', and large projects ' . tc_price(40000) . ' to ' . tc_price(100000) . '. Very large or enterprise work starts at ' . tc_price(100000) . '.'],
+         'Our ' . $name . ' projects start from ' . $from . '. As a guide, small projects cost ' . tc_price(TC_PRICE_TIERS[1][1]) . ' to ' . tc_price(TC_PRICE_TIERS[2][1]) . ', medium projects ' . tc_price(TC_PRICE_TIERS[2][1]) . ' to ' . tc_price(TC_PRICE_TIERS[3][1]) . ', and large projects ' . tc_price(TC_PRICE_TIERS[3][1]) . ' to ' . tc_price(TC_PRICE_TIERS[4][1]) . '. Very large or enterprise work starts at ' . tc_price(TC_PRICE_TIERS[4][1]) . '.'],
         ['What affects the price of ' . $thing . '?',
-         'The main factors are the number of features and screens, the integrations you need (payments, CRM, APIs), how custom the design is, your timeline, and any security or compliance requirements. We agree the scope with you before any work starts.'],
-        ['Are there ongoing costs after launch?',
-         'Usually yes. Expect hosting, third-party services such as payment or AI providers, and optional support and maintenance for updates, monitoring and new features. We list these in your quote, so there are no surprises.'],
-        ['How do I get an exact price?',
-         'Tell us what you need through the quote form or book a free consultation. We review your goals and send a clear proposal with scope, timeline and price.'],
+         'We estimate the work based on ' . $drivers . '. We confirm the scope with you before work begins.'],
+        ['What ongoing costs should I budget for with ' . $name . '?', $running],
+        ['How do I get a quote for ' . $name . '?',
+         'Use the quote form to tell us about ' . $brief . '. We will review these details and send a proposal with the scope, timeline and price.'],
     ];
     static $styled = false;
     if (!$styled) {
@@ -82,7 +232,7 @@ section.tc-pricing .tc-pricing-lead{margin:0 0 24px;color:#dcdbf3!important;max-
 <?php } ?>
 <section class="tc-pricing" aria-labelledby="tc-pricing-<?= $key ?>">
     <h2 id="tc-pricing-<?= $key ?>">How much does <?= htmlspecialchars($pricingTopic ?? $name) ?> cost?</h2>
-    <p class="tc-pricing-lead">Projects start from <strong><?= $from ?></strong>. The price depends on the size of the project. Here is a guide to what each budget usually covers.</p>
+    <p class="tc-pricing-lead">Prices start at <strong><?= $from ?></strong> for a small, clearly defined task. Compare these examples to see how the scope changes with your budget.</p>
     <ul class="tc-tiers">
 <?php foreach (TC_PRICE_TIERS as $i => [$tier, $min, $max]): ?>
         <li class="tc-tier">

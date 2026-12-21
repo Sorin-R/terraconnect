@@ -359,57 +359,60 @@
             </section>
 
             <!-- FAQ Section -->
+            <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; tc_sv_faq_start(); ?>
             <section class="faq-section">
                 <h2<?= tc_cms_attrs('mobile-applications.f0186', 'v1') ?>><?= tc_cms_content('mobile-applications.f0186', 'v1') ?></h2>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0187', 'v1') ?>><?= tc_cms_content('mobile-applications.f0187', 'v1') ?></span><span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" type="button" aria-controls="mobile-faq-1" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0187', 'v1') ?>><?= tc_cms_content('mobile-applications.f0187', 'v1') ?></span><span class="faq-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" id="mobile-faq-1">
                         <p<?= tc_cms_attrs('mobile-applications.f0188', 'v1') ?>><?= tc_cms_content('mobile-applications.f0188', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0189', 'v1') ?>><?= tc_cms_content('mobile-applications.f0189', 'v1') ?></span><span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" type="button" aria-controls="mobile-faq-2" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0189', 'v1') ?>><?= tc_cms_content('mobile-applications.f0189', 'v1') ?></span><span class="faq-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" id="mobile-faq-2">
                         <p<?= tc_cms_attrs('mobile-applications.f0190', 'v1') ?>><?= tc_cms_content('mobile-applications.f0190', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0191', 'v1') ?>><?= tc_cms_content('mobile-applications.f0191', 'v1') ?></span><span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" type="button" aria-controls="mobile-faq-3" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0191', 'v1') ?>><?= tc_cms_content('mobile-applications.f0191', 'v1') ?></span><span class="faq-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" id="mobile-faq-3">
                         <p<?= tc_cms_attrs('mobile-applications.f0192', 'v1') ?>><?= tc_cms_content('mobile-applications.f0192', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0193', 'v1') ?>><?= tc_cms_content('mobile-applications.f0193', 'v1') ?></span><span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" type="button" aria-controls="mobile-faq-4" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0193', 'v1') ?>><?= tc_cms_content('mobile-applications.f0193', 'v1') ?></span><span class="faq-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" id="mobile-faq-4">
                         <p<?= tc_cms_attrs('mobile-applications.f0194', 'v1') ?>><?= tc_cms_content('mobile-applications.f0194', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0195', 'v1') ?>><?= tc_cms_content('mobile-applications.f0195', 'v1') ?></span><span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" type="button" aria-controls="mobile-faq-5" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0195', 'v1') ?>><?= tc_cms_content('mobile-applications.f0195', 'v1') ?></span><span class="faq-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" id="mobile-faq-5">
                         <p<?= tc_cms_attrs('mobile-applications.f0196', 'v1') ?>><?= tc_cms_content('mobile-applications.f0196', 'v1') ?></p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question focus-ring" role="button" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0197', 'v1') ?>><?= tc_cms_content('mobile-applications.f0197', 'v1') ?></span><span class="faq-icon">+</span>
+                    <button class="faq-question focus-ring" type="button" aria-controls="mobile-faq-6" aria-expanded="false"><span<?= tc_cms_attrs('mobile-applications.f0197', 'v1') ?>><?= tc_cms_content('mobile-applications.f0197', 'v1') ?></span><span class="faq-icon" aria-hidden="true">+</span>
                     </button>
-                    <div class="faq-answer">
+                    <div class="faq-answer" id="mobile-faq-6">
                         <p<?= tc_cms_attrs('mobile-applications.f0198', 'v1') ?>><?= tc_cms_content('mobile-applications.f0198', 'v1') ?></p>
                     </div>
                 </div>
             </section>
+
+            <?php tc_sv_faq_end(); ?>
 
             <!-- Contact Form -->
             <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('mobile', false); ?>

@@ -8,6 +8,7 @@
                     <p><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><use href="/images/img-svg/site-icons.svg#mail"></use></svg> <a
                             href="<?= tc_cms_attribute('global.footer.f0003') ?>"<?= tc_cms_attrs('global.footer.f0004', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0003']) ?>><?= tc_cms_content('global.footer.f0004', 'v1') ?></a></p>
                     <p><svg class="footer-icon" aria-hidden="true" focusable="false" viewBox="0 0 384 512"><use href="/images/img-svg/site-icons.svg#location"></use></svg><span<?= tc_cms_attrs('global.footer.f0005', 'v1') ?>><?= tc_cms_content('global.footer.f0005', 'v1') ?></span></p>
+                    <p><a class="tc-google-review" href="https://g.page/r/CUpqc3ZqBuNKEAI/review" target="_blank" rel="noopener noreferrer">Review Terra Connect on Google</a></p>
                 </div>
                 <div class="footer-social">
                     <a href="<?= tc_cms_attribute('global.footer.f0006') ?>" aria-label="Facebook" rel="noopener noreferrer"

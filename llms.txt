@@ -5,7 +5,7 @@
 - Email: hello@terraconnect.co.uk
 - Telephone: +44 7537 988738
 - Location: London, England, UK
-- Hours: Monday to Friday 09:00 to 18:00, Saturday 10:00 to 16:00, UK time
+- Hours: Monday to Friday from 9:30 am to 5:30 am the next day, and Saturday from 9:30 am to 1 am on Sunday (UK time). We reopen on Monday at 9:30 am.
 - Free first consultation (book a 20-minute video call: https://cal.com/sorin-rotaru-terraconnect/free-20-minute-consultation); written fixed-price proposal before work starts
 - Does not offer general IT support, helpdesk or Microsoft 365 management
 - Every page below is also available as Markdown: request it with the header `Accept: text/markdown`.

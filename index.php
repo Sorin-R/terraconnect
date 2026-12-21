@@ -173,14 +173,14 @@
             {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "09:00",
-                "closes": "18:00"
+                "opens": "09:30",
+                "closes": "05:30"
             },
             {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": "Saturday",
-                "opens": "10:00",
-                "closes": "16:00"
+                "opens": "09:30",
+                "closes": "01:00"
             }
         ],
         "sameAs": [
@@ -621,7 +621,7 @@
                         <hr>
                         <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0093', 'v1') ?>><?= tc_cms_content('home.f0093', 'v1') ?></p>
 <details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0094', 'v1') ?>><?= tc_cms_content('home.f0094', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0095', 'v1') ?>><?= tc_cms_content('home.f0095', 'v1') ?></p></details>
-                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0096') ?>"<?= tc_cms_attrs('home.f0097', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0096']) ?>><?= tc_cms_content('home.f0097', 'v1') ?></a>
+                        <a class="btn focus-ring" aria-label="Read more about AI workflow automation" href="<?= tc_cms_attribute('home.f0096') ?>"<?= tc_cms_attrs('home.f0097', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0096']) ?>><?= tc_cms_content('home.f0097', 'v1') ?></a>
                     </article>
                     <article class="service-block">
                         <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0098', 'v1') ?>><?= tc_cms_content('home.f0098', 'v1') ?></h3><?= tcHomeArtwork('marketing', true) ?></div>
@@ -636,7 +636,7 @@
                         <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0105', 'v1') ?>><?= tc_cms_content('home.f0105', 'v1') ?></p>
 <details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0106', 'v1') ?>><?= tc_cms_content('home.f0106', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0107', 'v1') ?>><?= tc_cms_content('home.f0107', 'v1') ?></p></details>
                         <br>
-                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0108') ?>"<?= tc_cms_attrs('home.f0109', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0108']) ?>><?= tc_cms_content('home.f0109', 'v1') ?></a>
+                        <a class="btn focus-ring" aria-label="Read more about mobile app development" href="<?= tc_cms_attribute('home.f0108') ?>"<?= tc_cms_attrs('home.f0109', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0108']) ?>><?= tc_cms_content('home.f0109', 'v1') ?></a>
                     </article>
                     
                 </section>
@@ -646,40 +646,24 @@
                 </div> -->
             </div>
 
-            <!-- Testimonials -->
             <section class="testimonials-section home3d-ratings" aria-labelledby="testimonials-heading">
-                <h2 id="testimonials-heading"<?= tc_cms_attrs('home.f0110', 'v1') ?>><?= tc_cms_content('home.f0110', 'v1') ?></h2>
-                <div class="testimonials-grid home3d-quotes">
-                    <article class="testimonial-card"><?= tcHomeRatingStar(0) ?>
-                        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
-                        </div>
-                        <blockquote>
-                            <p<?= tc_cms_attrs('home.f0111', 'v1') ?>><?= tc_cms_content('home.f0111', 'v1') ?></p>
-                        </blockquote>
-                        <footer><span class="home3d-rating-initials" aria-hidden="true"<?= tc_cms_attrs('home.f0112', 'v1') ?>><?= tc_cms_content('home.f0112', 'v1') ?></span><span class="home3d-rating-author"><strong<?= tc_cms_attrs('home.f0113', 'v1') ?>><?= tc_cms_content('home.f0113', 'v1') ?></strong>
-                            <span class="testimonial-role"<?= tc_cms_attrs('home.f0114', 'v1') ?>><?= tc_cms_content('home.f0114', 'v1') ?></span></span></footer>
+                <h2 id="testimonials-heading">Tools we built for handling enquiries</h2>
+                <div class="tc-projects">
+                    <article>
+                        <h3>Terra Forms</h3>
+                        <p>Build a quote form in your browser. Show follow-up questions based on each answer, then download the form to run on your website.</p>
+                        <a href="/terra-forms/" class="focus-ring">Explore Terra Forms</a>
                     </article>
-
-                    <article class="testimonial-card"><?= tcHomeRatingStar(1) ?>
-                        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
-                        </div>
-                        <blockquote>
-                            <p<?= tc_cms_attrs('home.f0115', 'v1') ?>><?= tc_cms_content('home.f0115', 'v1') ?></p>
-                        </blockquote>
-                        <footer><span class="home3d-rating-initials" aria-hidden="true"<?= tc_cms_attrs('home.f0116', 'v1') ?>><?= tc_cms_content('home.f0116', 'v1') ?></span><span class="home3d-rating-author"><strong<?= tc_cms_attrs('home.f0117', 'v1') ?>><?= tc_cms_content('home.f0117', 'v1') ?></strong>
-                            <span class="testimonial-role"<?= tc_cms_attrs('home.f0118', 'v1') ?>><?= tc_cms_content('home.f0118', 'v1') ?></span></span></footer>
+                    <article>
+                        <h3>Terraconnect Chat</h3>
+                        <p>Answer common questions using your own content. When a visitor asks to speak to someone, your team can take over the same conversation.</p>
+                        <a href="/terra-chat/" class="focus-ring">Explore Terraconnect Chat</a>
                     </article>
-
-                    <article class="testimonial-card"><?= tcHomeRatingStar(2) ?>
-                        <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;
-                        </div>
-                        <blockquote>
-                            <p<?= tc_cms_attrs('home.f0119', 'v1') ?>><?= tc_cms_content('home.f0119', 'v1') ?></p>
-                        </blockquote>
-                        <footer><span class="home3d-rating-initials" aria-hidden="true"<?= tc_cms_attrs('home.f0120', 'v1') ?>><?= tc_cms_content('home.f0120', 'v1') ?></span><span class="home3d-rating-author"><strong<?= tc_cms_attrs('home.f0121', 'v1') ?>><?= tc_cms_content('home.f0121', 'v1') ?></strong>
-                            <span class="testimonial-role"<?= tc_cms_attrs('home.f0122', 'v1') ?>><?= tc_cms_content('home.f0122', 'v1') ?></span></span></footer>
+                    <article>
+                        <h3>Terra Desk</h3>
+                        <p>Bring emails, form submissions and social messages into one inbox. Follow each enquiry from the first message through to a quote.</p>
+                        <a href="/terra-desk/" class="focus-ring">Explore Terra Desk</a>
                     </article>
-                    <div class="home3d-quote-controls"><button type="button" class="home3d-quote-prev focus-ring" aria-label="Previous testimonial">‹</button><span class="home3d-quote-status" role="status" aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" class="home3d-quote-next focus-ring" aria-label="Next testimonial">›</button></div>
                 </div>
             </section>
         </main>

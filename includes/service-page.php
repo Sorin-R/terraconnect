@@ -69,6 +69,16 @@ if (!function_exists('tc_sv_image')) {
                     'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer]];
             }
         }
+        // The mobile applications page uses buttons and panels instead of details.
+        $xpath = new DOMXPath($doc);
+        foreach ($xpath->query('//div[@class="faq-item"]') as $panel) {
+            $question = $clean($xpath->evaluate('string(./button/span[1])', $panel));
+            $answer = $clean($xpath->evaluate('string(./div[@class="faq-answer"])', $panel));
+            if ($question !== '' && $answer !== '') {
+                $items[] = ['@type' => 'Question', 'name' => $question,
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer]];
+            }
+        }
         if (!$items) return;
         echo "\n<script type=\"application/ld+json\">"
             . json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $items],

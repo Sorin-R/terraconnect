@@ -68,7 +68,7 @@
                     <a class="btn secondary focus-ring" href="<?= tc_cms_attribute('services.ai-chatbot-development.f0014') ?>"<?= tc_cms_attrs('services.ai-chatbot-development.f0015', 'v1') ?><?= tc_cms_bindings(['href' => 'services.ai-chatbot-development.f0014']) ?>><?= tc_cms_content('services.ai-chatbot-development.f0015', 'v1') ?></a>
                 </div>
                 <figure class="pp-art">
-                    <?php tc_sv_image('ai-chatbot-development-hero', 'An AI chatbot answering a customer question on a business website', 1200, 800, '(max-width: 1024px) 92vw, 560px', true); ?>
+                    <?php tc_sv_image('ai-chatbot-development-hero', 'Mobile chatbot conversation about returning a damaged order', 1536, 1024, '(max-width: 1024px) 92vw, 560px', true); ?>
                     <figcaption<?= tc_cms_attrs('services.ai-chatbot-development.f0016', 'v1') ?>><?= tc_cms_content('services.ai-chatbot-development.f0016', 'v1') ?></figcaption>
                 </figure>
             </section>
@@ -153,7 +153,7 @@
                         </div>
                     </div>
                     <figure class="sv-figure">
-                        <?php tc_sv_image('ai-chatbot-development-visual', 'How Terra Connect builds an AI chatbot from your content', 1600, 800, '(max-width: 900px) 100vw, 900px'); ?>
+                        <img src="/images/img-svg/chatbot-workflow.svg" width="900" height="450" alt="The chatbot checks approved content before answering or handing the question to your team" loading="lazy" decoding="async">
                         <figcaption<?= tc_cms_attrs('services.ai-chatbot-development.f0054', 'v1') ?>><?= tc_cms_content('services.ai-chatbot-development.f0054', 'v1') ?></figcaption>
                     </figure>
                 </section>

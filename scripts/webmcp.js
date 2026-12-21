@@ -12,7 +12,7 @@
         email: 'hello@terraconnect.co.uk',
         telephone: '+44 7537 988738',
         location: 'London, England, United Kingdom',
-        openingHours: 'Monday to Friday, 09:00 to 18:00 (UK time)',
+        openingHours: 'Monday to Friday from 9:30 am to 5:30 am the next day, and Saturday from 9:30 am to 1 am on Sunday (UK time). We reopen on Monday at 9:30 am.',
         contactPage: ORIGIN + '/contacts/',
         quotePage: ORIGIN + '/get-a-quote/',
         servicesPage: ORIGIN + '/our-services/',
