@@ -128,7 +128,7 @@ function tc_mcp_handle(array $message): ?array {
             case 'resources/read':
                 $uri = (string)($params['uri'] ?? '');
                 if ($uri === TC_AGENT_ORIGIN . '/llms.txt') {
-                    return tc_mcp_result($id, ['contents' => [['uri' => $uri, 'mimeType' => 'text/plain', 'text' => (string)file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/llms.txt')]]]);
+                    return tc_mcp_result($id, ['contents' => [['uri' => $uri, 'mimeType' => 'text/plain', 'text' => tc_agent_llms()]]]);
                 }
                 $path = str_starts_with($uri, TC_AGENT_ORIGIN) ? substr($uri, strlen(TC_AGENT_ORIGIN)) : '';
                 if (!in_array($path, tc_agent_public_paths(), true)) return tc_mcp_error($id, -32002, 'Resource not found');

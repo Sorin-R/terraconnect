@@ -45,6 +45,14 @@ RewriteRule ^\.well-known/api-catalog$ /agent/catalog.php [L]
 RewriteRule ^\.well-known/oauth-authorization-server$ /agent/metadata.php [L]
 RewriteRule ^\.well-known/oauth-protected-resource(/agent/export\.php)?$ /agent/metadata.php [L]
 
+# Direct Markdown URLs for readers that cannot set Accept. Keep real files intact.
+RewriteRule ^llms\.txt$ /agent/llms.php [L]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{QUERY_STRING} !(^|&)edit=1(&|$)
+RewriteCond %{REQUEST_URI} !^/(admin|agent|includes)(/|$)
+RewriteRule ^(?:[a-z0-9-]+/)*index\.md$ /agent/markdown.php [L]
+
 # Serve a Markdown version of any page when the client asks for it.
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$

@@ -29,6 +29,30 @@ function tc_agent_public_paths(): array {
     return array_values(array_diff(array_keys(tc_agent_catalog()), $skip));
 }
 
+/** Keep the curated summaries, including any site-local entries, in the public directory. */
+function tc_agent_llms(): string {
+    $text = (string)file_get_contents(dirname(__DIR__, 2) . '/llms.txt');
+    $text = str_replace(
+        'Every page below is also available as Markdown: request it with the header `Accept: text/markdown`.',
+        'Page links open Markdown directly. Remove `index.md` for HTML or request the page with `Accept: text/markdown`.',
+        $text
+    );
+    $links = [];
+    $extra = [];
+    foreach (tc_agent_public_paths() as $path) {
+        $url = TC_AGENT_ORIGIN . $path;
+        $direct = '](' . $url . 'index.md)';
+        $links['](' . $url . ')'] = $direct;
+        if (!str_contains($text, '](' . $url . ')') && !str_contains($text, $direct)) {
+            $title = addcslashes(tc_agent_catalog()[$path]['title'], '[]\\');
+            $extra[] = '- [' . $title . $direct;
+        }
+    }
+    $text = strtr($text, $links);
+    if ($extra) $text = rtrim($text) . "\n\n## Additional pages\n\n" . implode("\n", $extra) . "\n";
+    return $text;
+}
+
 function tc_agent_company(): array {
     return [
         'name' => 'Terra Connect Ltd',

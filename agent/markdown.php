@@ -2,12 +2,18 @@
 /*
  * Markdown representation of a public page. Reached through an internal
  * rewrite in .htaccess when a client sends "Accept: text/markdown", or
- * directly as /agent/markdown.php?path=/about-us/.
+ * via /index.md or /about-us/index.md, or as /agent/markdown.php?path=/about-us/.
  */
 declare(strict_types=1);
 require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/agent/agent.php';
 
-$path = isset($_GET['path']) ? (string)$_GET['path'] : (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+if (str_ends_with($path, '/index.md')) {
+    // The public alias always describes its own directory, even with a path query parameter.
+    $path = substr($path, 0, -strlen('index.md'));
+} elseif ($path === '/agent/markdown.php' && is_string($_GET['path'] ?? null)) {
+    $path = $_GET['path'];
+}
 if ($path === '' || $path[0] !== '/') $path = '/' . $path;
 if (substr($path, -1) !== '/') $path .= '/';
 

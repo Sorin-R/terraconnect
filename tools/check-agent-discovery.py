@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -112,6 +113,25 @@ assert request(api['service-doc'][0]['href'])
 count = document(api['status'][0]['href'])['pages']
 assert count > 0
 print('Public search, API catalogue and WebMCP markup OK, indexed pages:', count)
+if not args.local:  # These routes are served by the production rewrite rules.
+    directory = request('/llms.txt', mime='text/plain').decode()
+    urls = re.findall(r'\]\((https://terraconnect\.co\.uk/[^)]*index\.md)\)', directory)
+    assert len(set(urls)) == len(urls) == count and ORIGIN + '/index.md' in urls
+    rpc = {'jsonrpc': '2.0', 'id': 1, 'method': 'resources/read', 'params': {'uri': ORIGIN + '/llms.txt'}}
+    assert document('/mcp', payload=rpc)['result']['contents'][0]['text'] == directory
+    for url in urls:
+        with client.open(Request(url, headers={'Accept': '*/*'}), timeout=18) as res:
+            assert res.status == 200 and res.headers.get_content_type() == 'text/markdown', url
+            assert 'noindex' in res.headers.get('X-Robots-Tag', '').lower(), url
+            canonical = url.removesuffix('index.md')
+            assert any(f'<{canonical}>; rel="canonical"' in h for h in res.headers.get_all('Link', [])), url
+            data = res.read()
+            assert data.startswith(b'---\nagent:\n') and b'\n---\n\n# ' in data, url
+            assert ('Source: ' + canonical + '\n').encode() in data, url
+            assert int(res.headers.get('X-Markdown-Tokens', 0)) == (len(data) + 3) // 4, url
+    assert request('/index.md?path=/about-us/') == request('/index.md')
+    request('/missing-markdown-test-page/index.md', 404)
+    print('Direct Markdown, canonical links and MCP directory OK:', len(urls))
 skills = document('/.well-known/agent-skills/index.json')['skills']
 assert skills
 for skill in skills:
