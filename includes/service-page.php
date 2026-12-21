@@ -86,3 +86,38 @@ if (!function_exists('tc_sv_image')) {
             . "</script>\n";
     }
 }
+
+/*
+ * These two tool templates are managed on the host. Upgrade only their
+ * existing hero img, leaving the source PNG and social metadata untouched.
+ * The WebP files are full-size, quality 88. If a screenshot changes, fall
+ * back to the new PNG until the matching WebP and source hash are updated.
+ */
+if (!defined('TC_AGENT_MARKDOWN') && !isset($_GET['edit'])) {
+    (static function (): void {
+        $screens = [
+            '/terra-desk/' => ['/terra-desk/dashboard.png', '/images/img-webp/terra-desk-dashboard-v1.webp',
+                '7a8c3e93b6284bea944490eea33b95997fe58005ba87a3656c1f63cdf1cc82a3', 1440, 920],
+            '/terra-forms/' => ['/terra-forms/builder.png', '/images/img-webp/terra-forms-builder-v1.webp',
+                '117c30a928d05270f8fc2663b399e507f9aa5655a5927cde278828a882d5706b', 1366, 860],
+        ];
+        $path = explode('?', $_SERVER['REQUEST_URI'] ?? '', 2)[0];
+        if (!isset($screens[$path])) return;
+        [$png, $webp, $hash, $width, $height] = $screens[$path];
+        $root = $_SERVER['DOCUMENT_ROOT'];
+        if (!is_file($root . $webp) || !is_readable($root . $png)
+            || hash_file('sha256', $root . $png) !== $hash) return;
+
+        echo '<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="' . $webp . '">' . "\n";
+        ob_start(static function (string $html) use ($png, $webp, $width, $height): string {
+            $pattern = '~(<figure class="pp-art">\s*)(<img src="' . preg_quote($png, '~') . '"[^>]*>)~';
+            // The tool stylesheet sets aspect-ratio:auto, dropping the
+            // intrinsic reservation before decode. Keep the PNG fallback sized.
+            $picture = '<picture style="display:block"><source type="image/webp" srcset="' . $webp . '">';
+            $style = ' style="aspect-ratio:' . $width . '/' . $height . '"';
+            return preg_replace_callback($pattern, static function ($m) use ($picture, $style) {
+                return $m[1] . $picture . '<img' . $style . substr($m[2], 4) . '</picture>';
+            }, $html, 1) ?? $html;
+        });
+    })();
+}
