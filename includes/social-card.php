@@ -5,29 +5,31 @@ declare(strict_types=1);
 // directory's CMS scope for navigation but supply their own page metadata.
 function tc_card_text(string $key, ?string $explicit, array $ids): array {
     $limit = $key === 'title' ? 70 : 200;
-    $sources = [$explicit];
-    foreach (["twitter:$key", "og:$key", $key] as $source) {
-        if (isset($ids[$source])) $sources[] = tc_cms_value($ids[$source]);
+    $twitterId = $ids["twitter:$key"] ?? null;
+    $ogId = $ids["og:$key"] ?? null;
+    $twitter = $twitterId ? tc_cms_value($twitterId) : null;
+    $primary = isset($ids[$key]) ? tc_cms_value($ids[$key]) : null;
+    $og = $ogId ? tc_cms_value($ogId) : null;
+
+    // The original import copied OG into Twitter fields. Let those defaults
+    // follow subsequent page edits, but keep any distinct or edited card copy.
+    if ($twitterId && $ogId && $twitter === tc_cms_field($twitterId)['seed']
+        && $twitter === tc_cms_field($ogId)['seed']) {
+        $twitter = null;
     }
     $fallback = '';
-    foreach ($sources as $value) {
+    foreach ([$explicit, $twitter, $primary, $og] as $value) {
         $text = trim(preg_replace('/\s+/u', ' ', (string)$value));
         if ($text === '') continue;
-        if (preg_match_all('/./us', $text) <= $limit) {
-            return [$text, $ids["twitter:$key"] ?? null];
-        }
-        $fallback = $text;
+        if (preg_match_all('/./us', $text) <= $limit) return [$text, $twitterId];
+        if ($fallback === '') $fallback = $text;
     }
-    if ($fallback === '') {
-        $page = tc_cms_page($GLOBALS['tc_cms_page']);
-        $fallback = $page['title'];
-        if (preg_match_all('/./us', $fallback) <= $limit) {
-            return [$fallback, $ids["twitter:$key"] ?? null];
-        }
+    if ($fallback === '') $fallback = tc_cms_page($GLOBALS['tc_cms_page'])['title'];
+    if (preg_match_all('/./us', $fallback) > $limit) {
+        preg_match('/^.{0,' . ($limit - 1) . '}/us', $fallback, $match);
+        $fallback = rtrim($match[0]) . '…';
     }
-    // Only shorten if even the page copy is over the card limit.
-    preg_match('/^.{0,' . ($limit - 1) . '}/us', $fallback, $match);
-    return [rtrim($match[0]) . '…', $ids["twitter:$key"] ?? null];
+    return [$fallback, $twitterId];
 }
 
 function tc_social_card(

@@ -24,6 +24,27 @@ $pdo = tc_cms_pdo();
 tc_cms_schema($pdo);
 tc_cms_seed_documents($pdo);
 tc_cms_write_snapshot($pdo);
+// A missing or copied social field should follow the page, and an explicit
+// editor override must win without escaping twice or duplicating the tag.
+$GLOBALS['tc_cms_page'] = 'home';
+$GLOBALS['tc_cms_preview'] = [
+    'home.f0001' => 'A revised page title',
+    'home.f0002' => '',
+    'home.f0004' => 'An Open Graph fallback',
+    'home.f0005' => 'Research & "development"',
+    'home.f0006' => '',
+];
+ob_start();
+tc_social_card('/missing-image.webp', 'Unavailable');
+$card = ob_get_clean();
+foreach (['card', 'site', 'creator', 'title', 'description', 'image', 'image:alt'] as $key) {
+    check(substr_count($card, 'name="twitter:' . $key . '"') === 1, "Missing or repeated Twitter $key");
+}
+check(str_contains($card, 'Research &amp; &quot;development&quot;'), 'Custom social title was not escaped correctly.');
+check(str_contains($card, 'An Open Graph fallback'), 'Missing OG fallback.');
+check(str_contains($card, '/our-services-hero.webp'), 'Missing card fallback image.');
+unset($GLOBALS['tc_cms_preview'], $GLOBALS['tc_cms_page']);
+
 $password = 'Test only ' . bin2hex(random_bytes(18));
 $hash = tc_cms_password_hash($password);
 check(password_verify($password, $hash) && $hash !== $password, 'Passwords must be hashed.');
