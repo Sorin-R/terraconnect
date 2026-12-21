@@ -344,7 +344,7 @@
                                 <p<?= tc_cms_attrs('home.process.step-2.title', 'v1') ?>><?= tc_cms_content('home.process.step-2.title', 'v1') ?></p>
                             </div>
                             <a class="tile-link" href="<?= tc_cms_attribute('home.f0021') ?>"
-                                aria-label="<?= tc_cms_attribute('home.process.step-2.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0021', 'aria-label' => 'home.process.step-2.title']) ?>></a>
+                                aria-label="<?= tc_cms_attribute('home.process.step-2.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0021', 'aria-label' => 'home.process.step-2.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-2.title') ?></span></a>
                         </div>
                         <div class="top-block-row a-2 home3d-tile">
                             <div class="home3d-tile-copy">
@@ -352,7 +352,7 @@
                                 <p<?= tc_cms_attrs('home.process.step-4.title', 'v1') ?>><?= tc_cms_content('home.process.step-4.title', 'v1') ?></p>
                             </div>
                             <a class="tile-link" href="<?= tc_cms_attribute('home.f0022') ?>"
-                                aria-label="<?= tc_cms_attribute('home.process.step-4.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0022', 'aria-label' => 'home.process.step-4.title']) ?>></a>
+                                aria-label="<?= tc_cms_attribute('home.process.step-4.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0022', 'aria-label' => 'home.process.step-4.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-4.title') ?></span></a>
                         </div>
                         <div class="top-block-row a-3 home3d-tile">
                             <div class="home3d-tile-copy">
@@ -360,14 +360,14 @@
                                 <p<?= tc_cms_attrs('home.process.step-6.title', 'v1') ?>><?= tc_cms_content('home.process.step-6.title', 'v1') ?></p>
                             </div>
                             <a class="tile-link" href="<?= tc_cms_attribute('home.f0023') ?>"
-                                aria-label="<?= tc_cms_attribute('home.process.step-6.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0023', 'aria-label' => 'home.process.step-6.title']) ?>></a>
+                                aria-label="<?= tc_cms_attribute('home.process.step-6.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0023', 'aria-label' => 'home.process.step-6.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-6.title') ?></span></a>
                         </div>
                         <div class="top-block-row radius-right a-4 home3d-tile">
                             <div class="home3d-tile-copy">
                                 <h3>8</h3>
                                 <p<?= tc_cms_attrs('home.process.step-8.title', 'v1') ?>><?= tc_cms_content('home.process.step-8.title', 'v1') ?></p>
                             </div>
-                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0024') ?>" aria-label="<?= tc_cms_attribute('home.process.step-8.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0024', 'aria-label' => 'home.process.step-8.title']) ?>></a>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0024') ?>" aria-label="<?= tc_cms_attribute('home.process.step-8.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0024', 'aria-label' => 'home.process.step-8.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-8.title') ?></span></a>
                         </div>
                     </aside>
 
@@ -378,7 +378,7 @@
                                 <p<?= tc_cms_attrs('home.process.step-1.title', 'v1') ?>><?= tc_cms_content('home.process.step-1.title', 'v1') ?></p>
                             </div>
                             <a class="tile-link" href="<?= tc_cms_attribute('home.f0025') ?>"
-                                aria-label="<?= tc_cms_attribute('home.process.step-1.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0025', 'aria-label' => 'home.process.step-1.title']) ?>></a>
+                                aria-label="<?= tc_cms_attribute('home.process.step-1.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0025', 'aria-label' => 'home.process.step-1.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-1.title') ?></span></a>
                         </div>
                         <div class="lower-block-row a-6 home3d-tile">
                             <div class="home3d-tile-copy">
@@ -386,7 +386,7 @@
                                 <p<?= tc_cms_attrs('home.process.step-3.title', 'v1') ?>><?= tc_cms_content('home.process.step-3.title', 'v1') ?></p>
                             </div>
                             <a class="tile-link" href="<?= tc_cms_attribute('home.f0026') ?>"
-                                aria-label="<?= tc_cms_attribute('home.process.step-3.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0026', 'aria-label' => 'home.process.step-3.title']) ?>></a>
+                                aria-label="<?= tc_cms_attribute('home.process.step-3.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0026', 'aria-label' => 'home.process.step-3.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-3.title') ?></span></a>
                         </div>
                         <div class="lower-block-row a-7 home3d-tile">
                             <div class="home3d-tile-copy">
@@ -394,14 +394,14 @@
                                 <p<?= tc_cms_attrs('home.process.step-5.title', 'v1') ?>><?= tc_cms_content('home.process.step-5.title', 'v1') ?></p>
                             </div>
                             <a class="tile-link" href="<?= tc_cms_attribute('home.f0027') ?>"
-                                aria-label="<?= tc_cms_attribute('home.process.step-5.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0027', 'aria-label' => 'home.process.step-5.title']) ?>></a>
+                                aria-label="<?= tc_cms_attribute('home.process.step-5.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0027', 'aria-label' => 'home.process.step-5.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-5.title') ?></span></a>
                         </div>
                         <div class="lower-block-row a-8 home3d-tile">
                             <div class="home3d-tile-copy">
                                 <h3>7</h3>
                                 <p<?= tc_cms_attrs('home.process.step-7.title', 'v1') ?>><?= tc_cms_content('home.process.step-7.title', 'v1') ?></p>
                             </div>
-                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0028') ?>" aria-label="<?= tc_cms_attribute('home.process.step-7.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0028', 'aria-label' => 'home.process.step-7.title']) ?>></a>
+                            <a class="tile-link" href="<?= tc_cms_attribute('home.f0028') ?>" aria-label="<?= tc_cms_attribute('home.process.step-7.title') ?>"<?= tc_cms_bindings(['href' => 'home.f0028', 'aria-label' => 'home.process.step-7.title']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-7.title') ?></span></a>
                         </div>
                     </aside>
                 </div>
@@ -412,7 +412,7 @@
                     <aside class="left-block">
                         <div class="left-block-row home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0029') ?>" class="tile-link"
-                                aria-label="Initial Consultation & Project Scoping"<?= tc_cms_bindings(['href' => 'home.f0029']) ?>></a>
+                                aria-label="Initial Consultation & Project Scoping"<?= tc_cms_bindings(['href' => 'home.f0029']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-1.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>1</h3>
                                 <p<?= tc_cms_attrs('home.process.step-1.title', 'v2') ?>><?= tc_cms_content('home.process.step-1.title', 'v2') ?></p>
@@ -421,7 +421,7 @@
 
                         <div class="left-block-row home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0030') ?>" class="tile-link"
-                                aria-label="Implement Agile Development"<?= tc_cms_bindings(['href' => 'home.f0030']) ?>></a>
+                                aria-label="Implement Agile Development"<?= tc_cms_bindings(['href' => 'home.f0030']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-5.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>5</h3>
                                 <p<?= tc_cms_attrs('home.process.step-5.title', 'v2') ?>><?= tc_cms_content('home.process.step-5.title', 'v2') ?></p>
@@ -429,7 +429,7 @@
                         </div>
 
                         <div class="left-block-row midle-block-row-8 home3d-tile">
-                            <a href="<?= tc_cms_attribute('home.f0031') ?>" class="tile-link" aria-label="Support and Updates"<?= tc_cms_bindings(['href' => 'home.f0031']) ?>></a>
+                            <a href="<?= tc_cms_attribute('home.f0031') ?>" class="tile-link" aria-label="Support and Updates"<?= tc_cms_bindings(['href' => 'home.f0031']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-8.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>8</h3>
                                 <p<?= tc_cms_attrs('home.process.step-8.title', 'v2') ?>><?= tc_cms_content('home.process.step-8.title', 'v2') ?></p>
@@ -440,7 +440,7 @@
                     <aside class="midle-block">
                         <div class="midle-block-row midle-block-row-2 home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0032') ?>" class="tile-link"
-                                aria-label="Identify Optimal Solutions"<?= tc_cms_bindings(['href' => 'home.f0032']) ?>></a>
+                                aria-label="Identify Optimal Solutions"<?= tc_cms_bindings(['href' => 'home.f0032']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-2.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>2</h3>
                                 <p<?= tc_cms_attrs('home.process.step-2.title', 'v2') ?>><?= tc_cms_content('home.process.step-2.title', 'v2') ?></p>
@@ -449,7 +449,7 @@
 
                         <div class="midle-block-row home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0033') ?>" class="tile-link"
-                                aria-label="Create a Working Prototype"<?= tc_cms_bindings(['href' => 'home.f0033']) ?>></a>
+                                aria-label="Create a Working Prototype"<?= tc_cms_bindings(['href' => 'home.f0033']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-3.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>4</h3>
                                 <p<?= tc_cms_attrs('home.process.step-4.title', 'v2') ?>><?= tc_cms_content('home.process.step-4.title', 'v2') ?></p>
@@ -457,7 +457,7 @@
                         </div>
 
                         <div class="midle-block-row home3d-tile">
-                            <a href="<?= tc_cms_attribute('home.f0034') ?>" class="tile-link" aria-label="Launch the Product"<?= tc_cms_bindings(['href' => 'home.f0034']) ?>></a>
+                            <a href="<?= tc_cms_attribute('home.f0034') ?>" class="tile-link" aria-label="Launch the Product"<?= tc_cms_bindings(['href' => 'home.f0034']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-7.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>7</h3>
                                 <p<?= tc_cms_attrs('home.process.step-7.title', 'v2') ?>><?= tc_cms_content('home.process.step-7.title', 'v2') ?></p>
@@ -468,7 +468,7 @@
                     <aside class="right-block">
                         <div class="right-block-row home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0035') ?>" class="tile-link"
-                                aria-label="Design User Interface"<?= tc_cms_bindings(['href' => 'home.f0035']) ?>></a>
+                                aria-label="Design User Interface"<?= tc_cms_bindings(['href' => 'home.f0035']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-4.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>3</h3>
                                 <p<?= tc_cms_attrs('home.process.step-3.title', 'v2') ?>><?= tc_cms_content('home.process.step-3.title', 'v2') ?></p>
@@ -477,7 +477,7 @@
 
                         <div class="right-block-row home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0036') ?>" class="tile-link"
-                                aria-label="Conduct Quality Assurance Testing"<?= tc_cms_bindings(['href' => 'home.f0036']) ?>></a>
+                                aria-label="Conduct Quality Assurance Testing"<?= tc_cms_bindings(['href' => 'home.f0036']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-6.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>6</h3>
                                 <p<?= tc_cms_attrs('home.process.step-6.title', 'v2') ?>><?= tc_cms_content('home.process.step-6.title', 'v2') ?></p>
@@ -486,7 +486,7 @@
 
                         <div class="right-block-row midle-block-row-9 home3d-tile">
                             <a href="<?= tc_cms_attribute('home.f0037') ?>" class="tile-link"
-                                aria-label="Monitoring & Optimization"<?= tc_cms_bindings(['href' => 'home.f0037']) ?>></a>
+                                aria-label="Monitoring & Optimization"<?= tc_cms_bindings(['href' => 'home.f0037']) ?>><span class="visually-hidden"><?= tc_cms_attribute('home.process.step-9.title') ?></span></a>
                             <div class="home3d-tile-copy">
                                 <h3>9</h3>
                                 <p<?= tc_cms_attrs('home.process.step-9.title', 'v1') ?>><?= tc_cms_content('home.process.step-9.title', 'v1') ?></p>
@@ -621,7 +621,7 @@
                         <hr>
                         <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0093', 'v1') ?>><?= tc_cms_content('home.f0093', 'v1') ?></p>
 <details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0094', 'v1') ?>><?= tc_cms_content('home.f0094', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0095', 'v1') ?>><?= tc_cms_content('home.f0095', 'v1') ?></p></details>
-                        <a class="btn focus-ring" aria-label="Read more about AI workflow automation" href="<?= tc_cms_attribute('home.f0096') ?>"<?= tc_cms_attrs('home.f0097', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0096']) ?>><?= tc_cms_content('home.f0097', 'v1') ?></a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0096') ?>"<?= tc_cms_attrs('home.f0097', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0096']) ?>><?= tc_cms_content('home.f0097', 'v1') ?></a>
                     </article>
                     <article class="service-block">
                         <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0098', 'v1') ?>><?= tc_cms_content('home.f0098', 'v1') ?></h3><?= tcHomeArtwork('marketing', true) ?></div>
@@ -636,7 +636,7 @@
                         <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0105', 'v1') ?>><?= tc_cms_content('home.f0105', 'v1') ?></p>
 <details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0106', 'v1') ?>><?= tc_cms_content('home.f0106', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0107', 'v1') ?>><?= tc_cms_content('home.f0107', 'v1') ?></p></details>
                         <br>
-                        <a class="btn focus-ring" aria-label="Read more about mobile app development" href="<?= tc_cms_attribute('home.f0108') ?>"<?= tc_cms_attrs('home.f0109', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0108']) ?>><?= tc_cms_content('home.f0109', 'v1') ?></a>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0108') ?>"<?= tc_cms_attrs('home.f0109', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0108']) ?>><?= tc_cms_content('home.f0109', 'v1') ?></a>
                     </article>
                     
                 </section>

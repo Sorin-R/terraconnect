@@ -40,6 +40,11 @@ function tc_cms_value(string $id): string {
         return str_replace('/free-tools/', '/terra-chat/', $published) === $field['seed']
             ? $field['seed'] : $published;
     }
+    if (in_array($id, ['home.f0097', 'home.f0109'], true) && $published === 'Read More...') return $field['seed'];
+    if ($id === 'services.ecommerce-development.f0009' &&
+        html_entity_decode($published, ENT_QUOTES | ENT_HTML5, 'UTF-8') === 'Ecommerce Development London: Shopify & WooCommerce') {
+        return $field['seed'];
+    }
     if ($id === 'contacts.f0022' && $published === 'Mon - Fri: 9:00 AM - 6:00 PM') return $field['seed'];
     if ($id === 'contacts.f0024' && preg_replace('/\s+/', ' ', $published) ===
         'Monday - Friday: 9:00 AM - 6:00 PM<br> Saturday: 10:00 AM - 4:00 PM<br> Sunday: Closed') {
@@ -51,13 +56,29 @@ function tc_cms_value(string $id): string {
 function tc_cms_content(string $id, string $variant = ''): string {
     $field = tc_cms_field($id);
     $value = tc_cms_value($id);
-    if ($value === $field['seed'] && isset($field['variants'][$variant])) return $field['variants'][$variant];
-    return $field['kind'] === 'rich' ? $value : tc_cms_escape($value);
+    if ($value === $field['seed'] && isset($field['variants'][$variant])) {
+        $content = $field['variants'][$variant];
+    } else {
+        $content = $field['kind'] === 'rich' ? $value : tc_cms_escape($value);
+    }
+    if ($id === 'blog.how-to-install-terra-desk-with-docker.f0024') {
+        // This address only exists on the reader's Docker host.
+        return str_replace('<a href="http://127.0.0.1:14320/">http://127.0.0.1:14320/</a>',
+            '<code>http://127.0.0.1:14320/</code>', $content);
+    }
+    return $content;
 }
+
+// These selections change form state only. Existing query-string bookmarks still work.
+const TC_QUOTE_SERVICES = ['ai-chatbots', 'ai-integration', 'app-development', 'backend-systems', 'web-development'];
 
 function tc_cms_attribute(string $id): string {
     $field = tc_cms_field($id);
     $value = tc_cms_value($id);
+    if (str_starts_with($value, '/get-a-quote/?service=')) {
+        $service = substr($value, strlen('/get-a-quote/?service='));
+        if (in_array($service, TC_QUOTE_SERVICES, true)) return '/get-a-quote/#quote-' . $service;
+    }
     return tc_cms_escape($field['kind'] === 'rich' ? html_entity_decode(strip_tags($value), ENT_QUOTES, 'UTF-8') : $value);
 }
 

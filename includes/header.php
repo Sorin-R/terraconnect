@@ -1,3 +1,22 @@
+<?php if (($GLOBALS['tc_cms_page'] ?? '') === 'get-a-quote'): ?>
+    <?php foreach (TC_QUOTE_SERVICES as $serviceKey): ?>
+        <span hidden id="quote-<?= $serviceKey ?>"></span>
+    <?php endforeach; ?>
+    <script>
+    (() => {
+        function selectQuoteService() {
+            const formService = document.querySelector('#quote-form select[name="service"]');
+            if (!formService || !location.hash.startsWith('#quote-')) return;
+            const service = location.hash.slice('#quote-'.length);
+            if ([...formService.options].some(option => option.value === service)) {
+                formService.value = service;
+            }
+        }
+        window.addEventListener('DOMContentLoaded', selectQuoteService);
+        window.addEventListener('hashchange', selectQuoteService);
+    })();
+    </script>
+<?php endif; ?>
 <header id="site-header">
     <a href="<?= tc_cms_attribute('global.header.f0001') ?>" class="logo-link" aria-label="Terra Connect Home"<?= tc_cms_bindings(['href' => 'global.header.f0001']) ?>>
         <img class="logo-header" src="/images/img-svg/logo.svg?v=20261205-vector2" alt="<?= tc_cms_attribute('global.header.f0002') ?>" width="200" height="50"

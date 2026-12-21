@@ -43,9 +43,31 @@ class Links(HTMLParser):
         self.page = page
         self.ids = set()
         self.links = set()
+        self.issues = []
+        self.tile = None
+
+    def handle_data(self, data):
+        if self.tile is not None:
+            self.tile.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.tile is not None:
+            if not ''.join(self.tile).strip():
+                self.issues.append('empty process tile')
+            self.tile = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'a':
+            href = attrs.get('href') or ''
+            if 'tile-link' in (attrs.get('class') or '').split():
+                self.tile = []
+            if href.startswith(('http://127.0.0.1:', 'http://localhost:')):
+                self.issues.append('local-only URL linked as a public page')
+            if href == '/terra-desk/dashboard.png':
+                self.issues.append('dashboard image linked as a page')
+            if urljoin(self.page, href).startswith(SITE + '/get-a-quote/?service='):
+                self.issues.append('service preselection creates a duplicate crawl URL')
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         if tag != "a" or not attrs.get("href"):
@@ -82,6 +104,7 @@ def main():
                     problems.append(f"{url} has no direct chat product link")
                 if "/blog/" in url and (SITE + "/terra-chat/", "get-chat") not in page.links:
                     problems.append(f"{url} is missing the chat signup link")
+            problems.extend(f"{url}: {issue}" for issue in page.issues)
             parsed[url] = page
             targets.update(dest for dest, _ in page.links)
         extra = sorted(targets - pages)
