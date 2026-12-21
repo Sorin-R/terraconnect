@@ -461,11 +461,8 @@
         destroyReviews = initReviewStack();
         root.classList.add('home-scenes-ready');
     }
-    // Run the camera as parsing reaches the catalog, before the following
-    // sections can paint or restore their scroll position. Reviews already
-    // have their final CSS layout; attach their controls after parsing.
+    // The deferred script runs once the catalog and review controls both exist.
     initialize();
-    document.addEventListener('DOMContentLoaded', () => { destroyReviews(); destroyReviews = initReviewStack(); }, { once: true });
     phone.addEventListener('change', initialize);
     motion.addEventListener('change', initialize);
     if (connection) connection.addEventListener('change', initialize);

@@ -179,6 +179,15 @@ body.nav-open #site-header .tc-theme-toggle { visibility: hidden; }
 }
 :root[data-theme="light"] main .pp-art figcaption::before { flex: 0 0 26px; }
 
+/* Reserve the step line in the same flex layout before process-pages.js
+   inserts it. The pseudo-element disappears in the same style update. */
+main .hero-text > .pp-kicker { line-height: 1.25rem; }
+main[data-pp-step] .hero-text:not(:has(> .pp-kicker))::before,
+.hero:has(.process-roadmap-step.is-current) .hero-text:not(:has(> .pp-kicker))::before {
+    content: "";
+    height: 1.25rem;
+}
+
 /* Adjust whole runs of text so glyph spacing, links and line wrapping are preserved. */
 main.sb-js {
     --tc-reading-dim: #b6bfd6;
@@ -192,18 +201,12 @@ main.sb-js [data-scroll-tone] :is(strong,b,em) { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
     main.sb-js [data-scroll-tone] { --sb-ink: 100% !important; }
 }
-/* Letter-by-letter sweep (scripts/scroll-bright.js puts an inline --k, 0 to 1,
-   on each letter). Dark: faint indigo to white. Light: pale grey to ink. */
-main.sb-js { --sb-letter-dim: #4e5478; --sb-letter-lit: #ffffff; }
-:root[data-theme="light"] main.sb-js { --sb-letter-dim: #b3aec4; --sb-letter-lit: #172039; }
-main.sb-js .sb-words,
-:root[data-theme="light"] main.sb-js .sb-words { color: var(--sb-letter-dim) !important; -webkit-text-fill-color: currentColor; }
-main.sb-js .sb-words .sb-w { white-space: nowrap; }
-main.sb-js .sb-words .sb-c,
-:root[data-theme="light"] main.sb-js .sb-words .sb-c {
-    color: color-mix(in srgb, var(--sb-letter-lit) calc(var(--k, 0) * 100%), var(--sb-letter-dim));
+/* Keep the native text runs intact while the reading zone brightens. */
+@media (prefers-reduced-motion: no-preference) {
+    main.sb-js [data-scroll-tone] { transition: color .32s ease; }
 }
-body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
+.tc-hero-stage { display: contents; }
+.tc-hero-stage.home3d-hero-presentation { display: block; }
 :root[data-theme="light"] .pp-progress span { background: var(--tc-accent); }
 
 /* Navigation, footer, cookie consent and editing controls. */
@@ -382,7 +385,6 @@ body.cms-editing main.sb-js .sb-words .sb-c { --k: 1 !important; }
 :root[data-theme="light"] .tech-modal-panel { background: var(--tc-surface); }
 
 /* Convert the existing white-on-navy loading plate as one decorative layer. */
-:root[data-theme="light"].tc-loading::before { filter: invert(1) hue-rotate(180deg); }
 
 /* ---------- Light-mode parity fixes (12 Dec) ---------- */
 /* Quick facts strip on service, free tools and checklist pages. */
@@ -608,56 +610,6 @@ body.nav-open .header-book,body.nav-open .header-call{opacity:0;visibility:hidde
 #navMenu .menu-contact svg{flex:0 0 18px}
 #navMenu .menu-contact a:not(.menu-book) svg{color:var(--tc-yellow,#f7b801)}
 
-/* Loading indicator */
-html.tc-loading::before,
-html.tc-loading::after {
-    content: '';
-    position: fixed;
-    z-index: 2147483000;
-    pointer-events: none;
-    transition: opacity .45s ease, visibility 0s linear .45s;
-}
-html.tc-loading::before {
-    inset: 0;
-    background:
-        url('/images/img-svg/logo.svg?v=20261205-vector2') center calc(50% - 18px) / min(260px, 62vw) auto no-repeat,
-        radial-gradient(circle at 50% 46%, rgba(70, 87, 237, .32), rgba(61, 52, 139, .14) 34%, transparent 62%),
-        #050517;
-    animation: tc-loader-breathe 1.8s ease-in-out infinite;
-}
-html.tc-loading::after {
-    left: 50%;
-    top: calc(50% + min(260px, 62vw) * .125 + 6px);
-    width: min(180px, 44vw);
-    height: 3px;
-    margin-left: calc(min(180px, 44vw) / -2);
-    border-radius: 3px;
-    background:
-        linear-gradient(90deg, transparent, #7678ED 30%, #F7B801 50%, #7678ED 70%, transparent) 0 0 / 50% 100% no-repeat,
-        rgba(251, 250, 255, .12);
-    animation: tc-loader-sweep 1.15s cubic-bezier(.45, 0, .55, 1) infinite;
-}
-html.tc-loaded::before,
-html.tc-loaded::after {
-    opacity: 0;
-    visibility: hidden;
-}
-@keyframes tc-loader-breathe {
-    0%, 100% { background-size: min(260px, 62vw) auto, 100% 100%, auto; }
-    50% { background-size: min(272px, 65vw) auto, 100% 100%, auto; }
-}
-@keyframes tc-loader-sweep {
-    0% { background-position: -100% 0, 0 0; }
-    100% { background-position: 200% 0, 0 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-    html.tc-loading::before { animation: none; }
-    html.tc-loading::after { animation: none; background-position: 50% 0, 0 0; }
-}
-@media print {
-    html.tc-loading::before,
-    html.tc-loading::after { display: none; }
-}
 #cookieConsent .cookie-consent-content a,.footer-contact-info a.tc-google-review{text-decoration:underline!important;text-underline-offset:.2em;text-decoration-thickness:.1em}
 #cookieConsent a:focus-visible,.footer-contact-info a.tc-google-review:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 

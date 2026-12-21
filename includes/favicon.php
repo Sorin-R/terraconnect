@@ -1,5 +1,4 @@
 <?php include __DIR__ . '/site-theme.php'; ?>
-<?php include __DIR__ . '/page-loader.php'; ?>
 <?php include __DIR__ . '/schema.php'; ?>
 <meta name="agent:instructions" content="Search public pages by keyword for Markdown results.">
 <meta name="agent:endpoint" content="https://terraconnect.co.uk/.well-known/search?q={query}">

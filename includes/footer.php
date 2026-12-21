@@ -108,4 +108,4 @@
 })();
 </script>
 <!-- Live chat: Terraconnect Chat (chat.terraconnect.co.uk), replaces Chatwoot -->
-<script src="https://chat.terraconnect.co.uk/widget.js" data-site="tc_4H0LRYjDY-n4a6nv" async></script>
+<script src="https://chat.terraconnect.co.uk/widget.js" fetchpriority="low" data-site="tc_4H0LRYjDY-n4a6nv" async></script>

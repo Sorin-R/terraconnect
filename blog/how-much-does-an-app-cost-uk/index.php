@@ -209,6 +209,6 @@
     </div>
 
     <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-fix-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261221-vitals" defer></script>
 </body>
 </html>

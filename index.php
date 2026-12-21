@@ -43,12 +43,10 @@
 
     <!-- Preload critical - CORRECTED PATH -->
     <link rel="preload" href="/styles/homepage.min.css?v=20261214-less-smog" as="style" />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
     <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
 
-    <link rel="preload" href="/scripts/home-scenes.min.js?v=20261214-less-smog" as="script" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
@@ -311,6 +309,7 @@
             <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/home-scenes.php'; ?>
             <!-- Hero -->
             <section class="hero" aria-labelledby="hero-heading">
+                <div class="tc-hero-stage">
                 <div class="hero-content">
                 <div class="hero-text">
                     <h1 id="hero-heading" class="hero-h1">
@@ -325,6 +324,7 @@
                     <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0014') ?>"<?= tc_cms_attrs('home.f0015', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0014']) ?>><?= tc_cms_content('home.f0015', 'v1') ?></a>
                     <a class="btn secondary focus-ring hero-know-more" href="<?= tc_cms_attribute('home.f0016') ?>"<?= tc_cms_attrs('home.f0017', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0016']) ?>><?= tc_cms_content('home.f0017', 'v1') ?></a>
                     <a class="btn secondary focus-ring hero-explore-3d" href="<?= tc_cms_attribute('home.f0018') ?>"<?= tc_cms_attrs('home.f0019', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0018']) ?>><?= tc_cms_content('home.f0019', 'v1') ?></a>
+                </div>
                 </div>
                 </div>
             </section>
@@ -583,7 +583,7 @@
             <div class="home3d-catalog-controls"><button class="nav-arrow prev-arrow focus-ring" id="prevBtn" aria-label="Previous slide">‹</button><button class="nav-arrow next-arrow focus-ring" id="nextBtn" aria-label="Next slide">›</button><div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Carousel slide indicators"><button type="button" class="carousel-dot active" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 4" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 5" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 6" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 7" aria-selected="false"></button><button type="button" class="carousel-dot" role="tab" aria-label="Go to slide 8" aria-selected="false"></button></div><div class="home3d-camera-hint">Scroll to explore</div><span class="home3d-camera-count" role="status" aria-live="polite">1 / 8</span></div>
                 </div>
             </section>
-            <script src="/scripts/home-scenes.min.js?v=20261214-less-smog"></script>
+            <script src="/scripts/home-scenes.min.js?v=20261221-vitals" defer></script>
             <!-- End Portfolio Carousel -->
 
             <!-- Services -->
@@ -685,13 +685,17 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261214-less-smog';
+                    home3d.src = '/scripts/home3d.min.js?v=20261221-vitals';
                     home3d.async = true;
+                    home3d.fetchPriority = 'low';
                     document.body.appendChild(home3d);
                 }
-                // The static hero already has its final layout. Start the
-                // decorative layer after load without an extra idle delay.
-                activateHome3d();
+                // Leave the initial paint and controls ahead of decorative WebGL.
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(activateHome3d, { timeout: 1500 });
+                } else {
+                    activateHome3d();
+                }
             }, 0);
         }, { once: true });
     </script>

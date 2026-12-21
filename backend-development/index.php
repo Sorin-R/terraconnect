@@ -46,8 +46,6 @@
     <link rel="preload" href="/styles/index.min.css?v=20261214-less-smog" as="style" />
 
     <!-- Fonts / Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
@@ -225,7 +223,7 @@ media="print" onload="this.media='all'" />
 
     <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
     <script src="/scripts/process-pages.min.js?v=20261212-scroll-fix-1" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261212-scroll-fix-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261221-vitals" defer></script>
 
 </body>
 

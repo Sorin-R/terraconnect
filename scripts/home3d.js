@@ -173,9 +173,9 @@
                 }
             }
             frame = requestAnimationFrame(tick);
-            // Slow-moving phone backdrops need only 30 updates per second;
+            // Slow-moving backdrops need only 30 updates per second;
             // foreground CSS animations and controls keep their native rate.
-            if ((lowPower || phone.matches) && now - lastPaint < 32) return;
+            if (now - lastPaint < (lowPower ? 48 : 32)) return;
             const dt = Math.min((now - (lastPaint || now)) / 1000, 0.1);
             lastPaint = now;
             age += dt;
@@ -418,31 +418,10 @@
         if (!renderer) return () => {};
         ctx.mark(hero, 'home3d-hero'); ctx.mark(root, 'home3d-atmosphere');
         ctx.store(hero);
-        const originalHero = [...hero.childNodes];
-        const heading = hero.querySelector('h1');
-        const originalHeading = [...heading.childNodes];
-        const titleLines = [];
-        for (const node of originalHeading) {
-            if (node.nodeType !== Node.TEXT_NODE) { titleLines.push(node); continue; }
-            const text = node.textContent;
-            if (!text.trim()) continue;
-            const split = text.indexOf('Solutions that');
-            const parts = split > 0 ? [text.slice(0, split), text.slice(split)] : [text];
-            for (const part of parts) {
-                const line = document.createElement('span');
-                line.className = 'home3d-hero-title-line'; line.textContent = part;
-                titleLines.push(line);
-            }
-        }
-        heading.replaceChildren(...titleLines);
-        ctx.cleanups.push(() => heading.replaceChildren(...originalHeading));
-        const content = hero.querySelector('.hero-content');
-        ctx.mark(content, 'home3d-hero-content');
-        const presentation = document.createElement('div');
-        presentation.className = 'home3d-hero-presentation';
-        presentation.appendChild(content);
-        hero.appendChild(presentation);
-        ctx.cleanups.push(() => hero.replaceChildren(...originalHero));
+        // Keep the server-rendered lines, links and focus in their original DOM.
+        const presentation = hero.querySelector('.tc-hero-stage');
+        ctx.mark(presentation, 'home3d-hero-presentation');
+        ctx.mark(hero.querySelector('.hero-content'), 'home3d-hero-content');
         hero.prepend(canvas);
         // Keep the rim independent of the slower smoke shader on every screen.
         // Its actual SVG radius changes, so it always remains a true circle.
@@ -646,9 +625,9 @@
             if (ctx.closed || !visible || document.hidden) return;
             frame = requestAnimationFrame(draw);
             // Main-thread WebGL fallback must leave time for touch/typography.
-            // Worker smoke retains the existing resolution; only soft smoke
+            // Cap soft smoke resolution and frame rate. Only the smoke
             // sampling changes here, never the photo or the SVG circle.
-            const limit = phone.matches ? (canvas.dataset.smokeRenderer === 'main' ? 160 : 320) : 980;
+            const limit = phone.matches ? (canvas.dataset.smokeRenderer === 'main' ? 160 : 256) : 720;
             const nextScale = Math.min(1, limit / cssWidth);
             if (Math.abs(scale - nextScale) > .00001) {
                 scale = nextScale;
@@ -657,7 +636,7 @@
                 layoutDirty = true;
             }
             updateGeometry(now);
-            if (phone.matches && now - drawn < 32) return;
+            if (!layoutDirty && now - drawn < (phone.matches ? 40 : 32)) return;
             const dt = Math.min((now - (previous || now)) / 1000, .1);
             age += dt;
             previous = drawn = now;

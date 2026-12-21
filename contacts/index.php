@@ -46,8 +46,6 @@
     <link rel="preload" href="/styles/index.min.css?v=20261214-less-smog" as="style" />
 
     <!-- Fonts / Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-media="print" onload="this.media='all'" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
@@ -175,7 +173,7 @@ media="print" onload="this.media='all'" />
                     <div class="contact-info-grid">
                         <div class="contact-card">
                             <div class="contact-icon">
-                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#location"></use></svg>
                             </div>
                             <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0015', 'v1') ?>><?= tc_cms_content('contacts.f0015', 'v1') ?></h3>
                             <div class="contact-details">
@@ -185,7 +183,7 @@ media="print" onload="this.media='all'" />
 
                         <div class="contact-card">
                             <div class="contact-icon">
-                                <i class="fas fa-envelope" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#mail"></use></svg>
                             </div>
                             <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0017', 'v1') ?>><?= tc_cms_content('contacts.f0017', 'v1') ?></h3>
                             <div class="contact-details">
@@ -196,7 +194,7 @@ media="print" onload="this.media='all'" />
 
                         <div class="contact-card">
                             <div class="contact-icon">
-                                <i class="fas fa-phone" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#phone"></use></svg>
                             </div>
                             <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0020', 'v1') ?>><?= tc_cms_content('contacts.f0020', 'v1') ?></h3>
                             <div class="contact-details">
@@ -207,7 +205,7 @@ media="print" onload="this.media='all'" />
 
                         <div class="contact-card">
                             <div class="contact-icon">
-                                <i class="fas fa-clock" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg>
                             </div>
                             <h3 class="contact-title"<?= tc_cms_attrs('contacts.f0023', 'v1') ?>><?= tc_cms_content('contacts.f0023', 'v1') ?></h3>
                             <div class="contact-details">
@@ -220,18 +218,18 @@ media="print" onload="this.media='all'" />
                     <div class="social-links">
                         <a href="<?= tc_cms_attribute('contacts.f0025') ?>" class="social-link"
                             aria-label="Follow us on Facebook" target="_blank" rel="noopener"<?= tc_cms_bindings(['href' => 'contacts.f0025']) ?>>
-                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#facebook"></use></svg>
                         </a>
                         <a href="<?= tc_cms_attribute('contacts.f0026') ?>" class="social-link"
                             aria-label="Connect with us on LinkedIn" target="_blank" rel="noopener"<?= tc_cms_bindings(['href' => 'contacts.f0026']) ?>>
-                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#linkedin"></use></svg>
                         </a>
                         <a href="<?= tc_cms_attribute('contacts.f0027') ?>" class="social-link" aria-label="Follow us on Twitter"
                             target="_blank" rel="noopener"<?= tc_cms_bindings(['href' => 'contacts.f0027']) ?>>
-                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                            <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#x"></use></svg>
                         </a>
                         <a href="<?= tc_cms_attribute('contacts.f0028') ?>" class="social-link" aria-label="Send us an email"<?= tc_cms_bindings(['href' => 'contacts.f0028']) ?>>
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <svg width="1em" height="1em" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><use href="/images/img-svg/site-icons.svg#mail"></use></svg>
                         </a>
                     </div>
                 </section>
