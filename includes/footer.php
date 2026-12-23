@@ -1,3 +1,14 @@
+<?php if (in_array(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), ['/free-tools/', '/blog/'], true)): ?>
+<aside class="tc-tool-links" aria-label="Project planning">
+    <h2><?= ($GLOBALS['tc_cms_page'] ?? '') === 'blog' ? 'Try the numbers behind our guides' : 'Free project planning calculators' ?></h2>
+    <p>Adjust example figures in your browser to compare project scope, annual costs and time saved.</p>
+    <a href="/ai-automation-agency/#automation-calculator">AI automation ROI calculator</a>
+    <a href="/services/ai-chatbot-development/#chatbot-calculator">Chatbot savings calculator</a>
+    <a href="/blog/how-much-does-an-app-cost-uk/#app-calculator">UK app cost calculator</a>
+    <a href="/frontend-development/#website-calculator">Website budget calculator</a>
+    <p>See how we tested <a href="/frontend-development/#performance-study">Terra Desk page speed</a> or compare <a href="/blog/how-to-add-a-free-ai-chat-to-your-website/#inbox-comparison">Terra Desk and Chatwoot</a>.</p>
+</aside>
+<?php endif; ?>
 <div class="footer-background">
     <footer>
         <div class="footer-content">

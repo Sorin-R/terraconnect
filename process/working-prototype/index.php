@@ -66,7 +66,8 @@
         img-src 'self' data: https:;
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src 'none';
         ">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+</head>
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('process.working-prototype.f0007') ?>"<?= tc_cms_attrs('process.working-prototype.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'process.working-prototype.f0007']) ?>><?= tc_cms_content('process.working-prototype.f0008', 'v1') ?></a>
     <div class="background">
@@ -122,6 +123,14 @@
                 </section>
 
                 <!-- Section 1: The Value of Prototyping -->
+                <section class="content-section tc-reference" id="booking-test">
+                    <h2 class="section-title">A booking prototype you can test in 30 minutes</h2>
+                    <p class="section-content">Use fictional appointments and two test accounts. Give one person the customer view and another the staff calendar. This exercise tests whether the proposed screens explain a conflict before you pay for a live integration.</p>
+                    <p class="section-content"><strong>First 10 minutes.</strong> Ask the customer to book Tuesday at 10 am without giving instructions. Note where they pause and whether they can tell a pending request from a confirmed appointment.</p>
+                    <p class="section-content"><strong>Next 10 minutes.</strong> Have the staff member reserve the same slot before the customer confirms. Show a conflict screen. Can the customer choose a different time without losing their details?</p>
+                    <p class="section-content"><strong>Final 10 minutes.</strong> Record the steps, time taken, prompts needed and any duplicate confirmations. Agree what must change before testing again. A clickable mock-up can demonstrate the recovery path. To prove a double booking is impossible, test the <a href="/backend-development/#api-brief">backend rules</a> with concurrent requests in a <a href="/process/agile-development/#sprint-example">working sprint</a>.</p>
+                </section>
+
                 <section class="content-section">
                     <h2 class="section-title"<?= tc_cms_attrs('process.working-prototype.f0031', 'v1') ?>><?= tc_cms_content('process.working-prototype.f0031', 'v1') ?></h2>
                     <div class="section-content">

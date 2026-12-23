@@ -76,7 +76,8 @@
         }
     ]
 }
-    </script></head>
+    </script>
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('blog.how-to-add-a-free-ai-chat-to-your-website.f0007') ?>"<?= tc_cms_attrs('blog.how-to-add-a-free-ai-chat-to-your-website.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'blog.how-to-add-a-free-ai-chat-to-your-website.f0007']) ?>><?= tc_cms_content('blog.how-to-add-a-free-ai-chat-to-your-website.f0008', 'v1') ?></a>
@@ -112,6 +113,14 @@
                         <li<?= tc_cms_attrs('blog.how-to-add-a-free-ai-chat-to-your-website.f0021', 'v1') ?>><?= tc_cms_content('blog.how-to-add-a-free-ai-chat-to-your-website.f0021', 'v1') ?></li>
                         <li<?= tc_cms_attrs('blog.how-to-add-a-free-ai-chat-to-your-website.f0022', 'v1') ?>><?= tc_cms_content('blog.how-to-add-a-free-ai-chat-to-your-website.f0022', 'v1') ?></li>
                     </ul>
+                </section>
+
+                <section class="content-section tc-reference" id="inbox-comparison">
+                    <h2 class="section-title">Terra Desk or Chatwoot for the team inbox?</h2>
+                    <p class="section-content">A website chat box and a shared inbox solve different problems. The chat box starts the conversation. The inbox lets a colleague find it later and take responsibility for the next step.</p>
+                    <p class="section-content">If the job is following an enquiry through to a quote, test <a href="/terra-desk/">Terra Desk</a> with a sample request from <a href="/terra-forms/">Terra Forms</a>. Check whether a second colleague can find the request and see who will reply. Our <a href="/blog/how-to-install-terra-desk-with-docker/">Docker walkthrough</a> shows the setup.</p>
+                    <p class="section-content">If you already use several support channels, compare that workflow with <a href="https://github.com/chatwoot/chatwoot">Chatwoot’s shared inbox</a>. For a self-hosted installation, include PostgreSQL and Redis in your <a href="https://www.chatwoot.com/docs/self-hosted/">deployment plan</a>. For either option, assign someone to handle upgrades, backups and recovery.</p>
+                    <p class="section-content">Test the same ten fictional enquiries in each system. Record missed handovers, duplicate replies and time to a first useful answer. Include those staff minutes and any model charges in your <a href="/services/ai-chatbot-development/#chatbot-calculator">chatbot cost calculation</a>.</p>
                 </section>
 
                 <section class="content-section" id="three-ways">

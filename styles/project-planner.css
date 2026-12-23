@@ -1,0 +1,17 @@
+.tc-plan,.tc-tool-links{border:1px solid var(--tc-border,#7678ed);border-radius:18px;background:var(--tc-surface,#101b4a);color:var(--tc-text,#fff);padding:clamp(16px,3vw,28px);margin:24px 0;min-width:0;text-align:left}
+.tc-plan-fields,.tc-plan output{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}
+.tc-plan label{display:flex;flex-direction:column;justify-content:space-between;gap:7px;font:600 1rem/1.4 Inter,system-ui,sans-serif;color:inherit;min-width:0}
+.tc-plan input,.tc-plan button{border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit;padding:11px 12px;font:inherit;min-height:46px}
+.tc-plan input{width:100%;min-width:0;background:var(--tc-bg);font-variant-numeric:tabular-nums}
+.tc-plan input[aria-invalid=true]{border:2px dashed currentColor}
+.tc-plan button,.tc-plan-method summary{cursor:pointer;font-weight:600}
+.tc-plan button:hover,.tc-plan-method summary:hover{text-decoration:underline}
+.tc-plan :focus-visible,.tc-plan-method :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.tc-plan output{margin:20px 0;padding:20px 0;border-block:1px solid var(--tc-border,#7678ed);line-height:1.5}
+.tc-plan output strong{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tc-plan-method,.tc-plan .tc-plan-intro{margin:0 0 20px;line-height:1.6}
+.tc-plan-method p{margin:12px 0}
+.tc-tool-links{max-width:1100px;margin:28px auto;line-height:1.65}
+.tc-tool-links h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:10px}
+.tc-tool-links a{display:inline-block;margin:8px 18px 8px 0;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.content-section[id$="-calculator"],.tc-tool-links{scroll-margin-top:110px}

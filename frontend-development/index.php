@@ -99,6 +99,8 @@
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 
+    <script src="/scripts/project-planner.js?v=20261223-1" defer></script>
+    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-1" />
 </head>
 
 <body>
@@ -181,6 +183,15 @@
                     <p<?= tc_cms_attrs('frontend-development.f0106', 'v1') ?>><?= tc_cms_content('frontend-development.f0106', 'v1') ?></p>
                 </section>
 
+                <section class="content-section tc-reference" id="performance-study">
+                    <h2 class="section-title">How a smaller screenshot changed Terra Desk loading time</h2>
+                    <p class="section-content">On 21 December 2026 we tested the <a href="/terra-desk/">Terra Desk product page</a> with Google PageSpeed Insights. The large dashboard preview was the main visible element on mobile. The original PNG transferred about 943 KB. A WebP version at the same 1,440 × 920 dimensions transferred about 80 KB.</p>
+                    <p class="section-content">We preloaded the WebP, kept the PNG as a fallback and reserved the correct aspect ratio before the image arrived. The browser could lay out the surrounding text without waiting for the screenshot to decode.</p>
+                    <p class="section-content"><strong>Mobile.</strong> Largest Contentful Paint fell from 3.80 seconds to 1.77 seconds. The performance score rose from 89 to 99. Compare the <a rel="noopener" href="https://pagespeed.web.dev/analysis/https-terraconnect-co-uk-terra-desk/2pnsihvr59s86aes4q3svm?form_factor=mobile">original mobile test</a> with the <a rel="noopener" href="https://pagespeed.web.dev/analysis/https-terraconnect-co-uk-terra-desk/hpyh5zusyukbdd2nbh9gmf?form_factor=mobile">updated mobile test</a>.</p>
+                    <p class="section-content"><strong>Desktop.</strong> Cumulative Layout Shift fell from 0.19 to 0.00. The score rose from 88 to 98. See the <a href="https://pagespeed.web.dev/analysis/https-terraconnect-co-uk-terra-desk/2pnsihvr59s86aes4q3svm?form_factor=desktop">original desktop test</a> and the <a href="https://pagespeed.web.dev/analysis/https-terraconnect-co-uk-terra-desk/hpyh5zusyukbdd2nbh9gmf?form_factor=desktop">updated desktop test</a>.</p>
+                    <p class="section-content">These are individual lab runs on our own site. Test conditions and Lighthouse versions varied, so the comparison cannot isolate one change or predict a customer’s results. To repeat it, test the same URL on each device several times and compare median timings.</p>
+                </section>
+
                 <section class="content-section" id="process" aria-labelledby="heading-process">
                     <h2 class="section-title" id="heading-process"<?= tc_cms_attrs('frontend-development.f0107', 'v1') ?>><?= tc_cms_content('frontend-development.f0107', 'v1') ?></h2>
                     <div class="sv-cards sv-cards-3">
@@ -192,6 +203,8 @@
                         <div class="sv-card"><h3<?= tc_cms_attrs('frontend-development.f0128', 'v1') ?>><?= tc_cms_content('frontend-development.f0128', 'v1') ?></h3><p<?= tc_cms_attrs('frontend-development.f0129', 'v1') ?>><?= tc_cms_content('frontend-development.f0129', 'v1') ?></p><a class="sv-more" href="<?= tc_cms_attribute('frontend-development.f0130') ?>"<?= tc_cms_attrs('frontend-development.f0131', 'v1') ?><?= tc_cms_bindings(['href' => 'frontend-development.f0130']) ?>><?= tc_cms_content('frontend-development.f0131', 'v1') ?></a></div>
                     </div>
                 </section>
+
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/project-planner.php'; tc_planner('website'); ?>
 
                 <section class="content-section" id="faq" aria-labelledby="heading-faq">
                     <h2 class="section-title" id="heading-faq"<?= tc_cms_attrs('frontend-development.f0132', 'v1') ?>><?= tc_cms_content('frontend-development.f0132', 'v1') ?></h2>

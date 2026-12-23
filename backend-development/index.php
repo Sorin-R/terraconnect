@@ -141,6 +141,13 @@
                     </div>
                 </section>
 
+                <section class="content-section tc-reference" id="api-brief">
+                    <h2 class="section-title">What should a backend development brief include?</h2>
+                    <p class="section-content">Start with one event, such as a customer sending a quote request. Specify the fields you need, who can read them, what should happen if the same request arrives twice and how staff will spot a failed delivery.</p>
+                    <p class="section-content"><strong>Example acceptance test.</strong> Send the same enquiry twice with the same reference while the inbox is offline. Once it reconnects, the sales team should see one enquiry, one confirmation and a record of the retry. Repeat with a different reference to check that a genuine second enquiry is kept.</p>
+                    <p class="section-content">For a small project, connecting <a href="/terra-forms/">Terra Forms</a> to <a href="/terra-desk/">Terra Desk</a> may cover the intake step. A custom API becomes useful when staff also need live stock checks, account permissions or a connection to an existing order system. Try the <a href="/process/working-prototype/#booking-test">prototype test plan</a> before budgeting for a full build.</p>
+                </section>
+
                 <section class="content-section" id="existing-backend" aria-labelledby="heading-existing">
                     <h2 class="section-title" id="heading-existing"<?= tc_cms_attrs('backend-development.f0105', 'v1') ?>><?= tc_cms_content('backend-development.f0105', 'v1') ?></h2>
                     <p<?= tc_cms_attrs('backend-development.f0106', 'v1') ?>><?= tc_cms_content('backend-development.f0106', 'v1') ?></p>

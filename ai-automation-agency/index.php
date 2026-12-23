@@ -98,6 +98,8 @@
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 
+    <script src="/scripts/project-planner.js?v=20261223-1" defer></script>
+    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-1" />
 </head>
 
 <body>
@@ -157,6 +159,15 @@
                     <li<?= tc_cms_attrs('ai-automation-agency.f0274', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0274', 'v1') ?></li>
                 </ul>
             </section>
+
+                <section class="content-section tc-reference" id="enquiry-example">
+                    <h2 class="section-title">What could an enquiry workflow save?</h2>
+                    <p class="section-content">Suppose a team receives 600 enquiries a month. Checking each one takes seven minutes. With a draft and suggested routing, a person spends two minutes checking each result. The difference is 50 hours a month.</p>
+                    <p class="section-content">At £24 per staff hour those hours are worth £1,200. Subtract £150 for monthly running costs and £3,000 for setup, and the first year releases £9,600 of net time value. These are hypothetical inputs. If checks take five minutes instead, that figure falls to £960.</p>
+                    <p class="section-content">Try both scenarios below. For an actual pilot, record exceptions separately and use the <a href="/services/ai-consulting-strategy/#pilot-scorecard">pilot scorecard</a> before expanding the workflow.</p>
+                </section>
+
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/project-planner.php'; tc_planner('automation'); ?>
 
             <section class="content-section" id="process" aria-labelledby="heading-process">
                 <h2 class="section-title" id="heading-process"<?= tc_cms_attrs('ai-automation-agency.f0275', 'v1') ?>><?= tc_cms_content('ai-automation-agency.f0275', 'v1') ?></h2>

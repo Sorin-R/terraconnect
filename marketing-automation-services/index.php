@@ -68,7 +68,8 @@
         },
         "url": "https://terraconnect.co.uk/marketing-automation-services/"
     }
-    </script></head>
+    </script>
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('marketing-automation-services.f0007') ?>"<?= tc_cms_attrs('marketing-automation-services.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'marketing-automation-services.f0007']) ?>><?= tc_cms_content('marketing-automation-services.f0008', 'v1') ?></a>
@@ -111,6 +112,13 @@
                         <li<?= tc_cms_attrs('marketing-automation-services.f0023', 'v1') ?>><?= tc_cms_content('marketing-automation-services.f0023', 'v1') ?></li>
                         <li<?= tc_cms_attrs('marketing-automation-services.f0024', 'v1') ?>><?= tc_cms_content('marketing-automation-services.f0024', 'v1') ?></li>
                     </ul>
+                </section>
+
+                <section class="content-section tc-reference" id="lead-routing">
+                    <h2 class="section-title">How to test a lead nurturing workflow</h2>
+                    <p class="section-content">For a quote request, send the details to a named sales owner, record the source in the CRM and pause the sequence when someone replies. Keep the service confirmation separate from optional marketing.</p>
+                    <p class="section-content">Run three tests with fictional records. Submit the same form twice, reply before the next scheduled email and opt out partway through. Check that the CRM keeps one lead and that queued messages stop when expected.</p>
+                    <p class="section-content">Compare the share of unique enquiries that become booked calls with the previous four weeks. Break results down by source and record unsubscribes. Use the <a href="/ai-automation-agency/#automation-calculator">automation ROI calculator</a> for staff time and measure actual sales separately.</p>
                 </section>
 
                 <section class="content-section">

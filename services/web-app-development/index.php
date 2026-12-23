@@ -48,7 +48,8 @@
         img-src 'self' data: https:;
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com;
-        " /></head>
+        " />
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('services.web-app-development.f0007') ?>"<?= tc_cms_attrs('services.web-app-development.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'services.web-app-development.f0007']) ?>><?= tc_cms_content('services.web-app-development.f0008', 'v1') ?></a>
@@ -175,6 +176,11 @@
                         </table>
                     </div>
                     <p<?= tc_cms_attrs('services.web-app-development.f0137', 'v1') ?>><?= tc_cms_content('services.web-app-development.f0137', 'v1') ?></p>
+                </section>
+
+                <section class="content-section tc-reference" id="web-scope">
+                    <h2 class="section-title">What belongs in a web app estimate?</h2>
+                    <p class="section-content">For a customer portal, list the screens first. Then note which records each user may read or change and what should happen when a connection fails. Use the <a href="/frontend-development/#website-calculator">website budget calculator</a> for the interface and a separate <a href="/backend-development/#api-brief">API brief</a> for work that sits behind it. Count shared integration work only once.</p>
                 </section>
 
                 <section class="content-section" id="technology">

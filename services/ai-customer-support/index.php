@@ -84,6 +84,12 @@
 <p<?= tc_cms_attrs('services.ai-customer-support.f0057', 'v1') ?>><?= tc_cms_content('services.ai-customer-support.f0057', 'v1') ?></p>
 
  </section>
+                <section class="content-section tc-reference" id="hosting-choice">
+                    <h2 class="section-title">Who will run your support inbox?</h2>
+                    <p class="section-content">For a hosted service, ask which channels the subscription covers, how to export conversations and who can restore deleted records. For a self-hosted inbox, cost the server, monitoring, upgrades, backups and staff time for a restore test.</p>
+                    <p class="section-content">Compare both over twelve months using the same seat count and message volume. Include any usage charges, migration work and a month of overlap if you need parallel systems. See the <a href="/blog/how-to-add-a-free-ai-chat-to-your-website/#inbox-comparison">Terra Desk and Chatwoot comparison</a> and <a href="/services/ai-chatbot-development/#chatbot-calculator">model the cost of automated answers</a>.</p>
+                </section>
+
     <section class="content-section" id="quality" aria-labelledby="heading-quality">
  <h2 class="section-title" id="heading-quality"<?= tc_cms_attrs('services.ai-customer-support.f0058', 'v1') ?>><?= tc_cms_content('services.ai-customer-support.f0058', 'v1') ?></h2>
  <p<?= tc_cms_attrs('services.ai-customer-support.f0059', 'v1') ?>><?= tc_cms_content('services.ai-customer-support.f0059', 'v1') ?></p>

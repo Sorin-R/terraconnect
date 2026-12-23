@@ -76,7 +76,10 @@
         }
     ]
 }
-    </script></head>
+    </script>
+    <script src="/scripts/project-planner.js?v=20261223-1" defer></script>
+    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-1" />
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('blog.how-much-does-an-app-cost-uk.f0007') ?>"<?= tc_cms_attrs('blog.how-much-does-an-app-cost-uk.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'blog.how-much-does-an-app-cost-uk.f0007']) ?>><?= tc_cms_content('blog.how-much-does-an-app-cost-uk.f0008', 'v1') ?></a>
@@ -119,6 +122,8 @@
                     </div>
                     <p<?= tc_cms_attrs('blog.how-much-does-an-app-cost-uk.f0042', 'v1') ?>><?= tc_cms_content('blog.how-much-does-an-app-cost-uk.f0042', 'v1') ?></p>
                 </section>
+
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/project-planner.php'; tc_planner('app'); ?>
 
                 <section class="content-section" id="what-drives-cost">
                     <h2 class="section-title"<?= tc_cms_attrs('blog.how-much-does-an-app-cost-uk.f0043', 'v1') ?>><?= tc_cms_content('blog.how-much-does-an-app-cost-uk.f0043', 'v1') ?></h2>

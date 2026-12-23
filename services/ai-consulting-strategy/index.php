@@ -48,7 +48,8 @@
         img-src 'self' data: https:;
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com;
-        " /></head>
+        " />
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('services.ai-consulting-strategy.f0007') ?>"<?= tc_cms_attrs('services.ai-consulting-strategy.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'services.ai-consulting-strategy.f0007']) ?>><?= tc_cms_content('services.ai-consulting-strategy.f0008', 'v1') ?></a>
@@ -134,6 +135,14 @@
                             <p<?= tc_cms_attrs('services.ai-consulting-strategy.f0112', 'v1') ?>><?= tc_cms_content('services.ai-consulting-strategy.f0112', 'v1') ?></p>
                         </div>
                     </div>
+                </section>
+
+                <section class="content-section tc-reference" id="pilot-scorecard">
+                    <h2 class="section-title">A scorecard for deciding whether to expand an AI pilot</h2>
+                    <p class="section-content">Choose a single task and hold back a sample of routine, difficult and incomplete requests. Have a reviewer decide the correct action for each before testing. Run the same requests through the current and proposed processes.</p>
+                    <p class="section-content"><strong>Quality.</strong> Count correct outcomes, cases sent to a person and incorrect actions. Record the denominator for each rate. For example, 46 correct routes out of 50 is 92%. Review the other four individually.</p>
+                    <p class="section-content"><strong>Effort.</strong> Record minutes spent preparing, checking and correcting each result. Include the time spent on exceptions in your <a href="/ai-automation-agency/#automation-calculator">cost and benefit estimate</a>.</p>
+                    <p class="section-content"><strong>Decision.</strong> Agree which mistakes would stop rollout before you start. If an enquiry reaches the wrong customer account, pause automatic routing even if the average handling time looks good. Retest with fresh examples.</p>
                 </section>
 
                 <section class="content-section" id="process">

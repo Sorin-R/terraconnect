@@ -69,7 +69,8 @@
         img-src 'self' data: https:;
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com; frame-src 'none';
         ">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" /></head>
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+</head>
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('process.agile-development.f0007') ?>"<?= tc_cms_attrs('process.agile-development.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'process.agile-development.f0007']) ?>><?= tc_cms_content('process.agile-development.f0008', 'v1') ?></a>
     <div class="background">
@@ -104,6 +105,14 @@
             </section>
 
             <div class="content-container">
+
+                <section class="content-section tc-reference" id="sprint-example">
+                    <h2 class="section-title">A two-week sprint for a London service business</h2>
+                    <p class="section-content">Imagine a booking team taking calls while a new web calendar goes live. The sprint goal is simple. Two customers who choose the same appointment should never both receive confirmation.</p>
+                    <p class="section-content"><strong>Days 1–2.</strong> Agree what counts as a booking. Walk through the <a href="/process/working-prototype/#booking-test">booking prototype</a> with a receptionist and write down the recovery steps when a slot disappears.</p>
+                    <p class="section-content"><strong>Days 3–8.</strong> Build one working booking route, connect the calendar and check two simultaneous requests. Test the clock change in the Europe/London time zone and record the result.</p>
+                    <p class="section-content"><strong>Days 9–10.</strong> Ask the team to demonstrate a successful booking and a conflict. Review the test log together. Release only if the calendar and confirmations agree. Carry unresolved cases into <a href="/process/quality-assurance/">quality assurance</a>.</p>
+                </section>
 
                 <section class="content-section">
                     <h2 class="section-title"<?= tc_cms_attrs('process.agile-development.f0031', 'v1') ?>><?= tc_cms_content('process.agile-development.f0031', 'v1') ?></h2>

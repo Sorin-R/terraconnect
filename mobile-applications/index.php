@@ -414,8 +414,13 @@
 
             <?php tc_sv_faq_end(); ?>
 
-            <!-- Contact Form -->
+            <section class="content-section tc-reference" id="app-budget">
+                    <h2 class="section-title">How to budget for a first mobile release</h2>
+                    <p class="section-content">Estimate the days needed for a single complete user journey. Price the second platform and offline features separately so you can see what each adds. Try the <a href="/blog/how-much-does-an-app-cost-uk/#app-calculator">UK app cost calculator</a>, then use the <a href="/process/working-prototype/#booking-test">30-minute prototype exercise</a> to check your assumptions.</p>
+                </section>
+
             <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/pricing.php'; tc_pricing_section('mobile', false); ?>
+            <!-- Contact Form -->
             <section class="contact-section">
                 <div class="form-section">
                     <h2 id="contact-form-title" class="section-title"<?= tc_cms_attrs('mobile-applications.f0199', 'v1') ?>><?= tc_cms_content('mobile-applications.f0199', 'v1') ?></h2>

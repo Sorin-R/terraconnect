@@ -48,7 +48,10 @@
         img-src 'self' data: https:;
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com;
-        " /></head>
+        " />
+    <script src="/scripts/project-planner.js?v=20261223-1" defer></script>
+    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-1" />
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('services.ai-chatbot-development.f0007') ?>"<?= tc_cms_attrs('services.ai-chatbot-development.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'services.ai-chatbot-development.f0007']) ?>><?= tc_cms_content('services.ai-chatbot-development.f0008', 'v1') ?></a>
@@ -122,6 +125,8 @@
                         </div>
                     </div>
                 </section>
+
+                <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/project-planner.php'; tc_planner('chatbot'); ?>
 
                 <section class="content-section" id="process">
                     <h2 class="section-title"<?= tc_cms_attrs('services.ai-chatbot-development.f0043', 'v1') ?>><?= tc_cms_content('services.ai-chatbot-development.f0043', 'v1') ?></h2>

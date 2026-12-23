@@ -112,6 +112,11 @@
                     </ul>
                 </section>
 
+                <section class="content-section tc-reference" id="workflow-check">
+                    <h2 class="section-title">Which handover should you automate first?</h2>
+                    <p class="section-content">Trace one enquiry from form submission to first reply. If staff spend most of that time copying fields, start with a <a href="/backend-development/#api-brief">reliable connection between the form and CRM</a>. If they spend it interpreting requests, compare a routing rule with a reviewed AI suggestion. Use the <a href="/ai-automation-agency/#automation-calculator">workflow savings calculator</a> to compare the time each option releases.</p>
+                </section>
+
                 <section class="content-section">
                     <h2 class="section-title"<?= tc_cms_attrs('ai-workflow-automation.f0025', 'v1') ?>><?= tc_cms_content('ai-workflow-automation.f0025', 'v1') ?></h2>
                     <div class="section-content">

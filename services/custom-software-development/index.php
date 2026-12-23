@@ -48,7 +48,8 @@
         img-src 'self' data: https:;
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com;
-        " /></head>
+        " />
+</head>
 
 <body>
     <a class="skip-link" href="<?= tc_cms_attribute('services.custom-software-development.f0007') ?>"<?= tc_cms_attrs('services.custom-software-development.f0008', 'v1') ?><?= tc_cms_bindings(['href' => 'services.custom-software-development.f0007']) ?>><?= tc_cms_content('services.custom-software-development.f0008', 'v1') ?></a>
@@ -137,6 +138,11 @@
                         <?php tc_sv_image('custom-software-development-visual', 'Bespoke software development for business operations', 1600, 800, '(max-width: 900px) 100vw, 900px'); ?>
                         <figcaption<?= tc_cms_attrs('services.custom-software-development.f0112', 'v1') ?>><?= tc_cms_content('services.custom-software-development.f0112', 'v1') ?></figcaption>
                     </figure>
+                </section>
+
+                <section class="content-section tc-reference" id="first-release">
+                    <h2 class="section-title">What should the first release prove?</h2>
+                    <p class="section-content">Write one pass or fail test that a staff member can run. For a booking service, that might be two people trying to reserve the same time. Walk through the <a href="/process/working-prototype/#booking-test">prototype exercise</a>, then use the <a href="/process/agile-development/#sprint-example">two-week sprint plan</a> to check the real integration.</p>
                 </section>
 
                 <section class="content-section" id="process">
