@@ -50,11 +50,11 @@ function tc_planner(string $kind): void
         ],
         'website' => [
             'Website development cost calculator',
-            'Estimate reusable layouts separately from the pages that use them. A site with 30 pages might only need four layouts. Count content migration and redirects in the launch work.',
+            'Estimate reusable layouts separately from the pages that use them. A site with 30 pages might only need three layouts. Count content migration and redirects in the launch work.',
             'web-development',
             [
-                'layouts' => ['Distinct page layouts', 4],
-                'perLayout' => ['Design and build days per layout', 1.5],
+                'layouts' => ['Distinct page layouts', 3],
+                'perLayout' => ['Design and build days per layout', 2],
                 'integration' => ['Forms and integration days', 2],
                 'qa' => ['Migration, testing and launch days', 2],
                 'rate' => ['Average day rate (£)', 450],
@@ -74,11 +74,11 @@ function tc_planner(string $kind): void
         <p class="tc-plan-intro">Illustrative figures in GBP, excluding VAT. Change any value to recalculate. Your inputs stay in this browser.</p>
         <div class="tc-plan-fields">
         <?php foreach ($fields as $key => $field): ?>
-            <label><?= $field[0] ?><input type="number" data-field="<?= $key ?>" min="0" max="<?= $field[2] ?? 1000000 ?>" step="<?= in_array($key, ['volume','layouts'], true) ? '1' : '0.01' ?>" value="<?= $field[1] ?>" required /></label>
+            <label><?= $field[0] ?><input type="number" data-field="<?= $key ?>" min="0" max="<?= $field[2] ?? 1000000 ?>" step="<?= in_array($key, ['volume', 'layouts', 'design', 'build', 'integration', 'qa', 'perLayout'], true) ? '1' : '0.01' ?>" value="<?= $field[1] ?>" required /></label>
         <?php endforeach; ?>
         </div>
         <output aria-live="polite" aria-atomic="true"></output>
-        <button type="button">Reset example</button>
+        <button type="button">Reset</button>
     </div>
     <noscript><p>Use the formula below or enable JavaScript for an interactive estimate.</p></noscript>
     <details class="tc-plan-method"><summary>How to calculate the estimate</summary>

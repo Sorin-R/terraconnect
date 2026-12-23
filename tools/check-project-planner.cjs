@@ -14,6 +14,6 @@ assert.equal(estimate('chatbot', {...chat, share:0}).net, -4400);
 assert.equal(estimate('chatbot', {...chat, share:100}).hours, 100);
 assert.deepEqual(estimate('app',{design:4, build:18, integration:6, qa:4, rate:500, extras:150, monthly:100}),
     {days:32, build:16150, annual:1200, year:17350});
-assert.deepEqual(estimate('website',{layouts:4, perLayout:1.5, integration:2, qa:2, rate:450, extras:200, monthly:50}),
+assert.deepEqual(estimate('website',{layouts:3, perLayout:2, integration:2, qa:2, rate:450, extras:200, monthly:50}),
     {days:10, build:4700, annual:600, year:5300});
 console.log('Four calculators and ten numerical checks passed');

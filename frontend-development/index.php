@@ -99,8 +99,8 @@
         ">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
 
-    <script src="/scripts/project-planner.js?v=20261223-1" defer></script>
-    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-1" />
+    <script src="/scripts/project-planner.js?v=20261223-2" defer></script>
+    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-2" />
 </head>
 
 <body>

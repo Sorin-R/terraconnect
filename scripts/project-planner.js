@@ -30,7 +30,13 @@
         function render() {
             const values = {};
             let problem = '';
+            let incomplete = false;
             for (const input of fields) {
+                if (input.value === '' && !input.validity.badInput) {
+                    input.removeAttribute('aria-invalid');
+                    incomplete = true;
+                    continue;
+                }
                 const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
                 input.setAttribute('aria-invalid', String(!valid));
                 if (!valid && !problem) {
@@ -40,7 +46,7 @@
                 }
                 values[input.dataset.field] = input.valueAsNumber;
             }
-            if (problem) {
+            if (problem || incomplete) {
                 output.textContent = problem;
                 return;
             }
@@ -69,8 +75,9 @@
         }
         block.addEventListener('input', render);
         block.querySelector('button').addEventListener('click', () => {
-            fields.forEach(input => { input.value = input.defaultValue; });
+            fields.forEach(input => { input.value = ''; });
             render();
+            fields[0].focus({preventScroll: true});
         });
         render();
         block.hidden = false;

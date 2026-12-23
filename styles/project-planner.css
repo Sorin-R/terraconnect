@@ -8,6 +8,7 @@
 .tc-plan button:hover,.tc-plan-method summary:hover{text-decoration:underline}
 .tc-plan :focus-visible,.tc-plan-method :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .tc-plan output{margin:20px 0;padding:20px 0;border-block:1px solid var(--tc-border,#7678ed);line-height:1.5}
+.tc-plan output:empty{border:0;padding:0;margin:16px 0 0}
 .tc-plan output strong{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .tc-plan-method,.tc-plan .tc-plan-intro{margin:0 0 20px;line-height:1.6}
 .tc-plan-method p{margin:12px 0}

@@ -49,8 +49,8 @@
         connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk https://stats.g.doubleclick.net https://ka-f.fontawesome.com;
         frame-src https://www.google.com;
         " />
-    <script src="/scripts/project-planner.js?v=20261223-1" defer></script>
-    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-1" />
+    <script src="/scripts/project-planner.js?v=20261223-2" defer></script>
+    <link rel="stylesheet" href="/styles/project-planner.css?v=20261223-2" />
 </head>
 
 <body>
