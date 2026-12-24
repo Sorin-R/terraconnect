@@ -29,7 +29,7 @@
         let cleanupUI = () => {}, cleanupRest = () => {}, cleanupHero = () => {};
         let stopped = false, frame = 0, last = 0, lastPaint = 0, age = 0;
         let width = innerWidth, height = innerHeight, scrollRange = 1;
-        let progress = 0, lookX = 0, lookY = 0, targetX = 0, targetY = 0;
+        let progress = 0;
         let sampleTime = 0, sampleFrames = 0, lowPower = false;
         let dpr = Math.min(devicePixelRatio || 1, 2), previousTransform = '';
         const on = (target, event, handler, options) => {
@@ -138,13 +138,10 @@
             age += dt;
             const ease = 1 - Math.exp(-4 * dt);
             progress += (clamp(scrollY / scrollRange, 0, 1) - progress) * ease;
-            lookX += (targetX - lookX) * ease;
-            lookY += (targetY - lookY) * ease;
             const intro = 1 - Math.pow(1 - Math.min(age / 2.4, 1), 5);
             const pullBack = smooth(clamp((progress - 0.74) / 0.26, 0, 1));
             const travel = smooth(clamp(progress / 0.74, 0, 1));
             const zoom = (1.10 + 0.058 * intro + 0.081 * travel) * (1 - pullBack) + 1.10 * pullBack;
-            // Keep pointer motion on the lights so the bridge stays steady.
             const x = width * -0.03 * travel * (1 - pullBack);
             const y = height * 0.018 * travel * (1 - pullBack);
             const transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) +
@@ -153,8 +150,8 @@
                 photo.style.transform = transform;
                 previousTransform = transform;
             }
-            paintLights(lookX * width * 0.025 - progress * width * 0.018,
-                lookY * height * 0.025 - progress * height * 0.05);
+            // Keep the whole background independent of mouse movement.
+            paintLights(-progress * width * 0.018, -progress * height * 0.05);
         }
         const resizeObserver = new ResizeObserver(measure);
         resizeObserver.observe(document.body);
@@ -162,13 +159,6 @@
         on(canvas, 'contextlost', stop);
         on(window, 'resize', measure, { passive: true });
         if (window.visualViewport) on(visualViewport, 'resize', measure, { passive: true });
-        on(window, 'pointermove', event => {
-            if (phone.matches || !pointer.matches || event.pointerType === 'touch') return;
-            targetX = clamp(event.clientX / width * 2 - 1, -1, 1);
-            targetY = clamp(event.clientY / height * 2 - 1, -1, 1);
-        }, { passive: true });
-        on(document, 'pointerleave', () => { targetX = targetY = 0; });
-        on(window, 'blur', () => { targetX = targetY = 0; });
         const pause = () => {
             cancelAnimationFrame(frame);
             root.classList.add('home3d-paused');
@@ -633,15 +623,11 @@
             wakes.unshift({ x, y, born: stamp, strength: Math.min(1, .45 + distance * 8) });
             lastPointer = { x, y }; lastWake = stamp;
         };
-        ctx.on(window, 'pointermove', e => {
-            if (pointer.matches && e.pointerType !== 'touch') disturbSmog(e);
-        }, { passive: true });
         for (const event of ['touchstart', 'touchmove']) ctx.on(window, event, e => {
             const touch = e.touches[0];
             if (touch) disturbSmog(touch);
         }, { passive: true });
         ctx.on(window, 'touchend', () => { lastPointer = null; }, { passive: true });
-        ctx.on(document, 'pointerleave', () => { lastPointer = null; });
         ctx.on(canvas, 'webglcontextlost', e => { e.preventDefault(); ctx.destroy(); });
         ctx.cleanups.push(() => {
             cancelAnimationFrame(frame); observer.disconnect(); size.disconnect(); canvas.remove();

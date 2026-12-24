@@ -685,7 +685,7 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261224-bridge-1';
+                    home3d.src = '/scripts/home3d.min.js?v=20261224-bridge-3';
                     home3d.async = true;
                     home3d.fetchPriority = 'low';
                     document.body.appendChild(home3d);
