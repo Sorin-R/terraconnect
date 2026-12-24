@@ -161,6 +161,7 @@ body.home3d-camera-page { overflow-x: clip !important; }
     /* Share the page photo across both edges of the carousel. */
     isolation: isolate;
     background-image: none;
+    box-shadow: none;
     display: block;
     padding: 0;
     overflow: visible;
