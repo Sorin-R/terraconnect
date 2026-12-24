@@ -30,6 +30,7 @@ if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_c
         '/services/ios-app-development/' => 'iOS App Development',
         '/services/react-native-app-development/' => 'React Native App Development',
         '/services/web-app-development/' => 'Web App Development',
+        '/services/3d-website-design/' => '3D Website Design',
         '/mobile-applications/' => 'Mobile App Development',
         '/frontend-development/' => 'Front-End Development',
         '/backend-development/' => 'Back-End Development',
@@ -77,6 +78,7 @@ if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_c
         '/services/ecommerce-development/' => 'Ecommerce development for Shopify, WooCommerce and custom stores: storefront design, checkout setup and launch.',
         '/services/ios-app-development/' => 'iOS app development with secure Swift engineering for startups and teams, from discovery to App Store launch.',
         '/services/react-native-app-development/' => 'React Native app development for fast, scalable iOS and Android products, planned, built, tested and supported by one team.',
+        '/services/3d-website-design/' => tc_cms_value('services.3d-website-design.f0002'),
         '/services/web-app-development/' => 'Web app development for SaaS platforms, dashboards and internal tools, planned, designed, built and launched in clear milestones.',
     ];
     if (isset($tcServiceDescriptions[$tcSchemaPath])) {

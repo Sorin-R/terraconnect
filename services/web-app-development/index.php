@@ -181,6 +181,7 @@
                 <section class="content-section tc-reference" id="web-scope">
                     <h2 class="section-title">What belongs in a web app estimate?</h2>
                     <p class="section-content">For a customer portal, list the screens first. Then note which records each user may read or change and what should happen when a connection fails. Use the <a href="/frontend-development/#website-calculator">website budget calculator</a> for the interface and a separate <a href="/backend-development/#api-brief">API brief</a> for work that sits behind it. Count shared integration work only once.</p>
+                    <p class="section-content">If customers can customise a product, include the choices they can make and the combinations you sell. See how <a href="/services/3d-website-design/">3D website design</a> lets them preview a configuration before they order.</p>
                 </section>
 
                 <section class="content-section" id="technology">

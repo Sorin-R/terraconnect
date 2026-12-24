@@ -61,6 +61,7 @@ const TC_SITEMAP_PAGES = [
     '/services/ios-app-development/' => ['monthly', '0.7'],
     '/services/react-native-app-development/' => ['monthly', '0.7'],
     '/services/web-app-development/' => ['monthly', '0.7'],
+    '/services/3d-website-design/' => ['monthly', '0.7'],
     '/subprocessor-list/' => ['yearly', '0.3'],
     '/terms-of-service/' => ['yearly', '0.3'],
 ];

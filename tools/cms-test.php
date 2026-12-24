@@ -52,7 +52,10 @@ rejects(fn() => tc_cms_password_hash('short'), 422);
 $pdo->prepare('INSERT INTO tc_cms_users(email,password_hash,created_at) VALUES(?,?,?)')->execute(['owner@example.test', $hash, gmdate('c')]);
 $uid = (int)$pdo->lastInsertId();
 $page = tc_cms_state('home', $uid);
-check(count(tc_cms_catalog()['pages']) === 56, 'Public page count changed.');
+check(count(tc_cms_catalog()['pages']) === 57, 'Public page count changed.');
+check(tc_cms_page('services.3d-website-design')['path'] === '/services/3d-website-design/', '3D service missing from the page catalogue.');
+check(in_array('/services/3d-website-design/', tc_agent_public_paths(), true), '3D service missing from public search.');
+check(in_array('/metaverse/', array_column(tc_cms_scope_fields('services.3d-website-design'), 'seed'), true), '3D service needs a link to the live hub.');
 $plainId = $richId = $urlId = $globalId = null;
 foreach ($page['fields'] as $id => $field) {
     if ($field['scope'] === 'home') {

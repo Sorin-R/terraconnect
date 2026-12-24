@@ -639,6 +639,13 @@
                         <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0108') ?>"<?= tc_cms_attrs('home.f0109', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0108']) ?>><?= tc_cms_content('home.f0109', 'v1') ?></a>
                     </article>
                     
+                    <article class="service-block" style="grid-column: 1 / -1">
+                        <div class="home3d-service-header"><h3<?= tc_cms_attrs('home.f0123', 'v1') ?>><?= tc_cms_content('home.f0123', 'v1') ?></h3><?= tcHomeArtwork('custom', true) ?></div>
+                        <hr>
+                        <p class="home3d-service-intro"<?= tc_cms_attrs('home.f0124', 'v1') ?>><?= tc_cms_content('home.f0124', 'v1') ?></p>
+                        <details class="home3d-service-details"><summary<?= tc_cms_attrs('home.f0125', 'v1') ?>><?= tc_cms_content('home.f0125', 'v1') ?></summary><p<?= tc_cms_attrs('home.f0126', 'v1') ?>><?= tc_cms_content('home.f0126', 'v1') ?></p></details>
+                        <a class="btn focus-ring" href="<?= tc_cms_attribute('home.f0127') ?>"<?= tc_cms_attrs('home.f0128', 'v1') ?><?= tc_cms_bindings(['href' => 'home.f0127']) ?>><?= tc_cms_content('home.f0128', 'v1') ?></a>
+                    </article>
                 </section>
                 <!-- <div class="hero-cta services-cta">
                     <a class="btn focus-ring" href="/contacts/">GET A QUOTE</a>

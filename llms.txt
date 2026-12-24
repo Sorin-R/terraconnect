@@ -42,6 +42,7 @@
 - [Front-end development](https://terraconnect.co.uk/frontend-development/): fast, accessible websites and interfaces
 - [Back-end development](https://terraconnect.co.uk/backend-development/): APIs, databases and server systems
 - [Web app development](https://terraconnect.co.uk/services/web-app-development/): custom web applications
+- [3D website design](https://terraconnect.co.uk/services/3d-website-design/): interactive product viewers, configurators, virtual showrooms and Terra Connect’s live 3D hub
 - [Custom software development](https://terraconnect.co.uk/services/custom-software-development/): bespoke business software
 - [Ecommerce development](https://terraconnect.co.uk/services/ecommerce-development/): online shops and checkout systems
 

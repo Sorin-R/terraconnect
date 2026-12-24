@@ -81,6 +81,7 @@ function tc_agent_company(): array {
             ['name' => 'Front-end development', 'url' => TC_AGENT_ORIGIN . '/frontend-development/'],
             ['name' => 'Back-end development', 'url' => TC_AGENT_ORIGIN . '/backend-development/'],
             ['name' => 'Web app development', 'url' => TC_AGENT_ORIGIN . '/services/web-app-development/'],
+            ['name' => '3D website design', 'url' => TC_AGENT_ORIGIN . '/services/3d-website-design/'],
             ['name' => 'Custom software development', 'url' => TC_AGENT_ORIGIN . '/services/custom-software-development/'],
             ['name' => 'Ecommerce development', 'url' => TC_AGENT_ORIGIN . '/services/ecommerce-development/'],
             ['name' => 'Mobile applications (iOS and Android)', 'url' => TC_AGENT_ORIGIN . '/mobile-applications/'],

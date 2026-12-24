@@ -79,7 +79,7 @@
             <div class="content-container">
                 <section class="content-section sv-facts-section" aria-label="Key facts">
                     <ul class="sv-facts">
-                        <li><strong><?= count(tc_pricing_services()) ?> services</strong> <span<?= tc_cms_attrs('our-services.f0097', 'v1') ?>><?= tc_cms_content('our-services.f0097', 'v1') ?></span></li>
+                        <li><strong><?= count(tc_agent_company()['services']) ?> services</strong> <span<?= tc_cms_attrs('our-services.f0097', 'v1') ?>><?= tc_cms_content('our-services.f0097', 'v1') ?></span></li>
                         <li><strong<?= tc_cms_attrs('our-services.f0098', 'v1') ?>><?= tc_cms_content('our-services.f0098', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0099', 'v1') ?>><?= tc_cms_content('our-services.f0099', 'v1') ?></span></li>
                         <li><strong<?= tc_cms_attrs('our-services.f0100', 'v1') ?>><?= tc_cms_content('our-services.f0100', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0101', 'v1') ?>><?= tc_cms_content('our-services.f0101', 'v1') ?></span></li>
                         <li><strong<?= tc_cms_attrs('our-services.f0102', 'v1') ?>><?= tc_cms_content('our-services.f0102', 'v1') ?></strong> <span<?= tc_cms_attrs('our-services.f0103', 'v1') ?>><?= tc_cms_content('our-services.f0103', 'v1') ?></span></li>
@@ -122,6 +122,11 @@
                             <h3<?= tc_cms_attrs('our-services.f0126', 'v1') ?>><?= tc_cms_content('our-services.f0126', 'v1') ?></h3>
                             <p<?= tc_cms_attrs('our-services.f0127', 'v1') ?>><?= tc_cms_content('our-services.f0127', 'v1') ?></p>
                             <span class="sv-more"<?= tc_cms_attrs('our-services.f0128', 'v1') ?>><?= tc_cms_content('our-services.f0128', 'v1') ?></span>
+                        </a>
+                        <a class="sv-card" href="<?= tc_cms_attribute('our-services.f0298') ?>"<?= tc_cms_bindings(['href' => 'our-services.f0298']) ?>>
+                            <h3<?= tc_cms_attrs('our-services.f0299', 'v1') ?>><?= tc_cms_content('our-services.f0299', 'v1') ?></h3>
+                            <p<?= tc_cms_attrs('our-services.f0300', 'v1') ?>><?= tc_cms_content('our-services.f0300', 'v1') ?></p>
+                            <span class="sv-more"<?= tc_cms_attrs('our-services.f0301', 'v1') ?>><?= tc_cms_content('our-services.f0301', 'v1') ?></span>
                         </a>
                     </div>
                     <h3 class="sv-group-title"<?= tc_cms_attrs('our-services.f0129', 'v1') ?>><?= tc_cms_content('our-services.f0129', 'v1') ?></h3>

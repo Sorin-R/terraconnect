@@ -38,6 +38,7 @@
             <div class="footer-column">
                 <h3<?= tc_cms_attrs('global.footer.f0011', 'v1') ?>><?= tc_cms_content('global.footer.f0011', 'v1') ?></h3>
                 <nav aria-label="Footer services">
+                    <a href="<?= tc_cms_attribute('global.footer.f0076') ?>"<?= tc_cms_attrs('global.footer.f0077', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0076']) ?>><?= tc_cms_content('global.footer.f0077', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0012') ?>"<?= tc_cms_attrs('global.footer.f0013', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0012']) ?>><?= tc_cms_content('global.footer.f0013', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0014') ?>"<?= tc_cms_attrs('global.footer.f0015', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0014']) ?>><?= tc_cms_content('global.footer.f0015', 'v1') ?></a>
                     <a href="<?= tc_cms_attribute('global.footer.f0016') ?>"<?= tc_cms_attrs('global.footer.f0017', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0016']) ?>><?= tc_cms_content('global.footer.f0017', 'v1') ?></a>
