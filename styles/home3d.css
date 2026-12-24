@@ -29,24 +29,8 @@ html.has-3d .home3d-surface { opacity: 1; }
     transform: scale(1.1);
     will-change: transform;
 }
-/* Clipping windows keep each rigid photo fixed to the SAME viewport,
-   preserving the original panel/card stacking. */
-#catalog.home3d-catalog {
-    isolation: isolate;
-    background-image: var(--tc-catalog-cover, linear-gradient(180deg, #050517d6, #05051794 55%, #050517ce), var(--tc-photo));
-}
-.home3d-window {
-    position: absolute;
-    inset: 0;
-    clip-path: inset(0);
-    pointer-events: none !important;
-    z-index: -1;
-}
-@media (max-width: 1024px) {
-    .home3d-window { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-    .home3d-surface, .home3d-window { display: none !important; }
+    .home3d-surface { display: none !important; }
 }
 
 /* Current process tile geometry and decorative depth. */
@@ -174,11 +158,26 @@ html.has-3d .home3d-surface { opacity: 1; }
 /* Scroll-driven catalog stage. */
 body.home3d-camera-page { overflow-x: clip !important; }
 #catalog.home3d-catalog {
+    /* Share the page photo across both edges of the carousel. */
+    isolation: isolate;
+    background-image: none;
     display: block;
     padding: 0;
     overflow: visible;
     min-height: 0;
 }
+/* Fade the dark theme's glow across both sides of each boundary. */
+:root:not([data-theme="light"]) #catalog.home3d-catalog::before,
+:root:not([data-theme="light"]) #catalog.home3d-catalog::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 0;
+    box-shadow: 0 0 76px 15px var(--tc-blue);
+    pointer-events: none;
+}
+#catalog.home3d-catalog::before { top: 0; }
+#catalog.home3d-catalog::after { bottom: 0; }
 .home3d-catalog-stage {
     position: sticky;
     top: var(--home3d-stage-top, 88px);
@@ -247,7 +246,6 @@ body.home3d-camera-page { overflow-x: clip !important; }
     margin: 0;
     flex-shrink: 0;
 }
-#catalog.home3d-catalog .holl > .home3d-window { display: none; }
 #catalog.home3d-catalog .carousel-container {
     position: relative;
     display: block;

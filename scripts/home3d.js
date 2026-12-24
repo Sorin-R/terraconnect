@@ -25,7 +25,7 @@
     function start() {
         if (disabled()) { return; }
         if (phone.matches) { startMobile(); return; }
-        const nodes = [], photos = [], fields = [], listeners = [];
+        const listeners = [];
         let cleanupUI = () => {}, cleanupRest = () => {}, cleanupHero = () => {};
         let stopped = false, frame = 0, last = 0, lastPaint = 0, age = 0;
         let width = innerWidth, height = innerHeight, scrollRange = 1;
@@ -38,24 +38,19 @@
         };
         const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
         const smooth = n => n * n * (3 - 2 * n);
-        // Read the computed veil but leave it exactly where it is. Clipped
-        // views of the same camera keep the catalog's opaque panels bright.
-        const veil = getComputedStyle(main).backgroundColor;
-        const image = getComputedStyle(document.body).backgroundImage;
-        if (image === 'none' || veil === 'transparent') { return; }
+        if (getComputedStyle(document.body).backgroundImage === 'none') return;
 
         let seed = 7391;
         const random = () => {
             seed = (seed * 16807) % 2147483647;
             return (seed - 1) / 2147483646;
         };
-        const specks = Array.from({ length: phone.matches ? 40 : 80 }, (_, i) => ({
+        const specks = Array.from({ length: 80 }, (_, i) => ({
             depth: 0.2 + random() * 0.8,
             duration: 38 + random() * 52,
             x: random(), phase: random(), drift: (random() - 0.5) * 45, color: i % 2,
         }));
-        // Cache two tiny sprites. Draw the field ONCE, then copy it to visible
-        // panels. No animated DOM particles or inherited per-frame variables.
+        // Cache two tiny sprites for the shared light field.
         const sprites = ['118,120,237', '247,184,1'].map(color => {
             const sprite = document.createElement('canvas');
             sprite.width = sprite.height = 32;
@@ -70,49 +65,26 @@
         });
         if (sprites.some(sprite => !sprite)) { return; }
 
-        function surface(withPhoto = true) {
-            const layer = document.createElement('div');
-            layer.className = 'home3d-surface';
-            layer.setAttribute('aria-hidden', 'true');
-            layer.setAttribute('inert', '');
-            // Mobile uses the same CSS photo plane from the first paint.
-            // The canvas adds lights without replacing that background.
-            const photo = withPhoto ? document.createElement('div') : null;
-            if (photo) {
-                photo.className = 'home3d-photo';
-                photo.style.backgroundImage = image;
-                photos.push(photo);
-                layer.appendChild(photo);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.className = 'home3d-specks';
-            canvas.dataset.count = String(specks.length);
-            fields.push({ canvas, context: canvas.getContext('2d', { alpha: true }) });
-            layer.appendChild(canvas);
-            return layer;
-        }
-        const background = surface();
-        nodes.push(background);
+        const background = document.createElement('div');
+        background.className = 'home3d-surface';
+        background.setAttribute('aria-hidden', 'true');
+        background.setAttribute('inert', '');
+        const photo = document.createElement('div');
+        photo.className = 'home3d-photo';
+        const canvas = document.createElement('canvas');
+        canvas.className = 'home3d-specks';
+        canvas.dataset.count = String(specks.length);
+        const context = canvas.getContext('2d', { alpha: true });
+        if (!context) return;
+        background.append(photo, canvas);
         document.body.prepend(background);
-        if (!phone.matches) {
-            for (const panel of [catalog, catalog.querySelector('.holl')]) {
-                if (!panel) continue;
-                const window = document.createElement('div');
-                window.className = 'home3d-window';
-                window.setAttribute('aria-hidden', 'true');
-                window.setAttribute('inert', '');
-                window.appendChild(surface(false));
-                panel.prepend(window);
-                nodes.push(window);
-            }
-        }
         function measure() {
             width = background.clientWidth;
             height = background.clientHeight;
             scrollRange = Math.max(1, root.scrollHeight - innerHeight);
-            const position = getComputedStyle(document.body).backgroundPosition;
-            const source = getComputedStyle(document.body).backgroundImage;
-            for (const photo of photos) { photo.style.backgroundPosition = position; photo.style.backgroundImage = source; }
+            const style = getComputedStyle(document.body);
+            photo.style.backgroundPosition = style.backgroundPosition;
+            photo.style.backgroundImage = style.backgroundImage;
             if (!lowPower) dpr = Math.min(devicePixelRatio || 1, 2);
         }
         function stop() {
@@ -125,20 +97,14 @@
             root.classList.remove('has-3d', 'home3d-paused');
             for (const remove of listeners) remove();
             resizeObserver.disconnect();
-            for (const node of nodes) node.remove();
-
+            background.remove();
         }
-        function sizeField(field) {
+        function paintLights(depthX, depthY) {
             const w = Math.round(width * dpr), h = Math.round(height * dpr);
-            if (field.canvas.width !== w || field.canvas.height !== h) {
-                field.canvas.width = w;
-                field.canvas.height = h;
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
             }
-        }
-        function paintLights(depthX, depthY, catalogVisible) {
-            const first = fields[0];
-            sizeField(first);
-            const context = first.context;
             context.setTransform(dpr, 0, 0, dpr, 0, 0);
             context.clearRect(0, 0, width, height);
             for (const speck of specks) {
@@ -149,15 +115,6 @@
                 const y = (1.05 - phase * 1.15) * height + depthY * speck.depth;
                 context.globalAlpha = (0.18 + speck.depth * 0.35) * fade;
                 context.drawImage(sprites[speck.color], x, y, size, size);
-            }
-            // Allocate/copy the extra buffers only when the catalog is visible.
-            if (catalogVisible) {
-                for (let i = 1; i < fields.length; i++) {
-                    const field = fields[i];
-                    sizeField(field);
-                    field.context.clearRect(0, 0, field.canvas.width, field.canvas.height);
-                    field.context.drawImage(first.canvas, 0, 0);
-                }
             }
         }
         function tick(now) {
@@ -187,24 +144,22 @@
             const pullBack = smooth(clamp((progress - 0.74) / 0.26, 0, 1));
             const travel = smooth(clamp(progress / 0.74, 0, 1));
             const zoom = (1.10 + 0.058 * intro + 0.081 * travel) * (1 - pullBack) + 1.10 * pullBack;
-            const x = width * (-0.03 * travel * (1 - pullBack) + lookX * 0.012);
-            const y = height * (0.018 * travel * (1 - pullBack) + lookY * 0.012);
-            const rect = catalog.getBoundingClientRect();
+            // Keep pointer motion on the lights so the bridge stays steady.
+            const x = width * -0.03 * travel * (1 - pullBack);
+            const y = height * 0.018 * travel * (1 - pullBack);
             const transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) +
                 'px,0) scale(' + zoom.toFixed(5) + ')';
             if (transform !== previousTransform) {
-                for (const photo of photos) photo.style.transform = transform;
+                photo.style.transform = transform;
                 previousTransform = transform;
             }
             paintLights(lookX * width * 0.025 - progress * width * 0.018,
-                lookY * height * 0.025 - progress * height * 0.05,
-                rect.top < innerHeight && rect.bottom > 0);
+                lookY * height * 0.025 - progress * height * 0.05);
         }
         const resizeObserver = new ResizeObserver(measure);
         resizeObserver.observe(document.body);
         resizeObserver.observe(main);
-        if (fields.some(field => !field.context)) { stop(); return; }
-        for (const field of fields) on(field.canvas, 'contextlost', stop);
+        on(canvas, 'contextlost', stop);
         on(window, 'resize', measure, { passive: true });
         if (window.visualViewport) on(visualViewport, 'resize', measure, { passive: true });
         on(window, 'pointermove', event => {

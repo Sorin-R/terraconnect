@@ -42,7 +42,7 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/homepage.min.css?v=20261214-less-smog" as="style" />
+    <link rel="preload" href="/styles/homepage.min.css?v=20261224-bridge-1" as="style" />
     <link rel="preload" href="/images/img-webp/jeremiah-mobile.webp" as="image" fetchpriority="high" media="(max-width: 1024px)" />
     <link rel="preload" href="/images/img-webp/jeremiah-desktop.webp" as="image" fetchpriority="high" media="(min-width: 1025px) and (max-width: 2559px)" />
     <link rel="preload" href="/images/img-webp/jeremiah.webp" as="image" fetchpriority="high" media="(min-width: 2560px)" />
@@ -86,7 +86,7 @@
             !(navigator.connection && navigator.connection.saveData))
             document.documentElement.classList.add('home3d-boot');
     </script>
-    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/homepage.min.css?v=20261224-bridge-1" />
 
     <noscript><style>
         .hero-h1,.hero-p{opacity:1!important;transform:none!important}
@@ -685,7 +685,7 @@
                     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
                         (navigator.connection && navigator.connection.saveData)) return;
                     var home3d = document.createElement('script');
-                    home3d.src = '/scripts/home3d.min.js?v=20261221-vitals';
+                    home3d.src = '/scripts/home3d.min.js?v=20261224-bridge-1';
                     home3d.async = true;
                     home3d.fetchPriority = 'low';
                     document.body.appendChild(home3d);
