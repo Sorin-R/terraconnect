@@ -39,10 +39,10 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261225-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261225-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/cookie-policy.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/pages/cookie-policy.min.css?v=20261225-1" />
 
     <!-- Security -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -190,7 +190,7 @@
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261225-1" defer></script>
 </body>
 
 </html>

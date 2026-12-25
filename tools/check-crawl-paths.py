@@ -1,4 +1,6 @@
 """Read-only production regression check for site links, anchors and legacy URLs."""
+import argparse
+from functools import partial
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.error import HTTPError
@@ -7,6 +9,12 @@ from urllib.request import build_opener, HTTPRedirectHandler
 from xml.etree import ElementTree
 
 SITE = "https://terraconnect.co.uk"
+# Templates maintained on Hostinger (see stage-terra-templates.py). A local
+# repository cannot serve them. Keep the regular production crawl exhaustive.
+HOSTED = {SITE + path for path in (
+    '/terra-forms/', '/terra-chat/', '/terra-desk/', '/terra-desk/docs/',
+    '/blog/how-to-install-terra-desk-with-docker/',
+)}
 MOVED = {
     "/pages/contacts": "/contacts/",
     "/pages/contacts/": "/contacts/",
@@ -24,17 +32,20 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(url):
+def fetch_url(url, *, origin):
     if not url.startswith(SITE + "/"):
         raise ValueError("Unexpected host in sitemap")
     try:
-        with build_opener(NoRedirect).open(url, timeout=20) as response:
+        with build_opener(NoRedirect).open(origin + url[len(SITE):], timeout=20) as response:
             kind = response.headers.get_content_type()
             body = response.read() if kind in ("text/html", "application/xml", "text/xml") else b""
             return response.status, kind, body
     except HTTPError as error:
         with error:
-            return error.code, error.headers.get("Location", ""), error.read(8192)
+            location = error.headers.get("Location", "")
+            if location.startswith(origin + "/"):
+                location = SITE + location[len(origin):]
+            return error.code, location, error.read(8192)
 
 
 class Links(HTMLParser):
@@ -80,6 +91,10 @@ class Links(HTMLParser):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local", help="Local origin serving the Apache rewrite rules")
+    origin = (parser.parse_args().local or SITE).rstrip("/")
+    fetch = partial(fetch_url, origin=origin)
     status, _, raw = fetch(SITE + "/sitemap.xml")
     if status != 200:
         raise SystemExit(f"Sitemap returned {status}")
@@ -107,7 +122,10 @@ def main():
             problems.extend(f"{url}: {issue}" for issue in page.issues)
             parsed[url] = page
             targets.update(dest for dest, _ in page.links)
-        extra = sorted(targets - pages)
+        hosted = (targets - pages) & HOSTED if origin != SITE else set()
+        if hosted:
+            print(f'{len(hosted)} hosting-only destinations require the production crawl')
+        extra = sorted(targets - pages - hosted)
         for url, (status, kind, _) in zip(extra, pool.map(fetch, extra)):
             if status != 200:
                 problems.append(f"Linked resource {url} returned {status} {kind}")

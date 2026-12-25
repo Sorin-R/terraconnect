@@ -8,6 +8,17 @@ export default defineConfig({
   build: {
     outDir: fileURLToPath(new URL('../metaverse', import.meta.url)),
     emptyOutDir: true,
+    // A copy edit should not invalidate the cached 3D renderer or vice versa.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'three', test: /node_modules[\\/]three[\\/]/ },
+            { name: 'content', test: /generated[\\/]content\.json$/ },
+          ],
+        },
+      },
+    },
     chunkSizeWarningLimit: 1000,
   },
 });

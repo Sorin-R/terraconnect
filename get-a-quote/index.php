@@ -41,16 +41,16 @@
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
 
     <!-- Preload critical - CORRECTED PATH -->
-    <link rel="preload" href="/styles/index.min.css?v=20261214-less-smog" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261225-1" as="style" />
 
     <!-- Fonts / Icons -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" media="(max-width: 1024px)" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261225-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261225-1" media="(max-width: 1024px)" />
 
-    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/pages/get-a-quote.min.css?v=20261225-1" />
 
     <!-- Structured Data for ContactPage -->
     <script type="application/ld+json">
@@ -76,7 +76,7 @@
     <!-- Security (UPDATED CSP to allow GTM and other external resources) -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
-        script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://maps.googleapis.com https://kit.fontawesome.com https://cdn.jsdelivr.net 'unsafe-inline';
+        script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://maps.googleapis.com https://kit.fontawesome.com 'unsafe-inline';
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com;
         font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com;
         img-src 'self' data: https:;
@@ -107,34 +107,37 @@
                     </ul>
                     <p class="quote-book">Prefer to talk it through first? <?= tc_booking_button('quote-book-link') ?></p>
                     <form id="quote-form" class="contact-form" action="#" method="POST" aria-labelledby="contact-form-title"
-                        data-terra-form="https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec"
+                        data-terra-form="<?= is_file(dirname(__DIR__) . '/website-quote/submit.php')
+                            ? 'https://terraconnect.co.uk/website-quote/submit.php'
+                            : 'https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec' ?>"
                         data-success-message="Quote request sent. We will get back to you soon.">
                         <input type="hidden" name="formType" value="Quote request">
+                        <input hidden aria-hidden="true" tabindex="-1" autocomplete="off" name="website_check" type="text">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="firstName"<?= tc_cms_attrs('get-a-quote.f0010', 'v1') ?>><?= tc_cms_content('get-a-quote.f0010', 'v1') ?></label>
-                                <input type="text" id="firstName" name="firstName" required aria-required="true">
+                                <input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required aria-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="lastName"<?= tc_cms_attrs('get-a-quote.f0011', 'v1') ?>><?= tc_cms_content('get-a-quote.f0011', 'v1') ?></label>
-                                <input type="text" id="lastName" name="lastName" required aria-required="true">
+                                <input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required aria-required="true">
                             </div>
                         </div>
 
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="email"<?= tc_cms_attrs('get-a-quote.f0012', 'v1') ?>><?= tc_cms_content('get-a-quote.f0012', 'v1') ?></label>
-                                <input type="email" id="email" name="email" required aria-required="true">
+                                <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required aria-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="phone"<?= tc_cms_attrs('get-a-quote.f0013', 'v1') ?>><?= tc_cms_content('get-a-quote.f0013', 'v1') ?></label>
-                                <input type="tel" id="phone" name="phone">
+                                <input type="tel" id="phone" name="phone" maxlength="50" autocomplete="tel">
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="company"<?= tc_cms_attrs('get-a-quote.f0014', 'v1') ?>><?= tc_cms_content('get-a-quote.f0014', 'v1') ?></label>
-                            <input type="text" id="company" name="company">
+                            <input type="text" id="company" name="company" maxlength="200" autocomplete="organization">
                         </div>
 
                         <div class="form-group">
@@ -178,14 +181,14 @@
 
                         <div class="form-group">
                             <label for="message"<?= tc_cms_attrs('get-a-quote.f0036', 'v1') ?>><?= tc_cms_content('get-a-quote.f0036', 'v1') ?></label>
-                            <textarea id="message" name="message" required aria-required="true"
+                            <textarea id="message" name="message" maxlength="10000" required aria-required="true"
                                 placeholder="Please describe your project requirements, goals, and any specific features you need..."></textarea>
                         </div>
 
                         <div class="form-submit">
-                            <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('get-a-quote.f0037', 'v1') ?>><?= tc_cms_content('get-a-quote.f0037', 'v1') ?></button>
+                            <button type="submit" disabled class="btn focus-ring"<?= tc_cms_attrs('get-a-quote.f0037', 'v1') ?>><?= tc_cms_content('get-a-quote.f0037', 'v1') ?></button>
                         </div>
-                        <p class="form-status" role="status" aria-live="polite"></p>
+                        <p class="form-status" role="status" aria-live="polite">If this form does not load, please email <a href="mailto:hello@terraconnect.co.uk">hello@terraconnect.co.uk</a>.</p>
                         <p class="quote-privacy"<?= tc_cms_attrs('get-a-quote.f0044', 'v1') ?>><?= tc_cms_content('get-a-quote.f0044', 'v1') ?></p>
                     </form>
                 </div>
@@ -208,7 +211,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="/scripts/scripts.min.js?v=20261217-quote-availability" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261225-1" defer></script>
 
 </body>
 

@@ -8,11 +8,12 @@ const config = require('./assets.json');
 const root = path.resolve(__dirname, '..');
 const minName = name => name.replace(/\.(css|js)$/, '.min.$1');
 const outputs = new Map([...config.css, ...config.js].map(name => [name, minName(name)]));
-const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8').replace(/\r\n/g, '\n');
 const stats = [];
+const pending = new Map();
 
 function write(name, source, result) {
-    fs.writeFileSync(path.join(root, name), result + '\n');
+    pending.set(name, result + '\n');
     stats.push({ file: name, sourceBytes: Buffer.byteLength(source),
         minifiedBytes: Buffer.byteLength(result),
         sourceGzip: zlib.gzipSync(source).length, minifiedGzip: zlib.gzipSync(result).length });
@@ -53,7 +54,13 @@ function css(source, output) {
     }
     for (const file of config.pages) {
         const source = read(file), result = references(source);
-        if (result !== source) fs.writeFileSync(path.join(root, file), result);
+        if (result !== source) pending.set(file, result);
+    }
+    // Validate every input before publishing any output or changing a template.
+    for (const [file, result] of pending) {
+        if (!fs.existsSync(path.join(root, file)) || read(file) !== result) {
+            fs.writeFileSync(path.join(root, file), result);
+        }
     }
     console.log(JSON.stringify({ version: config.version, generated: stats.length, assets: stats }, null, 2));
 })().catch(error => { console.error(error); process.exitCode = 1; });

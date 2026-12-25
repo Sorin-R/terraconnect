@@ -27,13 +27,13 @@ function tc_export_request(string $type): array {
     $mime = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]));
     if ($mime !== $type) tc_export_response(['error' => 'invalid_request'], 415);
     $body = file_get_contents('php://input', false, null, 0, 4097);
-    if (strlen($body) > 4096) tc_export_response(['error' => 'invalid_request'], 413);
+    if ($body === false || strlen($body) > 4096) tc_export_response(['error' => 'invalid_request'], 413);
     if ($type === 'application/json') {
         $data = json_decode($body, true, 8);
-        if (!is_array($data)) tc_export_response(['error' => 'invalid_request'], 400);
+        if (!is_array($data) || array_is_list($data)) tc_export_response(['error' => 'invalid_request'], 400);
         return $data;
     }
-    if (isset($_SERVER['HTTP_AUTHORIZATION'])) tc_export_response(['error' => 'invalid_request'], 400);
+    if (isset($_SERVER['HTTP_AUTHORIZATION']) || isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) tc_export_response(['error' => 'invalid_request'], 400);
     $data = [];
     foreach (explode('&', $body) as $pair) {
         [$key, $value] = array_pad(explode('=', $pair, 2), 2, '');

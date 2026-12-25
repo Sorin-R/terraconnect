@@ -23,7 +23,7 @@ function tc_cms_atomic_write(string $file, string $value): void {
         throw new RuntimeException('Private content storage is not writable.');
     }
     $tmp = $dir . '/.cms-' . bin2hex(random_bytes(12));
-    $handle = fopen($tmp, 'x');
+    $handle = fopen($tmp, 'xb');
     if (!$handle) throw new RuntimeException('Could not create a content transaction.');
     try {
         chmod($tmp, 0600);
@@ -33,7 +33,7 @@ function tc_cms_atomic_write(string $file, string $value): void {
             if (!$written) throw new RuntimeException('Could not complete a content transaction.');
             $offset += $written;
         }
-        fflush($handle);
+        if (!fflush($handle)) throw new RuntimeException('Could not flush the content transaction.');
         fclose($handle);
         $handle = null;
         if (!rename($tmp, $file)) throw new RuntimeException('Could not publish the content transaction.');
@@ -50,8 +50,9 @@ function tc_cms_locked(callable $action) {
         throw new RuntimeException('Private content storage is unavailable.');
     }
     $handle = fopen($dir . '/write.lock', 'c');
-    if (!$handle || !flock($handle, LOCK_EX)) throw new RuntimeException('Content storage is busy.');
+    if (!$handle) throw new RuntimeException('Content storage is busy.');
     try {
+        if (!flock($handle, LOCK_EX)) throw new RuntimeException('Content storage is busy.');
         chmod($dir . '/write.lock', 0600);
         return $action();
     } finally {
@@ -138,12 +139,38 @@ function tc_cms_page_fields(string $page): array {
     return $fields;
 }
 
+// Resolve only requested fields on a fresh install. A published snapshot always
+// takes precedence, including deliberate changes back to the original seed.
+function tc_cms_default_value(string $id, array $field): string {
+    static $byField = null;
+    if ($byField === null) {
+        $byField = [];
+        $file = TC_CMS_ROOT . '/content/migrations.json';
+        if (is_file($file)) {
+            $data = json_decode(file_get_contents($file), true, 64, JSON_THROW_ON_ERROR);
+            foreach ($data['migrations'] ?? [] as $change) $byField[$change['field']][] = $change;
+        }
+    }
+    $value = $field['seed'];
+    foreach ($byField[$id] ?? [] as $change) {
+        if (!in_array($value, $change['from'], true)) continue;
+        try {
+            $value = tc_cms_sanitize($change['to'], $field);
+        } catch (TcCmsError) {
+            error_log('Invalid default for CMS field ' . $id);
+        }
+    }
+    return $value;
+}
+
 function tc_cms_public_snapshot(): array {
     static $snapshot = null;
     if ($snapshot === null) {
         $snapshot = ['generation' => 0, 'documents' => []];
         $file = tc_cms_private_dir() . '/published.json';
-        if (is_file($file)) {
+        if (!is_file($file) && !is_file(tc_cms_private_dir() . '/config.php')) {
+            $snapshot['useDefaults'] = true;
+        } elseif (is_file($file)) {
             try {
                 $data = json_decode(file_get_contents($file), true, 64, JSON_THROW_ON_ERROR);
                 if (is_array($data['documents'] ?? null)) $snapshot = $data;
@@ -194,8 +221,12 @@ function tc_cms_seed_documents(PDO $pdo): void {
 
 function tc_cms_documents(PDO $pdo): array {
     $documents = [];
-    foreach ($pdo->query('SELECT scope,revision,body FROM tc_cms_documents') as $row) {
-        $documents[$row['scope']] = ['revision' => (int)$row['revision'], 'values' => json_decode($row['body'], true, 64, JSON_THROW_ON_ERROR)];
+    foreach ($pdo->query('SELECT scope,revision,updated_at,body FROM tc_cms_documents') as $row) {
+        $documents[$row['scope']] = [
+            'revision' => (int)$row['revision'],
+            'updatedAt' => $row['updated_at'],
+            'values' => json_decode($row['body'], true, 64, JSON_THROW_ON_ERROR),
+        ];
     }
     return $documents;
 }
@@ -222,7 +253,7 @@ function tc_cms_sync_snapshot(PDO $pdo): void {
     $file = tc_cms_private_dir() . '/published.json';
     $snapshot = is_file($file) ? json_decode(file_get_contents($file), true) : [];
     $generation = (int)$pdo->query("SELECT value FROM tc_cms_meta WHERE name='generation'")->fetchColumn();
-    if ((int)($snapshot['generation'] ?? -1) !== $generation) {
+    if (!is_array($snapshot['documents'] ?? null) || ($snapshot['generation'] ?? null) !== $generation) {
         tc_cms_locked(static function () use ($pdo) { tc_cms_write_snapshot($pdo); });
     }
 }
@@ -241,11 +272,12 @@ function tc_cms_state(string $page, int $userId): array {
     $statement = $pdo->prepare('SELECT version,body,updated_at FROM tc_cms_drafts WHERE user_id=? AND page=?');
     $statement->execute([$userId, $page]);
     $draft = $statement->fetch();
+    $draftBody = $draft ? json_decode($draft['body'], true, 64, JSON_THROW_ON_ERROR) : null;
     return [
         'page' => tc_cms_page($page), 'fields' => $fields, 'values' => $values, 'bases' => $bases,
         'draftVersion' => $draft ? (int)$draft['version'] : 0,
-        'draft' => $draft ? json_decode($draft['body'], true, 64, JSON_THROW_ON_ERROR) : null,
-        'draftUpdated' => $draft['updated_at'] ?? null,
+        'draft' => $draftBody,
+        'draftUpdated' => $draftBody === null ? null : $draft['updated_at'],
     ];
 }
 
@@ -260,28 +292,52 @@ function tc_cms_validate_changes(string $page, array $changes): array {
     return $clean;
 }
 
-function tc_cms_validate_bases(array $bases): void {
+function tc_cms_validate_bases(array $bases, array $changes): void {
     foreach ($bases as $scope => $revision) {
         if (!is_string($scope) || !isset(tc_cms_catalog()['scopes'][$scope]) || !is_int($revision) || $revision < 0) {
             throw new TcCmsError('Invalid publication version.', 422);
         }
     }
+    foreach ($changes as $id => $_) {
+        if (!isset($bases[tc_cms_field($id)['scope']])) {
+            throw new TcCmsError('Missing publication version for this change.', 422);
+        }
+    }
+}
+
+function tc_cms_check_draft_version(PDO $pdo, string $page, int $userId, int $expectedVersion): void {
+    $statement = $pdo->prepare('SELECT version FROM tc_cms_drafts WHERE user_id=? AND page=?');
+    $statement->execute([$userId, $page]);
+    if ((int)$statement->fetchColumn() !== $expectedVersion) {
+        throw new TcCmsError('This draft changed in another tab. Reload before continuing.', 409);
+    }
+}
+
+// Keep the version when clearing a draft. Otherwise a stale tab can match
+// the version of a newly created draft and overwrite or discard its text.
+function tc_cms_clear_draft(PDO $pdo, string $page, int $userId): void {
+    $pdo->prepare('UPDATE tc_cms_drafts SET version=version+1,body=?,updated_at=? WHERE user_id=? AND page=?')
+        ->execute(['null', gmdate('c'), $userId, $page]);
+}
+
+function tc_cms_discard_draft(string $page, int $userId, int $expectedVersion): void {
+    tc_cms_page($page);
+    tc_cms_locked(static function () use ($page, $userId, $expectedVersion): void {
+        $pdo = tc_cms_pdo();
+        tc_cms_check_draft_version($pdo, $page, $userId, $expectedVersion);
+        tc_cms_clear_draft($pdo, $page, $userId);
+    });
 }
 
 function tc_cms_save_draft(string $page, int $userId, array $changes, array $bases, int $expectedVersion): int {
     $changes = tc_cms_validate_changes($page, $changes);
-    tc_cms_validate_bases($bases);
+    tc_cms_validate_bases($bases, $changes);
     return tc_cms_locked(static function () use ($page, $userId, $changes, $bases, $expectedVersion) {
         $pdo = tc_cms_pdo();
-        $statement = $pdo->prepare('SELECT version FROM tc_cms_drafts WHERE user_id=? AND page=?');
-        $statement->execute([$userId, $page]);
-        $existing = $statement->fetchColumn();
-        if (($existing === false ? 0 : (int)$existing) !== $expectedVersion) {
-            throw new TcCmsError('This draft changed in another tab. Reload before saving.', 409);
-        }
+        tc_cms_check_draft_version($pdo, $page, $userId, $expectedVersion);
         $version = $expectedVersion + 1;
         $body = tc_cms_json(['changes' => $changes, 'bases' => $bases]);
-        if ($existing === false) {
+        if ($expectedVersion === 0) {
             $pdo->prepare('INSERT INTO tc_cms_drafts(user_id,page,version,body,updated_at) VALUES(?,?,?,?,?)')
                 ->execute([$userId, $page, $version, $body, gmdate('c')]);
         } else {
@@ -294,17 +350,12 @@ function tc_cms_save_draft(string $page, int $userId, array $changes, array $bas
 
 function tc_cms_publish(string $page, int $userId, array $changes, array $bases, string $action = 'publish', ?int $expectedDraftVersion = null): array {
     $changes = tc_cms_validate_changes($page, $changes);
-    tc_cms_validate_bases($bases);
+    tc_cms_validate_bases($bases, $changes);
     if (!$changes) throw new TcCmsError('There are no changes to publish.', 422);
     return tc_cms_locked(static function () use ($page, $userId, $changes, $bases, $action, $expectedDraftVersion) {
         $pdo = tc_cms_pdo();
         if ($expectedDraftVersion !== null) {
-            $draftQuery = $pdo->prepare('SELECT version FROM tc_cms_drafts WHERE user_id=? AND page=?');
-            $draftQuery->execute([$userId,$page]);
-            $actualDraftVersion = $draftQuery->fetchColumn();
-            if (($actualDraftVersion === false ? 0 : (int)$actualDraftVersion) !== $expectedDraftVersion) {
-                throw new TcCmsError('Another tab changed this private draft. Reload to review it before publishing.', 409);
-            }
+            tc_cms_check_draft_version($pdo, $page, $userId, $expectedDraftVersion);
         }
         $grouped = [];
         foreach ($changes as $id => $value) $grouped[tc_cms_field($id)['scope']][$id] = $value;
@@ -330,7 +381,7 @@ function tc_cms_publish(string $page, int $userId, array $changes, array $bases,
             }
             $generation = (int)$pdo->query("SELECT value FROM tc_cms_meta WHERE name='generation'")->fetchColumn() + 1;
             $pdo->prepare('UPDATE tc_cms_meta SET value=? WHERE name=?')->execute([(string)$generation, 'generation']);
-            $pdo->prepare('DELETE FROM tc_cms_drafts WHERE user_id=? AND page=?')->execute([$userId, $page]);
+            tc_cms_clear_draft($pdo, $page, $userId);
             $pdo->commit();
             // One atomic file replaces every published document together.
             // A failed cache write is repaired from committed data on the next admin request.

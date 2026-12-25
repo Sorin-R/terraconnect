@@ -8,7 +8,7 @@
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const connection = navigator.connection;
     const catalog = document.getElementById('catalog');
-    if (!catalog) return;
+    if (!catalog || typeof AbortController !== 'function') return;
     const staticMotion = () => motion.matches || new URLSearchParams(location.search).has('flat') || Boolean(connection && connection.saveData);
     function restContext() {
         const events = new AbortController(), cleanups = [], snapshots = new Map(), animations = [];
@@ -41,8 +41,8 @@
 
 
     function enhanceCatalogCamera(container) {
-        const ctx = restContext();
         const wrap = document.getElementById('carouselWrap');
+        if (!container || !wrap) return () => {};
         const cards = [...wrap.querySelectorAll(':scope > .caroucel-link')];
         const items = cards.map(card => card.querySelector('.caroucel-item'));
         const prev = document.getElementById('prevBtn');
@@ -54,13 +54,22 @@
         const smooth = n => { n = clamp(n); return n * n * n * (n * (n * 6 - 15) + 10); };
         const lerp = (a, b, t) => a + (b - a) * t;
         const stage = catalog.querySelector('.home3d-catalog-stage');
+        const heading = stage?.querySelector('.holl');
+        if (!heading || !prev || !next || !dots || count < 2 || items.some(item => !item)) return () => {};
         const hint = stage.querySelector('.home3d-camera-hint');
         const status = stage.querySelector('.home3d-camera-count');
         const controls = stage.querySelector('.home3d-catalog-controls');
+        const dotButtons = [...dots.querySelectorAll('button')];
+        if (!hint || !status || !controls || dotButtons.length !== count) return () => {};
+        const ctx = restContext();
+        dotButtons.forEach(dot => ctx.store(dot, ['class', 'aria-selected']));
         ctx.store(catalog);
         ctx.store(wrap);
         ctx.store(container);
-        ctx.cleanups.push(() => container.classList.remove('home3d-reading'));
+        ctx.cleanups.push(() => {
+            if (dragging && container.hasPointerCapture(dragging.id)) container.releasePointerCapture(dragging.id);
+            container.classList.remove('home3d-reading', 'home3d-dragging');
+        });
         ctx.store(prev, ['disabled', 'aria-disabled']);
         ctx.store(next, ['disabled', 'aria-disabled']);
         cards.forEach(card => ctx.store(card, ['style', 'class', 'tabindex', 'aria-current']));
@@ -77,7 +86,6 @@
         const readingProgress = index => 0.12 + clamp(index, 0, count - 1) / (count - 1) * 0.76;
         // Cards have solid fronts, backs, and a 14px edge. These are decorative
         // surfaces only: every heading, paragraph and link stays original HTML.
-        const dotButtons = [...dots.querySelectorAll('button')];
         dotButtons.forEach((dot, i) => ctx.on(dot, 'click', () => go(i)));
 
         function target() {
@@ -213,7 +221,7 @@
             const viewportWidth = container.clientWidth;
             const header = document.getElementById('site-header');
             const inset = Math.ceil(header ? header.getBoundingClientRect().bottom + 8 : 80);
-            const copyHeight = stage.querySelector('.holl').offsetHeight;
+            const copyHeight = heading.offsetHeight;
             const mobileHeight = parseFloat(root.style.getPropertyValue('--tc-hero-content-height')) || innerHeight;
             const available = (phone.matches ? mobileHeight : innerHeight) - inset;
             const signature = [viewportWidth, inset, copyHeight, available, staticMotion()].join(':');
@@ -276,7 +284,7 @@
             if (index >= 0 && index !== selected) { e.preventDefault(); go(index); }
         });
         ctx.on(container, 'pointerdown', e => {
-            if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
+            if (dragging || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button')) return;
             navigation = null;
             manual = state ? state.index : manual;
             dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, index: manual,
@@ -291,9 +299,11 @@
                 return;
             }
             if (!dragging.active && Math.abs(dx) < 8) return;
-            dragging.active = true;
-            container.setPointerCapture(e.pointerId);
-            container.classList.add('home3d-dragging');
+            if (!dragging.active) {
+                dragging.active = true;
+                container.setPointerCapture(e.pointerId);
+                container.classList.add('home3d-dragging');
+            }
             const now = performance.now();
             const velocity = (e.clientX - dragging.lastX) / Math.max(8, now - dragging.lastTime);
             dragging.velocity = dragging.velocity * .45 + velocity * .55;
@@ -351,16 +361,16 @@
             else { cancelAnimationFrame(frame); frame = 0; last = 0; }
         }) : null;
         if (observer) observer.observe(catalog);
-        const resize = new ResizeObserver(measure);
-        resize.observe(container);
-        resize.observe(stage.querySelector('.holl'));
+        const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+        resize?.observe(container);
+        resize?.observe(heading);
         measure();
         if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => measure(true));
         return () => {
             cancelAnimationFrame(frame);
             clearTimeout(scrollSettleTimer);
             if (observer) observer.disconnect();
-            resize.disconnect();
+            resize?.disconnect();
             catalog.classList.remove('home3d-catalog-unpinned');
             ctx.destroy();
         };
@@ -369,19 +379,20 @@
 
     function initReviewStack() {
         if (!phone.matches) return () => {};
-        const ctx = restContext();
         const grid = document.querySelector('.testimonials-grid');
-        if (!grid) return () => ctx.destroy();
+        if (!grid) return () => {};
         const cards = [...grid.querySelectorAll('.testimonial-card')];
+        const prev = grid.querySelector('.home3d-quote-prev');
+        const next = grid.querySelector('.home3d-quote-next');
+        const status = grid.querySelector('.home3d-quote-status');
+        if (!prev || !next || !status || cards.length < 2) return () => {};
+        const ctx = restContext();
         cards.forEach(card => ctx.store(card, ['style', 'aria-hidden', 'inert']));
         ctx.store(grid, ['role', 'aria-roledescription', 'aria-labelledby', 'tabindex']);
         grid.setAttribute('role', 'group');
         grid.setAttribute('aria-roledescription', 'carousel');
         grid.setAttribute('aria-labelledby', 'testimonials-heading');
         grid.tabIndex = 0;
-        const prev = grid.querySelector('.home3d-quote-prev');
-        const next = grid.querySelector('.home3d-quote-next');
-        const status = grid.querySelector('.home3d-quote-status');
         let selected = 0, drag = null;
         const paint = () => {
             cards.forEach((card, i) => {
@@ -414,7 +425,7 @@
             e.preventDefault();
         });
         ctx.on(grid, 'pointerdown', e => {
-            if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+            if (drag || !e.isPrimary || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
             drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, active: false };
         });
         ctx.on(grid, 'pointermove', e => {
@@ -465,5 +476,10 @@
     initialize();
     phone.addEventListener('change', initialize);
     motion.addEventListener('change', initialize);
-    if (connection) connection.addEventListener('change', initialize);
+    let saveData = Boolean(connection?.saveData);
+    connection?.addEventListener('change', () => {
+        if (saveData === Boolean(connection.saveData)) return;
+        saveData = Boolean(connection.saveData);
+        initialize();
+    });
 })();

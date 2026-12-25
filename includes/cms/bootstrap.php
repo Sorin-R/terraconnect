@@ -10,6 +10,8 @@ require_once dirname(__DIR__) . '/agent/agent.php';
 
 function tc_cms_boot(string $page): void {
     $GLOBALS['tc_cms_page'] = $page;
+    // Agent responses are public even when rendered in an editor's browser.
+    if (defined('TC_AGENT_MARKDOWN')) return;
     tc_agent_html_headers(tc_cms_catalog()['pages'][$page]['path'] ?? '/');
     if (isset($_COOKIE['TC_CMS_SESSION']) || isset($_GET['edit'])) {
         tc_cms_private_headers();
@@ -17,18 +19,40 @@ function tc_cms_boot(string $page): void {
             header('Location: /admin/login/?return=' . rawurlencode(tc_cms_page($page)['path'] . '?edit=1'), true, 302);
             exit;
         }
-        if (tc_cms_user() && ($_GET['edit'] ?? '') === '1') {
-            $state = tc_cms_state($page, (int)tc_cms_user()['id']);
-            $GLOBALS['tc_cms_preview'] = $state['draft']['changes'] ?? [];
+        if (($_GET['edit'] ?? '') === '1') {
+            try {
+                $state = tc_cms_state($page, (int)tc_cms_user()['id']);
+                $GLOBALS['tc_cms_preview'] = $state['draft']['changes'] ?? [];
+            } catch (Throwable $error) {
+                error_log('CMS preview unavailable: ' . get_class($error));
+                http_response_code(503);
+                header('Content-Type: text/plain; charset=utf-8');
+                exit('The private preview is temporarily unavailable. Your published page is unchanged.');
+            }
         }
     }
 }
 
-function tc_cms_value(string $id): string {
+function tc_cms_value(string $id, bool $publicOnly = false): string {
     $field = tc_cms_field($id);
-    if (array_key_exists($id, $GLOBALS['tc_cms_preview'] ?? [])) return $GLOBALS['tc_cms_preview'][$id];
-    $published = tc_cms_public_snapshot()['documents'][$field['scope']]['values'][$id] ?? null;
-    if ($published === null) return $field['seed'];
+    $preview = !$publicOnly && !defined('TC_AGENT_MARKDOWN') && array_key_exists($id, $GLOBALS['tc_cms_preview'] ?? []);
+    $snapshot = tc_cms_public_snapshot();
+    $published = $preview ? $GLOBALS['tc_cms_preview'][$id] :
+        ($snapshot['documents'][$field['scope']]['values'][$id] ?? null);
+    if ($published === null && !empty($snapshot['useDefaults'])) {
+        $published = tc_cms_default_value($id, $field);
+    }
+    if (!is_string($published) || $published === $field['seed']) return $field['seed'];
+    // Older snapshots and drafts can outlive the validation rules used at save time.
+    if ($field['kind'] === 'url' && !tc_cms_valid_url($published)) return $field['seed'];
+    if ($field['kind'] === 'rich') {
+        try {
+            $published = tc_cms_sanitize($published, $field);
+        } catch (TcCmsError) {
+            return $field['seed'];
+        }
+    }
+    if ($preview) return $published;
 
     // Some published snapshots pin former defaults. Only replace those exact
     // values, leaving custom copy, the stored document and editor previews intact.
@@ -104,8 +128,8 @@ function tc_cms_toolbar(): string {
     ];
     $json = json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);
     return ($mode === 'edit' ? '<script>document.body.classList.add("cms-editing")</script>' : '') .
-        '<link rel="stylesheet" href="/styles/cms-editor.min.css?v=20261214-less-smog">' .
+        '<link rel="stylesheet" href="/styles/cms-editor.min.css?v=20261225-1">' .
         '<script type="application/json" id="tc-cms-state">' . $json . '</script>' .
-        '<script src="/scripts/cms-editor.min.js?v=20261214-less-smog" defer></script>' .
+        '<script src="/scripts/cms-editor.min.js?v=20261225-1" defer></script>' .
         '<div id="tc-cms-root" data-cms-ui="true"></div>';
 }

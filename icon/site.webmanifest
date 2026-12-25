@@ -1,6 +1,8 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "Terra Connect",
+  "short_name": "Terra Connect",
+  "start_url": "/",
+  "lang": "en-GB",
   "icons": [
     {
       "src": "/icon/web-app-manifest-192x192.png",

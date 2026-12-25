@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Text } from 'troika-three-text';
 import inter700 from '@fontsource/inter/files/inter-latin-700-normal.woff?url';
 import { HumanAvatar } from './humanAvatar.js';
-import { textPlane } from './textures.js';
+import { textPlane, disposeLabel } from './textures.js';
 
 /*
  * Multiplayer presence: other visitors walking around the hub, with name tags, emotes and chat.
@@ -47,9 +47,9 @@ export class Bubble {
     t.outlineBlur = '40%';
     t.outlineColor = new THREE.Color('#0a1240');
     t.outlineOpacity = 0.9;
-    t.material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+    t.userData.baseMaterial = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: false, toneMapped: false, side: THREE.DoubleSide });
+    t.material = t.userData.baseMaterial;
     t.renderOrder = 11;
-    t.material.depthTest = false; // chat bubbles too: always readable, never cut by a wall
     t.position.y = NAME_Y + 0.22;
     t.visible = false;
     parent.add(t);
@@ -74,7 +74,7 @@ export class Bubble {
     this.text.quaternion.copy(q);
   }
 
-  dispose() { this.text.parent?.remove(this.text); this.text.dispose(); }
+  dispose() { disposeLabel(this.text); }
 }
 
 class RemotePlayer {
@@ -96,11 +96,10 @@ class RemotePlayer {
     if (color && color !== this.avatar.color) this.avatar.setColor(color);
     if (figure) this.avatar.setFigure(figure);
     if (Number.isInteger(skin)) this.avatar.setSkin(skin);
-    if (this.tag) { this.avatar.root.remove(this.tag); this.tag.dispose(); }
-    this.tag = textPlane(this.name, { height: 0.26, weight: 700, spacing: 0.03, glow: color || '#4657ed' });
+    if (this.tag) disposeLabel(this.tag);
+    this.tag = textPlane(this.name, { height: 0.26, weight: 700, spacing: 0.03, glow: color || '#4657ed', depthTest: false });
     this.tag.position.y = NAME_Y;
     this.tag.renderOrder = 10; // drawn last and on top of everything: walls and portals never cut it
-    this.tag.material.depthTest = false;
     this.avatar.root.add(this.tag);
   }
 
@@ -133,10 +132,10 @@ class RemotePlayer {
     return S[0];
   }
 
-  dispose(scene) {
-    scene.remove(this.avatar.root);
-    this.tag?.dispose();
+  dispose() {
+    disposeLabel(this.tag);
     this.bubble.dispose();
+    this.avatar.dispose();
   }
 }
 
@@ -165,41 +164,53 @@ export class Multiplayer {
   get enabled() { return Boolean(this.url); }
 
   start() {
-    if (!this.url || this.ws) return;
-    this.connect();
-    document.addEventListener('visibilitychange', () => {
+    if (!this.url || this.onVisibility) return;
+    this.onVisibility = () => {
       // Hidden tab: leave so others don't see a frozen avatar; come back when visible again
       if (document.hidden) this.disconnect();
       else if (!this.ws) this.connect();
-    });
+    };
+    document.addEventListener('visibilitychange', this.onVisibility);
+    this.onVisibility();
+  }
+
+  stop() {
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.onVisibility = null;
+    this.disconnect();
   }
 
   connect() {
+    if (this.ws || document.hidden) return;
+    clearTimeout(this.reconnectTimer);
     let ws;
     try { ws = new WebSocket(this.url); } catch { return; }
     this.ws = ws;
     ws.onopen = () => {
-      this.retry = 1000;
-      const p = this.getProfile();
-      ws.send(JSON.stringify({ t: 'hello', name: p.name, color: p.color, ...this.getState() }));
+      if (this.ws !== ws) return;
+      ws.send(JSON.stringify({ t: 'hello', ...this.getProfile(), ...this.getState() }));
     };
-    ws.onmessage = (e) => { try { this.handle(JSON.parse(e.data)); } catch { /* ignore bad message */ } };
+    ws.onmessage = (e) => {
+      if (this.ws !== ws) return;
+      try { this.handle(JSON.parse(e.data)); } catch { /* ignore bad message */ }
+    };
     ws.onclose = () => {
-      const wasUs = this.ws === ws;
+      // A hidden tab may have already reconnected while the old socket was closing.
+      if (this.ws !== ws) return;
+      this.ws = null;
       this.connected = false;
       this.clearPlayers();
       this.onCount?.(0, false);
-      if (!wasUs) return;
-      this.ws = null;
       if (document.hidden) return;
       // Back off and retry (server restart, network change)
-      setTimeout(() => { if (!this.ws && !document.hidden) this.connect(); }, this.retry);
+      this.reconnectTimer = setTimeout(() => this.connect(), this.retry);
       this.retry = Math.min(this.retry * 2, 30000);
     };
     ws.onerror = () => {};
   }
 
   disconnect() {
+    clearTimeout(this.reconnectTimer);
     const ws = this.ws;
     this.ws = null;
     ws?.close();
@@ -209,7 +220,7 @@ export class Multiplayer {
   }
 
   clearPlayers() {
-    for (const r of this.players.values()) r.dispose(this.scene);
+    for (const r of this.players.values()) r.dispose();
     this.players.clear();
   }
 
@@ -217,6 +228,9 @@ export class Multiplayer {
     const now = performance.now();
     switch (m.t) {
       case 'welcome':
+        if (this.connected || !Number.isInteger(m.id) || !Array.isArray(m.players)) return;
+        this.retry = 1000;
+        this.lastSent = '';
         this.connected = true;
         this.myId = m.id;
         for (const info of m.players) this.add(info);
@@ -224,7 +238,7 @@ export class Multiplayer {
       case 'join': this.add(m); break;
       case 'leave': {
         const r = this.players.get(m.id);
-        if (r) { r.dispose(this.scene); this.players.delete(m.id); }
+        if (r) { r.dispose(); this.players.delete(m.id); }
         break;
       }
       case 'st':

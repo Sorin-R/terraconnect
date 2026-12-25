@@ -66,33 +66,23 @@ const TC_SITEMAP_PAGES = [
     '/terms-of-service/' => ['yearly', '0.3'],
 ];
 
-function tc_sitemap_cms_dates(): array {
-    try {
-        $dates = [];
-        foreach (tc_cms_pdo()->query('SELECT scope, updated_at FROM tc_cms_documents') as $row) {
-            $time = strtotime((string)$row['updated_at']);
-            if ($time) $dates[$row['scope']] = $time;
-        }
-        return $dates;
-    } catch (Throwable $error) {
-        return [];
+// Serve the published generation without opening MySQL on crawler requests.
+$documents = tc_cms_public_snapshot()['documents'];
+$globalEdit = 0;
+foreach ($documents as $scope => $document) {
+    if (str_starts_with((string)$scope, 'global.')) {
+        $globalEdit = max($globalEdit, (int)strtotime($document['updatedAt'] ?? ''));
     }
 }
 
-$catalog = tc_cms_catalog()['pages'];
-$byPath = [];
-foreach ($catalog as $id => $page) $byPath[$page['path']] = $id;
-$cms = tc_sitemap_cms_dates();
-$globalEdit = 0;
-foreach ($cms as $scope => $time) if (str_starts_with((string)$scope, 'global.')) $globalEdit = max($globalEdit, $time);
-
 $entries = [];
 $newest = 0;
-foreach (TC_SITEMAP_PAGES as $path => [$changefreq, $priority]) {
-    $file = __DIR__ . rtrim($path, '/') . '/index.php';
-    if (!is_file($file)) continue;
-    $scope = $byPath[$path] ?? '';
-    $time = max((int)filemtime($file), $cms[$scope] ?? 0, $globalEdit);
+$pages = tc_agent_catalog();
+foreach (tc_agent_public_paths() as $path) {
+    [$changefreq, $priority] = TC_SITEMAP_PAGES[$path] ?? ['monthly', '0.7'];
+    $page = $pages[$path];
+    $published = (int)strtotime($documents[$page['id']]['updatedAt'] ?? '');
+    $time = max((int)filemtime($page['file']), $published, $globalEdit);
     $newest = max($newest, $time);
     $entries[] = [$path, gmdate('Y-m-d', $time), $changefreq, $priority];
 }
@@ -108,7 +98,8 @@ if (($_GET['index'] ?? '') === '1') {
 }
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
 foreach ($entries as [$path, $lastmod, $changefreq, $priority]) {
-    echo "  <url>\n    <loc>https://terraconnect.co.uk{$path}</loc>\n    <lastmod>{$lastmod}</lastmod>\n",
+    $location = htmlspecialchars($path, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+    echo "  <url>\n    <loc>https://terraconnect.co.uk{$location}</loc>\n    <lastmod>{$lastmod}</lastmod>\n",
          "    <changefreq>{$changefreq}</changefreq>\n    <priority>{$priority}</priority>\n  </url>\n";
 }
 echo "</urlset>\n";

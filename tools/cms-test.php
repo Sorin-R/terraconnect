@@ -12,7 +12,26 @@ function rejects(callable $operation, int $status): void {
 }
 
 $dir = tc_cms_private_dir();
-check(!is_file($dir . '/config.php'), 'Run tests in a new, isolated private directory.');
+check(getenv('TC_CMS_PRIVATE_DIR') && (!file_exists($dir) || (is_dir($dir) && count(scandir($dir)) === 2)),
+    'Set TC_CMS_PRIVATE_DIR to a new, isolated private directory.');
+$grantFile = $dir . '/owner-grant.json';
+$token = bin2hex(random_bytes(32));
+$grant = [
+    'id' => bin2hex(random_bytes(16)), 'owner' => 'owner@example.test', 'expiresAt' => time() + 3600,
+    'tokenHash' => hash('sha256', $token), 'sealed' => 'fixture', 'redeemedAt' => null,
+];
+tc_cms_atomic_write($grantFile, tc_cms_json($grant));
+rejects(fn() => tc_cms_claim_setup('invalid'), 404);
+$setup = tc_cms_claim_setup($token);
+check($setup['email'] === $grant['owner'] && $setup['expiresAt'] <= time() + 1800, 'Setup session is not bounded.');
+$consumed = json_decode(file_get_contents($grantFile), true, 32, JSON_THROW_ON_ERROR);
+check(!empty($consumed['redeemedAt']) && !isset($consumed['tokenHash']) && !isset($consumed['sealed']), 'Setup grant not consumed.');
+rejects(fn() => tc_cms_claim_setup($token), 404);
+unlink($grantFile);
+$grant['expiresAt'] = time() - 1;
+tc_cms_atomic_write($grantFile, tc_cms_json($grant));
+rejects(fn() => tc_cms_claim_setup($token), 404);
+unlink($grantFile);
 $config = [
     'dsn' => getenv('TC_CMS_TEST_DSN') ?: 'sqlite:' . $dir . '/test.sqlite',
     'db_user' => getenv('TC_CMS_TEST_USER') ?: '',
@@ -24,6 +43,24 @@ $pdo = tc_cms_pdo();
 tc_cms_schema($pdo);
 tc_cms_seed_documents($pdo);
 tc_cms_write_snapshot($pdo);
+tc_cms_atomic_write($dir . '/published.json', tc_cms_json(['generation' => 0]));
+tc_cms_sync_snapshot($pdo);
+check(isset(tc_cms_public_snapshot()['documents']['home']), 'Incomplete snapshot was not repaired.');
+$_POST['email'] = ['not text'];
+rejects(fn() => tc_cms_form_field('email'), 422);
+unset($_POST['email']);
+$validRequest = '{"action":"draft","draftVersion":0,"changes":{},"bases":{"home":0}}';
+$request = tc_cms_change_request('Application/JSON; charset=utf-8', $validRequest);
+check($request['changes'] === [] && $request['bases']['home'] === 0, 'Draft request did not decode.');
+rejects(fn() => tc_cms_change_request('application/json-invalid', $validRequest), 415);
+rejects(fn() => tc_cms_change_request('application/json', str_repeat(' ', TC_CMS_REQUEST_LIMIT + 1)), 413);
+rejects(fn() => tc_cms_change_request('application/json', '{'), 400);
+rejects(fn() => tc_cms_change_request('application/json', '{"action":"discard"}'), 422);
+rejects(fn() => tc_cms_change_request('application/json', '{"action":"draft","draftVersion":0,"changes":[],"bases":{}}'), 422);
+rejects(fn() => tc_cms_change_request('application/json', '{"action":"restore","draftVersion":0,"revisionId":"1","bases":{}}'), 422);
+foreach (['0', null, false, -1, [], 1.1] as $invalidVersion) {
+    rejects(fn() => tc_cms_change_request('application/json', tc_cms_json(['action' => 'discard', 'draftVersion' => $invalidVersion])), 422);
+}
 // A missing or copied social field should follow the page, and an explicit
 // editor override must win without escaping twice or duplicating the tag.
 $GLOBALS['tc_cms_page'] = 'home';
@@ -49,6 +86,10 @@ $password = 'Test only ' . bin2hex(random_bytes(18));
 $hash = tc_cms_password_hash($password);
 check(password_verify($password, $hash) && $hash !== $password, 'Passwords must be hashed.');
 rejects(fn() => tc_cms_password_hash('short'), 422);
+rejects(fn() => tc_cms_password_hash(str_repeat('a', 129)), 422);
+rejects(fn() => tc_cms_password_hash($password . "\0"), 422);
+$longPassword = str_repeat('x', 72);
+check(!tc_cms_verify_password($longPassword . 'x', password_hash($longPassword, PASSWORD_BCRYPT)), 'Long bcrypt input was truncated.');
 $pdo->prepare('INSERT INTO tc_cms_users(email,password_hash,created_at) VALUES(?,?,?)')->execute(['owner@example.test', $hash, gmdate('c')]);
 $uid = (int)$pdo->lastInsertId();
 $page = tc_cms_state('home', $uid);
@@ -69,13 +110,22 @@ check((bool)($plainId && $richId && $urlId && $globalId), 'Expected text/rich/li
 $unsafe = '<strong onclick="alert(1)">Safe</strong><script>alert(1)</script><img src=x onerror=alert(1)><a href="javascript:alert(1)">bad link</a><em>italic</em>';
 $clean = tc_cms_sanitize($unsafe, $page['fields'][$richId]);
 check($clean === '<strong>Safe</strong>bad link<em>italic</em>', 'Rich HTML sanitizer failed.');
-foreach (['javascript:alert(1)', 'data:text/html,x', '//evil.test', '/\\evil.test', "https://x\ny"] as $url) {
+foreach (['javascript:alert(1)', 'data:text/html,x', '//evil.test', '/\\evil.test', "https://x\ny", 'https://', 'mailto:', 'https://user@example.test/'] as $url) {
     rejects(fn() => tc_cms_sanitize($url, $page['fields'][$urlId]), 422);
 }
+foreach (tc_cms_registry()['fields'] as $id => $field) {
+    if ($field['kind'] === 'url') check(tc_cms_valid_url($field['seed']), "Invalid default link in $id.");
+}
+$GLOBALS['tc_cms_preview'] = [$richId => $unsafe, $urlId => '//invalid.test', $plainId => ['bad data']];
+check(tc_cms_content($richId) === $clean, 'Legacy preview formatting was not sanitized.');
+check(tc_cms_value($urlId) === $page['fields'][$urlId]['seed'], 'Invalid legacy link did not fall back to seed.');
+check(tc_cms_value($plainId) === $page['fields'][$plainId]['seed'], 'Malformed field did not fall back to seed.');
+unset($GLOBALS['tc_cms_preview']);
 rejects(fn() => tc_cms_validate_changes('home', ['not-a-field' => 'x']), 422);
 rejects(fn() => tc_cms_validate_changes('about-us', [$plainId => 'x']), 422);
 $initial = $page['values'][$plainId];
 $draftChanges = [$plainId => 'Private draft heading', $richId => $unsafe, $globalId => 'Shared navigation test'];
+rejects(fn() => tc_cms_save_draft('home', $uid, $draftChanges, [], 0), 422);
 $version = tc_cms_save_draft('home', $uid, $draftChanges, $page['bases'], 0);
 check($version === 1, 'Initial draft version.');
 check(tc_cms_value($plainId) === $initial, 'Private draft leaked to public content.');
@@ -88,14 +138,23 @@ check($result['generation'] === 1, 'Publication generation.');
 $snapshot = json_decode(file_get_contents($dir . '/published.json'), true);
 check($snapshot['documents']['home']['values'][$plainId] === 'Private draft heading', 'Published snapshot mismatch.');
 check($snapshot['documents']['home']['values'][$richId] === $clean, 'Published unsafe HTML.');
+check($snapshot['documents']['home']['updatedAt'] === $pdo->query("SELECT updated_at FROM tc_cms_documents WHERE scope='home'")->fetchColumn(),
+    'Snapshot omitted the publication timestamp.');
 check(tc_cms_state('about-us', $uid)['values'][$globalId] === 'Shared navigation test', 'Global content did not update across pages.');
 $published = tc_cms_state('home', $uid);
-check($published['draftVersion'] === 0 && $published['draft'] === null, 'Published draft not cleared.');
+check($published['draftVersion'] > $version && $published['draft'] === null && $published['draftUpdated'] === null,
+    'Publishing must clear the draft and invalidate its previous version.');
+$nextVersion = tc_cms_save_draft('home', $uid, [$plainId => 'New draft'], $published['bases'], $published['draftVersion']);
+rejects(fn() => tc_cms_discard_draft('home', $uid, $version), 409);
+tc_cms_discard_draft('home', $uid, $nextVersion);
+$afterDiscard = tc_cms_state('home', $uid);
+check($afterDiscard['draft'] === null && $afterDiscard['draftVersion'] > $nextVersion, 'Discard reused an old version.');
+rejects(fn() => tc_cms_save_draft('home', $uid, $draftChanges, $published['bases'], $nextVersion), 409);
 rejects(fn() => tc_cms_publish('home', $uid, [$plainId => 'stale publication'], $page['bases']), 409);
 check(tc_cms_state('home', $uid)['values'][$plainId] === 'Private draft heading', 'Conflict overwrote published content.');
 $history = tc_cms_history('home');
 $initialRevision = array_values(array_filter($history, fn($r) => $r['scope'] === 'home' && (int)$r['revision'] === 0))[0];
-tc_cms_restore('home', $uid, (int)$initialRevision['id'], $published['bases'], 0);
+tc_cms_restore('home', $uid, (int)$initialRevision['id'], $published['bases'], $afterDiscard['draftVersion']);
 $restored = tc_cms_state('home', $uid);
 check($restored['values'][$plainId] === $initial && $restored['bases']['home'] === 2, 'Rollback must publish a new revision.');
 check($restored['values'][$globalId] === 'Shared navigation test', 'Page rollback modified a separate global document.');
@@ -163,4 +222,18 @@ check(tc_cms_apply_migrations($pdo) === [], 'Migrations must run only once.');
 $_SERVER['REMOTE_ADDR'] = '192.0.2.1';
 for ($i = 0; $i < 8; $i++) rejects(fn() => tc_cms_login('wrong@example.test', 'invalid password'), 401);
 rejects(fn() => tc_cms_login('wrong@example.test', 'invalid password'), 429);
+$pdo->exec('UPDATE tc_cms_login_limits SET expires_at=0');
+session_save_path($dir);
+$csrf = tc_cms_csrf();
+$session = session_id();
+$_SERVER['HTTP_ORIGIN'] = 'https://other.test';
+rejects(fn() => tc_cms_check_csrf($csrf), 403);
+$_SERVER['HTTP_ORIGIN'] = $config['origin'];
+tc_cms_check_csrf($csrf);
+tc_cms_login('owner@example.test', $password);
+check((int)tc_cms_require_user()['id'] === $uid && session_id() !== $session, 'Sign-in did not renew the session.');
+rejects(fn() => tc_cms_check_csrf($csrf), 403);
+check((int)$pdo->query('SELECT COUNT(*) FROM tc_cms_login_limits')->fetchColumn() === 0, 'Expired login limits were not collected.');
+tc_cms_logout();
+rejects(fn() => tc_cms_require_user(), 401);
 echo 'CMS integration passed: ' . $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) . ', drafts, XSS, conflicts, shared content, rollback, migrations, passwords and rate limits.' . PHP_EOL;

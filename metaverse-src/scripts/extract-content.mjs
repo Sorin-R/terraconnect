@@ -14,6 +14,16 @@ import { parse } from 'node-html-parser';
 const here = dirname(fileURLToPath(import.meta.url));
 const SITE = join(here, '..', '..');
 const OUT = join(here, '..', 'src', 'generated', 'content.json');
+const { fieldScopes } = JSON.parse(readFileSync(join(SITE, 'content', 'catalog.json'), 'utf8'));
+const scopes = new Map();
+function cmsField(id) {
+  const scope = fieldScopes[id];
+  if (!scope || !/^[\w.-]+$/.test(scope)) return undefined;
+  if (!scopes.has(scope)) {
+    scopes.set(scope, JSON.parse(readFileSync(join(SITE, 'content', 'scopes', scope + '.json'), 'utf8')));
+  }
+  return scopes.get(scope)[id];
+}
 
 const ROOMS = {
   hub: ['/'],
@@ -45,13 +55,17 @@ const ROOMS = {
 
 /* ---------------- Sanitising ---------------- */
 const KEEP = new Set(['h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li', 'a', 'strong', 'b', 'em', 'i', 'br', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'blockquote', 'dl', 'dt', 'dd']);
-const DROP = new Set(['script', 'style', 'noscript', 'svg', 'img', 'picture', 'iframe', 'audio', 'video', 'form', 'button', 'input', 'select', 'textarea', 'nav', 'figure']);
+const DROP = new Set(['script', 'style', 'noscript', 'svg', 'img', 'picture', 'iframe', 'audio', 'video', 'form', 'button', 'input', 'select', 'textarea', 'nav', 'figure', 'object', 'embed', 'math', 'template']);
 const esc = (s) => s.replace(/&(?!(#\d+|#x[\da-f]+|[a-z]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 function safeHref(href = '') {
   href = href.trim();
-  if (/^(https?:|mailto:|tel:)/i.test(href) || href.startsWith('/') || href.startsWith('#')) return href.replace(/"/g, '&quot;');
-  return null;
+  if (/[\s\p{C}\\]/u.test(href) || !/^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(href)) return null;
+  try {
+    const url = new URL(href, 'https://terraconnect.co.uk/');
+    return url.username || url.password ? null : href;
+  } catch { return null; }
 }
 
 function clean(node) {
@@ -66,8 +80,8 @@ function clean(node) {
   if (tag === 'a') {
     const href = safeHref(node.getAttribute('href'));
     if (!href || !inner.trim()) return inner;
-    const ext = /^https?:/i.test(href) && !href.includes('terraconnect.co.uk') ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `<a href="${href}"${ext}>${inner}</a>`;
+    const ext = /^https?:/i.test(href) && new URL(href).origin !== 'https://terraconnect.co.uk' ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${attr(href)}"${ext}>${inner}</a>`;
   }
   if (!inner.trim() && !['td', 'th'].includes(tag)) return '';
   return `<${tag}>${inner}</${tag}>`;
@@ -75,11 +89,34 @@ function clean(node) {
 
 const text = (n) => (n ? n.text.replace(/\s+/g, ' ').trim() : '');
 
+// Follow tc_cms_default_value's ordered, exact matches. Render only repository
+// defaults and pass replacement markup through the same allowlist as page text.
+const { migrations } = JSON.parse(readFileSync(join(SITE, 'content', 'migrations.json'), 'utf8'));
+const defaults = new Map();
+for (const { field: id, from, to } of migrations) {
+  const field = cmsField(id);
+  if (!field || !from.includes(defaults.get(id) ?? field.seed)) continue;
+  if (typeof to !== 'string' || to.includes('\0') || Buffer.byteLength(to) > field.max) continue;
+  if (field.kind === 'url' && !safeHref(to)) continue;
+  defaults.set(id, to);
+}
+
 /* ---------------- Page parsing ---------------- */
 function load(path) {
   const file = join(SITE, path === '/' ? 'index.php' : join(path, 'index.php'));
   if (!existsSync(file)) throw new Error(`Missing page: ${path}`);
-  const raw = readFileSync(file, 'utf8').replace(/<\?(php|=)[\s\S]*?\?>/g, '');
+  // Resolve anonymous CMS defaults without executing templates or reading private snapshots.
+  const raw = readFileSync(file, 'utf8').replace(/<\?(?:php|=)([\s\S]*?)\?>/g, (_, expression) => {
+    const match = expression.trim().match(/^tc_cms_(content|attribute)\('([^']+)'(?:,\s*'([^']+)')?\)$/);
+    if (!match) return '';
+    const [, kind, id, variant] = match;
+    const field = cmsField(id);
+    if (!field) throw new Error('Missing CMS field: ' + id);
+    const value = defaults.get(id) ?? field.seed;
+    if (kind === 'attribute') return attr(field.kind === 'rich' ? text(parse(value)) : value);
+    if (value === field.seed && field.variants?.[variant] !== undefined) return field.variants[variant];
+    return field.kind === 'rich' ? parse(value).childNodes.map(clean).join('') : attr(value);
+  });
   return parse(raw, { comment: false });
 }
 
@@ -118,10 +155,14 @@ function portfolioCards() {
   const doc = load('/portfolio/');
   return doc.querySelectorAll('.portfolio-card').map((card) => {
     const a = card.querySelector('.portfolio-actions a');
-    const href = a?.getAttribute('href') ?? '/portfolio/';
+    const href = safeHref(a?.getAttribute('href')) ?? '/portfolio/';
+    const img = card.querySelector('img')?.getAttribute('src') ?? '';
+    if (!/^\/images\/(?:[\w-]+\/)*[\w.-]+\.(?:png|jpe?g|webp)$/i.test(img)) {
+      throw new Error('Expected a local portfolio image in /images/');
+    }
     return {
       title: text(card.querySelector('h3')),
-      img: card.querySelector('img')?.getAttribute('src') ?? '',
+      img,
       text: text(card.querySelector('.portfolio-content p')),
       tags: card.querySelectorAll('.portfolio-tags li').map(text),
       href,
@@ -132,17 +173,17 @@ function portfolioCards() {
 
 function teamMembers() {
   const doc = load('/about-us/');
-  return doc.querySelectorAll('.team-member').map((m) => ({
-    name: text(m.querySelector('.member-name')),
-    role: text(m.querySelector('.member-role')),
-    bio: text(m.querySelector('.member-bio')),
+  return doc.querySelectorAll('.ab-founder, .ab-crew__item').map((m) => ({
+    name: text(m.querySelector('h3')),
+    role: text(m.querySelector('.ab-founder__role, .ab-crew__role')),
+    bio: text(m.querySelector('.ab-founder__bio, .ab-crew__bio')),
   }));
 }
 
 function aboutValues() {
   const doc = load('/about-us/');
   const values = [];
-  doc.querySelectorAll('h3.value-title').forEach((h) => {
+  doc.querySelectorAll('[aria-labelledby="ab-values-title"] h3.ab-index__title').forEach((h) => {
     let p = h.nextElementSibling;
     while (p && p.rawTagName?.toLowerCase() !== 'p') p = p.nextElementSibling;
     values.push({ title: text(h), text: text(p) });
@@ -152,19 +193,21 @@ function aboutValues() {
 
 const FORM_TAGS = new Set(['form', 'div', 'label', 'input', 'select', 'option', 'textarea', 'button', 'p', 'span']);
 const FORM_ATTRS = new Set(['type', 'name', 'value', 'required', 'placeholder', 'for', 'id', 'class', 'rows', 'selected', 'autocomplete', 'role', 'aria-live', 'aria-required', 'checked',
-  'data-emailjs-service', 'data-emailjs-template', 'data-emailjs-public-key', 'data-success-message']);
+  'data-emailjs-service', 'data-emailjs-template', 'data-emailjs-public-key', 'data-terra-form', 'data-success-message',
+  'maxlength', 'minlength', 'pattern', 'inputmode', 'hidden', 'tabindex', 'aria-hidden']);
 
 function cleanForm(node) {
   if (node.nodeType === 3) return esc(node.rawText.replace(/\s+/g, ' '));
   if (node.nodeType !== 1) return '';
   const tag = node.rawTagName?.toLowerCase();
+  if (tag === 'a') return clean(node);
   if (!FORM_TAGS.has(tag)) return node.childNodes.map(cleanForm).join('');
   const attrs = Object.entries(node.attributes)
     .filter(([k]) => FORM_ATTRS.has(k.toLowerCase()))
     .map(([k, v]) => {
       // Prefix ids so the overlay copy never clashes with anything else on the page.
       if (k === 'id' || k === 'for') v = `mv-${v}`;
-      return v === '' ? ` ${k}` : ` ${k}="${String(v).replace(/"/g, '&quot;')}"`;
+      return v === '' ? ` ${k}` : ` ${k}="${attr(v)}"`;
     })
     .join('');
   const inner = node.childNodes.map(cleanForm).join('');
@@ -174,6 +217,14 @@ function cleanForm(node) {
 
 function formOf(path) {
   const form = load(path).querySelector('form.contact-form');
+  if (form && path === '/get-a-quote/') {
+    // Older PHP templates target a different receiver. The hub always uses
+    // the same-origin, proof-protected route, even on a fresh build.
+    form.setAttribute('data-terra-form', '/website-quote/submit.php');
+    if (!form.querySelector('input[name="website_check"]')) {
+      form.insertAdjacentHTML('beforeend', '<input type="text" name="website_check" hidden tabindex="-1" autocomplete="off">');
+    }
+  }
   return form ? cleanForm(form) : null;
 }
 
@@ -199,7 +250,7 @@ async function makeTexture(src) {
 }
 
 /* ---------------- Write ---------------- */
-const out = { generatedAt: new Date().toISOString(), pages: {}, rooms: {}, extras: {} };
+const out = { pages: {}, rooms: {}, extras: {} };
 for (const [room, paths] of Object.entries(ROOMS)) {
   out.rooms[room] = paths;
   for (const p of paths) out.pages[p] = page(p);

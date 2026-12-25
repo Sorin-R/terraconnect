@@ -88,6 +88,8 @@
             <a href="<?= tc_cms_attribute('global.footer.f0060') ?>"<?= tc_cms_attrs('global.footer.f0061', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0060']) ?>><?= tc_cms_content('global.footer.f0061', 'v1') ?></a>
             <span class="footer-policy-separator">&bull;</span>
             <a href="<?= tc_cms_attribute('global.footer.f0062') ?>"<?= tc_cms_attrs('global.footer.f0063', 'v1') ?><?= tc_cms_bindings(['href' => 'global.footer.f0062']) ?>><?= tc_cms_content('global.footer.f0063', 'v1') ?></a>
+            <span class="footer-policy-separator">&bull;</span>
+            <a href="/cookie-policy/" data-cookie-settings aria-controls="cookieConsent" aria-haspopup="dialog">Cookie settings</a>
         </div>
         <div class="copyright">
             <p<?= tc_cms_attrs('global.footer.f0064', 'v1') ?>><?= tc_cms_content('global.footer.f0064', 'v1') ?></p>
@@ -107,17 +109,5 @@
         </div>
     </div>
 </div>
-<script>
-(function () {
-    var stored = /(?:^|;\s*)tc_cookie_consent=(accepted|declined)(?:;|$)/.test(document.cookie);
-    if (!stored) {
-        try {
-            var legacy = localStorage.getItem('tc_cookie_consent');
-            stored = legacy === 'accepted' || legacy === 'declined';
-        } catch (_) {}
-    }
-    if (!stored) document.getElementById('cookieConsent').style.display = 'flex';
-})();
-</script>
 <!-- Live chat: Terraconnect Chat (chat.terraconnect.co.uk), replaces Chatwoot -->
 <script src="https://chat.terraconnect.co.uk/widget.js" fetchpriority="low" data-site="tc_4H0LRYjDY-n4a6nv" async></script>

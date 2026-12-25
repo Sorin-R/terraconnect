@@ -9,8 +9,8 @@ import { EMOTES } from './avatar.js';
 import { HumanAvatar, SKIN_TONES } from './humanAvatar.js';
 import { Input } from './input.js';
 import { UI } from './ui.js';
-import { AREAS } from './content.js';
-import { textPlane } from './textures.js';
+import { resolveHash } from './content.js';
+import { textPlane, disposeLabel } from './textures.js';
 import { loadSettings, saveSettings, COLORS } from './settings.js';
 import { Sound } from './audio.js';
 import { Minimap } from './minimap.js';
@@ -83,6 +83,7 @@ const ready = () => {
   enterBtn.focus();
 };
 manager.onProgress = (_url, done, total) => {
+  if (loaded) return;
   const pct = Math.round((done / total) * 100);
   bar.style.strokeDashoffset = String(100 - pct);
   plabel.textContent = `Loading world… ${pct}%`;
@@ -181,12 +182,11 @@ function probeQuality(dt) {
 /* ---------- Name tag ---------- */
 let nameTag = null;
 function setNameTag(name) {
-  if (nameTag) { avatar.root.remove(nameTag); nameTag.dispose(); nameTag = null; }
+  if (nameTag) { disposeLabel(nameTag); nameTag = null; }
   if (!name) return;
-  nameTag = textPlane(name, { height: 0.26, weight: 700, spacing: 0.03 });
+  nameTag = textPlane(name, { height: 0.26, weight: 700, spacing: 0.03, depthTest: false });
   nameTag.position.y = 2.2;
   nameTag.renderOrder = 10; // drawn last and on top of everything: walls and portals never cut it
-  nameTag.material.depthTest = false;
   avatar.root.add(nameTag);
 }
 setNameTag(settings.name);
@@ -198,7 +198,7 @@ const CAM_OFFSET = new THREE.Vector3(0, 1.55 * AVATAR_SCALE, 0); // camera aims 
 const camTarget = new THREE.Vector3();
 
 function placeAt(areaKey, spot = null) {
-  const key = areaKey in world.areas ? areaKey : 'hub';
+  const key = Object.hasOwn(world.areas, areaKey) ? areaKey : 'hub';
   const a = world.areas[key];
   const p = spot?.pos ?? new THREE.Vector3(a.spawn.x, 0, a.spawn.z);
   state.pos.set(p.x, 0, p.z);
@@ -223,18 +223,6 @@ function enterArea(key, opts) {
 }
 
 /**
- * Hash formats:
- *   #portfolio                       → room entrance
- *   #/services/ios-app-development/  → stand in front of that page's item (used by "Explore in 3D" on the 2D site)
- */
-function resolveHash(hash) {
-  const h = decodeURIComponent(hash.replace(/^#/, ''));
-  if (!h) return { area: 'hub' };
-  if (h in AREAS) return { area: h };
-  if (h.startsWith('/')) return world.locate(h) ?? { area: 'hub' };
-  return { area: 'hub' };
-}
-/**
  * Camera distance on arrival in the hub: just far enough back that the whole row of portals fits
  * the screen width (with a margin), never closer than 11 m. Narrow portrait phones hit the 26 m cap
  * and show most of the row.
@@ -247,7 +235,7 @@ function arrivalCamDist() {
   return THREE.MathUtils.clamp((needZ - hub.z) / Math.cos(state.camPitch), 11, 26);
 }
 {
-  const start = resolveHash(location.hash);
+  const start = resolveHash(location.hash, world.locate);
   placeAt(start.area, start.pos ? start : null);
   if (start.area === 'hub' && !start.pos) state.camDist = arrivalCamDist();
   // Portrait phones: start close behind the avatar, looking down a little more, so the floor fills
@@ -306,7 +294,7 @@ function travel(area, spot = null) {
 }
 // Deep links while already inside (e.g. a link in an overlay, or the browser's back button).
 addEventListener('hashchange', () => {
-  const target = resolveHash(location.hash);
+  const target = resolveHash(location.hash, world.locate);
   if (target.pos || target.area !== state.area) travel(target.area, target.pos ? target : null);
 });
 document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { travel(b.dataset.goto); b.blur(); }));
@@ -351,7 +339,9 @@ document.addEventListener('fullscreenchange', syncFs);
 document.addEventListener('webkitfullscreenchange', syncFs);
 fsBtn.addEventListener('click', async () => {
   if (fsElement()) {
-    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    try {
+      await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } catch { syncFs(); }
     return;
   }
   if (canFullscreen) {
@@ -559,6 +549,7 @@ addEventListener('keydown', (e) => {
 
 /* ---------- Enter ---------- */
 enterBtn.addEventListener('click', () => {
+  if (entered) return;
   entered = true;
   introReturn = 1.6;
   sound.start();
@@ -788,8 +779,11 @@ addEventListener('orientationchange', () => {
 document.addEventListener('visibilitychange', () => {
   last = performance.now();
   renderer.setAnimationLoop(document.hidden ? null : step);
-  if (sound.ctx) (document.hidden ? sound.ctx.suspend() : settings.sound && sound.ctx.resume());
+  if (sound.ctx && (document.hidden || settings.sound)) {
+    const pending = document.hidden ? sound.ctx.suspend() : sound.ctx.resume();
+    pending.catch(() => { /* browser may require another gesture */ });
+  }
 });
 
 // Debug handle for the console during development.
-window.__tc = { mp, state, world, camera, travel, renderer, composer, reflection, avatar, sound, applyQuality, get quality() { return quality; } };
+if (import.meta.env.DEV) window.__tc = { mp, state, world, camera, travel, renderer, composer, reflection, avatar, sound, applyQuality, get quality() { return quality; } };

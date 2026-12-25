@@ -1,7 +1,6 @@
-from openai import OpenAI
+"""Manual narration utility. Importing this module must never start a paid request."""
 
-# ✅ Paste your key here (replace with your real one)
-client = OpenAI(api_key="your-openai-api-key-here")
+import os
 
 text = """
 What is an AI Automation Agency?
@@ -534,13 +533,24 @@ Partnering with experts accelerates successful implementation
 The time to act is now - before competitors gain the advantage
 """
 
-response = client.audio.speech.create(
-    model="gpt-4o-mini-tts",
-    voice="alloy",
-    input=text
-)
 
-with open("article.mp3", "wb") as f:
-    f.write(response.read())
+def main() -> None:
+    if not os.environ.get("OPENAI_API_KEY", "").strip():
+        raise SystemExit("Set OPENAI_API_KEY in the environment to run this utility.")
+    from openai import OpenAI
 
-print("✅ Audio saved as article.mp3")
+    client = OpenAI()
+    response = client.audio.speech.create(
+        model="gpt-4o-mini-tts",
+        voice="alloy",
+        input=text
+    )
+
+    with open("article.mp3", "wb") as f:
+        f.write(response.read())
+
+    print("Audio saved as article.mp3")
+
+
+if __name__ == "__main__":
+    main()

@@ -4,6 +4,13 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: terraconnect-production
+  cancel-in-progress: false
+
 jobs:
   verify-editor:
     runs-on: ubuntu-latest
@@ -22,7 +29,26 @@ jobs:
           --health-timeout=5s
           --health-retries=10
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+      with:
+        node-version: 24
+    - name: Check source, public assets and offline regression tests
+      run: |
+        git ls-files -z '*.php' | xargs -0 -n 1 php -l
+        npm ci --prefix build-tools --ignore-scripts
+        npm run lint --prefix build-tools
+        npm run build --prefix build-tools
+        git diff --exit-code -- scripts styles '*.php'
+        npm test --prefix build-tools
+        python3 -B -m unittest discover -s tests -p 'test_*.py'
+        for project in metaverse-server metaverse-src; do
+          npm ci --prefix "$project" --ignore-scripts
+          npm test --prefix "$project"
+        done
+        npm run build --prefix metaverse-src
     - name: Verify content publication on MySQL
       env:
         TC_CMS_TEST: '1'
@@ -38,11 +64,8 @@ jobs:
     needs: verify-editor
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
-
     - name: Deploy to Hostinger
-      uses: appleboy/ssh-action@master
+      uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
       env:
         TC_CMS_OWNER_EMAIL: ${{ vars.TC_CMS_OWNER_EMAIL }}
         TC_CMS_SETUP_PUBLIC_KEY: ${{ vars.TC_CMS_SETUP_PUBLIC_KEY }}
@@ -55,6 +78,11 @@ jobs:
         script: |
           set -e
           cd /home/u428592730/domains/terraconnect.co.uk/public_html
-          git pull --ff-only origin main
+          git fetch origin main
+          revision='${{ github.sha }}'
+          test "$(git rev-parse FETCH_HEAD)" = "$revision"
+          release=$(git show "$revision:tools/deploy-site.sh")
+          bash -c "$release" -- "$revision"
+          test "$(git rev-parse HEAD)" = "$revision"
           php tools/cms-bootstrap.php
           echo "✅ Deployment completed at $(date)"

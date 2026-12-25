@@ -3,22 +3,20 @@
 // Only enable it with JavaScript, with a five-second cap and a bfcache reset.
 ?>
 <script>
-(function () {
-    var root = document.documentElement;
-    if (root.classList.contains('tc-loading')) return;
+(() => {
+    const root = document.documentElement;
+    if (document.readyState === 'complete' || root.classList.contains('tc-loading')) return;
+
     root.classList.add('tc-loading');
-    var done = false;
+    const timer = setTimeout(finish, 5000);
     function finish() {
-        if (done) return;
-        done = true;
+        clearTimeout(timer);
+        window.removeEventListener('load', finish);
+        window.removeEventListener('pageshow', finish);
         root.classList.add('tc-loaded');
-        setTimeout(function () {
-            root.classList.remove('tc-loading', 'tc-loaded');
-        }, 500);
+        setTimeout(() => root.classList.remove('tc-loading', 'tc-loaded'), 500);
     }
-    if (document.readyState === 'complete') { finish(); return; }
     window.addEventListener('load', finish);
-    window.addEventListener('pageshow', function (e) { if (e.persisted) finish(); });
-    setTimeout(finish, 5000);
+    window.addEventListener('pageshow', finish);
 })();
 </script>

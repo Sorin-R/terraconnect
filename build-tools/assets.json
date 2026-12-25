@@ -1,5 +1,5 @@
 {
-  "version": "20261214-less-smog",
+  "version": "20261225-1",
   "css": [
     "styles/site-theme.css",
     "styles/home3d.css",
@@ -55,6 +55,9 @@
   ],
   "js": [
     "scripts/site-theme.js",
+    "scripts/scroll-bright.js",
+    "scripts/process-pages.js",
+    "scripts/webmcp.js",
     "scripts/scripts.js",
     "scripts/home3d.js",
     "scripts/hero-smoke-worker.js",
@@ -83,6 +86,7 @@
     "get-a-quote/index.php",
     "includes/footer.php",
     "includes/header.php",
+    "includes/favicon.php",
     "index.php",
     "intellectual-property-policy/index.php",
     "marketing-automation-services/index.php",

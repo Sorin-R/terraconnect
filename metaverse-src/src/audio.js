@@ -11,7 +11,9 @@ export class Sound {
     if (this.ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    const ctx = (this.ctx = new AC());
+    try { this.ctx = new AC(); }
+    catch { return; } // Keep the hub usable if the browser blocks audio.
+    const ctx = this.ctx;
     this.master = ctx.createGain();
     this.master.gain.value = this.enabled ? 1 : 0;
     this.master.connect(ctx.destination);
@@ -24,7 +26,7 @@ export class Sound {
   setEnabled(on) {
     this.enabled = on;
     if (!this.ctx) return;
-    if (on && this.ctx.state === 'suspended') this.ctx.resume();
+    if (on && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
     this.master.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, 0.15);
   }
 

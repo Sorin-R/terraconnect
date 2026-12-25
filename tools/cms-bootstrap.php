@@ -16,7 +16,7 @@ if (is_file(tc_cms_private_dir() . '/config.php')) {
 }
 $owner = strtolower(trim(getenv('TC_CMS_OWNER_EMAIL') ?: ''));
 $publicKey = base64_decode(getenv('TC_CMS_SETUP_PUBLIC_KEY') ?: '', true);
-if (!filter_var($owner, FILTER_VALIDATE_EMAIL) || !$publicKey || !function_exists('openssl_public_encrypt')) {
+if (strlen($owner) > 254 || !filter_var($owner, FILTER_VALIDATE_EMAIL) || !$publicKey || !function_exists('openssl_public_encrypt')) {
     fwrite(STDERR, "CMS bootstrap needs an owner email, setup public key and OpenSSL.\n");
     exit(1);
 }
@@ -26,10 +26,15 @@ if (!in_array('mysql', PDO::getAvailableDrivers(), true) && getenv('TC_CMS_TEST'
 }
 
 tc_cms_locked(static function () use ($owner, $publicKey) {
+    if (is_file(tc_cms_private_dir() . '/config.php')) {
+        echo "TC_CMS_CONFIGURED\n";
+        return;
+    }
     $file = tc_cms_private_dir() . '/owner-grant.json';
     $fingerprint = hash('sha256', $publicKey);
     $existing = is_file($file) ? json_decode(file_get_contents($file), true) : null;
-    if ($existing && ($existing['keyFingerprint'] ?? '') === $fingerprint && (int)$existing['expiresAt'] > time()) {
+    if ($existing && ($existing['owner'] ?? '') === $owner &&
+        ($existing['keyFingerprint'] ?? '') === $fingerprint && (int)$existing['expiresAt'] > time()) {
         if (empty($existing['redeemedAt'])) echo 'TC_CMS_OWNER_ENVELOPE=' . $existing['sealed'] . "\n";
         else echo "TC_CMS_SETUP_OPENED\n";
         return;

@@ -8,7 +8,46 @@ function tc_cms_escape(string $value): string {
 function tc_cms_valid_url(string $value): bool {
     if ($value === '' || preg_match('/[\x00-\x20\x7f]/', $value) || str_starts_with($value, '//') || str_contains($value, '\\')) return false;
     if ($value[0] === '/' || $value[0] === '#') return true;
-    return (bool)preg_match('~^(https?://|mailto:|tel:)~i', $value);
+    if (preg_match('~^https?://~i', $value)) {
+        return filter_var($value, FILTER_VALIDATE_URL) !== false && parse_url($value, PHP_URL_USER) === null;
+    }
+    return (bool)preg_match('~^(mailto:|tel:).+~i', $value);
+}
+
+const TC_CMS_REQUEST_LIMIT = 1048576;
+
+function tc_cms_change_request(string $contentType, string $body): array {
+    if (strlen($body) > TC_CMS_REQUEST_LIMIT) throw new TcCmsError('The change request is too large.', 413);
+    if (strtolower(trim(explode(';', $contentType, 2)[0])) !== 'application/json') {
+        throw new TcCmsError('Send a JSON change request.', 415);
+    }
+    try {
+        $request = json_decode($body, false, 32, JSON_THROW_ON_ERROR);
+    } catch (JsonException) {
+        throw new TcCmsError('Invalid JSON content.', 400);
+    }
+    if (!$request instanceof stdClass || !is_string($request->action ?? null)) {
+        throw new TcCmsError('Invalid change request.', 400);
+    }
+    $input = (array)$request;
+    $action = $input['action'];
+    if ($action === 'logout') return $input;
+    if (!in_array($action, ['draft', 'publish', 'discard', 'restore'], true)) {
+        throw new TcCmsError('Unknown editor action.', 404);
+    }
+    if (!is_int($input['draftVersion'] ?? null) || $input['draftVersion'] < 0) {
+        throw new TcCmsError('Invalid draft version.', 422);
+    }
+    if ($action === 'restore' && (!is_int($input['revisionId'] ?? null) || $input['revisionId'] < 1)) {
+        throw new TcCmsError('Invalid revision.', 422);
+    }
+    if ($action !== 'discard') {
+        foreach ($action === 'restore' ? ['bases'] : ['bases', 'changes'] as $key) {
+            if (!(($input[$key] ?? null) instanceof stdClass)) throw new TcCmsError('Invalid content request.', 422);
+            $input[$key] = (array)$input[$key];
+        }
+    }
+    return $input;
 }
 
 function tc_cms_sanitize(string $value, array $field): string {

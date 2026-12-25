@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "content": "node scripts/extract-content.mjs",
+    "test": "node --test",
     "build": "node scripts/extract-content.mjs && vite build",
     "watch": "node scripts/extract-content.mjs && vite build --watch"
   },

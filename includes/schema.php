@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 /*
  * Site-wide structured data, printed in <head> from includes/favicon.php.
  * - BreadcrumbList on every public page except the homepage.
@@ -52,6 +53,9 @@ if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_c
     if (str_starts_with($tcSchemaPath, '/process/') && $tcSchemaPath !== '/process/initial-consultation/') {
         $tcCrumbs[] = ['How We Work', '/process/initial-consultation/'];
     }
+    if (str_starts_with($tcSchemaPath, '/blog/') && $tcSchemaPath !== '/blog/') {
+        $tcCrumbs[] = ['Blog', '/blog/'];
+    }
     $tcCrumbs[] = [$tcSchemaName($tcSchemaPath), $tcSchemaPath];
     $tcItems = [];
     foreach ($tcCrumbs as $i => [$name, $path]) {
@@ -78,7 +82,7 @@ if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_c
         '/services/ecommerce-development/' => 'Ecommerce development for Shopify, WooCommerce and custom stores: storefront design, checkout setup and launch.',
         '/services/ios-app-development/' => 'iOS app development with secure Swift engineering for startups and teams, from discovery to App Store launch.',
         '/services/react-native-app-development/' => 'React Native app development for fast, scalable iOS and Android products, planned, built, tested and supported by one team.',
-        '/services/3d-website-design/' => tc_cms_value('services.3d-website-design.f0002'),
+        '/services/3d-website-design/' => 'Design and development of interactive 3D websites.',
         '/services/web-app-development/' => 'Web app development for SaaS platforms, dashboards and internal tools, planned, designed, built and launched in clear milestones.',
     ];
     if (isset($tcServiceDescriptions[$tcSchemaPath])) {
@@ -88,7 +92,7 @@ if ($tcSchemaPath !== '' && $tcSchemaPath !== '/' && function_exists('tc_agent_c
             '@id' => $tcOrigin . $tcSchemaPath . '#service',
             'name' => $tcSchemaName($tcSchemaPath),
             'serviceType' => $tcSchemaName($tcSchemaPath),
-            'description' => $tcServiceDescriptions[$tcSchemaPath],
+            'description' => tc_cms_value($tcSchemaPage . '.f0002') ?: $tcServiceDescriptions[$tcSchemaPath],
             'url' => $tcOrigin . $tcSchemaPath,
             'areaServed' => [['@type' => 'City', 'name' => 'London'], ['@type' => 'Country', 'name' => 'United Kingdom']],
             'provider' => [

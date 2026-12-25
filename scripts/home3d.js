@@ -9,22 +9,34 @@
     const connection = navigator.connection;
     const disabled = () => new URLSearchParams(location.search).has('flat') ||
         motion.matches || Boolean(connection && connection.saveData);
-    if (disabled() || root.classList.contains('has-3d')) return;
+    if (root.classList.contains('has-3d') || typeof ResizeObserver !== 'function' ||
+        typeof IntersectionObserver !== 'function' || typeof AbortController !== 'function') return;
     const main = document.querySelector('main');
     const catalog = document.getElementById('catalog');
     if (!main || !catalog) return;
-    // All current layouts and models arrive in the initial response.
-    // Only motion waits until load; there is no late stylesheet swap.
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
-    function ready() {
-        if (disabled()) { return; }
-        // Establish the page backdrop/layout before the first gesture.
-        start();
+
+    // Reuse this script when crossing breakpoints. A single owner releases the
+    // old scene before mounting another, including after motion preferences change.
+    let mode = null;
+    let cleanup;
+    function refresh() {
+        const requested = disabled() ? 'static' : phone.matches ? 'mobile' : 'desktop';
+        if (requested === mode) return;
+        cleanup?.();
+        mode = requested;
+        cleanup = requested === 'static' ? null : start();
     }
+    function ready() {
+        phone.addEventListener('change', refresh);
+        motion.addEventListener('change', refresh);
+        connection?.addEventListener('change', refresh);
+        refresh();
+    }
+    Promise.resolve(document.fonts?.ready).then(ready, ready);
 
     function start() {
         if (disabled()) { return; }
-        if (phone.matches) { startMobile(); return; }
+        if (phone.matches) return startMobile();
         const listeners = [];
         let cleanupUI = () => {}, cleanupRest = () => {}, cleanupHero = () => {};
         let stopped = false, frame = 0, last = 0, lastPaint = 0, age = 0;
@@ -173,9 +185,6 @@
             }
         };
         on(document, 'visibilitychange', resume);
-        on(motion, 'change', () => { if (disabled()) stop(); });
-        if (connection) on(connection, 'change', () => { if (disabled()) stop(); });
-        on(phone, 'change', () => { stop(); if (!disabled()) startAgain(); });
         on(window, 'pagehide', pause);
         on(window, 'pageshow', resume);
         measure();
@@ -185,6 +194,7 @@
         cleanupUI = scheduleHomeUI();
         cleanupRest = scheduleRestUI();
         resume();
+        return stop;
     }
 
     function startMobile() {
@@ -193,9 +203,7 @@
         ctx.cleanups.push(enhanceHero(document.querySelector('.hero')));
         ctx.cleanups.push(scheduleHomeUI());
         ctx.cleanups.push(scheduleRestUI());
-        ctx.on(phone, 'change', () => { ctx.destroy(); if (!disabled()) startAgain(); });
-        ctx.on(motion, 'change', () => { if (disabled()) ctx.destroy(); });
-        if (connection) ctx.on(connection, 'change', () => { if (disabled()) ctx.destroy(); });
+        return () => ctx.destroy();
     }
 
     // Only the decorative smoke is drawn here. The photograph and every word
@@ -255,7 +263,7 @@
                 const next = canvas.cloneNode(false); canvas.replaceWith(next); canvas = next; replaceCanvas(next);
             }
             fallback = createMainHeroSmoke(canvas, vertex, fragment);
-            if (!fallback) { lost(); return; }
+            if (!fallback) { closed = true; lost(); return; }
             if (size) fallback.resize(size.width, size.height, size.scale, size.center);
             if (lastFrame) fallback.draw(lastFrame.time, lastFrame.radius, lastFrame.wakes);
         };
@@ -270,6 +278,7 @@
             worker.onerror = event => { event.preventDefault(); useFallback(); };
             worker.postMessage({ type: 'init', canvas: offscreen, vertex, fragment }, [offscreen]);
         } catch (_) { useFallback(); }
+        if (closed) return null;
         return {
             resize(width, height, scale, center) {
                 size = { width, height, scale, center };
@@ -286,7 +295,7 @@
     }
 
     function enhanceHero(hero) {
-        if (!hero) return () => {};
+        if (!hero?.querySelector('.tc-hero-stage') || !hero.querySelector('.hero-content')) return () => {};
         const ctx = restContext();
         let canvas = document.createElement('canvas');
         canvas.className = 'home3d-hero-smog';
@@ -360,7 +369,10 @@
             canvas = node;
             ctx.on(canvas, 'webglcontextlost', e => { e.preventDefault(); ctx.destroy(); });
         }, () => ctx.destroy());
-        if (!renderer) return () => {};
+        if (!renderer) {
+            ctx.destroy();
+            return () => {};
+        }
         ctx.mark(hero, 'home3d-hero'); ctx.mark(root, 'home3d-atmosphere');
         ctx.store(hero);
         // Keep the server-rendered lines, links and focus in their original DOM.
@@ -661,7 +673,8 @@
     /* Process particles and pointer tilt. Layout and navigation already exist. */
     function enhanceHomeUI() {
         const section = document.querySelector('.progress-section');
-        if (!section) return () => {};
+        const scene = section?.querySelector(phone.matches ? '.mobile-align-blocks' : '.align-blocks');
+        if (!scene) return () => {};
         const events = new AbortController();
         const cleanups = [];
         const animations = [];
@@ -669,7 +682,6 @@
             el.addEventListener(type, fn, { ...options, signal: events.signal });
         root.classList.add('has-home3d-ui');
 
-        const scene = section.querySelector(phone.matches ? '.mobile-align-blocks' : '.align-blocks');
         const tiles = [...scene.querySelectorAll(phone.matches
             ? '.left-block-row,.midle-block-row,.right-block-row'
             : '.top-block-row,.lower-block-row')]
@@ -696,7 +708,7 @@
             path.style.strokeDasharray = String(path.getTotalLength());
         }
         function rise() {
-            if (entered) return;
+            if (entered || events.signal.aborted) return;
             entered = true;
             tiles.forEach(tile => {
                 if (tile.contains(document.activeElement)) return;
@@ -744,7 +756,6 @@
 
     function enhanceProcessParticles(section) {
         if (!CSS.supports('mask-composite', 'intersect')) return () => {};
-        const ctx = restContext();
         const scene = section.querySelector(phone.matches ? '.mobile-align-blocks' : '.align-blocks');
         const tiles = [...scene.querySelectorAll('.home3d-tile')];
         const canvas = document.createElement('canvas');
@@ -825,6 +836,7 @@
             shaders.forEach(shader=>gl.deleteShader(shader));if(program)gl.deleteProgram(program);if(buffer)gl.deleteBuffer(buffer);
             return()=>{};
         }
+        const ctx = restContext();
         const states=tiles.map(tile=>{
             ctx.store(tile);
             return {tile,brushes:[],data:new Float32Array(24)};
@@ -1029,8 +1041,8 @@
     // The layout and SVG cards already exist in the server response. Only
     // visibility-controlled animation is attached here; no legacy swap occurs.
     function enhanceTechnologies(section) {
-        const ctx = restContext();
         if (!section) return () => {};
+        const ctx = restContext();
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(entries => {
                 if (!ctx.closed) section.classList.toggle('home3d-in-view', entries[0].isIntersecting);
@@ -1044,13 +1056,16 @@
 
     function enhanceServices(section) {
         const ctx = restContext();
-        const cards = [...section.querySelectorAll('.service-block')];
+        const cards = [...section.querySelectorAll('.service-block')]
+            .filter(card => card.querySelector('.home3d-service-art .art-model'));
         ctx.mark(section, 'home3d-services');
         const artworks = [];
         cards.forEach(card => {
             ctx.store(card);
             artworks.push(card.querySelector('.home3d-service-art'));
             const details = card.querySelector('.home3d-service-details');
+            if (!details) return;
+            card.classList.toggle('home3d-service-expanded', details.open);
             ctx.on(details, 'toggle', () => card.classList.toggle('home3d-service-expanded', details.open));
             ctx.cleanups.push(() => card.classList.remove('home3d-service-expanded'));
         });
@@ -1058,7 +1073,7 @@
         const prepareDepth = () => {
             if (ctx.closed || depthReady) return;
             depthReady = true;
-            solidServiceArtworks(artworks);
+            solidServiceArtworks(artworks, ctx);
             serviceDepthMotion(section, cards, ctx);
         };
         // Layout is prepared immediately. Absolute-positioned depth slices can
@@ -1077,16 +1092,18 @@
         return () => ctx.destroy();
     }
 
-    function solidServiceArtworks(arts) {
+    function solidServiceArtworks(arts, ctx) {
         // Write all structures, read all face geometry, then write extrusions.
         // Interleaving these phases for each card forces repeated page layouts.
         const models = arts.map(art => {
+            ctx.store(art, ['inert', 'style']);
             art.setAttribute('inert', '');
             const model = art.querySelector('.art-model');
             const orbit = document.createElement('div');
             orbit.className = 'home3d-service-orbit';
             model.before(orbit);
             orbit.appendChild(model);
+            ctx.cleanups.push(() => orbit.replaceWith(model));
             return model;
         });
         const objects = models.flatMap(model =>
@@ -1116,8 +1133,9 @@
             body.innerHTML = Array.from({ length: 7 }, (_, layer) =>
                 '<span class="home3d-solid-slice" style="--solid-z:' + (-8 + layer * 2.5) +
                 'px"></span>').join('') + '<span class="home3d-solid-back"></span>';
-            object.face.classList.add('home3d-solid-face');
+            ctx.mark(object.face, 'home3d-solid-face');
             body.appendChild(object.face);
+            ctx.cleanups.push(() => body.replaceWith(object.face));
         });
     }
 
@@ -1193,7 +1211,7 @@
         const ctx = restContext();
         const cards = [...grid.querySelectorAll('.testimonial-card')];
         const visible = new IntersectionObserver(entries => {
-            grid.classList.toggle('home3d-ratings-visible', entries[0].isIntersecting);
+            if (!ctx.closed) grid.classList.toggle('home3d-ratings-visible', entries[0].isIntersecting);
         });
         visible.observe(grid);
         ctx.cleanups.push(() => { visible.disconnect(); grid.classList.remove('home3d-ratings-visible'); });
@@ -1207,12 +1225,5 @@
             ctx.cleanups.push(() => { if (!phone.matches) cards.forEach(card => card.style.removeProperty('transform')); });
         }
         return () => ctx.destroy();
-    }
-
-    function startAgain() {
-        const replacement = document.createElement('script');
-        replacement.src = document.querySelector('script[src*="/scripts/home3d.min.js"]').src;
-        replacement.async = true;
-        document.body.appendChild(replacement);
     }
 })();

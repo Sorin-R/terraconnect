@@ -4,13 +4,14 @@ require_once dirname(__DIR__, 2) . '/includes/cms/bootstrap.php';
 require_once dirname(__DIR__) . '/view.php';
 tc_cms_private_headers();
 tc_cms_session();
-$return = tc_cms_return_url(is_string($_REQUEST['return'] ?? null) ? $_REQUEST['return'] : '/admin/');
+$destination = $_POST['return'] ?? $_GET['return'] ?? null;
+$return = tc_cms_return_url(is_string($destination) ? $destination : '/admin/');
 if (tc_cms_user()) { header('Location: ' . $return); exit; }
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        tc_cms_check_csrf((string)($_POST['csrf'] ?? ''));
-        tc_cms_login(substr((string)($_POST['email'] ?? ''), 0, 254), substr((string)($_POST['password'] ?? ''), 0, 1024));
+        tc_cms_check_csrf(tc_cms_form_field('csrf'));
+        tc_cms_login(tc_cms_form_field('email'), tc_cms_form_field('password'));
         header('Location: ' . $return, true, 303);
         exit;
     } catch (TcCmsError $exception) {

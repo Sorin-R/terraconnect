@@ -12,10 +12,11 @@ export class Input {
 
     addEventListener('keydown', (e) => {
       if (!this.enabled) return;
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement
+          || e.target instanceof HTMLSelectElement || e.target?.isContentEditable) return;
       const k = e.key.toLowerCase();
+      if (k === ' ' && e.target instanceof HTMLButtonElement) return;
       if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
-      if (e.target instanceof HTMLSelectElement || e.target?.isContentEditable) return;
       if (k === 'e' && !e.repeat) this.onInteract?.();
       if (k === ' ' && !e.repeat) this.onJump?.();
       if (k === 'm' && !e.repeat) this.onMute?.();
@@ -68,6 +69,8 @@ export class Input {
     };
     canvas.addEventListener('pointerup', (e) => release(e, true));
     canvas.addEventListener('pointercancel', (e) => release(e, false));
+    canvas.addEventListener('lostpointercapture', (e) => release(e, false));
+    addEventListener('blur', () => { drags.clear(); pinchDist = null; pinched = false; });
     canvas.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom += Math.sign(e.deltaY); }, { passive: false });
 
     // Joystick
@@ -97,6 +100,8 @@ export class Input {
       };
       joystickEl.addEventListener('pointerup', release);
       joystickEl.addEventListener('pointercancel', release);
+      joystickEl.addEventListener('lostpointercapture', release);
+      addEventListener('blur', () => release({ pointerId: id }));
     }
   }
 

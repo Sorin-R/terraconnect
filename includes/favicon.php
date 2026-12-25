@@ -9,11 +9,20 @@ if (document.modelContext?.registerTool) {
     window.tcRegisterTool = (tool, options) => document.modelContext.registerTool(tool, options);
 }
 </script>
-<script src="/scripts/webmcp.js?v=20261221-hours" defer></script>
+<?php if (function_exists('tc_agent_public_paths') && function_exists('tc_agent_company')): ?>
+<?php
+$tcWebCompany = array_intersect_key(tc_agent_company(), array_flip([
+    'name', 'summary', 'email', 'telephone', 'location', 'openingHours', 'contactPage', 'quotePage',
+]));
+?>
+<script src="/scripts/webmcp.min.js?v=20261225-1" defer
+    data-paths="<?= htmlspecialchars(implode(' ', tc_agent_public_paths()), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"
+    data-company="<?= htmlspecialchars(json_encode($tcWebCompany, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>"></script>
+<?php endif; ?>
 <!-- Favicons / Manifest -->
 <link rel="icon" type="image/png" href="/icon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg" />
 <link rel="shortcut icon" href="/icon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<meta name="apple-mobile-web-app-title" content="Terra Connect" />
 <link rel="manifest" href="/icon/site.webmanifest" />

@@ -1,6 +1,13 @@
 # Force one canonical origin for every request:
 # https://terraconnect.co.uk (non-www)
 RewriteEngine On
+Options -Indexes
+# Keep private files, development tools and configuration outside the public site.
+# Preserve .well-known for discovery and certificate validation.
+RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,L]
+RewriteRule "^(?:build-tools|includes|content|tests|tools|dot-md|PPEtoPDF|img_converter|audio-generator|metaverse-src|metaverse-server)(?:/|$)" - [F,L,NC]
+RewriteRule "(^|/)(?:node_modules|vendor)(?:/|$)|\.(?:bak|backup|log|sql|sqlite3?|env|patch|ini|sh|py)(?:/|$)|^content-analyzer-scoring-logic\.md$" - [F,L,NC]
+
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^terraconnect\.co\.uk$ [NC]
 RewriteRule ^ https://terraconnect.co.uk%{REQUEST_URI} [L,R=301,NE]
@@ -36,7 +43,7 @@ RewriteRule ^process/?$ /process/initial-consultation/ [R=301,L]
 # ----------------------------------------------------------------------
 # Agent readiness: generated sitemaps, MCP endpoint, Markdown for agents
 # ----------------------------------------------------------------------
-RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^sitemap\.xml$ /sitemap.php [QSD,L]
 RewriteRule ^sitemap_index\.xml$ /sitemap.php?index=1 [L]
 RewriteRule ^mcp/?$ /agent/mcp.php [L]
 RewriteRule ^mcp/server-card/?$ /.well-known/mcp/server-card.json [L]
@@ -54,18 +61,18 @@ RewriteCond %{REQUEST_URI} !^/(admin|agent|includes)(/|$)
 RewriteRule ^(?:[a-z0-9-]+/)*index\.md$ /agent/markdown.php [L]
 
 # Serve a Markdown version of any page when the client asks for it.
-RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{HTTP:Accept} "(^|,)[[:space:]]*text/markdown(?=[[:space:];,]|$)(?![^,]*;[[:space:]]*q=0(?:[.]0*)?[[:space:]]*(?:;|,|$))" [NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
 RewriteCond %{QUERY_STRING} !(^|&)edit=1(&|$)
 RewriteCond %{REQUEST_URI} !^/(admin|agent|includes)(/|$)
-RewriteRule ^(.*/)?$ /agent/markdown.php [L]
+RewriteRule ^(?:[a-z0-9-]+/)*$ /agent/markdown.php [L]
 
 
 # ----------------------------------------------------------------------
 # Content Security Policy (CSP)
 # ----------------------------------------------------------------------
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://*.googletagmanager.com https://maps.googleapis.com https://kit.fontawesome.com https://cdn.jsdelivr.net https://chat.terraconnect.co.uk 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src * data:; media-src * data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com https://api.emailjs.com https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk; frame-src https://www.google.com;"
+  Header always set Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://*.googletagmanager.com https://maps.googleapis.com https://kit.fontawesome.com https://chat.terraconnect.co.uk 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; img-src * data:; media-src * data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://ka-f.fontawesome.com https://api.emailjs.com https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec https://chat.terraconnect.co.uk wss://chat.terraconnect.co.uk; frame-src https://www.google.com;"
 # ----------------------------------------------------------------------
   # Security headers
   # ----------------------------------------------------------------------
@@ -73,6 +80,8 @@ RewriteRule ^(.*/)?$ /agent/markdown.php [L]
   Header always set X-Frame-Options "DENY"
 
   # Prevent MIME sniffing
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   Header always set X-Content-Type-Options "nosniff"
 
   # Add Referrer policy
@@ -153,7 +162,7 @@ RewriteRule ^(.*/)?$ /agent/markdown.php [L]
 # ----------------------------------------------------------------------
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|htm|php)$">
-    Header set X-Robots-Tag "index, follow, max-image-preview:large" env=!TC_CMS_ADMIN
+    Header set X-Robots-Tag "max-image-preview:large" env=!TC_CMS_ADMIN
     Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=TC_CMS_ADMIN
   </FilesMatch>
 </IfModule>
@@ -167,7 +176,7 @@ AddType image/jpeg .jpg .jpeg
 AddType image/webp .webp
 AddType image/svg+xml .svg
 AddType application/xml .xml
-AddType application/octet-stream .webmanifest
+AddType application/manifest+json .webmanifest
 
 # ----------------------------------------------------------------------
 # Agent discovery files

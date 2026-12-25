@@ -1,4 +1,4 @@
-/* scripts/script.js
+/* scripts/scripts.js
    Terra Connect — site interactions (menu, header, hero, reveals, carousel, fullscreen)
    ------------------------------------------------------------------------------ */
 
@@ -61,20 +61,20 @@
 
     window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
 
-    function getCookie(name) {
-        const safeName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const match = document.cookie.match(
-            new RegExp(`(?:^|; )${safeName}=([^;]*)`)
-        );
-        return match ? decodeURIComponent(match[1]) : null;
+    function cookies() {
+        try {
+            return document.cookie.split(';').map(value => value.trim());
+        } catch {
+            return []; // Browser storage is disabled.
+        }
     }
 
-    function setCookie(name, value, days) {
-        const maxAge = Math.max(1, Math.floor(days * 24 * 60 * 60));
-        const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
-        document.cookie = `${name}=${encodeURIComponent(
-            value
-        )}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secureFlag}`;
+    function writeCookie(value) {
+        try {
+            document.cookie = value;
+        } catch {
+            // A blocked cookie must not prevent the visitor making a choice.
+        }
     }
 
     function getCandidateDomains() {
@@ -96,18 +96,13 @@
         const domains = [null, ...getCandidateDomains()];
         domains.forEach(domain => {
             const domainPart = domain ? `; Domain=${domain}` : '';
-            document.cookie = `${name}=; Expires=${expires}; Max-Age=0; Path=/${domainPart}${secureFlag}`;
-            document.cookie = `${name}=; Expires=${expires}; Max-Age=0; Path=/${domainPart}; SameSite=Lax${secureFlag}`;
+            writeCookie(`${name}=; Expires=${expires}; Max-Age=0; Path=/${domainPart}${secureFlag}`);
+            writeCookie(`${name}=; Expires=${expires}; Max-Age=0; Path=/${domainPart}; SameSite=Lax${secureFlag}`);
         });
     }
 
     function clearNonEssentialClientData() {
-        const cookieNames = document.cookie
-            .split(';')
-            .map(chunk => chunk.trim())
-            .filter(Boolean)
-            .map(chunk => chunk.split('=')[0]);
-
+        const cookieNames = cookies().map(value => value.split('=')[0]);
         cookieNames.forEach(name => {
             if (NON_ESSENTIAL_COOKIE_PATTERNS.some(pattern => pattern.test(name))) {
                 deleteCookieEverywhere(name);
@@ -147,31 +142,23 @@
     }
 
     function readStoredConsent() {
-        const cookieValue = getCookie(CONSENT_COOKIE_KEY);
-        if (cookieValue === CONSENT_ACCEPTED || cookieValue === CONSENT_DECLINED) {
-            return cookieValue;
-        }
-
-        // Backward compatibility for earlier localStorage implementation.
-        try {
-            const legacy = localStorage.getItem(CONSENT_COOKIE_KEY);
-            if (legacy === CONSENT_ACCEPTED || legacy === CONSENT_DECLINED) {
-                setCookie(CONSENT_COOKIE_KEY, legacy, CONSENT_MAX_AGE_DAYS);
-                return legacy;
-            }
-        } catch (_err) {
-            // Ignore storage access failures.
-        }
-
-        return null;
+        // The cookie expires after a year. A localStorage backup must never
+        // silently renew consent after the cookie expires or is removed.
+        const prefix = CONSENT_COOKIE_KEY + '=';
+        const matches = cookies().filter(value => value.startsWith(prefix));
+        if (matches.length !== 1) return null;
+        const value = matches[0].slice(prefix.length);
+        return value === CONSENT_ACCEPTED || value === CONSENT_DECLINED ? value : null;
     }
 
     function storeConsent(value) {
-        setCookie(CONSENT_COOKIE_KEY, value, CONSENT_MAX_AGE_DAYS);
+        const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+        writeCookie(CONSENT_COOKIE_KEY + '=' + value + '; Max-Age=' +
+            CONSENT_MAX_AGE_DAYS * 86400 + '; Path=/; SameSite=Lax' + secure);
         try {
             localStorage.setItem(CONSENT_COOKIE_KEY, value);
-        } catch (_err) {
-            // Ignore storage access failures.
+        } catch {
+            // No cross-tab notification if storage is unavailable.
         }
     }
 
@@ -188,10 +175,15 @@
         const script = document.createElement('script');
         script.async = true;
         script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+        script.addEventListener('error', () => {
+            script.remove();
+            window.__tcGaLoaded = false;
+        }, { once: true });
         document.head.appendChild(script);
 
         window.gtag('js', new Date());
         window.gtag('config', GA_MEASUREMENT_ID, {
+            page_location: window.location.origin + window.location.pathname,
             anonymize_ip: true,
             allow_google_signals: false,
             allow_ad_personalization_signals: false,
@@ -201,9 +193,15 @@
     }
 
     function applyAnalyticsConsent(consent) {
+        window.__tcAnalyticsAllowed = consent === CONSENT_ACCEPTED;
         if (consent === CONSENT_ACCEPTED) {
             window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
-            ensureGoogleAnalyticsLoaded();
+            try {
+                ensureGoogleAnalyticsLoaded();
+            } catch {
+                // A blocked or unavailable widget cannot prevent page setup.
+                window.__tcGaLoaded = false;
+            }
             return;
         }
         window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
@@ -239,34 +237,40 @@
         banner.style.display = visible ? 'flex' : 'none';
     }
 
-    function bindCookieBannerEvents(banner) {
-        if (!banner || banner.dataset.bound === 'true') return;
-        const acceptBtn = banner.querySelector('#cookieAccept');
-        const declineBtn = banner.querySelector('#cookieDecline');
-        if (!acceptBtn || !declineBtn) return;
-
-        acceptBtn.addEventListener('click', () => {
-            storeConsent(CONSENT_ACCEPTED);
-            applyAnalyticsConsent(CONSENT_ACCEPTED);
-            setBannerVisible(banner, false);
-        });
-
-        declineBtn.addEventListener('click', () => {
-            storeConsent(CONSENT_DECLINED);
-            applyAnalyticsConsent(CONSENT_DECLINED);
-            setBannerVisible(banner, false);
-        });
-
-        banner.dataset.bound = 'true';
-    }
-
     function initCookieConsent() {
-        const consent = readStoredConsent();
-        applyAnalyticsConsent(consent);
-
         const banner = buildCookieBanner();
-        bindCookieBannerEvents(banner);
-        setBannerVisible(banner, !consent);
+        const accept = banner.querySelector('#cookieAccept');
+        const decline = banner.querySelector('#cookieDecline');
+        const settings = document.querySelector('[data-cookie-settings]');
+        let openedBySettings = false;
+
+        function restore() {
+            const consent = readStoredConsent();
+            applyAnalyticsConsent(consent);
+            setBannerVisible(banner, !consent || openedBySettings);
+        }
+
+        function choose(value) {
+            storeConsent(value);
+            applyAnalyticsConsent(value);
+            setBannerVisible(banner, false);
+            if (openedBySettings) settings.focus({ preventScroll: true });
+            openedBySettings = false;
+        }
+
+        accept?.addEventListener('click', () => choose(CONSENT_ACCEPTED));
+        decline?.addEventListener('click', () => choose(CONSENT_DECLINED));
+        settings?.addEventListener('click', event => {
+            event.preventDefault();
+            openedBySettings = true;
+            setBannerVisible(banner, true);
+            accept?.focus({ preventScroll: true });
+        });
+        window.addEventListener('storage', event => {
+            if (event.key === CONSENT_COOKIE_KEY || event.key === null) restore();
+        });
+        window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+        restore();
     }
 
     function normalizePath(pathname) {
@@ -281,7 +285,7 @@
     function hrefToPath(href) {
         try {
             const url = new URL(href, window.location.origin);
-            return normalizePath(url.pathname);
+            return url.origin === window.location.origin ? normalizePath(url.pathname) : '';
         } catch (_err) {
             return normalizePath(href);
         }
@@ -292,7 +296,9 @@
             .split('/')
             .filter(Boolean);
         const last = parts[parts.length - 1] || 'Page';
-        return decodeURIComponent(last)
+        let decoded = last;
+        try { decoded = decodeURIComponent(last); } catch { /* Keep the literal label. */ }
+        return decoded
             .replace(/[-_]+/g, ' ')
             .replace(/\b\w/g, c => c.toUpperCase());
     }
@@ -384,7 +390,12 @@
         });
 
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+            if (!modal.classList.contains('is-open')) return;
+            if (event.key === 'Tab') {
+                event.preventDefault();
+                modal.querySelector('.tech-info-modal__close')?.focus();
+            }
+            if (event.key === 'Escape') {
                 closeModal();
             }
         });
@@ -445,12 +456,7 @@
         li.className = 'menu-dynamic-current';
 
         const link = document.createElement('a');
-        link.href =
-            window.location.pathname === '/'
-                ? '/'
-                : window.location.pathname.endsWith('/')
-                  ? window.location.pathname
-                  : window.location.pathname + '/';
+        link.href = window.location.origin + currentPath + '/';
         link.textContent = buildDynamicMenuLabel();
         link.classList.add('active-page');
         link.setAttribute('aria-current', 'page');
@@ -501,13 +507,13 @@
     }
 
     function closeMenu(restoreFocus = true) {
-        const wasOpen = navMenu.classList.contains('active');
+        if (!navMenu.classList.contains('active')) return;
         navMenu.classList.remove('active');
         body.classList.remove('no-scroll', 'nav-open');
         for (const [name, value] of previousBodyStyle) body.style[name] = value;
         previousBodyStyle.clear();
         document.documentElement.style.removeProperty('--menu-scrollbar');
-        if (wasOpen) window.scrollTo({ top: menuScrollY, behavior: 'instant' });
+        window.scrollTo({ top: menuScrollY, behavior: 'instant' });
         menuBackground.forEach(el => { if (previousInert.has(el)) el.inert = previousInert.get(el); });
         previousInert.clear();
         navMenu.inert = true;
@@ -555,8 +561,9 @@
                 closeMenu();
             }
             if (e.key === 'Tab' && navMenu.classList.contains('active')) {
-                const targets = [...document.querySelectorAll('.header-explore-3d'), menuToggle, ...navMenu.querySelectorAll('a[href]')]
+                const targets = [...document.querySelectorAll('#site-header a[href], #site-header button:not([disabled])')]
                     .filter(el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+                if (!targets.length) return;
                 const first = targets[0], last = targets[targets.length - 1];
                 if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
                 else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
@@ -579,188 +586,49 @@
     /* =======================
      Hero entrance animations
   ======================= */
-    // const heroH1 = document.querySelector('.hero-h1');
-    // const heroP = document.querySelector('.hero-p');
-
-    // function runHeroAnimations() {
-    //     const desktop = window.innerWidth > 1024;
-    //     if (!heroH1 || !heroP) return;
-    //     if (desktop) {
-    //         // start entrance
-    //         requestAnimationFrame(() => {
-    //             heroH1.classList.add('animate-h1');
-    //             heroP.classList.add('animate-p');
-    //         });
-    //     } else {
-    //         // ensure visible on mobile (no slide-in)
-    //         heroH1.classList.add('animate-h1');
-    //         heroP.classList.add('animate-p');
-    //     }
-    // }
-    // runHeroAnimations();
-    // window.addEventListener('resize', runHeroAnimations);
-
-    document.addEventListener('DOMContentLoaded', () => {
-        if (document.documentElement.classList.contains('home3d-boot')) return;
-        const heroH1 = document.querySelector('.hero-h1');
-        const heroP = document.querySelector('.hero-p');
-
-        if (!heroH1 || !heroP) return;
-
-        function runHeroAnimations() {
-            const desktop = window.innerWidth > 1024;
-
-            if (desktop) {
-                // desktop → trigger animation once
-                requestAnimationFrame(() => {
-                    heroH1.classList.add('animate-h1');
-                    heroP.classList.add('animate-p');
-                });
-            } else {
-                // mobile → ensure always visible, skip animation
-                heroH1.classList.add('animate-h1');
-                heroP.classList.add('animate-p');
-            }
-        }
-
-        runHeroAnimations();
-
-        // Optional: recheck only if viewport crosses the 1024px threshold
-        let wasDesktop = window.innerWidth > 1024;
-        window.addEventListener('resize', () => {
-            const isDesktop = window.innerWidth > 1024;
-            if (isDesktop !== wasDesktop) {
-                wasDesktop = isDesktop;
-                runHeroAnimations();
-            }
+    if (!document.documentElement.classList.contains('home3d-boot')) {
+        const title = document.querySelector('.hero-h1');
+        const description = document.querySelector('.hero-p');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        requestAnimationFrame(() => {
+            title?.classList.add('animate-h1');
+            description?.classList.add('animate-p');
         });
-    });
 
-    /* ===== Hero H1 & P zoom-on-scroll (desktop only) ===== */
-    // (function () {
-    //     const breakpoint = 1024; // desktop threshold
+        if (!document.querySelector('.hero[data-hero-zoom]')) {
+            const targets = [
+                { el: document.querySelector('.hero-text h1'), mobile: 35, desktop: 65, min: 25, rate: 0.1 },
+                { el: document.querySelector('.hero-text p:not(.pp-kicker)'), mobile: 15, desktop: 25, min: 12, rate: 0.05 },
+            ].filter(target => target.el);
 
-    //     // configure both targets in one place
-    //     const targets = [
-    //         {
-    //             el: document.querySelector('.hero-text h1'),
-    //             initial: 65,
-    //             mobile: 35,
-    //             min: 25,
-    //             rate: 0.1,
-    //         }, // H1 shrinks faster
-    //         {
-    //             el: document.querySelector('.hero-text p'),
-    //             initial: 25,
-    //             mobile: 15,
-    //             min: 12,
-    //             rate: 0.05,
-    //         }, // P shrinks slower
-    //     ];
-
-    //     let bound = false;
-
-    //     function onScroll() {
-    //         const y =
-    //             window.pageYOffset || document.documentElement.scrollTop || 0;
-    //         for (const t of targets) {
-    //             if (!t.el) continue;
-    //             const size = Math.max(t.initial - y * t.rate, t.min);
-    //             t.el.style.fontSize = size + 'px';
-    //         }
-    //     }
-
-    //     function bind() {
-    //         if (!bound) {
-    //             window.addEventListener('scroll', onScroll, { passive: true });
-    //             bound = true;
-    //         }
-    //     }
-
-    //     function unbind() {
-    //         if (bound) {
-    //             window.removeEventListener('scroll', onScroll);
-    //             bound = false;
-    //         }
-    //     }
-
-    //     function apply() {
-    //         if (window.innerWidth >= breakpoint) {
-    //             // desktop: set starting sizes, bind scroll, and update once
-    //             for (const t of targets)
-    //                 if (t.el) t.el.style.fontSize = t.initial + 'px';
-    //             bind();
-    //             onScroll();
-    //         } else {
-    //             // mobile: fixed sizes, no scroll handler
-    //             unbind();
-    //             for (const t of targets)
-    //                 if (t.el) t.el.style.fontSize = t.mobile + 'px';
-    //         }
-    //     }
-
-    //     window.addEventListener('load', apply);
-    //     window.addEventListener('resize', apply);
-    // })();
-
-    (function () {
-        if (document.documentElement.classList.contains('home3d-boot')) return;
-        /* Heroes with data-hero-zoom scale as one block instead (see below). */
-        if (document.querySelector('.hero[data-hero-zoom]')) return;
-        const breakpoint = 1024; // desktop only
-
-        // If we're on mobile, exit immediately (no scroll handler at all)
-        if (window.innerWidth <= breakpoint) {
-            document.addEventListener('DOMContentLoaded', () => {
-                const h1 = document.querySelector('.hero-text h1');
-                const p = document.querySelector('.hero-text p');
-                if (h1) h1.style.fontSize = '35px'; // mobile fixed size
-                if (p) p.style.fontSize = '15px';
-            });
-            return; // 🚀 nothing else runs
-        }
-
-        // Desktop behavior only
-        const targets = [
-            {
-                el: document.querySelector('.hero-text h1'),
-                initial: 65,
-                min: 25,
-                rate: 0.1,
-            },
-            {
-                el: document.querySelector('.hero-text p'),
-                initial: 25,
-                min: 12,
-                rate: 0.05,
-            },
-        ];
-
-        function onScroll() {
-            const y =
-                window.pageYOffset || document.documentElement.scrollTop || 0;
-            for (const t of targets) {
-                if (!t.el) continue;
-                const size = Math.max(t.initial - y * t.rate, t.min);
-                t.el.style.fontSize = size + 'px';
+            function sizeHero() {
+                const y = reducedMotion.matches ? 0 : Math.max(0, window.scrollY);
+                for (const { el, mobile, desktop, min, rate } of targets) {
+                    const size = mobileMenu.matches ? mobile : Math.max(desktop - y * rate, min);
+                    el.style.fontSize = size + 'px';
+                }
+            }
+            function bindHero() {
+                window.removeEventListener('scroll', sizeHero);
+                if (!mobileMenu.matches && !reducedMotion.matches) {
+                    window.addEventListener('scroll', sizeHero, { passive: true });
+                }
+                sizeHero();
+            }
+            if (targets.length) {
+                mobileMenu.addEventListener('change', bindHero);
+                reducedMotion.addEventListener('change', bindHero);
+                bindHero();
             }
         }
-
-        window.addEventListener('load', () => {
-            targets.forEach(t => {
-                if (t.el) t.el.style.fontSize = t.initial + 'px';
-            });
-            onScroll();
-            window.addEventListener('scroll', onScroll, { passive: true });
-        });
-    })();
+    }
 
     /* =======================
      Reveal on scroll (h2 & .service-block & process rows)
      Uses IntersectionObserver for perf
   ======================= */
     const io =
-        'IntersectionObserver' in window
+        typeof IntersectionObserver === 'function'
             ? new IntersectionObserver(
                   entries => {
                       entries.forEach(entry => {
@@ -839,7 +707,7 @@ const faqItems = document.querySelectorAll('.faq-item');
 faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
     if (!question) return;
-    question.setAttribute('aria-expanded', 'false');
+    question.setAttribute('aria-expanded', String(item.classList.contains('active')));
 
     question.addEventListener('click', () => {
         const isActive = item.classList.contains('active');
@@ -848,9 +716,7 @@ faqItems.forEach(item => {
         faqItems.forEach(other => {
             if (other !== item) {
                 other.classList.remove('active');
-                other
-                    .querySelector('.faq-question')
-                    .setAttribute('aria-expanded', 'false');
+                other.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
             }
         });
 
@@ -865,116 +731,57 @@ faqItems.forEach(item => {
     });
 });
 
-//   About Us Page JS
-
-// Add animation on scroll (simple intersection observer)
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px',
-};
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe all sections for animation
-document.querySelectorAll('.about-section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
-});
-
-// // Form handling
-// document.querySelector('form').addEventListener('submit', function (e) {
-//     e.preventDefault();
-
-//     // Get form data
-//     const formData = new FormData(this);
-//     const data = Object.fromEntries(formData);
-
-//     // Basic validation
-//     if (!data.name || !data.email || !data.message) {
-//         alert('Please fill in all required fields.');
-//         return;
-//     }
-
-//     // Here you would typically send the data to your server
-//     // For now, we'll just show a success message
-//     alert(
-//         "Thank you for your message! We'll get back to you within 2-4 hours."
-//     );
-//     this.reset();
-// });
-
-// // Smooth scrolling for anchor links
-// document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-//     anchor.addEventListener('click', function (e) {
-//         e.preventDefault();
-//         const target = document.querySelector(this.getAttribute('href'));
-//         if (target) {
-//             target.scrollIntoView({
-//                 behavior: 'smooth',
-//                 block: 'start',
-//             });
-//         }
-//     });
-// });
-
-/* =======================
- Benefit Counter Animation
- ======================= */
-function animateCounters() {
+// Static HTML carries the final values. Optional decoration must not prevent
+// the forms below from working on browsers without observer support.
+if (typeof IntersectionObserver === 'function' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const sections = document.querySelectorAll('.about-section');
     const counters = document.querySelectorAll('.benefit-counter');
-    if (!counters.length) return;
-
-    const observerOptions = {
-        threshold: 0.5,
-        rootMargin: '0px 0px -50px 0px',
-    };
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-                entry.target.classList.add('animated');
-                const target = parseInt(entry.target.dataset.target, 10);
-                const suffix = entry.target.dataset.suffix || '';
-                const duration = 2000; // 2 seconds
-                const increment = target / (duration / 16); // 60fps
-
-                let current = 0;
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        current = target;
-                        clearInterval(timer);
-                    }
-
-                    // Display the value with the suffix
-                    const displayValue = Math.floor(current);
-                    entry.target.textContent = displayValue + suffix;
-                }, 16);
-
-                observer.unobserve(entry.target);
+    if (sections.length || counters.length) {
+        const observer = new IntersectionObserver(entries => {
+            for (const { target, isIntersecting } of entries) {
+                if (!isIntersecting) continue;
+                observer.unobserve(target);
+                if (target.classList.contains('benefit-counter')) {
+                    animateCounter(target);
+                } else {
+                    target.style.opacity = '1';
+                    target.style.transform = 'translateY(0)';
+                }
             }
+        }, { rootMargin: '0px 0px -50px 0px' });
+        sections.forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
         });
-    }, observerOptions);
-
-    counters.forEach(counter => observer.observe(counter));
+        counters.forEach(counter => observer.observe(counter));
+    }
 }
 
-document.addEventListener('DOMContentLoaded', animateCounters);
+function animateCounter(counter) {
+    const value = Number(counter.dataset.target);
+    if (!Number.isSafeInteger(value) || value < 0) return;
+    const suffix = counter.dataset.suffix || '';
+    const start = performance.now();
+    function draw(now) {
+        const progress = Math.max(0, Math.min(1, (now - start) / 2000));
+        counter.textContent = Math.floor(progress * value) + suffix;
+        if (progress < 1 && counter.isConnected) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+}
 
 // Lead tracking. Sends GA4 events only when analytics consent was given
 // (gtag is loaded only after the visitor accepts cookies).
 function tcTrack(eventName, params) {
-    if (!window.__tcGaLoaded || typeof window.gtag !== 'function') return;
-    window.gtag('event', eventName, params || {});
+    if (!window.__tcAnalyticsAllowed || !window.__tcGaLoaded || typeof window.gtag !== 'function') return;
+    try {
+        window.gtag('event', eventName, params || {});
+    } catch {
+        // Optional analytics must never affect a form submission or a link.
+    }
 }
 
 document.addEventListener('click', function (e) {
@@ -1030,10 +837,14 @@ document.addEventListener('click', function (e) {
         if (host && host.shadowRoot) { hook(host); return true; }
         return false;
     }
-    if (find()) return;
-    const obs = new MutationObserver(function () { if (find()) obs.disconnect(); });
+    if (find() || typeof MutationObserver !== 'function') return;
+    const obs = new MutationObserver(() => {
+        if (!find()) return;
+        clearTimeout(timer);
+        obs.disconnect();
+    });
+    const timer = setTimeout(() => obs.disconnect(), 30000);
     obs.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { obs.disconnect(); }, 30000);
 })();
 
 // Quote form: preselect the service when a page links to /get-a-quote/?service=...
@@ -1044,283 +855,276 @@ document.addEventListener('DOMContentLoaded', function () {
     if (wanted && [...select.options].some(o => o.value === wanted)) select.value = wanted;
 });
 
-// Form submission handling
-function getEmailJsConfig(form) {
-    return {
-        serviceId: form.dataset.emailjsService || '',
-        templateId: form.dataset.emailjsTemplate || '',
-        publicKey: form.dataset.emailjsPublicKey || '',
-    };
-}
+// Quotes use the configured site receiver or direct Terra Desk. The remaining forms use
+// EmailJS's multipart endpoint, without loading a third-party script.
+(() => {
+    'use strict';
+    const deliveryError = 'We could not confirm delivery. Please try again or email hello@terraconnect.co.uk.';
+    const quoteAttempts = new WeakMap();
+    const quoteProofs = new WeakMap();
+    const siteReceiver = 'https://terraconnect.co.uk/website-quote/submit.php';
+    const deskReceiver = 'https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec';
+    const proofLifetime = 90 * 60 * 1000;
 
-function isPlaceholderEmailJsValue(value) {
-    return !value || /^YOUR_[A-Z_]+$/.test(value);
-}
-
-function isEmailJsConfigured(config) {
-    return !isPlaceholderEmailJsValue(config.serviceId)
-        && !isPlaceholderEmailJsValue(config.templateId)
-        && !isPlaceholderEmailJsValue(config.publicKey);
-}
-
-function setFormStatus(form, message, type) {
-    const status = form.querySelector('.form-status');
-    if (!status) return;
-
-    status.textContent = message;
-    status.dataset.status = type;
-}
-
-function setSubmitState(form, isSubmitting) {
-    const submitBtn = form.querySelector('button[type="submit"]');
-    if (!submitBtn) return;
-
-    if (!submitBtn.dataset.originalText) {
-        submitBtn.dataset.originalText = submitBtn.textContent;
+    function status(form, message, type) {
+        const output = form.querySelector('.form-status');
+        if (!output) return;
+        output.textContent = message;
+        output.dataset.status = type;
     }
 
-    submitBtn.disabled = isSubmitting;
-    submitBtn.textContent = isSubmitting ? 'Sending...' : submitBtn.dataset.originalText;
-}
-
-function updateEmailJsMetadata(form) {
-    const firstName = form.elements.firstName?.value.trim() || '';
-    const lastName = form.elements.lastName?.value.trim() || '';
-    const email = form.elements.email?.value.trim() || '';
-    const formType = form.elements.formType?.value.trim() || 'Website enquiry';
-    const fullName = `${firstName} ${lastName}`.trim();
-    const submittedAt = new Date();
-    const subjectPrefix = `New ${formType.toLowerCase()}`;
-    const subject = fullName ? `${subjectPrefix} from ${fullName}` : subjectPrefix;
-
-    if (form.elements.subject) {
-        form.elements.subject.value = subject;
+    async function request(url, options, timeout, json) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeout);
+        try {
+            const response = await fetch(url, {
+                ...options, credentials: 'omit', redirect: 'error', signal: controller.signal,
+            });
+            const data = json ? await response.json() : await response.text();
+            return { response, data };
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
-    if (form.elements.title) {
-        form.elements.title.value = subject;
+    function quoteEndpoint(form) {
+        const url = new URL(form.dataset.terraForm, window.location.origin);
+        if (url.href === deskReceiver) return url;
+        if (url.href === siteReceiver && url.origin === window.location.origin &&
+            form.elements.namedItem('website_check')) return url;
+        throw new Error('Invalid quote endpoint');
     }
 
-    if (form.elements.name) {
-        form.elements.name.value = fullName;
+    async function startQuote(form) {
+        const { response, data } = await request(siteReceiver + '?start=1', {
+            method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: '{}',
+        }, 8000, true);
+        if (!response.ok || typeof data?.proof !== 'string' || !data.proof.trim() || data.siteKey ||
+            data.available === false || !Number.isInteger(data.delay) || data.delay < 0 || data.delay > 15) {
+            throw new Error('Quote verification unavailable');
+        }
+        const issued = Date.now();
+        const challenge = { proof: data.proof, issued, ready: issued + data.delay * 1000 + 100 };
+        quoteProofs.set(form, challenge);
+        return challenge;
     }
 
-    if (form.elements.from_name) {
-        form.elements.from_name.value = fullName;
+    async function claimQuoteProof(form) {
+        let challenge = quoteProofs.get(form);
+        // Recheck the deadline after waiting. A suspended tab may have slept
+        // through the entire proof lifetime.
+        for (;;) {
+            const now = Date.now();
+            if (!challenge || now - challenge.issued > proofLifetime || now < challenge.issued) {
+                challenge = await startQuote(form);
+            } else if (now < challenge.ready) {
+                await new Promise(resolve => { setTimeout(resolve, challenge.ready - now); });
+            } else {
+                break;
+            }
+        }
+        quoteProofs.delete(form);
+        return challenge.proof;
     }
 
-    if (form.elements.reply_to) {
-        form.elements.reply_to.value = email;
+    async function checkQuoteAvailability(form) {
+        const controls = [...form.elements].filter(control => !control.disabled);
+        controls.forEach(control => { control.disabled = true; });
+        status(form, 'Checking quote form availability...', 'pending');
+        let paused = false;
+        try {
+            const url = quoteEndpoint(form);
+            if (url.href === siteReceiver) {
+                await startQuote(form);
+            } else {
+                url.searchParams.set('status', '1');
+                const { response, data } = await request(url, { cache: 'no-store' }, 8000, true);
+                paused = response.ok && data?.available === false;
+                if (!response.ok || data?.available !== true) throw new Error('Desk unavailable');
+            }
+            controls.forEach(control => { control.disabled = false; });
+            return true;
+        } catch {
+            // Keep controls disabled until availability can be confirmed.
+        }
+        status(form, paused ? 'Online quotes are paused. Please email ' :
+            'Online quotes are temporarily unavailable. Please email ', 'error');
+        const link = document.createElement('a');
+        link.href = 'mailto:hello@terraconnect.co.uk';
+        link.textContent = 'hello@terraconnect.co.uk';
+        form.querySelector('.form-status')?.append(link, '.');
+        return false;
     }
 
-    if (form.elements.time) {
-        form.elements.time.value = submittedAt.toLocaleString('en-GB', {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-        });
-    }
-
-    if (form.elements.pageUrl) {
-        form.elements.pageUrl.value = window.location.href;
-    }
-
-    if (form.elements.submittedAt) {
-        form.elements.submittedAt.value = submittedAt.toISOString();
-    }
-}
-
-// The quote page keeps its own layout. Terra Forms delivers both the Desk
-// enquiry and the notification, so this path must never also call EmailJS.
-const quoteAttempts = new WeakMap();
-async function sendTerraQuote(form) {
-    if (form.querySelector('button[type="submit"]').disabled) return;
-    const fields = new FormData(form);
-    const answers = {};
-    for (const [source, key] of Object.entries({
-        firstName: 'first_name', lastName: 'last_name', email: 'email',
-        phone: 'phone', company: 'company', message: 'details',
-    })) {
-        const value = String(fields.get(source) || '').trim();
-        if (value) answers[key] = value;
-    }
-    for (const key of ['service', 'budget', 'timeline']) {
-        const select = form.elements.namedItem(key);
-        if (select.value) answers[key] = select.selectedOptions[0].textContent.trim();
-    }
-    if (!answers.first_name || !answers.last_name || !answers.email || !answers.details) {
-        setFormStatus(form, 'Please fill in all required fields.', 'error');
-        return;
-    }
-    const fallback = 'We could not confirm delivery. Please try again or email hello@terraconnect.co.uk.';
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
-    setSubmitState(form, true);
-    setFormStatus(form, 'Sending...', 'pending');
-    try {
-        // Reuse the ID on a retry if the browser lost the server response.
+    async function sendQuote(form, fields) {
+        const answers = {};
+        for (const [source, key] of Object.entries({
+            firstName: 'first_name', lastName: 'last_name', email: 'email',
+            phone: 'phone', company: 'company', message: 'details',
+        })) {
+            const value = fields.get(source);
+            if (value) answers[key] = value;
+        }
+        for (const key of ['service', 'budget', 'timeline']) {
+            const select = form.elements.namedItem(key);
+            if (select?.value) answers[key] = select.selectedOptions[0].textContent.trim();
+        }
+        if (!answers.first_name || !answers.last_name || !answers.email || !answers.details) {
+            return 'Please fill in all required fields.';
+        }
+        // Retry with the same ID if a network error hid a successful delivery.
         const signature = JSON.stringify(answers);
         let attempt = quoteAttempts.get(form);
         if (!attempt || attempt.signature !== signature) {
             attempt = { signature, submissionId: crypto.randomUUID() };
             quoteAttempts.set(form, attempt);
         }
-        const response = await fetch(form.dataset.terraForm, {
-            method: 'POST', credentials: 'omit', redirect: 'error',
+        const url = quoteEndpoint(form);
+        const payload = { submissionId: attempt.submissionId, answers };
+        if (url.href === siteReceiver) {
+            payload.proof = await claimQuoteProof(form);
+            payload.website_check = form.elements.namedItem('website_check').value;
+        }
+        const { response, data } = await request(url, {
+            method: 'POST', cache: 'no-store',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ submissionId: attempt.submissionId, answers }),
-            signal: controller.signal,
-        });
-        const result = await response.json();
-        if (!response.ok || result.received !== true) {
-            setFormStatus(form, response.status === 422 && result.error ? result.error : fallback, 'error');
-            return;
+            body: JSON.stringify(payload),
+        }, 20000, true);
+
+        if (!response.ok || data?.received !== true) {
+            return response.status === 422 && typeof data?.error === 'string' && data.error.trim()
+                ? data.error.slice(0, 500) : deliveryError;
         }
-    } catch {
-        setFormStatus(form, fallback, 'error');
-        return;
-    } finally {
-        clearTimeout(timer);
-        setSubmitState(form, false);
+        quoteAttempts.delete(form);
+        return null;
     }
-    quoteAttempts.delete(form);
-    form.reset();
-    setFormStatus(form, form.dataset.successMessage, 'success');
-    tcTrack('generate_lead', { form_type: 'Quote request', page_path: window.location.pathname });
-}
 
-// Check publication before collecting visitor details. The status endpoint
-// returns only a boolean and requires no cookies or visitor information.
-async function checkQuoteAvailability(form) {
-    const controls = Array.from(form.elements).filter(control => !control.disabled);
-    controls.forEach(control => { control.disabled = true; });
-    const notice = document.createElement('p');
-    notice.setAttribute('role', 'status');
-    notice.textContent = 'Checking quote form availability…';
-    form.prepend(notice);
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    let paused = false;
-    try {
-        const endpoint = new URL(form.dataset.terraForm);
-        endpoint.searchParams.set('status', '1');
-        const response = await fetch(endpoint, {
-            credentials: 'omit', cache: 'no-store', signal: controller.signal,
-        });
-        if (!response.ok) throw new Error();
-        const state = await response.json();
-        if (state.available === true) {
-            notice.remove();
-            controls.forEach(control => { control.disabled = false; });
-            return;
-        }
-        paused = state.available === false;
-    } catch {
-        // Keep the form disabled if the receiver cannot be reached.
-    } finally {
-        clearTimeout(timeout);
+    async function sendEmail(form, fields) {
+        const { emailjsService, emailjsTemplate, emailjsPublicKey } = form.dataset;
+        if (![emailjsService, emailjsTemplate, emailjsPublicKey].every(
+            value => value && /^[\w-]+$/.test(value) && !/^YOUR_/i.test(value)
+        )) return 'This form is unavailable. Please email hello@terraconnect.co.uk.';
+
+        const submitted = new Date();
+        const fullName = [fields.get('firstName'), fields.get('lastName')].join(' ').trim();
+        const subject = 'New ' + fields.get('formType').toLowerCase() + ' from ' + fullName;
+        const metadata = {
+            service_id: emailjsService, template_id: emailjsTemplate, user_id: emailjsPublicKey,
+            subject, title: subject, name: fullName, from_name: fullName, reply_to: fields.get('email'),
+            time: submitted.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }),
+            pageUrl: window.location.origin + window.location.pathname, submittedAt: submitted.toISOString(),
+        };
+        for (const [key, value] of Object.entries(metadata)) fields.set(key, value);
+
+        const { response } = await request('https://api.emailjs.com/api/v1.0/email/send-form',
+            { method: 'POST', body: fields }, 20000, false);
+        return response.ok ? null : deliveryError;
     }
-    notice.textContent = paused ? 'Online quotes are paused. Please email ' : 'Online quotes are temporarily unavailable. Please email ';
-    const link = document.createElement('a');
-    link.href = 'mailto:hello@terraconnect.co.uk';
-    link.textContent = 'hello@terraconnect.co.uk';
-    notice.append(link, '.');
-}
 
-document.querySelectorAll('.contact-form').forEach(contactForm => {
-    if (contactForm.dataset.terraForm) void checkQuoteAvailability(contactForm);
-    contactForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        if (!this.checkValidity()) {
-            this.reportValidity();
-            setFormStatus(this, 'Please fill in all required fields.', 'error');
-            return;
+    function collectFields(form) {
+        if (!form.reportValidity()) return null;
+        const fields = new FormData();
+        for (const name of ['formType', 'firstName', 'lastName', 'email', 'phone', 'company',
+            'service', 'budget', 'timeline', 'message']) {
+            const control = form.elements.namedItem(name);
+            if (!control || control.disabled) continue;
+            const value = control.value.trim();
+            if ((control.required && !value) || (control.maxLength > 0 && value.length > control.maxLength) ||
+                (name !== 'message' && /[\r\n]/.test(value))) {
+                control.focus();
+                return null;
+            }
+            fields.set(name, value);
         }
+        return fields.get('formType') && fields.get('firstName') && fields.get('lastName') &&
+            fields.get('email') ? fields : null;
+    }
 
-        if (this.dataset.terraForm) {
-            void sendTerraQuote(this);
-            return;
-        }
-
-        const emailJsConfig = getEmailJsConfig(this);
-        const shouldUseEmailJs = Boolean(
-            this.dataset.emailjsService
-            || this.dataset.emailjsTemplate
-            || this.dataset.emailjsPublicKey
-        );
-
-        if (shouldUseEmailJs) {
-            if (!isEmailJsConfigured(emailJsConfig)) {
-                setFormStatus(this, 'EmailJS is not configured yet. Add your service ID, template ID, and public key.', 'error');
+    async function initForm(form) {
+        const button = form.querySelector('button[type="submit"]');
+        const isQuote = form.hasAttribute('data-terra-form');
+        let ready = false;
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (!ready || !button || button.disabled) return;
+            const fields = collectFields(form);
+            if (!fields) {
+                status(form, 'Please check all required fields and their lengths.', 'error');
+                return;
+            }
+            // Disable only controls we can safely re-enable after this attempt.
+            const controls = [...form.elements].filter(control => !control.disabled);
+            const label = button.textContent;
+            controls.forEach(control => { control.disabled = true; });
+            button.textContent = 'Sending...';
+            status(form, 'Sending...', 'pending');
+            let error;
+            try {
+                error = isQuote ? await sendQuote(form, fields) : await sendEmail(form, fields);
+            } catch {
+                error = deliveryError;
+            } finally {
+                controls.forEach(control => { control.disabled = false; });
+                button.textContent = label;
+            }
+            if (error) {
+                status(form, error, 'error');
                 return;
             }
 
-            if (!window.emailjs || typeof window.emailjs.sendForm !== 'function') {
-                setFormStatus(this, 'EmailJS could not load. Please try again in a moment.', 'error');
-                return;
-            }
-
-            updateEmailJsMetadata(this);
-            setSubmitState(this, true);
-            setFormStatus(this, 'Sending...', 'pending');
-
-            window.emailjs
-                .sendForm(emailJsConfig.serviceId, emailJsConfig.templateId, this, {
-                    publicKey: emailJsConfig.publicKey,
-                })
-                .then(() => {
-                    tcTrack('generate_lead', {
-                        form_type: (this.elements.formType?.value || 'Website enquiry').trim(),
-                        page_path: window.location.pathname,
-                    });
-                    const successMessage = this.dataset.successMessage || 'Message sent. We will get back to you soon.';
-                    this.reset();
-                    setFormStatus(this, successMessage, 'success');
-                    // Lead magnets: open the gated content once the request is sent.
-                    const reveal = this.dataset.reveal && document.querySelector(this.dataset.reveal);
-                    if (reveal) {
-                        reveal.hidden = false;
-                        reveal.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                })
-                .catch(error => {
-                    console.error('EmailJS submission failed:', error);
-                    setFormStatus(this, 'Sorry, the message could not be sent. Please email info@terraconnect.co.uk.', 'error');
-                })
-                .finally(() => {
-                    setSubmitState(this, false);
+            form.reset();
+            status(form, form.dataset.successMessage || 'Message sent. We will get back to you soon.', 'success');
+            tcTrack('generate_lead', { form_type: fields.get('formType'), page_path: window.location.pathname });
+            const id = form.dataset.reveal;
+            const reveal = id?.startsWith('#') && document.getElementById(id.slice(1));
+            if (reveal) {
+                reveal.hidden = false;
+                reveal.scrollIntoView?.({
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                    block: 'start',
                 });
+            }
+        });
+        if (!button) return;
+        button.disabled = true;
+        if (isQuote && !await checkQuoteAvailability(form)) return;
+        status(form, '', 'idle');
+        ready = true;
+        button.disabled = false;
+    }
 
-            return;
-        }
-
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Message Sent!';
-        submitBtn.style.background = '#10b981';
-
-        setTimeout(() => {
-            this.reset();
-            submitBtn.textContent = originalText;
-            submitBtn.style.background = '';
-        }, 2000);
+    document.querySelectorAll('.contact-form').forEach(form => {
+        initForm(form).catch(() => status(form, deliveryError, 'error'));
     });
-});
+})();
 
 /* Hero zoom on scroll: same curve as the homepage hero (scripts/home3d.js).
    Applies to any <section class="hero" data-hero-zoom>. */
 (function () {
-    var hero = document.querySelector('.hero[data-hero-zoom]');
-    if (!hero || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ticking = false;
+    const hero = document.querySelector('.hero[data-hero-zoom]');
+    if (!hero) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
     function update() {
-        ticking = false;
-        var t = Math.max(0, window.scrollY) / 420;
-        var zoom = (0.16 + 0.237 * Math.exp(-t * t)) / 0.397;
+        frame = 0;
+        const t = Math.max(0, window.scrollY) / 420;
+        const zoom = (0.16 + 0.237 * Math.exp(-t * t)) / 0.397;
         hero.style.setProperty('--hero-zoom', zoom.toFixed(4));
     }
-    window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
+    function scroll() {
+        if (!frame) frame = requestAnimationFrame(update);
+    }
+    function syncMotion() {
+        if (motion.matches) {
+            window.removeEventListener('scroll', scroll);
+            cancelAnimationFrame(frame);
+            frame = 0;
+            hero.style.removeProperty('--hero-zoom');
+        } else {
+            window.addEventListener('scroll', scroll, { passive: true });
+            update();
+        }
+    }
+    motion.addEventListener('change', syncMotion);
+    syncMotion();
 })();

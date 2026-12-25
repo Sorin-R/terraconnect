@@ -5,7 +5,13 @@
  * via /index.md or /about-us/index.md, or as /agent/markdown.php?path=/about-us/.
  */
 declare(strict_types=1);
-require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/agent/agent.php';
+require_once dirname(__DIR__) . '/includes/agent/agent.php';
+
+if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true)) {
+    header('Allow: GET, HEAD');
+    http_response_code(405);
+    exit;
+}
 
 $path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 if (str_ends_with($path, '/index.md')) {
@@ -17,14 +23,27 @@ if (str_ends_with($path, '/index.md')) {
 if ($path === '' || $path[0] !== '/') $path = '/' . $path;
 if (substr($path, -1) !== '/') $path .= '/';
 
-$page = in_array($path, array_keys(tc_agent_catalog()), true) ? tc_agent_render($path) : null;
+$path = match ($path) {
+    '/services/ai-workflow-automation/' => '/ai-workflow-automation/',
+    '/services/marketing-automation-services/' => '/marketing-automation-services/',
+    default => $path,
+};
+try {
+    $page = in_array($path, tc_agent_public_paths(), true) ? tc_agent_render($path) : null;
+} catch (Throwable $error) {
+    error_log('Markdown rendering unavailable: ' . get_class($error));
+    http_response_code(503);
+    header('Cache-Control: no-store');
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('Page temporarily unavailable.');
+}
 if (!headers_sent()) header_remove('Link');
 tc_agent_representation_headers();
 header('X-Robots-Tag: noindex');
 if (!$page) {
     http_response_code(404);
     header('Content-Type: text/markdown; charset=utf-8');
-    echo "# Not found\n\nNo page at " . TC_AGENT_ORIGIN . htmlspecialchars($path) . ". See " . TC_AGENT_ORIGIN . "/llms.txt for the list of pages.\n";
+    echo "# Not found\n\nSee " . TC_AGENT_ORIGIN . "/llms.txt for the list of pages.\n";
     exit;
 }
 header('Content-Type: text/markdown; charset=utf-8');

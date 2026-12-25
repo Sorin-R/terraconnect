@@ -17,12 +17,15 @@ const defaults = {
 export function loadSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
-    const s = { ...defaults, ...saved };
+    const s = { ...defaults };
+    for (const key of Object.keys(defaults)) {
+      if (typeof saved?.[key] === typeof defaults[key]) s[key] = saved[key];
+    }
     if (!COLORS.includes(s.color)) s.color = defaults.color;
     if (!QUALITY.includes(s.quality)) s.quality = defaults.quality;
     if (!FIGURES.includes(s.figure)) s.figure = defaults.figure;
     if (!(Number.isInteger(s.skin) && s.skin >= 0 && s.skin <= 5)) s.skin = defaults.skin;
-    s.name = String(s.name).slice(0, 20);
+    s.name = [...s.name.replace(/[^\p{L}\p{N} .'_-]/gu, '')].slice(0, 20).join('');
     return s;
   } catch {
     return { ...defaults };

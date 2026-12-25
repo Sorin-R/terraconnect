@@ -89,9 +89,11 @@ def inspect_page(url):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--local', help='Local origin serving the Apache rewrite rules')
     parser.add_argument('--csv', help='Optional per-URL results file')
     args = parser.parse_args()
-    with urlopen(SITE + '/sitemap.xml', timeout=20) as response:
+    origin = (args.local or SITE).rstrip('/')
+    with urlopen(origin + '/sitemap.xml', timeout=20) as response:
         urls = [loc.text for loc in ElementTree.parse(response).findall('{*}url/{*}loc')]
     if not urls or any(not url.startswith(SITE + '/') for url in urls):
         raise SystemExit('Unexpected sitemap')
@@ -99,7 +101,7 @@ def main():
     rows = []
     for url in urls:
         try:
-            count, words, ratio, issues = inspect_page(url)
+            count, words, ratio, issues = inspect_page(origin + url[len(SITE):])
         except (OSError, ValueError) as error:
             count, words, ratio, issues = 0, 0, 0, [str(error)]
         if issues or words < 400 or ratio < 10:

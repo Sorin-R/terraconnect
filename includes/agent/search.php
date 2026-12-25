@@ -4,7 +4,6 @@ require_once dirname(__DIR__) . '/cms/bootstrap.php';
 
 // Only published page metadata. Never render a request path or load a draft.
 function tc_agent_index(): array {
-    $documents = tc_cms_public_snapshot()['documents'];
     $rows = [];
     foreach (tc_agent_public_paths() as $path) {
         $page = tc_agent_catalog()[$path];
@@ -15,7 +14,7 @@ function tc_agent_index(): array {
         foreach (tc_cms_scope_fields($scope) as $key => $field) {
             $tag = $field['tag'] ?? '';
             if (!in_array($tag, ['title', 'meta', 'h1', 'h2'], true)) continue;
-            $text = $documents[$scope]['values'][$key] ?? $field['seed'] ?? '';
+            $text = tc_cms_value($key, true);
             $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
             if ($tag === 'title' && $text !== '') $title = $text;
             if ($tag === 'meta' && ($field['label'] ?? '') === 'description') $summary = $text;

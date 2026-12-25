@@ -2,10 +2,15 @@
   "name": "terraconnect-asset-build",
   "private": true,
   "scripts": {
-    "build": "node minify.cjs"
+    "build": "node minify.cjs",
+    "lint": "cd .. && node build-tools/node_modules/eslint/bin/eslint.js --config build-tools/eslint.config.mjs build-tools scripts tools tests metaverse-server metaverse-src",
+    "test": "node --test ../tools/check-project-planner.cjs ../tools/cms-editor.test.cjs ../tests/frontend.test.cjs"
   },
   "devDependencies": {
     "clean-css": "5.3.3",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "jsdom": "31.3.0",
     "parse5": "8.1.1",
     "terser": "5.51.4"
   }

@@ -85,3 +85,13 @@ export const ABOUT = page('/about-us/');
 export const SERVICES_HUB = page('/our-services/');
 export const CONTACT_PAGE = page('/contacts/');
 export const QUOTE_PAGE = page('/get-a-quote/');
+
+// Room links (#portfolio) and 2D page links (#/services/ios-app-development/).
+export function resolveHash(hash, locate) {
+  let target;
+  try { target = decodeURIComponent(hash.replace(/^#/, '')); }
+  catch { return { area: 'hub' }; }
+  if (Object.hasOwn(AREAS, target)) return { area: target };
+  if (target.startsWith('/')) return locate(target) ?? { area: 'hub' };
+  return { area: 'hub' };
+}

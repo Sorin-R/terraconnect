@@ -29,9 +29,13 @@ const CALM_IDLE = { f: 2.3 };
 // Skin tones: multipliers on the models' fair skin texture, from fair (as authored) to dark
 export const SKIN_TONES = ['#ffffff', '#f2d3bd', '#d9a882', '#b47f58', '#86583a', '#5a3824'];
 
-const gltfPromises = {};
+const gltfPromises = Object.create(null);
 function loadModel(figure, manager) {
-  gltfPromises[figure] ??= new GLTFLoader(manager).loadAsync(MODEL_URLS[figure]);
+  gltfPromises[figure] ??= new GLTFLoader(manager).loadAsync(MODEL_URLS[figure]).catch((error) => {
+    // A transient network failure must not poison the cache for the entire session.
+    delete gltfPromises[figure];
+    throw error;
+  });
   return gltfPromises[figure];
 }
 
@@ -69,13 +73,14 @@ function avatarMaterial(original) {
 export class HumanAvatar {
   constructor(color = '#2f6bff', manager = undefined, figure = 'm', skin = 0) {
     this.root = new THREE.Group();
-    this.figure = MODEL_URLS[figure] ? figure : 'm';
-    this.skin = SKIN_TONES[skin] ? skin : 0;
+    this.figure = Object.hasOwn(MODEL_URLS, figure) ? figure : 'm';
+    this.skin = Number.isInteger(skin) && SKIN_TONES[skin] ? skin : 0;
     this.color = color;
     this.phase = 0;
     this.speed = 0;
     this.emote = null;
     this.ready = false;
+    this.generation = 0;
     // Procedural body until the model arrives (and as a fallback)
     this.fallback = new Avatar(color);
     this.root.add(this.fallback.root);
@@ -84,14 +89,45 @@ export class HumanAvatar {
 
   load(manager) {
     const figure = this.figure;
+    const generation = ++this.generation;
     loadModel(figure, manager).then((gltf) => {
-      if (figure === this.figure) this.attach(gltf); // ignore a model that was swapped away meanwhile
+      if (generation === this.generation) this.attach(gltf);
     }).catch((err) => {
-      console.warn('Avatar model could not load; using the built-in avatar.', err);
+      if (generation === this.generation) console.warn('Keeping the current avatar.', err);
     });
   }
 
+  releaseBody() {
+    if (this.fallback) {
+      this.fallback.root.removeFromParent();
+      // Each procedural avatar owns its geometry and materials. The emblem map is shared.
+      const materials = new Set();
+      this.fallback.root.traverse((part) => {
+        if (!part.isMesh) return;
+        part.geometry.dispose();
+        materials.add(part.material);
+      });
+      for (const material of materials) material.dispose();
+      this.fallback = null;
+    } else if (this.body) {
+      this.body.removeFromParent();
+      this.mixer.stopAllAction();
+      this.mixer.uncacheRoot(this.model);
+      // Clones own skeletons and materials but share the cached GLTF geometry and maps.
+      this.model.traverse((part) => part.skeleton?.dispose());
+      for (const material of this.materials) material.dispose();
+      this.body = null;
+    }
+  }
+
+  dispose() {
+    ++this.generation;
+    this.releaseBody();
+    this.root.removeFromParent();
+  }
+
   attach(gltf) {
+    if (!Object.values(CLIPS).every((name) => gltf.animations.some((a) => a.name === name))) return;
     // Independent copy: own skeleton, own materials, own mixer
     const model = SkeletonUtils.clone(gltf.scene);
     const materials = [];
@@ -108,7 +144,6 @@ export class HumanAvatar {
     const actions = {};
     for (const [state, name] of Object.entries(CLIPS)) {
       let clip = gltf.animations.find((a) => a.name === name);
-      if (!clip) continue;
       const calm = state === 'idle' ? CALM_IDLE[this.figure] : null;
       if (calm) {
         // Keep only the calm part of the idle (the rest is a hand-to-hair gesture); played forwards
@@ -120,7 +155,6 @@ export class HumanAvatar {
       actions[state] = mixer.clipAction(clip);
       if (calm) actions[state].setLoop(THREE.LoopPingPong, Infinity);
     }
-    if (!actions.idle) return; // unusable file: keep what's shown
 
     // body = pivot for whole-body moves (spin, backflip); the model hangs off it
     const body = new THREE.Group();
@@ -128,13 +162,7 @@ export class HumanAvatar {
     body.traverse((o) => o.layers.enable(REFLECT_LAYER)); // every avatar shows in the glass floor
 
     // Swap out whatever was shown (the procedural body, or the other figure's model)
-    if (this.body) {
-      this.root.remove(this.body);
-      this.mixer?.stopAllAction();
-      for (const m of this.materials ?? []) m.dispose();
-    } else {
-      this.root.remove(this.fallback.root);
-    }
+    this.releaseBody();
     Object.assign(this, { model, body, bones, mixer, actions, materials, state: 'idle' });
     actions.idle.play();
     mixer.update(0);
@@ -146,7 +174,7 @@ export class HumanAvatar {
 
   /** Skin tone: index into SKIN_TONES (0 = fair, as authored … 5 = dark). */
   setSkin(index) {
-    if (!SKIN_TONES[index]) return;
+    if (!Number.isInteger(index) || !SKIN_TONES[index]) return;
     this.skin = index;
     if (!this.materials) return;
     const tone = new THREE.Color(SKIN_TONES[index]);
@@ -159,14 +187,14 @@ export class HumanAvatar {
 
   /** 'm' or 'f': switch between the man and the woman (loads that model the first time). */
   setFigure(figure) {
-    if (!MODEL_URLS[figure] || figure === this.figure) return;
+    if (!Object.hasOwn(MODEL_URLS, figure) || figure === this.figure) return;
     this.figure = figure;
     this.load();
   }
 
   setColor(hex) {
     this.color = hex;
-    this.fallback.setColor(hex);
+    this.fallback?.setColor(hex);
     if (!this.materials) return;
     const c = new THREE.Color(hex);
     for (const m of this.materials) {

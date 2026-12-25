@@ -10,6 +10,14 @@ const FONT = 'Inter, "Segoe UI", system-ui, sans-serif';
 // with the self-hosted Inter font, so nothing is fetched from other sites.
 configureTextBuilder({ useWorker: false, defaultFontURL: inter800 });
 
+// Troika disposes only the glyph geometry. Release the per-label base material
+// too, which also releases the derived fill and outline materials.
+export function disposeLabel(label) {
+  label.removeFromParent();
+  label.dispose();
+  label.userData.baseMaterial.dispose();
+}
+
 /**
  * Glowing 3D text, centred on its position and `height` world units tall (line box), like the old
  * canvas planes it replaces. Options:
@@ -17,7 +25,7 @@ configureTextBuilder({ useWorker: false, defaultFontURL: inter800 });
  *   side  – which face renders (default both)
  */
 export function textPlane(text, {
-  height = 1, color = '#ffffff', glow = '#4657ed', weight = 800, spacing = 0.12, fit = 0, side = THREE.DoubleSide,
+  height = 1, color = '#ffffff', glow = '#4657ed', weight = 800, spacing = 0.12, fit = 0, side = THREE.DoubleSide, depthTest = true,
 } = {}) {
   const t = new Text();
   t.text = text;
@@ -32,7 +40,8 @@ export function textPlane(text, {
   t.outlineBlur = '30%';
   t.outlineColor = new THREE.Color(glow);
   t.outlineOpacity = 0.75;
-  t.material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side });
+  t.userData.baseMaterial = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side, depthTest });
+  t.material = t.userData.baseMaterial;
   t.sync(() => {
     if (!fit || !t.textRenderInfo) return;
     const [x0, , x1] = t.textRenderInfo.blockBounds;

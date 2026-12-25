@@ -1,4 +1,5 @@
 import { AREAS, CONTACT, FORMS } from './content.js';
+import { wireForm } from './forms.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,14 +22,14 @@ export class UI {
   get isOpen() { return !this.overlay.hidden; }
 
   open(item) {
-    this.lastFocus = document.activeElement;
+    if (!this.isOpen) this.lastFocus = document.activeElement;
     this.body.innerHTML = render(item);
     this.card.classList.toggle('wide', ['page', 'quote', 'contact', 'values'].includes(item.kind));
     this.card.scrollTop = 0;
     this.overlay.hidden = false;
     this.prompt.hidden = true;
     const form = this.body.querySelector('form.contact-form');
-    if (form) wireForm(form);
+    if (form) wireForm(form, item.kind, CONTACT.email);
     this.overlay.querySelector('.overlay-close').focus();
   }
 
@@ -129,7 +130,8 @@ function render(item) {
         <div class="overlay-eyebrow">Start a project</div>
         <h2 id="overlay-title">Get a Quote</h2>
         <p class="lead">Tell us about your project and we'll come back with a clear plan, timeline and price.</p>
-        ${FORMS.quote ?? `<p><a class="btn-primary" href="/get-a-quote/">Open the quote form</a></p>`}`;
+        ${FORMS.quote ?? ''}
+        <p><a href="/get-a-quote/">Open the full quote page</a></p>`;
     case 'contact':
     default:
       return `
@@ -138,70 +140,4 @@ function render(item) {
         <p class="lead">Email <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a> · Phone <a href="${esc(CONTACT.phoneHref)}">${esc(CONTACT.phone)}</a></p>
         ${FORMS.contact ?? `<p><a class="btn-primary" href="/contacts/">Contact page</a></p>`}`;
   }
-}
-
-/* ---------------- Forms (same EmailJS service as the 2D pages) ---------------- */
-
-function wireForm(form) {
-  const status = form.querySelector('.form-status');
-  const btn = form.querySelector('button[type="submit"]');
-  const setStatus = (msg, type) => { if (status) { status.textContent = msg; status.dataset.status = type; } };
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      setStatus('Please fill in all required fields.', 'error');
-      return;
-    }
-    const cfg = {
-      service: form.dataset.emailjsService,
-      template: form.dataset.emailjsTemplate,
-      key: form.dataset.emailjsPublicKey,
-    };
-    if (!cfg.service || !cfg.template || !cfg.key) {
-      setStatus('This form is not available right now. Please email ' + CONTACT.email + '.', 'error');
-      return;
-    }
-    fillMetadata(form);
-    const original = btn?.textContent;
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-    setStatus('Sending...', 'pending');
-    try {
-      const fd = new FormData(form);
-      fd.append('service_id', cfg.service);
-      fd.append('template_id', cfg.template);
-      fd.append('user_id', cfg.key);
-      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send-form', { method: 'POST', body: fd });
-      if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
-      form.reset();
-      setStatus(form.dataset.successMessage || 'Message sent. We will get back to you soon.', 'success');
-    } catch (err) {
-      console.error('EmailJS submission failed:', err);
-      setStatus(`Sorry, the message could not be sent. Please email ${CONTACT.email}.`, 'error');
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = original; }
-    }
-  });
-}
-
-/** Mirrors updateEmailJsMetadata() in /scripts/scripts.js so emails look identical. */
-function fillMetadata(form) {
-  const el = form.elements;
-  const first = el.firstName?.value.trim() || '';
-  const last = el.lastName?.value.trim() || '';
-  const email = el.email?.value.trim() || '';
-  const type = el.formType?.value.trim() || 'Website enquiry';
-  const full = `${first} ${last}`.trim();
-  const now = new Date();
-  const subject = full ? `New ${type.toLowerCase()} from ${full}` : `New ${type.toLowerCase()}`;
-  const set = (name, v) => { if (el[name]) el[name].value = v; };
-  set('subject', subject);
-  set('title', subject);
-  set('name', full);
-  set('from_name', full);
-  set('reply_to', email);
-  set('time', now.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }));
-  set('pageUrl', `${location.href} (3D hub)`);
-  set('submittedAt', now.toISOString());
 }

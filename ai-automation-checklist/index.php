@@ -33,17 +33,17 @@
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/service-page.php'; ?>
     <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/booking.php'; ?>
 
-    <link rel="preload" href="/styles/index.min.css?v=20261214-less-smog" as="style" />
+    <link rel="preload" href="/styles/index.min.css?v=20261225-1" as="style" />
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-<link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" media="(max-width: 1024px)" />
+<link rel="stylesheet" href="/styles/index.min.css?v=20261225-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261225-1" media="(max-width: 1024px)" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
-    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261214-less-smog" />
-    <link rel="stylesheet" href="/styles/pages/free-tools.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/pages/service-pages.min.css?v=20261225-1" />
+    <link rel="stylesheet" href="/styles/pages/free-tools.min.css?v=20261225-1" />
 
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
-        script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://maps.googleapis.com https://kit.fontawesome.com https://cdn.jsdelivr.net 'unsafe-inline';
+        script-src 'self' https://*.googletagmanager.com https://chat.terraconnect.co.uk https://maps.googleapis.com https://kit.fontawesome.com 'unsafe-inline';
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com;
         font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com;
         img-src 'self' data: https:;
@@ -125,32 +125,24 @@
                         data-emailjs-public-key="2eh_xiMVFCJY4U9yP" data-reveal="#checklist-full"
                         data-success-message="Thanks! The full checklist is open below.">
                         <input type="hidden" name="formType" value="AI automation checklist request">
-                        <input type="hidden" name="subject" value="">
-                        <input type="hidden" name="title" value="">
-                        <input type="hidden" name="name" value="">
-                        <input type="hidden" name="from_name" value="">
-                        <input type="hidden" name="reply_to" value="">
-                        <input type="hidden" name="time" value="">
-                        <input type="hidden" name="pageUrl" value="">
-                        <input type="hidden" name="submittedAt" value="">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="firstName"<?= tc_cms_attrs('ai-automation-checklist.f0034', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0034', 'v1') ?></label>
-                                <input type="text" id="firstName" name="firstName" autocomplete="given-name" required aria-required="true">
+                                <input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required aria-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="lastName"<?= tc_cms_attrs('ai-automation-checklist.f0035', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0035', 'v1') ?></label>
-                                <input type="text" id="lastName" name="lastName" autocomplete="family-name" required aria-required="true">
+                                <input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required aria-required="true">
                             </div>
                         </div>
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="email"<?= tc_cms_attrs('ai-automation-checklist.f0036', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0036', 'v1') ?></label>
-                                <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
+                                <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required aria-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="company"<?= tc_cms_attrs('ai-automation-checklist.f0037', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0037', 'v1') ?></label>
-                                <input type="text" id="company" name="company" autocomplete="organization">
+                                <input type="text" id="company" name="company" maxlength="200" autocomplete="organization">
                             </div>
                         </div>
                         <div class="form-group">
@@ -162,12 +154,12 @@
                         </div>
                         <div class="form-group">
                             <label for="message"<?= tc_cms_attrs('ai-automation-checklist.f0041', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0041', 'v1') ?></label>
-                            <textarea id="message" name="message"></textarea>
+                            <textarea id="message" name="message" maxlength="10000"></textarea>
                         </div>
                         <div class="form-submit">
-                            <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('ai-automation-checklist.f0042', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0042', 'v1') ?></button>
+                            <button type="submit" disabled class="btn focus-ring"<?= tc_cms_attrs('ai-automation-checklist.f0042', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0042', 'v1') ?></button>
                         </div>
-                        <p class="form-status" role="status" aria-live="polite"></p>
+                        <p class="form-status" role="status" aria-live="polite">If this form does not load, please email <a href="mailto:hello@terraconnect.co.uk">hello@terraconnect.co.uk</a>.</p>
                         <p class="ft-privacy"<?= tc_cms_attrs('ai-automation-checklist.f0043', 'v1') ?>><?= tc_cms_content('ai-automation-checklist.f0043', 'v1') ?></p>
                     </form>
                 </section>
@@ -246,8 +238,7 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261221-vitals" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261225-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261225-1" defer></script>
 </body>
 </html>

@@ -28,6 +28,7 @@
     }
 
     function applyTheme(light, animate = false) {
+        const changed = light !== (root.dataset.theme === 'light');
         if (light) root.dataset.theme = 'light';
         else delete root.dataset.theme;
 
@@ -44,6 +45,7 @@
             if (main) main.style.removeProperty('background');
             coverProgress = null;
         }
+        if (changed) window.dispatchEvent(new Event('tc:themechange'));
     }
 
     function readPreference() {
@@ -187,9 +189,9 @@
    Uses transform and opacity only, so it never slows scrolling. */
 (function () {
     'use strict';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     document.addEventListener('pointerdown', function (event) {
-        if (event.button !== 0 && event.pointerType === 'mouse') return;
+        if (motion.matches || (event.button !== 0 && event.pointerType === 'mouse')) return;
         // Elements with their own click animation (homepage process tiles) opt out.
         if (event.target instanceof Element && event.target.closest('.home3d-tile, [data-no-spark]')) return;
         const spark = document.createElement('span');

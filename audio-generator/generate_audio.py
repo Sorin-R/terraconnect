@@ -1,12 +1,7 @@
-from openai import OpenAI
-from pydub import AudioSegment
-import textwrap
+"""Manual narration utility. Importing this module must never start a paid request."""
 
-# ✅ Paste your key here (replace with your real one)
-client = OpenAI(api_key="your-openai-api-key-here")
+import os
 
-
-# 📖 Prepared article text for better narration
 # --- Section 1 ---
 text1 = """
 What is an AI Automation Agency?
@@ -399,24 +394,35 @@ texts = [
 ]
 
 
-# Step 1: Generate MP3 parts
-for i, section in enumerate(texts, start=1):
-    print(f"🔊 Generating part {i}...")
-    response = client.audio.speech.create(
-        model="gpt-4o-mini-tts",
-        voice="alloy",
-        input=section
-    )
-    filename = f"part{i}.mp3"
-    with open(filename, "wb") as f:
-        f.write(response.read())
-    print(f"✅ Saved {filename}")
+def main() -> None:
+    if not os.environ.get("OPENAI_API_KEY", "").strip():
+        raise SystemExit("Set OPENAI_API_KEY in the environment to run this utility.")
+    from openai import OpenAI
+    from pydub import AudioSegment
 
-# Step 2: Merge all parts
-print("🎧 Merging all parts into article.mp3...")
-final = AudioSegment.empty()
-for i in range(1, len(texts)+1):
-    final += AudioSegment.from_file(f"part{i}.mp3")
+    client = OpenAI()
+    # Step 1: Generate MP3 parts
+    for i, section in enumerate(texts, start=1):
+        print(f"Generating part {i}...")
+        response = client.audio.speech.create(
+            model="gpt-4o-mini-tts",
+            voice="alloy",
+            input=section
+        )
+        filename = f"part{i}.mp3"
+        with open(filename, "wb") as f:
+            f.write(response.read())
+        print(f"Saved {filename}")
 
-final.export("article.mp3", format="mp3")
-print("🚀 Done! Full audio saved as article.mp3")
+    # Step 2: Merge all parts
+    print("Merging all parts into article.mp3...")
+    final = AudioSegment.empty()
+    for i in range(1, len(texts)+1):
+        final += AudioSegment.from_file(f"part{i}.mp3")
+
+    final.export("article.mp3", format="mp3")
+    print("Done! Full audio saved as article.mp3")
+
+
+if __name__ == "__main__":
+    main()

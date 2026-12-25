@@ -14,43 +14,32 @@ try {
             $data = ['pages' => array_values(tc_cms_catalog()['pages']), 'email' => $user['email']];
         } elseif ($action === 'history') {
             $data = ['history' => tc_cms_history($page)];
-        } else {
+        } elseif ($action === 'state') {
             $data = tc_cms_state($page, (int)$user['id']);
             $data['csrf'] = tc_cms_csrf();
+        } else {
+            throw new TcCmsError('Unknown editor action.', 404);
         }
     } elseif ($method === 'POST') {
         tc_cms_check_csrf($_SERVER['HTTP_X_CMS_CSRF'] ?? '');
-        if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 1048576) throw new TcCmsError('The change request is too large.', 413);
-        if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) throw new TcCmsError('Send a JSON change request.', 415);
-        $input = json_decode(file_get_contents('php://input'), true, 32, JSON_THROW_ON_ERROR);
-        if (!is_array($input)) throw new TcCmsError('Invalid change request.');
-        foreach (['changes', 'bases'] as $key) {
-            if (isset($input[$key]) && !is_array($input[$key])) throw new TcCmsError('Invalid content request.', 422);
-        }
-        $action = $input['action'] ?? '';
+        if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > TC_CMS_REQUEST_LIMIT) throw new TcCmsError('The change request is too large.', 413);
+        $body = file_get_contents('php://input', false, null, 0, TC_CMS_REQUEST_LIMIT + 1);
+        if ($body === false) throw new TcCmsError('Could not read the request.', 400);
+        $input = tc_cms_change_request($_SERVER['CONTENT_TYPE'] ?? '', $body);
+        $action = $input['action'];
         if ($action === 'logout') {
             tc_cms_logout();
             $data = ['ok' => true];
         } elseif ($action === 'draft') {
             $data = ['draftVersion' => tc_cms_save_draft($page, (int)$user['id'],
-                $input['changes'] ?? [], $input['bases'] ?? [], (int)($input['draftVersion'] ?? 0))];
+                $input['changes'], $input['bases'], $input['draftVersion'])];
         } elseif ($action === 'publish') {
-            $data = tc_cms_publish($page, (int)$user['id'], $input['changes'] ?? [], $input['bases'] ?? [], 'publish', (int)($input['draftVersion'] ?? 0));
+            $data = tc_cms_publish($page, (int)$user['id'], $input['changes'], $input['bases'], 'publish', $input['draftVersion']);
         } elseif ($action === 'discard') {
-            tc_cms_page($page);
-            tc_cms_locked(static function () use ($page, $user, $input) {
-                $pdo = tc_cms_pdo();
-                $query = $pdo->prepare('SELECT version FROM tc_cms_drafts WHERE user_id=? AND page=?');
-                $query->execute([(int)$user['id'],$page]);
-                $version = $query->fetchColumn();
-                if (($version === false ? 0 : (int)$version) !== (int)($input['draftVersion'] ?? 0)) {
-                    throw new TcCmsError('Another tab changed this draft. Reload before discarding it.', 409);
-                }
-                $pdo->prepare('DELETE FROM tc_cms_drafts WHERE user_id=? AND page=?')->execute([(int)$user['id'], $page]);
-            });
+            tc_cms_discard_draft($page, (int)$user['id'], $input['draftVersion']);
             $data = ['ok' => true];
         } elseif ($action === 'restore') {
-            $data = tc_cms_restore($page, (int)$user['id'], (int)($input['revisionId'] ?? 0), $input['bases'] ?? [], (int)($input['draftVersion'] ?? 0));
+            $data = tc_cms_restore($page, (int)$user['id'], $input['revisionId'], $input['bases'], $input['draftVersion']);
         } else {
             throw new TcCmsError('Unknown editor action.', 404);
         }
@@ -62,9 +51,6 @@ try {
 } catch (TcCmsError $error) {
     http_response_code($error->status);
     echo tc_cms_json(['ok' => false, 'error' => $error->getMessage()]);
-} catch (JsonException $error) {
-    http_response_code(400);
-    echo tc_cms_json(['ok' => false, 'error' => 'Invalid JSON content.']);
 } catch (Throwable $error) {
     error_log('CMS API failed: ' . get_class($error));
     http_response_code(503);

@@ -9,10 +9,12 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ORIGIN = 'https://terraconnect.co.uk'
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--local', action='store_true', help='Use the PHP test router on localhost:8174')
+parser.add_argument('--local', action='store_true', help='Use the local PHP test router')
+parser.add_argument('--port', type=int, default=8174, help='Loopback server port')
+parser.add_argument('--apache', action='store_true', help='Test all rewrites on local Apache')
 parser.add_argument('--exercise-export', action='store_true')
 args = parser.parse_args()
-base = 'http://127.0.0.1:8174' if args.local else ORIGIN
+base = f'http://127.0.0.1:{args.port}' if args.local or args.apache else ORIGIN
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -47,7 +49,7 @@ def request(path, status=200, payload=None, form=None, bearer=None, mime=None):
             assert response.headers.get_content_type() == mime, (path, response.headers.get('Content-Type'))
         if path in ['/agent/register.php', '/agent/token.php', '/agent/export.php', '/agent/revoke.php']:
             assert 'no-store' in ','.join(response.headers.get_all('Cache-Control', [])), path
-        if not args.local and path == '/.well-known/ai-catalog.json':
+        if (args.apache or not args.local) and path == '/.well-known/ai-catalog.json':
             assert response.headers.get('Access-Control-Allow-Origin') == '*'
         return response.read()
 
@@ -86,7 +88,7 @@ def check_representations():
     print('HTML default, Markdown, Vary, search link and content signals OK')
 
 
-if not args.local:  # The PHP development server does not apply .htaccess.
+if args.apache or not args.local:  # The PHP development server does not apply .htaccess.
     check_representations()
 
 home = request('/')
@@ -113,14 +115,14 @@ assert request(api['service-doc'][0]['href'])
 count = document(api['status'][0]['href'])['pages']
 assert count > 0
 print('Public search, API catalogue and WebMCP markup OK, indexed pages:', count)
-if not args.local:  # These routes are served by the production rewrite rules.
+if args.apache or not args.local:  # These routes are served by the production rewrite rules.
     directory = request('/llms.txt', mime='text/plain').decode()
     urls = re.findall(r'\]\((https://terraconnect\.co\.uk/[^)]*index\.md)\)', directory)
     assert len(set(urls)) == len(urls) == count and ORIGIN + '/index.md' in urls
     rpc = {'jsonrpc': '2.0', 'id': 1, 'method': 'resources/read', 'params': {'uri': ORIGIN + '/llms.txt'}}
     assert document('/mcp', payload=rpc)['result']['contents'][0]['text'] == directory
     for url in urls:
-        with client.open(Request(url, headers={'Accept': '*/*'}), timeout=18) as res:
+        with client.open(Request(base + url[len(ORIGIN):], headers={'Accept': '*/*'}), timeout=18) as res:
             assert res.status == 200 and res.headers.get_content_type() == 'text/markdown', url
             assert 'noindex' in res.headers.get('X-Robots-Tag', '').lower(), url
             canonical = url.removesuffix('index.md')
@@ -175,3 +177,69 @@ if args.exercise_export:
     request(resource['resource'], 401, bearer=access)
     print('Temporary registration, scope, export and revocation OK')
 print('OAuth discovery and unauthenticated access checks OK')
+
+# Local-only protocol and rendering regressions. Never submit test forms or
+# register clients on production as part of this suite.
+if args.apache:
+    from xml.etree import ElementTree
+    import html
+    sitemap = ElementTree.fromstring(request('/sitemap.xml'))
+    paths = [node.text[len(ORIGIN):] for node in sitemap.findall('{*}url/{*}loc')]
+    assert len(set(paths)) == len(paths) == count
+    assert set(paths) == {url[len(ORIGIN):].removesuffix('index.md') for url in urls}
+    index = ElementTree.fromstring(request('/sitemap_index.xml'))
+    assert index.findtext('{*}sitemap/{*}loc') == ORIGIN + '/sitemap.xml'
+    assert ElementTree.fromstring(request('/sitemap.xml?index=1')).tag.endswith('urlset')
+
+    def call(method, params):
+        return document('/mcp', payload={'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params})
+
+    pages = call('tools/call', {'name': 'list_pages'})['result']['structuredContent']['pages']
+    assert {row['path'] for row in pages} == set(paths)
+    for row in pages:
+        path = row['path']
+        body = request(path).decode()
+        title = html.unescape(re.search(r'<title[^>]*>(.*?)</title>', body, re.S).group(1))
+        assert title.strip() == row['title'], (path, title, row['title'])
+        graph = []
+        for script in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', body, re.S):
+            data = json.loads(script)
+            graph.extend(data if isinstance(data, list) else data.get('@graph', [data]))
+        if path != '/':
+            crumbs = [n for n in graph if n.get('@type') == 'BreadcrumbList']
+            assert len(crumbs) == 1, (path, len(crumbs))
+            items = crumbs[0]['itemListElement']
+            assert items[-1]['item'] == ORIGIN + path, path
+            assert [i['position'] for i in items] == list(range(1, len(items) + 1))
+            if path.startswith('/blog/') and path != '/blog/':
+                assert items[-2]['item'] == ORIGIN + '/blog/'
+        if path.startswith('/services/'):
+            assert any(n.get('@type') == 'Service' and n.get('url') == ORIGIN + path for n in graph), path
+        for faq in [n for n in graph if n.get('@type') == 'FAQPage']:
+            assert all(q['name'] and q['acceptedAnswer']['text'] for q in faq['mainEntity']), path
+
+    assert request('/icon/site.webmanifest', mime='application/manifest+json')
+    for path in ['/build-tools/assets.json', '/includes/header.php', '/tools/cms-test.php', '/content/catalog.json']:
+        request(path, 403)
+    with client.open(Request(base + '/', headers={'Accept': 'text/html, text/markdown;q=0'}), timeout=15) as res:
+        assert res.headers.get_content_type() == 'text/html'
+        assert 'object-src' in res.headers.get('Content-Security-Policy', '')
+        assert 'X-Powered-By' not in res.headers
+    assert document('/mcp', payload=[])['error']['code'] == -32600
+    assert document('/mcp', payload={})['error']['code'] == -32600
+    assert document('/mcp', payload={'id': 1, 'method': 'ping'})['error']['code'] == -32600
+    assert call('tools/call', {'name': 'get_page', 'arguments': {}})['error']['code'] == -32602
+    assert call('tools/call', {'name': 'get_page', 'arguments': {'path': []}})['error']['code'] == -32602
+    assert call('resources/read', {'uri': 1})['error']['code'] == -32602
+    request('/mcp', 415, form={'unknown': 1})
+    request('/mcp', 413, payload={'data': 'a' * 65537})
+    request('/mcp', 202, payload={'jsonrpc': '2.0', 'method': 'notifications/initialized'})
+    batch = [{'jsonrpc': '2.0', 'id': i, 'method': 'tools/call',
+              'params': {'name': 'get_page', 'arguments': {'path': path}}}
+             for i, path in enumerate(['/mobile-applications/', '/contacts/'])]
+    responses = document('/mcp?edit=1', payload=batch)
+    for item, path in zip(responses, ['/mobile-applications/', '/contacts/']):
+        md = item['result']['content'][0]['text']
+        assert 'Source: ' + ORIGIN + path + '\n' in md and 'data-cms-' not in md
+        assert '### ' in md, path
+    print('Sitemap, JSON-LD, public titles, FAQ Markdown, response headers and RPC validation OK')

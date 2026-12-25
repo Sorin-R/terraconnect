@@ -37,9 +37,9 @@
 
     <!-- Stylesheets -->
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/fontawesome-kit.php'; ?>
-    <link rel="stylesheet" href="/styles/index.min.css?v=20261214-less-smog" />
-    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261214-less-smog" />
-    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261214-less-smog" />
+    <link rel="stylesheet" href="/styles/index.min.css?v=20261225-1" />
+    <link rel="stylesheet" href="/styles/mobile-index.min.css?v=20261225-1" />
+    <link rel="stylesheet" href="/styles/pages/mobile-applications.min.css?v=20261225-1" />
     <link rel="stylesheet" href="/styles/pages/service-editorial.min.css?v=20261207-services-redesign-1" />
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/favicon.php'; ?>
@@ -165,25 +165,25 @@
 
                 <div class="benefits-grid">
                     <div class="benefit-card" id="increase-engagement">
-                        <div class="benefit-counter" data-target="3" data-suffix="x">0</div>
+                        <div class="benefit-counter" data-target="3" data-suffix="x">3x</div>
                         <div class="benefit-label"><a href="<?= tc_cms_attribute('mobile-applications.f0047') ?>"<?= tc_cms_attrs('mobile-applications.f0048', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0047']) ?>><?= tc_cms_content('mobile-applications.f0048', 'v1') ?></a></div>
                         <div class="benefit-description"><strong<?= tc_cms_attrs('mobile-applications.f0049', 'v1') ?>><?= tc_cms_content('mobile-applications.f0049', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0050', 'v1') ?>><?= tc_cms_content('mobile-applications.f0050', 'v1') ?></span><br><span<?= tc_cms_attrs('mobile-applications.f0051', 'v1') ?>><?= tc_cms_content('mobile-applications.f0051', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0052', 'v1') ?>><?= tc_cms_content('mobile-applications.f0052', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0053', 'v1') ?>><?= tc_cms_content('mobile-applications.f0053', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0054', 'v1') ?>><?= tc_cms_content('mobile-applications.f0054', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0055', 'v1') ?>><?= tc_cms_content('mobile-applications.f0055', 'v1') ?></span></div>
                     </div>
 
                     <div class="benefit-card" id="boost-revenue">
-                        <div class="benefit-counter" data-target="157" data-suffix="%">0</div>
+                        <div class="benefit-counter" data-target="157" data-suffix="%">157%</div>
                         <div class="benefit-label"><a href="<?= tc_cms_attribute('mobile-applications.f0056') ?>"<?= tc_cms_attrs('mobile-applications.f0057', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0056']) ?>><?= tc_cms_content('mobile-applications.f0057', 'v1') ?></a></div>
                         <div class="benefit-description"><strong<?= tc_cms_attrs('mobile-applications.f0058', 'v1') ?>><?= tc_cms_content('mobile-applications.f0058', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0059', 'v1') ?>><?= tc_cms_content('mobile-applications.f0059', 'v1') ?></span><br><span<?= tc_cms_attrs('mobile-applications.f0060', 'v1') ?>><?= tc_cms_content('mobile-applications.f0060', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0061', 'v1') ?>><?= tc_cms_content('mobile-applications.f0061', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0062', 'v1') ?>><?= tc_cms_content('mobile-applications.f0062', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0063', 'v1') ?>><?= tc_cms_content('mobile-applications.f0063', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0064', 'v1') ?>><?= tc_cms_content('mobile-applications.f0064', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0065', 'v1') ?>><?= tc_cms_content('mobile-applications.f0065', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0066', 'v1') ?>><?= tc_cms_content('mobile-applications.f0066', 'v1') ?></span><strong>13%</strong><span<?= tc_cms_attrs('mobile-applications.f0067', 'v1') ?>><?= tc_cms_content('mobile-applications.f0067', 'v1') ?></span></div>
                     </div>
 
                     <div class="benefit-card" id="improve-retention">
-                        <div class="benefit-counter" data-target="42" data-suffix="%">0</div>
+                        <div class="benefit-counter" data-target="42" data-suffix="%">42%</div>
                         <div class="benefit-label"><a href="<?= tc_cms_attribute('mobile-applications.f0068') ?>"<?= tc_cms_attrs('mobile-applications.f0069', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0068']) ?>><?= tc_cms_content('mobile-applications.f0069', 'v1') ?></a></div>
                         <div class="benefit-description"><strong<?= tc_cms_attrs('mobile-applications.f0070', 'v1') ?>><?= tc_cms_content('mobile-applications.f0070', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0071', 'v1') ?>><?= tc_cms_content('mobile-applications.f0071', 'v1') ?></span><br><span<?= tc_cms_attrs('mobile-applications.f0072', 'v1') ?>><?= tc_cms_content('mobile-applications.f0072', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0073', 'v1') ?>><?= tc_cms_content('mobile-applications.f0073', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0074', 'v1') ?>><?= tc_cms_content('mobile-applications.f0074', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0075', 'v1') ?>><?= tc_cms_content('mobile-applications.f0075', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0076', 'v1') ?>><?= tc_cms_content('mobile-applications.f0076', 'v1') ?></span><strong>15-30%</strong><span<?= tc_cms_attrs('mobile-applications.f0077', 'v1') ?>><?= tc_cms_content('mobile-applications.f0077', 'v1') ?></span></div>
                     </div>
 
                     <div class="benefit-card" id="enhance-brand">
-                        <div class="benefit-counter" data-target="94" data-suffix="%">0</div>
+                        <div class="benefit-counter" data-target="94" data-suffix="%">94%</div>
                         <div class="benefit-label"><a href="<?= tc_cms_attribute('mobile-applications.f0078') ?>"<?= tc_cms_attrs('mobile-applications.f0079', 'v1') ?><?= tc_cms_bindings(['href' => 'mobile-applications.f0078']) ?>><?= tc_cms_content('mobile-applications.f0079', 'v1') ?></a></div>
                         <div class="benefit-description"><strong<?= tc_cms_attrs('mobile-applications.f0080', 'v1') ?>><?= tc_cms_content('mobile-applications.f0080', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0081', 'v1') ?>><?= tc_cms_content('mobile-applications.f0081', 'v1') ?></span><br><span<?= tc_cms_attrs('mobile-applications.f0082', 'v1') ?>><?= tc_cms_content('mobile-applications.f0082', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0083', 'v1') ?>><?= tc_cms_content('mobile-applications.f0083', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0084', 'v1') ?>><?= tc_cms_content('mobile-applications.f0084', 'v1') ?></span><strong<?= tc_cms_attrs('mobile-applications.f0085', 'v1') ?>><?= tc_cms_content('mobile-applications.f0085', 'v1') ?></strong><span<?= tc_cms_attrs('mobile-applications.f0086', 'v1') ?>><?= tc_cms_content('mobile-applications.f0086', 'v1') ?></span></div>
                     </div>
@@ -429,39 +429,31 @@
                         data-emailjs-template="template_dlwb3sa" data-emailjs-public-key="2eh_xiMVFCJY4U9yP"
                         data-success-message="Message sent. We will get back to you soon.">
                         <input type="hidden" name="formType" value="Mobile app enquiry">
-                        <input type="hidden" name="subject" value="">
-                        <input type="hidden" name="title" value="">
-                        <input type="hidden" name="name" value="">
-                        <input type="hidden" name="from_name" value="">
-                        <input type="hidden" name="reply_to" value="">
-                        <input type="hidden" name="time" value="">
-                        <input type="hidden" name="pageUrl" value="">
-                        <input type="hidden" name="submittedAt" value="">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="firstName"<?= tc_cms_attrs('mobile-applications.f0200', 'v1') ?>><?= tc_cms_content('mobile-applications.f0200', 'v1') ?></label>
-                                <input type="text" id="firstName" name="firstName" required aria-required="true">
+                                <input type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name" required aria-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="lastName"<?= tc_cms_attrs('mobile-applications.f0201', 'v1') ?>><?= tc_cms_content('mobile-applications.f0201', 'v1') ?></label>
-                                <input type="text" id="lastName" name="lastName" required aria-required="true">
+                                <input type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name" required aria-required="true">
                             </div>
                         </div>
 
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="email"<?= tc_cms_attrs('mobile-applications.f0202', 'v1') ?>><?= tc_cms_content('mobile-applications.f0202', 'v1') ?></label>
-                                <input type="email" id="email" name="email" required aria-required="true">
+                                <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required aria-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="phone"<?= tc_cms_attrs('mobile-applications.f0203', 'v1') ?>><?= tc_cms_content('mobile-applications.f0203', 'v1') ?></label>
-                                <input type="tel" id="phone" name="phone">
+                                <input type="tel" id="phone" name="phone" maxlength="50" autocomplete="tel">
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="company"<?= tc_cms_attrs('mobile-applications.f0204', 'v1') ?>><?= tc_cms_content('mobile-applications.f0204', 'v1') ?></label>
-                            <input type="text" id="company" name="company">
+                            <input type="text" id="company" name="company" maxlength="200" autocomplete="organization">
                         </div>
 
                         <div class="form-group">
@@ -504,14 +496,14 @@
 
                         <div class="form-group">
                             <label for="message"<?= tc_cms_attrs('mobile-applications.f0225', 'v1') ?>><?= tc_cms_content('mobile-applications.f0225', 'v1') ?></label>
-                            <textarea id="message" name="message" required aria-required="true"
+                            <textarea id="message" name="message" maxlength="10000" required aria-required="true"
                                 placeholder="Please describe your mobile app requirements, goals, and any specific features you need..."></textarea>
                         </div>
 
                         <div class="form-submit">
-                            <button type="submit" class="btn focus-ring"<?= tc_cms_attrs('mobile-applications.f0226', 'v1') ?>><?= tc_cms_content('mobile-applications.f0226', 'v1') ?></button>
+                            <button type="submit" disabled class="btn focus-ring"<?= tc_cms_attrs('mobile-applications.f0226', 'v1') ?>><?= tc_cms_content('mobile-applications.f0226', 'v1') ?></button>
                         </div>
-                        <p class="form-status" role="status" aria-live="polite"></p>
+                        <p class="form-status" role="status" aria-live="polite">If this form does not load, please email <a href="mailto:hello@terraconnect.co.uk">hello@terraconnect.co.uk</a>.</p>
                     </form>
                 </div>
             </section>
@@ -522,10 +514,9 @@
         <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-    <script src="/scripts/scripts.min.js?v=20261214-less-smog" defer></script>
-    <script src="/scripts/process-pages.min.js?v=20261212-scroll-fix-1" defer></script>
-    <script src="/scripts/scroll-bright.min.js?v=20261221-vitals" defer></script>
+    <script src="/scripts/scripts.min.js?v=20261225-1" defer></script>
+    <script src="/scripts/process-pages.min.js?v=20261225-1" defer></script>
+    <script src="/scripts/scroll-bright.min.js?v=20261225-1" defer></script>
 
 </body>
 

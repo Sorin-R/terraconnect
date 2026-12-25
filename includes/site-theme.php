@@ -7,8 +7,8 @@
         }
     } catch (_) { /* The default theme also works without storage. */ }
 </script>
-<link rel="stylesheet" href="/styles/site-theme.min.css?v=20261221-vitals" />
-<script src="/scripts/site-theme.min.js?v=20261214-less-smog" defer></script>
+<link rel="stylesheet" href="/styles/site-theme.min.css?v=20261225-1" />
+<script src="/scripts/site-theme.min.js?v=20261225-1" defer></script>
 <style>
 main .tc-reference a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 main .tc-reference p+p{margin-top:1em}

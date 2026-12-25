@@ -12,9 +12,12 @@ function tc_agent_catalog(): array {
     static $pages = null;
     if ($pages === null) {
         $root = dirname(__DIR__, 2);
-        $catalog = json_decode((string)file_get_contents($root . '/content/catalog.json'), true) ?: [];
+        $catalog = function_exists('tc_cms_catalog') ? tc_cms_catalog()
+            : json_decode(file_get_contents($root . '/content/catalog.json'), true, 64, JSON_THROW_ON_ERROR);
         $pages = [];
         foreach (($catalog['pages'] ?? []) as $id => $page) {
+            if (!is_string($page['path'] ?? null) || !preg_match('~^/(?:[a-z0-9-]+/)*$~D', $page['path'])
+                || preg_match('~^/(?:admin|agent|includes|tools|tests|content)/~', $page['path'])) continue;
             $file = $root . rtrim($page['path'], '/') . '/index.php';
             if (!is_file($file)) continue;
             $pages[$page['path']] = ['id' => $id, 'path' => $page['path'], 'title' => $page['title'], 'file' => $file];
@@ -117,24 +120,34 @@ function tc_agent_render(string $path): ?array {
     if (!$page) return null;
     if (!defined('TC_AGENT_MARKDOWN')) define('TC_AGENT_MARKDOWN', true);
     $html = (static function (string $__file): string {
+        $level = ob_get_level();
         ob_start();
-        try { include $__file; } finally { $out = (string)ob_get_clean(); }
-        return $out;
+        try {
+            include $__file;
+            while (ob_get_level() > $level + 1) ob_end_flush();
+            return (string)ob_get_contents();
+        } finally {
+            while (ob_get_level() > $level) ob_end_clean();
+        }
     })($page['file']);
     return tc_agent_html_to_markdown($html, TC_AGENT_ORIGIN . $path);
 }
 
 function tc_agent_html_to_markdown(string $html, string $url): array {
     $dom = new DOMDocument();
-    libxml_use_internal_errors(true);
-    $dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
-    libxml_clear_errors();
+    $previous = libxml_use_internal_errors(true);
+    try {
+        $dom->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
+    } finally {
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+    }
     $xp = new DOMXPath($dom);
     $title = trim((string)$xp->evaluate('string(//title)'));
     $description = trim((string)$xp->evaluate('string(//meta[@name="description"]/@content)'));
 
     foreach (['//script', '//style', '//noscript', '//svg', '//template', '//iframe', '//form', '//header', '//nav', '//footer',
-              '//*[@aria-hidden="true"]', '//*[@hidden]', '//button'] as $query) {
+              '//*[@aria-hidden="true"]', '//*[@hidden]', '//button[not(contains(concat(" ",normalize-space(@class)," ")," faq-question "))]'] as $query) {
         foreach (iterator_to_array($xp->query($query)) as $node) $node->parentNode?->removeChild($node);
     }
     $root = $xp->query('//main')->item(0) ?? $xp->query('//body')->item(0);
@@ -175,6 +188,9 @@ function tc_agent_md_node(DOMNode $node): string {
             if ($text === '') return '';
             $level = max(2, (int)$tag[1]);
             return "\n\n" . str_repeat('#', $level) . ' ' . $text . "\n\n";
+        case 'summary': case 'button':
+            $text = tc_agent_md_inline(tc_agent_md_children($node));
+            return $text === '' ? '' : "\n\n### " . $text . "\n\n";
         case 'p': case 'blockquote': case 'figcaption': case 'address':
             $text = tc_agent_md_inline(tc_agent_md_children($node));
             if ($text === '') return '';
@@ -189,7 +205,11 @@ function tc_agent_md_node(DOMNode $node): string {
             return $text === '' ? '' : ' *' . $text . '* ';
         case 'a':
             $href = trim($node->getAttribute('href'));
-            if ($href !== '' && $href[0] === '/') $href = TC_AGENT_ORIGIN . $href;
+            // A link wrapping a card must follow the same rules as an inline link.
+            if (!preg_match('~^(?:/(?!/)|https?://|mailto:|tel:)~i', $href)
+                || preg_match('/[\x00-\x20\x7f<>\\\\]/', $href)) $href = '';
+            if (str_starts_with($href, '/')) $href = TC_AGENT_ORIGIN . $href;
+            $href = strtr($href, ['(' => '%28', ')' => '%29']);
             $blocks = (new DOMXPath($node->ownerDocument))->query('.//h1|.//h2|.//h3|.//h4|.//h5|.//h6|.//p|.//div|.//ul', $node);
             if ($blocks->length > 0) {
                 // A card wrapped in a link: keep its structure, then add the link.
@@ -202,7 +222,7 @@ function tc_agent_md_node(DOMNode $node): string {
             $text = tc_agent_md_inline(tc_agent_md_children($node));
             if ($text === '') $text = tc_agent_md_inline($node->getAttribute('aria-label'));
             if ($text === '') return '';
-            if ($href === '' || $href[0] === '#' || str_starts_with($href, 'javascript:')) return ' ' . $text . ' ';
+            if ($href === '' || $href[0] === '#') return ' ' . $text . ' ';
             return ' [' . $text . '](' . $href . ') ';
         case 'img':
             $alt = tc_agent_md_inline($node->getAttribute('alt'));
