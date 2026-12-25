@@ -23,6 +23,7 @@ function render(path) {
             '$_SERVER["DOCUMENT_ROOT"] = getcwd();',
             '$_SERVER["REQUEST_URI"] = $argv[1];',
             '$_SERVER["REQUEST_METHOD"] = "GET";',
+            '$_SERVER["HTTP_HOST"] = "terraconnect.co.uk";',
             'require getcwd() . $argv[1] . "index.php";',
         ].join('\n');
         const html = execFileSync('php', ['-r', php, path], {
@@ -79,14 +80,9 @@ const directDesk = 'https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86
 const siteReceiver = origin + '/website-quote/submit.php';
 function siteQuote(t) {
     const ui = browser(t, '/get-a-quote/');
-    const { form, document } = ui;
-    form.dataset.terraForm = siteReceiver;
-    if (!form.elements.namedItem('website_check')) {
-        const field = document.createElement('input');
-        field.type = 'hidden';
-        field.name = 'website_check';
-        form.append(field);
-    }
+    const { form } = ui;
+    assert.equal(form.dataset.terraForm, siteReceiver);
+    assert.ok(form.elements.namedItem('website_check')?.hidden);
     return ui;
 }
 

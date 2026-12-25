@@ -81,8 +81,7 @@ jobs:
           git fetch origin main
           revision='${{ github.sha }}'
           test "$(git rev-parse FETCH_HEAD)" = "$revision"
-          release=$(git show "$revision:tools/deploy-site.sh")
-          bash -c "$release" -- "$revision"
+          git merge --ff-only "$revision"
           test "$(git rev-parse HEAD)" = "$revision"
           php tools/cms-bootstrap.php
           echo "✅ Deployment completed at $(date)"

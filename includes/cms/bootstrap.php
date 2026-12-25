@@ -61,7 +61,9 @@ function tc_cms_value(string $id, bool $publicOnly = false): string {
         'blog.how-to-add-a-free-ai-chat-to-your-website.f0123',
         'services.ai-chatbot-development.f0063',
     ], true)) {
-        return str_replace('/free-tools/', '/terra-chat/', $published) === $field['seed']
+        // Compare like-for-like after rich text escaping (including apostrophes).
+        $default = tc_cms_sanitize($field['seed'], $field);
+        return str_replace('/free-tools/', '/terra-chat/', $published) === $default
             ? $field['seed'] : $published;
     }
     if (in_array($id, ['home.f0097', 'home.f0109'], true) && $published === 'Read More...') return $field['seed'];

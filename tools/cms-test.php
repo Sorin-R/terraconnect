@@ -45,7 +45,21 @@ tc_cms_seed_documents($pdo);
 tc_cms_write_snapshot($pdo);
 tc_cms_atomic_write($dir . '/published.json', tc_cms_json(['generation' => 0]));
 tc_cms_sync_snapshot($pdo);
-check(isset(tc_cms_public_snapshot()['documents']['home']), 'Incomplete snapshot was not repaired.');
+$fixture = json_decode(file_get_contents($dir . '/published.json'), true, 64, JSON_THROW_ON_ERROR);
+check(isset($fixture['documents']['home']), 'Incomplete snapshot was not repaired.');
+// Old snapshots stored the literal apostrophe in "We'll". The new rich text
+// filter encodes it. Equivalent defaults should migrate, edited prose must stay.
+$articleId = 'blog.how-to-add-a-free-ai-chat-to-your-website.f0049';
+$article = tc_cms_field($articleId);
+$legacy = str_replace('/terra-chat/', '/free-tools/', $article['seed']);
+$fixture['documents'][$article['scope']]['values'][$articleId] = $legacy;
+$customId = 'services.ai-chatbot-development.f0063';
+$custom = 'The owner chose <a href="/free-tools/">our directory</a>.';
+$fixture['documents'][tc_cms_field($customId)['scope']]['values'][$customId] = $custom;
+tc_cms_atomic_write($dir . '/published.json', tc_cms_json($fixture));
+check(tc_cms_value($articleId) === $article['seed'], 'A legacy article lost its direct product link.');
+check(tc_cms_value($customId) === $custom, 'A custom directory link was changed.');
+tc_cms_write_snapshot($pdo);
 $_POST['email'] = ['not text'];
 rejects(fn() => tc_cms_form_field('email'), 422);
 unset($_POST['email']);

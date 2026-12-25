@@ -107,7 +107,7 @@
                     </ul>
                     <p class="quote-book">Prefer to talk it through first? <?= tc_booking_button('quote-book-link') ?></p>
                     <form id="quote-form" class="contact-form" action="#" method="POST" aria-labelledby="contact-form-title"
-                        data-terra-form="<?= is_file(dirname(__DIR__) . '/website-quote/submit.php')
+                        data-terra-form="<?= (($_SERVER['HTTP_HOST'] ?? '') === 'terraconnect.co.uk' || is_file(dirname(__DIR__) . '/website-quote/submit.php'))
                             ? 'https://terraconnect.co.uk/website-quote/submit.php'
                             : 'https://desk.terraconnect.co.uk/f/8ce9ffbe-f3ba-41c3-b246-86cbe5a821ec' ?>"
                         data-success-message="Quote request sent. We will get back to you soon.">
