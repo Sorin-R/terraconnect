@@ -111,8 +111,16 @@ def main():
                 continue
             page = Links(url)
             page.feed(raw.decode("utf-8"))
-            if url == SITE + "/contacts/" and not all(time in raw for time in (b"9:30 am", b"5:30 am", b"1 am")):
-                problems.append("Contact hours differ from the current public schedule")
+            if url == SITE + "/contacts/":
+                expected = (
+                    b"Basildon and London, United Kingdom<br>",
+                    b"Mon to Fri 9:30 AM to 5:30 PM<br>Sat 9:30 AM to 1 PM",
+                    b"Monday to Friday<br>9:30 AM to 5:30 PM<br>Saturday<br>9:30 AM to 1 PM",
+                    b"Closed on Sunday (UK time)",
+                    b"Saturday from 9:30 AM to 1 PM (UK time)",
+                )
+                if not all(item in raw for item in expected) or b"5:30 am the next day" in raw.lower():
+                    problems.append("Contact location or hours differ from the current public details")
             if url in (SITE + "/blog/how-to-add-a-free-ai-chat-to-your-website/",
                        SITE + "/services/ai-chatbot-development/"):
                 if (SITE + "/terra-chat/", "") not in page.links:

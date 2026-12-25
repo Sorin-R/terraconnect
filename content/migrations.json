@@ -3768,6 +3768,130 @@
         "Startups & Businesses"
       ],
       "to": "and AI Automation"
+    },
+    {
+      "id": "20261225-contact-contacts.f0022",
+      "field": "contacts.f0022",
+      "from": [
+        "Mon to Fri 9:30 am to 5:30 am the next day. Sat 9:30 am to 1 am Sunday (UK time).",
+        "Mon - Fri: 9:00 AM - 6:00 PM"
+      ],
+      "to": "Mon to Fri 9:30 AM to 5:30 PM<br>Sat 9:30 AM to 1 PM<br>Closed on Sunday (UK time)"
+    },
+    {
+      "id": "20261225-contact-contacts.f0024",
+      "field": "contacts.f0024",
+      "from": [
+        "Monday to Friday from 9:30 am to 5:30 am the next day<br>Saturday from 9:30 am to 1 am on Sunday<br>Closed from 1 am Sunday until 9:30 am Monday. All times are UK local time.",
+        "Monday - Friday: 9:00 AM - 6:00 PM<br>\n                                    Saturday: 10:00 AM - 4:00 PM<br>\n                                    Sunday: Closed"
+      ],
+      "to": "Monday to Friday<br>9:30 AM to 5:30 PM<br>Saturday<br>9:30 AM to 1 PM<br>Closed on Sunday (UK time)"
+    },
+    {
+      "id": "20261225-contact-contacts.f0087",
+      "field": "contacts.f0087",
+      "from": [
+        "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only."
+      ],
+      "to": "Yes. You can call us on Saturday from 9:30 AM to 1 PM (UK time). Video calls and meetings are Monday to Friday only."
+    },
+    {
+      "id": "20261225-contact-our-services.f0236",
+      "field": "our-services.f0236",
+      "from": [
+        "Monday to Friday from 9:30 am to 5:30 am the next day, and Saturday from 9:30 am to 1 am on Sunday (UK time). We reopen on Monday at 9:30 am. You can leave a message in our website chat at any time.",
+        "Monday to Friday 9:00 to 18:00 and Saturday 10:00 to 16:00, UK time. You can also leave a message on our website chat at any time."
+      ],
+      "to": "Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday. You can leave a message in our website chat at any time."
+    },
+    {
+      "id": "20261225-contact-services.web-app-development.f0086",
+      "field": "services.web-app-development.f0086",
+      "from": [
+        "Monday to Friday from 9:30 am to 5:30 am the next day, and Saturday from 9:30 am to 1 am on Sunday (UK time). We reopen on Monday at 9:30 am.",
+        "Monday to Friday 9:00 to 18:00, Saturday 10:00 to 16:00."
+      ],
+      "to": "Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday."
+    },
+    {
+      "id": "20261225-contact-contacts.f0016",
+      "field": "contacts.f0016",
+      "from": [
+        "London, United Kingdom<br>Working with clients across the UK, in person in London or by video call",
+        "Basildon, Essex<br>\n                                    SS15 6ND<br>\n                                    United Kingdom"
+      ],
+      "to": "Basildon and London, United Kingdom<br>We work with clients across the UK, in person in London or by video call."
+    },
+    {
+      "id": "20261225-contact-contacts.f0079",
+      "field": "contacts.f0079",
+      "from": [
+        "No. We are based in London and work with businesses across the UK, by video call or in person in London."
+      ],
+      "to": "No. We are based in Basildon and London and work with businesses across the UK, by video call or in person in London."
+    },
+    {
+      "id": "20261225-contact-global.footer.f0005",
+      "field": "global.footer.f0005",
+      "from": [
+        "London, United Kingdom"
+      ],
+      "to": "Basildon and London, United Kingdom"
+    },
+    {
+      "id": "20261225-contact-contacts.f0010",
+      "field": "contacts.f0010",
+      "from": [
+        "Got a project in mind, or just a question? Send a message, give us a call or book a free 20-minute video call. We're based in London and work with businesses across the UK.",
+        "\n                        Ready to transform your business with AI?<br>\n                        Let's discuss your project in detail<br>\n                        and create something extraordinary together.\n                    ",
+        "Got a project in mind, or just a question? Send a message, give us a call or book a free 20-minute video call. We&#039;re based in London and work with businesses across the UK.",
+        "\n                        Ready to transform your business with AI?<br>\n                        Let&#039;s discuss your project in detail<br>\n                        and create something extraordinary together.\n                    "
+      ],
+      "to": "Got a project in mind, or just a question? Send a message, give us a call or book a free 20-minute video call. We are based in Basildon and London and work with businesses across the UK."
+    },
+    {
+      "id": "20261225-contact-contacts.f0002",
+      "field": "contacts.f0002",
+      "from": [
+        "Contact Terra Connect, a London software and AI studio. Call 07537 988738 or email hello@terraconnect.co.uk about web apps, mobile apps and AI projects.",
+        "Get in touch with Terra Connect, London's premier AI agency. Contact us for web development, AI chatbots, and app development services. Located in Basildon, UK.",
+        "Get in touch with Terra Connect, London&#039;s premier AI agency. Contact us for web development, AI chatbots, and app development services. Located in Basildon, UK."
+      ],
+      "to": "Contact Terra Connect in Basildon and London. Call 07537 988738 or email hello@terraconnect.co.uk about web apps, mobile apps and AI projects."
+    },
+    {
+      "id": "20261225-contact-contacts.f0004",
+      "field": "contacts.f0004",
+      "from": [
+        "Contact Terra Connect in London about web apps, mobile apps and AI projects. We work with businesses across the UK.",
+        "Get in touch with Terra Connect for AI development services. Located in Basildon, serving London and the UK."
+      ],
+      "to": "Contact Terra Connect in Basildon and London about web apps, mobile apps and AI projects. We work with businesses across the UK."
+    },
+    {
+      "id": "20261225-contact-contacts.f0006",
+      "field": "contacts.f0006",
+      "from": [
+        "Contact Terra Connect in London about web apps, mobile apps and AI projects. We work with businesses across the UK.",
+        "Get in touch with Terra Connect for AI development services. Located in Basildon, serving London and the UK."
+      ],
+      "to": "Contact Terra Connect in Basildon and London about web apps, mobile apps and AI projects. We work with businesses across the UK."
+    },
+    {
+      "id": "20261225-contact-our-services.f0234",
+      "field": "our-services.f0234",
+      "from": [
+        "We are based in London and work with businesses across the UK. Most projects run on video calls and shared test links, and we are happy to meet in person in London."
+      ],
+      "to": "We are based in Basildon and London and work with businesses across the UK. Most projects run on video calls and shared test links, and we are happy to meet in person in London."
+    },
+    {
+      "id": "20261225-contact-services.web-app-development.f0173",
+      "field": "services.web-app-development.f0173",
+      "from": [
+        "We are based in London and happy to meet clients here, but most of our work runs on video calls and shared test links, so we work with businesses across the UK."
+      ],
+      "to": "We are based in Basildon and London and happy to meet clients in London, but most of our work runs on video calls and shared test links, so we work with businesses across the UK."
     }
   ]
 }

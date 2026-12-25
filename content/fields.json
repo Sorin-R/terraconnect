@@ -10156,12 +10156,12 @@
       "scope": "contacts",
       "tag": "p",
       "kind": "rich",
-      "seed": "Mon - Fri: 9:00 AM - 6:00 PM",
-      "label": "P: Mon - Fri: 9:00 AM - 6:00 PM",
+      "seed": "Mon to Fri 9:30 AM to 5:30 PM<br>Sat 9:30 AM to 1 PM<br>Closed on Sunday (UK time)",
+      "label": "P: Mon to Fri 9:30 AM to 5:30 PM Sat 9:30 AM to 1 PM Closed on Sunday (UK time)",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Mon - Fri: 9:00 AM - 6:00 PM"
+        "v1": "Mon to Fri 9:30 AM to 5:30 PM<br>Sat 9:30 AM to 1 PM<br>Closed on Sunday (UK time)"
       }
     },
     "contacts.f0023": {
@@ -10180,12 +10180,12 @@
       "scope": "contacts",
       "tag": "p",
       "kind": "rich",
-      "seed": "Monday - Friday: 9:00 AM - 6:00 PM<br>\n                                    Saturday: 10:00 AM - 4:00 PM<br>\n                                    Sunday: Closed",
-      "label": "P: Monday - Friday: 9:00 AM - 6:00 PM Saturday: 10:00 AM - 4:00 PM Sunday: Closed",
+      "seed": "Monday to Friday<br>9:30 AM to 5:30 PM<br>Saturday<br>9:30 AM to 1 PM<br>Closed on Sunday (UK time)",
+      "label": "P: Monday to Friday 9:30 AM to 5:30 PM Saturday 9:30 AM to 1 PM Closed on Sunday (U",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Monday - Friday: 9:00 AM - 6:00 PM<br>\n                                    Saturday: 10:00 AM - 4:00 PM<br>\n                                    Sunday: Closed"
+        "v1": "Monday to Friday<br>9:30 AM to 5:30 PM<br>Saturday<br>9:30 AM to 1 PM<br>Closed on Sunday (UK time)"
       }
     },
     "contacts.f0025": {
@@ -47928,12 +47928,12 @@
       "scope": "our-services",
       "tag": "p",
       "kind": "rich",
-      "seed": "Monday to Friday 9:00 to 18:00 and Saturday 10:00 to 16:00, UK time. You can also leave a message on our website chat at any time.",
-      "label": "P: Monday to Friday 9:00 to 18:00 and Saturday 10:00 to 16:00, UK time. You can als",
+      "seed": "Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday. You can leave a message in our website chat at any time.",
+      "label": "P: Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK t",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Monday to Friday 9:00 to 18:00 and Saturday 10:00 to 16:00, UK time. You can also leave a message on our website chat at any time."
+        "v1": "Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday. You can leave a message in our website chat at any time."
       }
     },
     "our-services.f0237": {
@@ -58200,12 +58200,12 @@
       "scope": "services.web-app-development",
       "tag": "span",
       "kind": "text",
-      "seed": "Monday to Friday 9:00 to 18:00, Saturday 10:00 to 16:00.",
-      "label": "SPAN: Monday to Friday 9:00 to 18:00, Saturday 10:00 to 16:00.",
+      "seed": "Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday.",
+      "label": "SPAN: Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK t",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Monday to Friday 9:00 to 18:00, Saturday 10:00 to 16:00."
+        "v1": "Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday."
       }
     },
     "services.web-app-development.f0087": {
@@ -75744,12 +75744,12 @@
       "scope": "contacts",
       "tag": "p",
       "kind": "rich",
-      "seed": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only.",
-      "label": "P: Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and mee",
+      "seed": "Yes. You can call us on Saturday from 9:30 AM to 1 PM (UK time). Video calls and meetings are Monday to Friday only.",
+      "label": "P: Yes. You can call us on Saturday from 9:30 AM to 1 PM (UK time). Video calls and",
       "max": 20000,
       "attribute": "",
       "variants": {
-        "v1": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only."
+        "v1": "Yes. You can call us on Saturday from 9:30 AM to 1 PM (UK time). Video calls and meetings are Monday to Friday only."
       }
     },
     "ai-automation-agency.f0238": {

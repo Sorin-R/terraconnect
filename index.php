@@ -164,6 +164,7 @@
         "email": "hello@terraconnect.co.uk",
         "url": "https://terraconnect.co.uk/",
         "areaServed": [
+            {"@type": "City", "name": "Basildon"},
             {"@type": "City", "name": "London"},
             {"@type": "Country", "name": "United Kingdom"}
         ],
@@ -172,13 +173,13 @@
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                 "opens": "09:30",
-                "closes": "05:30"
+                "closes": "17:30"
             },
             {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": "Saturday",
                 "opens": "09:30",
-                "closes": "01:00"
+                "closes": "13:00"
             }
         ],
         "sameAs": [

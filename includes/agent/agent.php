@@ -60,11 +60,11 @@ function tc_agent_company(): array {
     return [
         'name' => 'Terra Connect Ltd',
         'website' => TC_AGENT_ORIGIN . '/',
-        'summary' => 'London AI agency and software studio building websites, web apps, mobile apps, AI chatbots and workflow automation for startups and businesses across the UK.',
+        'summary' => 'AI agency and software studio in Basildon and London building websites, web apps, mobile apps, AI chatbots and workflow automation for startups and businesses across the UK.',
         'email' => 'hello@terraconnect.co.uk',
         'telephone' => '+44 7537 988738',
-        'location' => 'London, England, United Kingdom',
-        'openingHours' => 'Monday to Friday from 9:30 am to 5:30 am the next day, and Saturday from 9:30 am to 1 am on Sunday (UK time). We reopen on Monday at 9:30 am.',
+        'location' => 'Basildon and London, United Kingdom',
+        'openingHours' => 'Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday.',
         'contactPage' => TC_AGENT_ORIGIN . '/contacts/',
         'quotePage' => TC_AGENT_ORIGIN . '/get-a-quote/',
         'services' => [

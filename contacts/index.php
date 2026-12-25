@@ -60,7 +60,7 @@
             "@context": "https://schema.org",
             "@type": "ContactPage",
             "name": "Contact Terra Connect",
-            "description": "Get in touch with Terra Connect, a London studio building websites, apps, back-end systems and AI tools for UK businesses.",
+            "description": "Get in touch with Terra Connect, a studio in Basildon and London building websites, apps, back-end systems and AI tools for UK businesses.",
             "url": "https://terraconnect.co.uk/contacts/",
             "publisher": {
                 "@type": "Organization",
@@ -92,7 +92,7 @@
                     "name": "Do you only work with businesses in London?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "No. We are based in London and work with businesses across the UK, by video call or in person in London."
+                        "text": "No. We are based in Basildon and London and work with businesses across the UK, by video call or in person in London."
                     }
                 },
                 {
@@ -124,7 +124,7 @@
                     "name": "Can I call on a Saturday?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes, the phone line is open on Saturday from 10:00 to 16:00. Video calls and meetings are Monday to Friday only."
+                        "text": "Yes. You can call us on Saturday from 9:30 AM to 1 PM (UK time). Video calls and meetings are Monday to Friday only."
                     }
                 }
             ]
@@ -385,10 +385,10 @@
                     <div class="map-section">
                         <div class="map-container">
                             <iframe
-                                src="https://www.google.com/maps?q=London,+United+Kingdom&amp;output=embed"
+                                src="https://www.google.com/maps?q=London,+United+Kingdom&amp;z=8&amp;output=embed"
                                 width="600" height="400" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
-                                title="Map of London, where Terra Connect is based" class="inline-style-1">
+                                title="Map of London and Basildon" class="inline-style-1">
                             </iframe>
                         </div>
                     </div>

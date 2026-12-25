@@ -1,11 +1,11 @@
 # Terra Connect
 
-> Terra Connect Ltd is an AI agency and software studio in London, UK. We build websites, web apps, mobile apps, AI chatbots and workflow automation for startups and businesses across the UK.
+> Terra Connect Ltd is an AI agency and software studio in Basildon and London, UK. We build websites, web apps, mobile apps, AI chatbots and workflow automation for startups and businesses across the UK.
 
 - Email: hello@terraconnect.co.uk
 - Telephone: +44 7537 988738
-- Location: London, England, UK
-- Hours: Monday to Friday from 9:30 am to 5:30 am the next day, and Saturday from 9:30 am to 1 am on Sunday (UK time). We reopen on Monday at 9:30 am.
+- Location: Basildon and London, United Kingdom
+- Hours: Monday to Friday from 9:30 AM to 5:30 PM and Saturday from 9:30 AM to 1 PM (UK time). Closed on Sunday.
 - Free first consultation (book a 20-minute video call: https://cal.com/sorin-rotaru-terraconnect/free-20-minute-consultation); written fixed-price proposal before work starts
 - Does not offer general IT support, helpdesk or Microsoft 365 management
 - Every page below is also available as Markdown: request it with the header `Accept: text/markdown`.

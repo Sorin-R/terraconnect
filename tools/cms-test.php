@@ -203,6 +203,18 @@ foreach ($cardMigrations as $m) {
 tc_cms_publish('free-tools', $uid, [
     'free-tools.f0001' => 'Free Business Tools for Forms, Chat and Sales | Terra Connect',
 ], tc_cms_state('free-tools', $uid)['bases']);
+// Reproduce saved contact cards from before the hours and location update.
+$contactChanges = [];
+foreach ($migrations as $change) {
+    if (str_starts_with($change['id'], '20261225-contact-contacts.')) {
+        $contactChanges[$change['field']] = $change;
+    }
+}
+$previous = [];
+foreach (['contacts.f0016', 'contacts.f0022', 'contacts.f0024', 'contacts.f0087'] as $id) {
+    $previous[$id] = $contactChanges[$id]['from'][0];
+}
+tc_cms_publish('contacts', $uid, $previous, tc_cms_state('contacts', $uid)['bases']);
 $report = tc_cms_apply_migrations($pdo);
 tc_cms_write_snapshot($pdo);
 check(($report[$h1['id']] ?? '') === 'applied' && ($report[$edited['id']] ?? '') === 'skipped', 'Migrations must apply only over expected values.');
@@ -215,6 +227,9 @@ foreach ($cardMigrations as $m) {
 check($afterCards['home.f0042'] === 'Owner written AI card title', 'Card link migration changed owner-written copy.');
 // Check both the fallback text and the values published by the deployment migrations.
 $published = tc_cms_documents($pdo);
+foreach ($previous as $id => $_) {
+    check($published['contacts']['values'][$id] === $contactChanges[$id]['to'], "Contact migration failed for $id.");
+}
 foreach ($migrations as $migration) {
     if (!str_starts_with($migration['id'], '2026-12-20-snippet-')) continue;
     $id = $migration['field'];
