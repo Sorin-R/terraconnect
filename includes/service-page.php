@@ -96,8 +96,8 @@ if (!function_exists('tc_sv_image')) {
 if (!defined('TC_AGENT_MARKDOWN') && !isset($_GET['edit'])) {
     (static function (): void {
         $screens = [
-            '/terra-desk/' => ['/terra-desk/dashboard.png', '/images/img-webp/terra-desk-dashboard-v1.webp',
-                '7a8c3e93b6284bea944490eea33b95997fe58005ba87a3656c1f63cdf1cc82a3', 1440, 920],
+            '/terra-desk/' => ['/images/img-png/terra-desk-inbox-v2.png', '/images/img-webp/terra-desk-inbox-v2.webp',
+                '19356b7fceaad22cf5a97a8541b3c0e16c213232757c5a5f8c61916a414634d9', 1280, 654],
             '/terra-forms/' => ['/terra-forms/builder.png', '/images/img-webp/terra-forms-builder-v1.webp',
                 '117c30a928d05270f8fc2663b399e507f9aa5655a5927cde278828a882d5706b', 1366, 860],
         ];
