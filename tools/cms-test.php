@@ -230,14 +230,19 @@ $published = tc_cms_documents($pdo);
 foreach ($previous as $id => $_) {
     check($published['contacts']['values'][$id] === $contactChanges[$id]['to'], "Contact migration failed for $id.");
 }
+// A later migration may change a title again, so compare with the last applied text.
+$latest = [];
+foreach ($migrations as $migration) {
+    if (($report[$migration['id']] ?? '') === 'applied') $latest[$migration['field']] = $migration['to'];
+}
 foreach ($migrations as $migration) {
     if (!str_starts_with($migration['id'], '2026-12-20-snippet-')) continue;
     $id = $migration['field'];
     $field = tc_cms_field($id);
-    $length = preg_match_all('/./us', $migration['to']);
+    $length = preg_match_all('/./us', $latest[$id] ?? '');
     check($field['tag'] === 'title' && $length >= 40 && $length <= 60, "Invalid search title for $id.");
     check(($report[$migration['id']] ?? '') === 'applied', "Title migration failed for $id.");
-    check($published[$field['scope']]['values'][$id] === $migration['to'], "Wrong published title for $id.");
+    check($published[$field['scope']]['values'][$id] === ($latest[$id] ?? ''), "Wrong published title for $id.");
 }
 foreach (tc_cms_registry()['fields'] as $id => $field) {
     if ($field['tag'] !== 'meta' || $field['label'] !== 'description') continue;
