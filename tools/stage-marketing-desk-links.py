@@ -144,7 +144,9 @@ def main():
             continue
         target = out / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(staged, encoding='utf-8', newline='')
+        # Path.write_text has no newline argument before Python 3.10 (Hostinger).
+        with target.open('w', encoding='utf-8', newline='') as handle:
+            handle.write(staged)
         print('staged  ', name)
     print('\nThese /free-tools/ texts are CMS fields. Change them in the editor (/free-tools/?edit=1):')
     for field, value in CMS_TEXT.items():
