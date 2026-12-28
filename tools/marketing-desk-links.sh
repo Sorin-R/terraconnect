@@ -36,6 +36,7 @@ for f in content/migrations.json content/scopes/free-tools.json content/catalog.
   if git diff --quiet -- "$f"; then echo "clean   $f"; else echo "changed $f"; fi
 done
 
+rm -rf ../marketing-desk-staged-* # left behind by an earlier run of this script
 echo "Where the Free tools title and intro come from:"
 grep -n '<title>\|name="description"\|og:title\|class="hero-p"' free-tools/index.php | cut -c1-200
 
